@@ -1,0 +1,60 @@
+name: RS3 GE Self-Learning Engine
+
+on:
+  # UNCOMMENT THE 2 LINES BELOW AFTER YOUR FIRST TEST RUNS PASS:
+  # schedule:
+  #   - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode'
+        required: true
+        default: 'report_now'
+        type: choice
+        options:
+          - report_now
+          - auto
+          - dxp_backtest
+          - learn_now
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rs3-ge-engine
+  cancel-in-progress: false
+
+jobs:
+  run-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute RS3 GE Engine
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          python engine.py "$MODE"
+
+      - name: Commit updated JSON & CSV reports
+        run: |
+          git config user.name "rs3-ge-bot"
+          git config user.email "rs3-ge-bot@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated GE engine update [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
