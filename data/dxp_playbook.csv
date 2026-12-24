@@ -1,1 +1,38 @@
 Item_Name,Playbook_Role,DXPs_Sampled,PreDXP_Climb_Rate,Median_PreDXP_NetROI,DuringDXP_Crash_Rate,Median_Crash_Depth,Median_Rebound_NetROI,Days_To_Peak,Post_Nov2026_Protean_Impact
+Vulnerability bomb,DURING_DXP_CRASHER,16,25%,-5.6%,94%,-17.6%,13.9%,18,HIGH_BOOST
+Super restore (4),DURING_DXP_CRASHER,16,31%,-9.1%,62%,-13.5%,12.9%,24,HIGH_BOOST
+Saradomin brew (4),DURING_DXP_CRASHER,16,44%,-6.8%,88%,-17.5%,10.2%,20,HIGH_BOOST
+Hellfire metal,DURING_DXP_CRASHER,16,31%,-7.9%,56%,-2.5%,10.2%,22,STANDARD
+Blood of Orcus,DURING_DXP_CRASHER,16,38%,-5.1%,62%,-5.4%,8.3%,14,STANDARD
+Magic logs,DURING_DXP_CRASHER,16,56%,1.1%,69%,-5.9%,7.5%,24,HIGH_BOOST
+Dragonstone,DURING_DXP_CRASHER,16,25%,-3.4%,94%,-11.0%,6.6%,32,HIGH_BOOST
+Chronotes,DURING_DXP_CRASHER,16,31%,-2.5%,69%,-4.2%,4.9%,22,STANDARD
+Royal dragonhide,DURING_DXP_CRASHER,16,50%,-1.0%,62%,-3.3%,4.4%,23,HIGH_BOOST
+Elder logs,DURING_DXP_CRASHER,16,56%,1.5%,56%,-3.6%,4.4%,22,HIGH_BOOST
+Blue blubber jellyfish,DURING_DXP_CRASHER,16,31%,-3.3%,56%,-3.2%,3.9%,21,STANDARD
+Clean arbuck,DURING_DXP_CRASHER,16,31%,-2.3%,69%,-4.2%,3.2%,18,HIGH_BOOST
+Sailfish,DURING_DXP_CRASHER,16,44%,-2.8%,88%,-5.6%,3.1%,18,STANDARD
+Ancient vis,MIXED_WATCH,16,50%,1.3%,12%,5.7%,14.8%,12,STANDARD
+Third Age iron,MIXED_WATCH,16,31%,-5.6%,44%,-1.0%,13.3%,21,STANDARD
+Dragon bones,MIXED_WATCH,16,44%,-1.0%,44%,-1.3%,7.9%,16,HIGH_BOOST
+Frost dragon bones,MIXED_WATCH,16,38%,-1.1%,25%,3.5%,6.7%,23,HIGH_BOOST
+Clean fellstalk,MIXED_WATCH,16,44%,-0.4%,81%,-3.3%,2.5%,26,HIGH_BOOST
+Clean torstol,MIXED_WATCH,16,44%,-2.7%,88%,-13.9%,2.4%,14,HIGH_BOOST
+Black dragonhide,MIXED_WATCH,16,50%,-0.0%,56%,-3.0%,2.3%,18,HIGH_BOOST
+Weapon poison+++ (4),MIXED_WATCH,16,50%,1.5%,44%,-1.7%,2.2%,30,HIGH_BOOST
+Wine of Zamorak,MIXED_WATCH,16,62%,1.9%,69%,-8.6%,1.5%,24,STANDARD
+Mahogany plank,MIXED_WATCH,16,62%,1.2%,88%,-10.2%,1.5%,20,HIGH_BOOST
+Steel titan pouch,MIXED_WATCH,16,44%,-1.3%,69%,-3.8%,1.4%,19,HIGH_BOOST
+Onyx bolts (e),MIXED_WATCH,16,19%,-3.1%,25%,-1.1%,1.2%,25,STANDARD
+Powerburst of acceleration (4),MIXED_WATCH,16,50%,0.8%,50%,-0.6%,1.1%,34,STANDARD
+Pack yak pouch,MIXED_WATCH,16,0%,-3.1%,81%,-2.4%,0.7%,32,HIGH_BOOST
+Uncut dragonstone,MIXED_WATCH,16,81%,3.0%,75%,-4.9%,0.5%,30,HIGH_BOOST
+Rocktail,MIXED_WATCH,16,38%,-2.6%,75%,-5.9%,-0.2%,8,STANDARD
+Pack mammoth pouch,MIXED_WATCH,16,62%,1.3%,69%,-3.0%,-1.4%,14,HIGH_BOOST
+Super Saradomin brew (4),MIXED_WATCH,16,25%,-3.3%,31%,0.0%,-2.0%,12,HIGH_BOOST
+Clean dwarf weed,MIXED_WATCH,16,50%,0.0%,44%,-1.4%,-5.6%,26,HIGH_BOOST
+Powerburst of vitality (4),PRE_DXP_CLIMBER,16,69%,6.5%,69%,-7.0%,1.0%,34,STANDARD
+Raw sailfish,PRE_DXP_CLIMBER,16,56%,3.5%,62%,-5.1%,0.2%,14,STANDARD
+Primal extract,PRE_DXP_CLIMBER,16,69%,4.1%,62%,-7.3%,-4.8%,10,HIGH_BOOST
+Yak-hide,PRE_DXP_CLIMBER,16,94%,12.9%,38%,2.8%,-6.7%,12,HIGH_BOOST
+Water talisman,PRE_DXP_CLIMBER,16,75%,15.9%,44%,2.6%,-13.4%,12,HIGH_BOOST
