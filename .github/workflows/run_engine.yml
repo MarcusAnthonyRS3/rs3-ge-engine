@@ -2,7 +2,7 @@ name: RS3 GE Self-Learning Engine
 
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
     inputs:
       mode:
