@@ -32,11 +32,6 @@
       282685
     ],
     [
-      2,
-      "Cannonball",
-      258133
-    ],
-    [
       1517,
       "Maple logs",
       257088
@@ -157,6 +152,11 @@
       86587
     ],
     [
+      536,
+      "Dragon bones",
+      78657
+    ],
+    [
       269,
       "Clean torstol",
       73301
@@ -165,11 +165,6 @@
       6332,
       "Mahogany logs",
       70690
-    ],
-    [
-      58250,
-      "Eternal magic logs",
-      68223
     ],
     [
       9193,
@@ -270,11 +265,6 @@
       29321,
       "Brilliant energy",
       39419
-    ],
-    [
-      1515,
-      "Yew logs",
-      38469
     ],
     [
       44803,
@@ -472,11 +462,6 @@
       18545
     ],
     [
-      1619,
-      "Uncut ruby",
-      18289
-    ],
-    [
       63289,
       "Orikalkum bolts",
       18000
@@ -505,11 +490,6 @@
       245,
       "Wine of Zamorak",
       17177
-    ],
-    [
-      569,
-      "Fire orb",
-      16003
     ],
     [
       267,
@@ -570,11 +550,6 @@
       8780,
       "Teak plank",
       13423
-    ],
-    [
-      1939,
-      "Swamp tar",
-      13394
     ],
     [
       53060,
@@ -1162,11 +1137,6 @@
       4156
     ],
     [
-      53073,
-      "Dinosaur 'propellant'",
-      4134
-    ],
-    [
       571,
       "Water orb",
       4068
@@ -1185,6 +1155,11 @@
       60338,
       "Silver spines",
       4053
+    ],
+    [
+      1963,
+      "Banana",
+      4016
     ],
     [
       2351,
@@ -1337,11 +1312,6 @@
       3086
     ],
     [
-      2357,
-      "Gold bar",
-      3073
-    ],
-    [
       20404,
       "Decorated mining urn (no rune)",
       3054
@@ -1445,11 +1415,6 @@
       6760,
       "Guthix mjolnir",
       2600
-    ],
-    [
-      1442,
-      "Fire talisman",
-      2599
     ],
     [
       10033,
@@ -1892,6 +1857,11 @@
       1440
     ],
     [
+      52937,
+      "Abyssal flesh",
+      1434
+    ],
+    [
       4698,
       "Mud rune",
       1421
@@ -2282,6 +2252,11 @@
       998
     ],
     [
+      2436,
+      "Super attack (4)",
+      985
+    ],
+    [
       1957,
       "Onion",
       980
@@ -2335,6 +2310,11 @@
       14793,
       "Ourg bones (General Graardor)",
       905
+    ],
+    [
+      19157,
+      "Guthix arrows",
+      897
     ],
     [
       44800,
@@ -2437,11 +2417,6 @@
       800
     ],
     [
-      3040,
-      "Super magic potion (4)",
-      791
-    ],
-    [
       43983,
       "Zygomite fruit",
       790
@@ -2500,11 +2475,36 @@
       44832,
       "Dark animica",
       684
+    ],
+    [
+      401,
+      "Seaweed",
+      683
+    ],
+    [
+      1135,
+      "Green dragonhide body",
+      682
+    ],
+    [
+      12045,
+      "Stranger plant pouch",
+      680
+    ],
+    [
+      15321,
+      "Extreme magic (3)",
+      674
+    ],
+    [
+      40295,
+      "Catfish",
+      673
     ]
   ],
-  "last_4h_report_ts": 1798139247,
+  "last_4h_report_ts": 1798139845,
   "last_flash_dump_key": "21621_16:00-20:00",
-  "last_hourly_scan_ts": 1798139247,
+  "last_hourly_scan_ts": 1798139845,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180
 }
