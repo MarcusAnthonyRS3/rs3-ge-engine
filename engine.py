@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-RS3 Full-Market Self-Learning GE Engine & Multi-Year DXP Backtester (v3.1 - Patched)
+RS3 Full-Market Self-Learning GE Engine & Multi-Year DXP Backtester (v3.2)
 - Plain-text JSON/CSV storage (zero binary SQLite repo bloat)
 - 30-min sequential fill verification, hourly full-market shadow trader, 4h Discord briefs
+- NEW (v3.2): 7-Day Band-Dip Rebound Detector & 36h Mean-Reversion Paper Trader (/timeseries bootstrap + hourly rolling band)
+- NEW (v3.2): [F2P] item badges across all briefs so F2P alt slots can offload eligible trades
 - Anti-outlier & liquidity guards + Gear strictly routed to [CHECK MARGIN]
-- Featured-only stop-loss alerts + ROI-tier learning (1.2-2.5%, 2.5-5%, 5-10%, 10%+)
-- Always-on 8-12h Swing Offer Window Rating + Multi-Year Weird Gloop DXP Playbook
+- Featured-only stop-loss alerts + ROI-tier & Strategy-type learning
 """
 
 import csv
@@ -33,6 +34,7 @@ STATE_PATH = DATA_DIR / "state.json"
 OPEN_TRADES_PATH = DATA_DIR / "open_trades.json"
 CLOSED_TRADES_PATH = DATA_DIR / "closed_trades.csv"
 MACRO_PATH = DATA_DIR / "macro_90d.json"
+BAND_7D_PATH = DATA_DIR / "band_7d.json"
 MAPPING_CACHE = DATA_DIR / "mapping_cache.json"
 WEIGHTS_PATH = DATA_DIR / "learned_weights.json"
 
@@ -40,7 +42,7 @@ BOND_ID = 29492
 
 CLOSED_FIELDS = [
     "trade_id", "opened_at", "open_ts", "utc_block", "item_id", "item_name", "bucket",
-    "horizon_h", "buffer_pct", "buy_target", "sell_target", "qty", "filled_qty", "capital",
+    "trade_type", "horizon_h", "buffer_pct", "buy_target", "sell_target", "qty", "filled_qty", "capital",
     "status", "buy_fill_ts", "closed_ts", "exit_price", "gross_gp", "tax_gp", "net_gp",
     "net_roi", "featured", "spread_band", "roi_tier", "vol_tier", "flow_bucket",
     "price_tier", "z_band", "near_floor", "regime", "notes"
@@ -76,9 +78,12 @@ def load_json(path, default):
     return default
 
 
-def save_json(path, data):
+def save_json(path, data, compact=False):
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, sort_keys=True)
+        if compact:
+            json.dump(data, f, separators=(",", ":"))
+        else:
+            json.dump(data, f, indent=2, sort_keys=True)
 
 
 def write_csv(path, headers, rows):
@@ -103,6 +108,7 @@ def load_closed_trades():
                     "item_id": int(float(r.get("item_id") or 0)),
                     "item_name": r.get("item_name", ""),
                     "bucket": r.get("bucket", ""),
+                    "trade_type": r.get("trade_type") or "SPREAD",
                     "horizon_h": int(float(r.get("horizon_h") or 4)),
                     "buffer_pct": float(r.get("buffer_pct") or 0.10),
                     "buy_target": int(float(r.get("buy_target") or 0)),
@@ -137,6 +143,19 @@ def load_closed_trades():
 def append_closed_trades(trades):
     if not trades:
         return
+    # If migrating from v3.1 CSV missing trade_type header, rewrite cleanly with full headers
+    if CLOSED_TRADES_PATH.exists() and CLOSED_TRADES_PATH.stat().st_size > 0:
+        with open(CLOSED_TRADES_PATH, "r", encoding="utf-8") as f:
+            first_line = f.readline()
+        if "trade_type" not in first_line:
+            existing = load_closed_trades()
+            with open(CLOSED_TRADES_PATH, "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=CLOSED_FIELDS, extrasaction="ignore")
+                w.writeheader()
+                for row in existing + trades:
+                    w.writerow(row)
+            return
+
     need_header = not CLOSED_TRADES_PATH.exists() or CLOSED_TRADES_PATH.stat().st_size == 0
     with open(CLOSED_TRADES_PATH, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=CLOSED_FIELDS, extrasaction="ignore")
@@ -150,12 +169,22 @@ def load_config():
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
-    # Safe defaults for v3.1 outlier/liquidity guards
+    # Safe defaults for v3.1 & v3.2 parameters (no config.json edit required)
     cfg.setdefault("max_gross_roi_auto", 0.25)
     cfg.setdefault("max_1h_avg_deviation", 0.15)
     cfg.setdefault("min_hourly_trades_gear", 2)
     cfg.setdefault("flash_dump_min_1h_vol", 150)
     cfg.setdefault("flash_dump_min_hourly_gp", 5000000)
+
+    # v3.2 Band-Dip Rebound settings
+    cfg.setdefault("band_dip_min_discount_pct", 0.15)     # Live instabuy >= 15% below 7d median
+    cfg.setdefault("band_dip_exit_median_pct", 0.90)      # Conservative exit @ 90% of 7d median
+    cfg.setdefault("band_dip_min_bounces", 2)             # Must have dipped & recovered >=2x in last 7d
+    cfg.setdefault("band_dip_min_net_roi", 0.08)          # At least +8% net ROI after 2% tax
+    cfg.setdefault("band_dip_min_limit_gp", 500000)       # Single 4h limit rebound must net >= 500k
+    cfg.setdefault("band_dip_horizon_h", 36)              # 36-hour hold horizon for rebound paper trades
+    cfg.setdefault("band_dip_max_shadow_per_hour", 5)     # Up to 5 rebound shadow trades/hr
+    cfg.setdefault("band_timeseries_backfill_cap", 25)    # Max /timeseries API calls per run
 
     remote_url = cfg.get("remote_config_csv_url", "").strip()
     if remote_url:
@@ -218,7 +247,7 @@ def fmt_gp(val):
 
 
 # =============================================================================
-# 2. WIKI LIVE API & EVENT SHIELD
+# 2. WIKI LIVE API, /TIMESERIES BAND BUILDER & EVENT SHIELD
 # =============================================================================
 
 def make_session(cfg):
@@ -244,8 +273,10 @@ def resolve_wiki_base(state, session, cfg):
 def fetch_mapping(session, base):
     if MAPPING_CACHE.exists():
         age_h = (time.time() - MAPPING_CACHE.stat().st_mtime) / 3600.0
-        if age_h < 24:
-            return load_json(MAPPING_CACHE, {})
+        cached = load_json(MAPPING_CACHE, {})
+        sample = next(iter(cached.values()), {}) if cached else {}
+        if age_h < 24 and "members" in sample:
+            return cached
 
     r = session.get(f"{base}/mapping", timeout=25)
     r.raise_for_status()
@@ -257,10 +288,157 @@ def fetch_mapping(session, base):
             "name": item.get("name", f"Item {iid}"),
             "limit": int(item.get("limit") or 1000),
             "highalch": int(item.get("highalch") or 0),
-            "value": int(item.get("value") or 0)
+            "value": int(item.get("value") or 0),
+            "members": bool(item.get("members", True))
         }
     save_json(MAPPING_CACHE, by_id)
     return by_id
+
+
+def update_7d_bands(session, base, hourly, latest, mapping, cfg):
+    """
+    Maintains rolling 7-day (168h) intraday band history for active liquid items.
+    - Appends live /1h points every hour at zero extra API cost.
+    - On Day 1 (or for freshly spotted dips lacking >=24h history), backfills up to
+      168h via Wiki /timeseries?timestep=1h so Band-Dip Rebound detection works immediately.
+    """
+    band_store = load_json(BAND_7D_PATH, {})
+    now_ts = int(time.time())
+    cutoff_ts = now_ts - (7 * 86400)
+    excl_ids = set(cfg["excluded_item_ids"])
+    excl_kw = [k.lower() for k in cfg["excluded_keywords"]]
+
+    ranked_active = []
+    priority_backfill = []
+
+    for iid_str, h1 in hourly.items():
+        iid = int(iid_str)
+        if iid in excl_ids or iid == BOND_ID:
+            continue
+        meta = mapping.get(iid_str)
+        if not meta:
+            continue
+        name_low = meta["name"].lower()
+        if any(kw in name_low for kw in excl_kw):
+            continue
+
+        h_vol = int(h1.get("highPriceVolume") or 0)
+        l_vol = int(h1.get("lowPriceVolume") or 0)
+        tot_vol = h_vol + l_vol
+        if tot_vol < 25:
+            continue
+
+        ah = h1.get("avgHighPrice")
+        al = h1.get("avgLowPrice")
+        ref_px = ah or al
+        if not ref_px or ref_px < 50:
+            continue
+
+        ranked_active.append((tot_vol * ref_px, iid_str, al or ah, ah or al, tot_vol))
+
+        # Prioritize /timeseries backfill if live instabuy is sharply below 1h average
+        lp = latest.get(iid_str, {})
+        live_high = lp.get("high")
+        if live_high and ref_px and live_high <= ref_px * 0.88 and len(band_store.get(iid_str, [])) < 24:
+            priority_backfill.append(iid_str)
+
+    ranked_active.sort(reverse=True)
+    top_ids = [x[1] for x in ranked_active[:300]]
+    keep_set = set(top_ids) | set(priority_backfill[:25])
+
+    # 1. Append current hour snapshot [ts, low, high]
+    hour_bucket_ts = (now_ts // 3600) * 3600
+    for _, iid_str, al, ah, _ in ranked_active[:300]:
+        pts = band_store.get(iid_str, [])
+        pts = [p for p in pts if p[0] >= cutoff_ts]
+        if not pts or pts[-1][0] < hour_bucket_ts:
+            pts.append([hour_bucket_ts, int(al), int(ah)])
+        else:
+            pts[-1] = [hour_bucket_ts, int(al), int(ah)]
+        band_store[iid_str] = pts[-168:]
+
+    # 2. Bootstrap missing 7-day history via /timeseries (capped per run to stay fast & polite)
+    backfill_queue = []
+    for iid_str in priority_backfill:
+        if iid_str not in backfill_queue:
+            backfill_queue.append(iid_str)
+    for iid_str in top_ids:
+        if len(band_store.get(iid_str, [])) < 24 and iid_str not in backfill_queue:
+            backfill_queue.append(iid_str)
+
+    calls_made = 0
+    cap = cfg["band_timeseries_backfill_cap"]
+    for iid_str in backfill_queue:
+        if calls_made >= cap:
+            break
+        try:
+            r = session.get(f"{base}/timeseries", params={"timestep": "1h", "id": iid_str}, timeout=15)
+            calls_made += 1
+            if r.status_code == 200:
+                raw_pts = r.json().get("data", [])
+                parsed = []
+                for p in raw_pts:
+                    ts = int(p.get("timestamp") or 0)
+                    if ts < cutoff_ts:
+                        continue
+                    al = p.get("avgLowPrice")
+                    ah = p.get("avgHighPrice")
+                    if not al and not ah:
+                        continue
+                    parsed.append([ts, int(al or ah), int(ah or al)])
+                if parsed:
+                    parsed.sort(key=lambda x: x[0])
+                    band_store[iid_str] = parsed[-168:]
+            elif r.status_code == 404:
+                break
+            time.sleep(0.15)
+        except Exception:
+            break
+
+    trimmed = {k: v for k, v in band_store.items() if k in keep_set and v}
+    save_json(BAND_7D_PATH, trimmed, compact=True)
+    return trimmed
+
+
+def analyze_band_7d(pts):
+    """Computes 7d median, P15/P85 band, recent 24h peak, and proven bounce count."""
+    if not pts or len(pts) < 12:
+        return None
+    mids = [(p[1] + p[2]) / 2.0 for p in pts if p[1] > 0 and p[2] > 0]
+    if len(mids) < 12:
+        return None
+
+    med = statistics.median(mids)
+    if med <= 0:
+        return None
+
+    sorted_m = sorted(mids)
+    p15 = sorted_m[int(len(sorted_m) * 0.15)]
+    p85 = sorted_m[min(len(sorted_m) - 1, int(len(sorted_m) * 0.85))]
+
+    now_ts = int(time.time())
+    recent_24h = [p[2] for p in pts if p[0] >= (now_ts - 86400) and p[2] > 0]
+    recent_high = max(recent_24h) if recent_24h else max(p[2] for p in pts[-12:])
+
+    # Count distinct dip->rebound cycles across the 7d window (separates oscillators from dead crashes)
+    bounces = 0
+    in_dip = False
+    for p in pts:
+        low_p, high_p = p[1], p[2]
+        if not in_dip and low_p <= med * 0.90:
+            in_dip = True
+        elif in_dip and high_p >= med * 0.97:
+            bounces += 1
+            in_dip = False
+
+    return {
+        "points": len(pts),
+        "median": med,
+        "p15": p15,
+        "p85": p85,
+        "recent_24h_high": recent_high,
+        "bounces": bounces
+    }
 
 
 def check_event_shield(state, session, cfg):
@@ -450,7 +628,7 @@ def build_scorecard_map(closed_trades):
 
 
 # =============================================================================
-# 4. STEP A (30-MIN): SEQUENTIAL FILL VERIFICATION & FEATURED STOP-LOSS ALERTS
+# 4. STEP A (30-MIN): SEQUENTIAL FILL VERIFICATION (SPREAD + REBOUND)
 # =============================================================================
 
 def run_fill_verification(session, base, cfg):
@@ -473,15 +651,25 @@ def run_fill_verification(session, base, cfg):
         iid = str(t["item_id"])
         t5 = data_5m.get(iid, {})
         tl = data_latest.get(iid, {})
+        is_rebound = (t.get("trade_type") == "REBOUND")
         expired = (now_ts - t["open_ts"]) >= (t["horizon_h"] * 3600)
 
         if t["status"] == "OPEN":
             avg_low = t5.get("avgLowPrice")
+            avg_high = t5.get("avgHighPrice")
             low_vol = int(t5.get("lowPriceVolume") or 0)
+            high_vol = int(t5.get("highPriceVolume") or 0)
             filled_qty = int(t.get("filled_qty") or 0)
 
+            # Rebound entries allow buying into live instabuy OR instasell at/below target
+            buy_vol = 0
             if avg_low is not None and avg_low <= t["buy_target"] and low_vol > 0:
-                captured = max(1, int(math.floor(low_vol * capture)))
+                buy_vol += low_vol
+            if is_rebound and avg_high is not None and avg_high <= t["buy_target"] and high_vol > 0:
+                buy_vol += high_vol
+
+            if buy_vol > 0:
+                captured = max(1, int(math.floor(buy_vol * capture)))
                 filled_qty = min(t["qty"], filled_qty + captured)
                 t["filled_qty"] = filled_qty
                 if filled_qty >= max(1, int(t["qty"] * 0.25)):
@@ -528,13 +716,15 @@ def run_fill_verification(session, base, cfg):
             live_low = int(tl.get("low") or 0)
             drop_pct = (t["buy_target"] - live_low) / t["buy_target"] if live_low > 0 else 0.0
             held_h = (now_ts - t["buy_fill_ts"]) / 3600.0
-            stall_limit = cfg["stall_alert_hours_swing"] if t["horizon_h"] >= 8 else cfg["stall_alert_hours_fast"]
+            stall_limit = 28 if is_rebound else (cfg["stall_alert_hours_swing"] if t["horizon_h"] >= 8 else cfg["stall_alert_hours_fast"])
+            stop_threshold = max(0.08, cfg["stop_loss_pct"] * 2) if is_rebound else cfg["stop_loss_pct"]
 
             if t.get("featured") and not t.get("stop_alerted") and not cfg.get("mute_stop_loss_alerts", False):
-                if drop_pct > cfg["stop_loss_pct"] or held_h > stall_limit:
+                if drop_pct > stop_threshold or held_h > stall_limit:
                     t["stop_alerted"] = True
+                    lbl = "REBOUND" if is_rebound else f"{t['horizon_h']}h"
                     alerts.append(
-                        f"• **{t['item_name']}** ({t['horizon_h']}h) | Entry `{t['buy_target']:,}` → Live Low `{live_low:,}` "
+                        f"• **{t['item_name']}** ({lbl}) | Entry `{t['buy_target']:,}` → Live Low `{live_low:,}` "
                         f"(`-{drop_pct*100:.1f}%`, held `{held_h:.1f}h`)"
                     )
 
@@ -563,12 +753,12 @@ def run_fill_verification(session, base, cfg):
 
 
 # =============================================================================
-# 5. STEP B (HOURLY): FULL-MARKET SCAN, 8-12H EVALUATOR & SHADOW TRADER
+# 5. STEP B (HOURLY): FULL-MARKET SCAN, 7D BAND-DIP REBOUNDS & SHADOW TRADER
 # =============================================================================
 
-def evaluate_swing_window(events, utc_block, flow_ratios, swing_cands, overnight_cands, weights):
+def evaluate_swing_window(events, utc_block, flow_ratios, swing_cands, band_dips, overnight_cands, weights):
     if events["monday_guard"]:
-        return "🔴 HOLD OFF", "Monday RS3 update window active — avoid locking capital in 8–12h offers until post-patch."
+        return "🔴 HOLD OFF", "Monday RS3 update window active — avoid locking capital in 8–12h+ offers until post-patch."
 
     median_flow = statistics.median(flow_ratios) if flow_ratios else 1.0
     utc_stat = weights.get("utc_swing_stats", {}).get(utc_block, {})
@@ -577,18 +767,21 @@ def evaluate_swing_window(events, utc_block, flow_ratios, swing_cands, overnight
 
     reasons, score = [], 0
 
-    if len(overnight_cands) >= 2:
+    if len(band_dips) >= 1:
         score += 2
-        reasons.append(f"{len(overnight_cands)} floor/deep-discount dumps active")
+        reasons.append(f"{len(band_dips)} proven 7d Band-Dip rebound(s) live")
+    if len(overnight_cands) >= 2:
+        score += 1
+        reasons.append(f"{len(overnight_cands)} floor/90d-support dumps active")
     if len(swing_cands) >= 3:
         score += 1
-        reasons.append(f"{len(swing_cands)} qualifying 8–12h setups")
+        reasons.append(f"{len(swing_cands)} qualifying 8–12h spreads")
     if 0.85 <= median_flow <= 1.45:
         score += 1
         reasons.append(f"healthy market flow ({median_flow:.2f}x buy/sell)")
     elif median_flow < 0.70:
         score -= 2
-        reasons.append(f"broad market dumping ({median_flow:.2f}x) — bid deep/floor only")
+        reasons.append(f"broad market dumping ({median_flow:.2f}x) — favor Band-Dips & Floor bids")
 
     if utc_n >= 10:
         if utc_wr >= 0.68:
@@ -604,7 +797,7 @@ def evaluate_swing_window(events, utc_block, flow_ratios, swing_cands, overnight
     if score >= 2:
         return "🟢 GOOD TIME", " | ".join(reasons)
     if score >= 0:
-        return "🟡 SELECTIVE", " | ".join(reasons) if reasons else "Mixed spreads — stick to Proven or Floor-Backed bids"
+        return "🟡 SELECTIVE", " | ".join(reasons) if reasons else "Mixed spreads — stick to Proven, Band-Dips, or Floor bids"
     return "🔴 CAUTION", " | ".join(reasons)
 
 
@@ -617,6 +810,9 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
 
     latest = rl.json().get("data", {})
     hourly = r1.json().get("data", {})
+
+    # Update rolling 7-day intraday bands (+ Day 1 /timeseries backfill)
+    band_store = update_7d_bands(session, base, hourly, latest, mapping, cfg)
 
     nat_data = latest.get("561", {})
     nature_price = int(nat_data.get("high") or nat_data.get("low") or 650)
@@ -632,7 +828,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
     excl_ids = set(cfg["excluded_item_ids"])
     excl_kw = [k.lower() for k in cfg["excluded_keywords"]]
 
-    fast_cands, swing_cands, gear_alerts, hot_buys, overnight_cands, flash_dumps = [], [], [], [], [], []
+    fast_cands, swing_cands, gear_alerts, hot_buys, overnight_cands, band_dips, flash_dumps = [], [], [], [], [], [], []
     active_ids_for_macro, market_flows = [], []
 
     for iid_str, lp in latest.items():
@@ -653,6 +849,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         if not high or not low or low < 50 or high <= low:
             continue
 
+        is_f2p = not bool(meta.get("members", True))
         h1 = hourly.get(iid_str, {})
         h_vol = int(h1.get("highPriceVolume") or 0)
         l_vol = int(h1.get("lowPriceVolume") or 0)
@@ -666,6 +863,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
 
         bucket, default_horizon = classify_item(meta, low, nature_price)
         is_gear = (bucket == "EXPENSIVE_GEAR")
+        alch_floor = max(0, meta["highalch"] - nature_price) if meta["highalch"] > 0 else 0
 
         sc = scorecard.get(iid)
         if sc and sc["status"] == "DEMOTED":
@@ -677,7 +875,84 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         if (now_ts - ht) > max_age or (now_ts - lt) > max_age:
             continue
 
-        # Anti-bait & anti-outlier filter (nukes lone rogue prints on both sides)
+        flow_ratio = (h_vol + 1.0) / (l_vol + 1.0)
+        if total_1h_vol >= 15:
+            market_flows.append(flow_ratio)
+
+        macro = macro_map.get(iid_str)
+        z_score = macro["z_score"] if macro else None
+        p10 = macro["p10_90d"] if macro else 0
+        mean90 = macro["mean_90d"] if macro else 0
+        near_floor = 1 if (alch_floor > 0 and low <= alch_floor * 1.015) or (p10 > 0 and low <= p10) else 0
+
+        # =====================================================================
+        # STRATEGY 1: 7-DAY BAND-DIP REBOUND DETECTOR (Evaluated BEFORE 1h outlier filter)
+        # =====================================================================
+        band_info = analyze_band_7d(band_store.get(iid_str))
+        if (
+            band_info
+            and not is_gear
+            and not events["monday_guard"]
+            and total_1h_vol >= 30
+            and (now_ts - ht) <= 3600
+        ):
+            med7 = band_info["median"]
+            discount_pct = (med7 - high) / med7  # Measured against live INSTABUY so entry is real
+            min_bounces = 1 if near_floor else cfg["band_dip_min_bounces"]
+            recent_ok = band_info["recent_24h_high"] >= (med7 * 0.90)
+
+            if discount_pct >= cfg["band_dip_min_discount_pct"] and band_info["bounces"] >= min_bounces and recent_ok:
+                buy_entry = int(high)
+                exit_target = int(round(med7 * cfg["band_dip_exit_median_pct"]))
+                if exit_target > buy_entry:
+                    tax_r = calc_rs3_tax(exit_target, iid)
+                    net_r = exit_target - tax_r - buy_entry
+                    roi_r = net_r / buy_entry
+                    qty_1lim = min(meta["limit"], max(0, int(cfg["max_swing_slot_gp"] // buy_entry)))
+                    net_1lim = net_r * qty_1lim
+
+                    if roi_r >= cfg["band_dip_min_net_roi"] and net_1lim >= cfg["band_dip_min_limit_gp"] and qty_1lim >= 1:
+                        sb_r, rt_r, vt_r, fb_r, pt_r, zb_r = bucket_features(
+                            (exit_target - buy_entry) / buy_entry, roi_r, max(1, thin_vol), flow_ratio, buy_entry, z_score
+                        )
+                        band_dips.append({
+                            "id": iid, "name": meta["name"], "bucket": bucket, "is_f2p": is_f2p,
+                            "group": shared_limit_group(meta["name"]),
+                            "buy": buy_entry, "low": low, "sell": exit_target,
+                            "med_7d": int(round(med7)), "p85_7d": int(round(band_info["p85"])),
+                            "discount_pct": discount_pct, "bounces": band_info["bounces"],
+                            "qty": qty_1lim, "capital": buy_entry * qty_1lim,
+                            "est_net_gp": net_1lim, "net_roi": roi_r,
+                            "horizon_h": cfg["band_dip_horizon_h"],
+                            "flow_ratio": flow_ratio, "flow_bucket": fb_r,
+                            "spread_band": sb_r, "roi_tier": rt_r, "vol_tier": vt_r,
+                            "price_tier": pt_r, "z_band": zb_r, "near_floor": near_floor,
+                            "alch_floor": alch_floor
+                        })
+
+        # =====================================================================
+        # FLASH DUMP SNIPER (Requires meaningful single-limit GP capacity)
+        # =====================================================================
+        hourly_gp_turnover = low * total_1h_vol
+        single_limit_cap_gp = low * meta["limit"]
+        if (
+            not is_gear
+            and total_1h_vol >= cfg["flash_dump_min_1h_vol"]
+            and l_vol >= 40
+            and hourly_gp_turnover >= cfg["flash_dump_min_hourly_gp"]
+            and single_limit_cap_gp >= 400_000
+            and avg_l1
+            and low <= avg_l1 * (1.0 - cfg["flash_dump_drop_pct"])
+        ):
+            flash_dumps.append({
+                "id": iid, "name": meta["name"], "is_f2p": is_f2p, "low": low, "high": high,
+                "avg_l1": int(avg_l1), "drop_pct": (avg_l1 - low) / avg_l1,
+                "alch_floor": alch_floor, "limit": meta["limit"]
+            })
+
+        # =====================================================================
+        # STRATEGY 2: SPREAD FLIPS & 8-12H SWINGS (With Anti-Outlier Guards)
+        # =====================================================================
         max_dev = cfg["max_1h_avg_deviation"]
         if avg_h1 and h_vol < 30 and high > avg_h1 * (1.0 + max_dev):
             continue
@@ -686,33 +961,6 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         if avg_h1 and h_vol < 5 and high > avg_h1 * (1.0 + cfg["bait_spread_spike_pct"]):
             continue
 
-        flow_ratio = (h_vol + 1.0) / (l_vol + 1.0)
-        if total_1h_vol >= 15:
-            market_flows.append(flow_ratio)
-
-        # High-Liquidity Flash Dump Sniper (blocks junk smithing drops)
-        alch_floor = max(0, meta["highalch"] - nature_price) if meta["highalch"] > 0 else 0
-        hourly_gp_turnover = low * total_1h_vol
-        if (
-            not is_gear
-            and total_1h_vol >= cfg["flash_dump_min_1h_vol"]
-            and l_vol >= 40
-            and hourly_gp_turnover >= cfg["flash_dump_min_hourly_gp"]
-            and avg_l1
-            and low <= avg_l1 * (1.0 - cfg["flash_dump_drop_pct"])
-        ):
-            flash_dumps.append({
-                "id": iid, "name": meta["name"], "low": low, "avg_l1": int(avg_l1),
-                "drop_pct": (avg_l1 - low) / avg_l1, "alch_floor": alch_floor
-            })
-
-        macro = macro_map.get(iid_str)
-        z_score = macro["z_score"] if macro else None
-        p10 = macro["p10_90d"] if macro else 0
-        mean90 = macro["mean_90d"] if macro else 0
-        near_floor = 1 if (alch_floor > 0 and low <= alch_floor * 1.015) or (p10 > 0 and low <= p10) else 0
-
-        # Volume gate (including real minimum volume for Expensive Gear!)
         if is_gear:
             if thin_vol < cfg["min_hourly_trades_gear"]:
                 continue
@@ -721,7 +969,6 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
             if thin_vol < min_v:
                 continue
 
-        # Use conservative effective high/low (clamped to 1h avg when thin) so spreads stay real
         eff_high = min(high, int(avg_h1 * 1.03)) if (avg_h1 and h_vol < 15) else high
         eff_low = max(low, int(avg_l1 * 0.97)) if (avg_l1 and l_vol < 15) else low
         if eff_high <= eff_low:
@@ -729,8 +976,6 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
 
         spread = eff_high - eff_low
         gross_roi = spread / eff_low
-
-        # Sanity ceiling: >25% gross spread on auto-priced items (or >35% on gear) = illiquid noise
         if gross_roi > (0.35 if is_gear else cfg["max_gross_roi_auto"]):
             continue
 
@@ -768,7 +1013,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         est_net_gp = net_per * max_qty
         capital = buy_t * max_qty
 
-        # Multi-limit steep dump / floor plays (conservative realistic rebound target)
+        # Multi-limit steep dump / floor plays
         if not is_gear and near_floor and total_1h_vol >= 100 and l_vol >= 30:
             ref_target = int(mean90) if (mean90 > buy_t) else (int(avg_h1) if (avg_h1 and avg_h1 > buy_t) else sell_t)
             if avg_h1:
@@ -779,13 +1024,12 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
             mult_qty = min(meta["limit"] * cfg["overnight_limit_multiplier_max"], int((deployable * 0.25) // buy_t))
             if 0.015 <= reb_roi <= 0.25 and mult_qty > meta["limit"]:
                 overnight_cands.append({
-                    "id": iid, "name": meta["name"], "bucket": bucket, "buy": buy_t,
-                    "sell": ref_target, "qty": mult_qty, "capital": buy_t * mult_qty,
+                    "id": iid, "name": meta["name"], "bucket": bucket, "is_f2p": is_f2p,
+                    "buy": buy_t, "sell": ref_target, "qty": mult_qty, "capital": buy_t * mult_qty,
                     "est_net_gp": reb_net * mult_qty, "net_roi": reb_roi,
                     "reason": f"Alch floor ~{alch_floor:,}" if (alch_floor > 0 and low <= alch_floor * 1.015) else f"<=90d P10 ({int(p10):,})"
                 })
 
-        # Profit Floors
         if is_gear:
             if gross_roi < cfg["gear_min_gross_roi"]:
                 continue
@@ -801,15 +1045,16 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         learn_mult = compute_learning_multiplier(weights, {
             "spread": spread_band, "roi_tier": roi_tier, "vol": vol_tier,
             "flow": flow_bucket, "price": price_tier, "z": z_band,
-            "utc": utc_block, "horizon": str(default_horizon)
+            "utc": utc_block, "horizon": str(default_horizon), "trade_type": "SPREAD"
         })
         rank_score = (est_net_gp / max(0.5, avg_fill_h)) * proven_boost * learn_mult
 
         cand = {
-            "id": iid, "name": meta["name"], "bucket": bucket, "horizon_h": default_horizon,
-            "group": shared_limit_group(meta["name"]), "buffer_pct": best_buf,
-            "low": eff_low, "high": eff_high, "buy": buy_t, "sell": sell_t, "qty": max_qty,
-            "capital": capital, "est_net_gp": est_net_gp, "net_roi": net_roi, "gross_roi": gross_roi,
+            "id": iid, "name": meta["name"], "bucket": bucket, "is_f2p": is_f2p,
+            "horizon_h": default_horizon, "group": shared_limit_group(meta["name"]),
+            "buffer_pct": best_buf, "low": eff_low, "high": eff_high,
+            "buy": buy_t, "sell": sell_t, "qty": max_qty, "capital": capital,
+            "est_net_gp": est_net_gp, "net_roi": net_roi, "gross_roi": gross_roi,
             "avg_fill_h": avg_fill_h, "flow_ratio": flow_ratio, "flow_bucket": flow_bucket,
             "thin_vol": thin_vol, "spread_band": spread_band, "roi_tier": roi_tier,
             "vol_tier": vol_tier, "price_tier": price_tier, "z_band": z_band,
@@ -817,7 +1062,6 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
             "wr": sc["win_rate"] if sc else None, "rank_score": rank_score, "is_gear": is_gear
         }
 
-        # Strict Rule: EXPENSIVE_GEAR goes ONLY to [CHECK MARGIN], never blind auto-priced Top 6/Swings
         if is_gear:
             gear_alerts.append(cand)
         elif default_horizon >= 8:
@@ -837,42 +1081,62 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
     gear_alerts.sort(key=lambda x: x["est_net_gp"], reverse=True)
     hot_buys.sort(key=lambda x: x["rank_score"], reverse=True)
     overnight_cands.sort(key=lambda x: x["est_net_gp"], reverse=True)
+    band_dips.sort(key=lambda x: (x["est_net_gp"] * (1.0 + 0.1 * min(x["bounces"], 5))), reverse=True)
 
     all_auto = sorted(fast_cands + swing_cands, key=lambda x: x["rank_score"], reverse=True)
     top_slots, backups = select_slots_and_backups(all_auto, cfg, deployable)
-
-    # Combine top liquid gear check + top high-margin liquid hot buys
     combined_hot = (gear_alerts[:2] + hot_buys[:2])[:3]
 
     swing_verdict, swing_reason = evaluate_swing_window(
-        events, utc_block, market_flows, swing_cands, overnight_cands, weights
+        events, utc_block, market_flows, swing_cands, band_dips, overnight_cands, weights
     )
 
-    featured_ids = {c["id"] for c in top_slots} | {s["id"] for s in swing_cands[:3]}
+    featured_ids = {c["id"] for c in top_slots} | {s["id"] for s in swing_cands[:3]} | {b["id"] for b in band_dips[:3]}
     if open_shadow:
-        open_shadow_batch(top_slots, fast_cands, swing_cands, featured_ids, cfg, utc_block, events["regime"])
+        open_shadow_batch(top_slots, fast_cands, swing_cands, band_dips, featured_ids, cfg, utc_block, events["regime"])
 
-    export_dashboard_csv(top_slots, backups, overnight_cands[:3], combined_hot, swing_verdict, swing_reason)
+    export_dashboard_csv(top_slots, backups, band_dips[:4], overnight_cands[:3], combined_hot, swing_verdict, swing_reason)
 
+    # Instant Discord Ping for High-Confidence Band-Dip Rebounds (deduped per item per 12h)
+    if band_dips and cfg["discord_webhook"]:
+        alerted_map = state.get("band_dip_alerted_ts", {})
+        fresh_dips = [d for d in band_dips[:3] if (now_ts - int(alerted_map.get(str(d["id"]), 0))) >= 43200]
+        if fresh_dips:
+            d_lines = ["📉 **RS3 7-Day Band-Dip Rebound Alert (Mean Reversion)**"]
+            for d in fresh_dips:
+                f2p_tag = " `[F2P]`" if d["is_f2p"] else ""
+                d_lines.append(
+                    f"• **{d['name']}**{f2p_tag} — Live Instabuy `{d['buy']:,}` (**-{d['discount_pct']*100:.0f}%** below 7d med `{d['med_7d']:,}`, bounced `{d['bounces']}x`)\n"
+                    f"  1 Limit (`{d['qty']:,}`, cap `{fmt_gp(d['capital'])}`) → Safe Exit `{d['sell']:,}` (`90%` med) = **`+{fmt_gp(d['est_net_gp'])}`** (`+{d['net_roi']*100:.0f}%` net after 2% tax)"
+                )
+                alerted_map[str(d["id"])] = now_ts
+            state["band_dip_alerted_ts"] = {k: v for k, v in alerted_map.items() if (now_ts - int(v)) < 172800}
+            send_discord(cfg["discord_webhook"], "\n".join(d_lines))
+
+    # Instant Flash Dump Sniper Ping (fallback if not already alerted as a Band Dip)
     if flash_dumps and cfg["discord_webhook"]:
-        flash_dumps.sort(key=lambda x: x["drop_pct"], reverse=True)
-        top_dump = flash_dumps[0]
-        cur_key = f"{top_dump['id']}_{utc_block}"
-        if cur_key != state.get("last_flash_dump_key", ""):
-            floor_txt = f" | High Alch Floor ~`{top_dump['alch_floor']:,}`" if top_dump["alch_floor"] > 0 else ""
-            send_discord(
-                cfg["discord_webhook"],
-                f"⚡ **RS3 Flash Dump Sniper**\n**{top_dump['name']}** dropped **-{top_dump['drop_pct']*100:.1f}%** below 1h avg!\n"
-                f"Live Low: `{top_dump['low']:,}` (1h Avg Low: `{top_dump['avg_l1']:,}`){floor_txt}\n"
-                f"Test 1 in-game & paste: `{top_dump['name']} | IB | IS`"
-            )
-            state["last_flash_dump_key"] = cur_key
+        dip_ids = {d["id"] for d in band_dips[:3]}
+        flash_dumps = [f for f in flash_dumps if f["id"] not in dip_ids]
+        if flash_dumps:
+            flash_dumps.sort(key=lambda x: x["drop_pct"], reverse=True)
+            top_dump = flash_dumps[0]
+            cur_key = f"{top_dump['id']}_{utc_block}"
+            if cur_key != state.get("last_flash_dump_key", ""):
+                f2p_tag = " `[F2P]`" if top_dump["is_f2p"] else ""
+                floor_txt = f" | Alch Floor ~`{top_dump['alch_floor']:,}`" if top_dump["alch_floor"] > 0 else ""
+                send_discord(
+                    cfg["discord_webhook"],
+                    f"⚡ **RS3 Flash Dump Sniper**\n**{top_dump['name']}**{f2p_tag} dropped **-{top_dump['drop_pct']*100:.1f}%** below 1h avg!\n"
+                    f"Live Instabuy: `{top_dump['high']:,}` | Live Low: `{top_dump['low']:,}` (1h Avg Low: `{top_dump['avg_l1']:,}`){floor_txt}\n"
+                    f"4h Limit: `{top_dump['limit']:,}` | Paste check: `{top_dump['name']} | IB | IS`"
+                )
+                state["last_flash_dump_key"] = cur_key
 
     return {
         "utc_block": utc_block, "top_slots": top_slots, "backups": backups,
-        "swing_picks": swing_cands[:4], "hot_buys": combined_hot,
-        "overnight": overnight_cands[:2], "swing_verdict": swing_verdict,
-        "swing_reason": swing_reason
+        "swing_picks": swing_cands[:4], "band_dips": band_dips[:3],
+        "hot_buys": combined_hot, "overnight": overnight_cands[:2],
+        "swing_verdict": swing_verdict, "swing_reason": swing_reason
     }
 
 
@@ -907,12 +1171,13 @@ def select_slots_and_backups(all_ranked, cfg, deployable):
     return picks, backups
 
 
-def open_shadow_batch(top_slots, fast_cands, swing_cands, featured_ids, cfg, utc_block, regime):
+def open_shadow_batch(top_slots, fast_cands, swing_cands, band_dips, featured_ids, cfg, utc_block, regime):
     open_trades = load_json(OPEN_TRADES_PATH, [])
-    open_ids = {t["item_id"] for t in open_trades}
+    open_keys = {(t["item_id"], t.get("trade_type", "SPREAD")) for t in open_trades}
     now_iso = utc_now().isoformat()
     now_ts = int(time.time())
 
+    # 1. Spread & Swing Shadow Trades
     high_margin_pool = sorted([c for c in (fast_cands + swing_cands) if c["net_roi"] >= 0.04], key=lambda x: x["rank_score"], reverse=True)[:5]
     pool = top_slots + high_margin_pool + fast_cands[:10] + swing_cands[:8]
 
@@ -922,9 +1187,9 @@ def open_shadow_batch(top_slots, fast_cands, swing_cands, featured_ids, cfg, utc
     for c in pool:
         if opened >= cfg["shadow_trades_per_hour"]:
             break
-        if c["id"] in open_ids:
+        if (c["id"], "SPREAD") in open_keys:
             continue
-        open_ids.add(c["id"])
+        open_keys.add((c["id"], "SPREAD"))
 
         buffers_to_test = ab_buffers if (opened < 3 and not c["is_gear"]) else [c["buffer_pct"]]
         spread = c["high"] - c["low"]
@@ -939,7 +1204,7 @@ def open_shadow_batch(top_slots, fast_cands, swing_cands, featured_ids, cfg, utc
                 "trade_id": f"T-{now_ts}-{c['id']}-{int(buf*100)}",
                 "opened_at": now_iso, "open_ts": now_ts, "utc_block": utc_block,
                 "item_id": c["id"], "item_name": c["name"], "bucket": c["bucket"],
-                "horizon_h": c["horizon_h"], "buffer_pct": buf,
+                "trade_type": "SPREAD", "horizon_h": c["horizon_h"], "buffer_pct": buf,
                 "buy_target": bt, "sell_target": st, "qty": c["qty"], "filled_qty": 0,
                 "capital": bt * c["qty"], "status": "OPEN", "buy_fill_ts": 0,
                 "closed_ts": 0, "exit_price": 0, "gross_gp": 0, "tax_gp": 0,
@@ -951,6 +1216,32 @@ def open_shadow_batch(top_slots, fast_cands, swing_cands, featured_ids, cfg, utc
                 "notes": f"flow={c['flow_ratio']:.2f}"
             })
         opened += 1
+
+    # 2. Band-Dip Rebound Shadow Trades (36h mean-reversion learning track)
+    reb_opened = 0
+    for d in band_dips:
+        if reb_opened >= cfg["band_dip_max_shadow_per_hour"]:
+            break
+        if (d["id"], "REBOUND") in open_keys:
+            continue
+        open_keys.add((d["id"], "REBOUND"))
+        open_trades.append({
+            "trade_id": f"R-{now_ts}-{d['id']}",
+            "opened_at": now_iso, "open_ts": now_ts, "utc_block": utc_block,
+            "item_id": d["id"], "item_name": d["name"], "bucket": d["bucket"],
+            "trade_type": "REBOUND", "horizon_h": d["horizon_h"], "buffer_pct": 0.0,
+            "buy_target": d["buy"], "sell_target": d["sell"], "qty": d["qty"], "filled_qty": 0,
+            "capital": d["capital"], "status": "OPEN", "buy_fill_ts": 0,
+            "closed_ts": 0, "exit_price": 0, "gross_gp": 0, "tax_gp": 0,
+            "net_gp": 0, "net_roi": 0.0, "stop_alerted": False,
+            "featured": (d["id"] in featured_ids),
+            "spread_band": d["spread_band"], "roi_tier": d["roi_tier"],
+            "vol_tier": d["vol_tier"], "flow_bucket": d["flow_bucket"],
+            "price_tier": d["price_tier"], "z_band": d["z_band"],
+            "near_floor": d["near_floor"], "regime": regime,
+            "notes": f"dip=-{d['discount_pct']*100:.0f}%,bounces={d['bounces']},med7={d['med_7d']}"
+        })
+        reb_opened += 1
 
     save_json(OPEN_TRADES_PATH, open_trades)
 
@@ -984,6 +1275,7 @@ def run_nightly_learning(state, session, cfg):
         roi = r["net_roi"]
 
         dims = {
+            "trade_type": r.get("trade_type", "SPREAD"),
             "roi_tier": r["roi_tier"], "spread": r["spread_band"], "vol": r["vol_tier"],
             "flow": r["flow_bucket"], "price": r["price_tier"], "z": r["z_band"],
             "utc": r["utc_block"], "horizon": str(r["horizon_h"])
@@ -992,7 +1284,7 @@ def run_nightly_learning(state, session, cfg):
             if val:
                 add_acc(feat_acc, f"{dim}:{val}", w, is_filled, is_win, roi)
 
-        if r["vol_tier"]:
+        if r.get("trade_type", "SPREAD") == "SPREAD" and r["vol_tier"]:
             add_acc(buf_acc, f"{r['vol_tier']}|{r['buffer_pct']:.2f}", w, is_filled, is_win, roi)
 
         if r["horizon_h"] >= 8 and is_filled:
@@ -1117,11 +1409,10 @@ def prune_old_closed_trades(closed_trades, keep_days):
 
 
 # =============================================================================
-# 7. MULTI-YEAR DXP HISTORICAL BACKTESTER (WEIRD GLOOP /ALL — FIXED PIPE URL)
+# 7. MULTI-YEAR DXP HISTORICAL BACKTESTER (WEIRD GLOOP /ALL)
 # =============================================================================
 
 def fetch_weird_gloop_all(session, cfg, names):
-    """Uses literal '|' separator (Weird Gloop rejects %7C) with single-item fallback."""
     encoded = "|".join(quote(n, safe="") for n in names)
     url = f"{cfg['weird_gloop_base']}/all?name={encoded}"
     r = session.get(url, timeout=30)
@@ -1130,7 +1421,6 @@ def fetch_weird_gloop_all(session, cfg, names):
         if isinstance(data, dict) and data.get("success") is not False:
             return data
 
-    # Fallback: query one by one if a single bad item name broke the batch
     merged = {}
     for n in names:
         try:
@@ -1237,20 +1527,29 @@ def run_dxp_backtest(session, cfg):
 # 8. CSV EXPORTS & DISCORD REPORTING
 # =============================================================================
 
-def export_dashboard_csv(top_slots, backups, overnight, hot_buys, swing_verdict, swing_reason):
+def export_dashboard_csv(top_slots, backups, band_dips, overnight, hot_buys, swing_verdict, swing_reason):
     now_iso = utc_now().strftime("%Y-%m-%d %H:%M UTC")
     rows = [[now_iso, "WINDOW", "8-12H SIGNAL", swing_verdict, "", "", "", "", "", "", "", swing_reason]]
     for idx, c in enumerate(top_slots, 1):
+        f2p = " [F2P]" if c["is_f2p"] else ""
         hm_tag = " [HIGH MARGIN 4%+]" if c["net_roi"] >= 0.04 else ""
-        tag = f"{c['horizon_h']}H {c['status_tag']}{hm_tag}"
+        tag = f"{c['horizon_h']}H {c['status_tag']}{hm_tag}{f2p}"
         rows.append([
             now_iso, f"SLOT {idx}", tag, c["name"], c["bucket"], c["buy"], c["sell"],
             c["qty"], c["capital"], c["est_net_gp"], f"{c['net_roi']:.2%}",
             f"Flow:{c['flow_ratio']:.2f}x | EstFill:{c['avg_fill_h']:.1f}h"
         ])
-    for idx, b in enumerate(backups, 7):
+    for d in band_dips:
+        f2p = " [F2P]" if d["is_f2p"] else ""
         rows.append([
-            now_iso, f"BACKUP {idx}", f"{b['horizon_h']}H", b["name"], b["bucket"],
+            now_iso, "BAND_DIP", f"[REBOUND 36H]{f2p}", d["name"], d["bucket"], d["buy"], d["sell"],
+            d["qty"], d["capital"], d["est_net_gp"], f"{d['net_roi']:.2%}",
+            f"-{d['discount_pct']*100:.0f}% vs 7d Med {d['med_7d']:,} | Bounced {d['bounces']}x"
+        ])
+    for idx, b in enumerate(backups, 7):
+        f2p = " [F2P]" if b["is_f2p"] else ""
+        rows.append([
+            now_iso, f"BACKUP {idx}", f"{b['horizon_h']}H{f2p}", b["name"], b["bucket"],
             b["buy"], b["sell"], b["qty"], b["capital"], b["est_net_gp"], f"{b['net_roi']:.2%}", "Backup Alternate"
         ])
     for h in hot_buys:
@@ -1259,8 +1558,9 @@ def export_dashboard_csv(top_slots, backups, overnight, hot_buys, swing_verdict,
             h["buy"], h["sell"], h["qty"], h["capital"], h["est_net_gp"], f"{h['net_roi']:.2%}", "Manual 1-item IB/IS check"
         ])
     for o in overnight:
+        f2p = " [F2P]" if o["is_f2p"] else ""
         rows.append([
-            now_iso, "SWING_DUMP", "[MULTI-LIMIT]", o["name"], o["bucket"],
+            now_iso, "SWING_DUMP", f"[MULTI-LIMIT]{f2p}", o["name"], o["bucket"],
             o["buy"], o["sell"], o["qty"], o["capital"], o["est_net_gp"], f"{o['net_roi']:.2%}", o["reason"]
         ])
 
@@ -1336,7 +1636,7 @@ def format_and_send_4h_brief(cfg, events, res):
     lines = [
         f"📊 **RS3 4h GE BRIEF | {res['utc_block']} UTC**",
         f"🛡️ **Shield:** Monday Guard **{'ON' if events['monday_guard'] else 'OFF'}** | DXP **{'ACTIVE' if events['dxp_active'] else 'CLEAR'}** ({events['note']})",
-        f"⏳ **8–12h Offer Window:** **{res['swing_verdict']}** — {res['swing_reason']}",
+        f"⏳ **8–12h+ Offer Window:** **{res['swing_verdict']}** — {res['swing_reason']}",
         f"💰 **Deploy:** `{fmt_gp(total_cap)} / {fmt_gp(deployable)}` | Est. Net (post-2% tax): `+{fmt_gp(total_net)}`",
         ""
     ]
@@ -1347,26 +1647,38 @@ def format_and_send_4h_brief(cfg, events, res):
     for i, c in enumerate(res["top_slots"], 1):
         wr_str = f" {c['wr']*100:.0f}% WR" if c["wr"] is not None else ""
         hm_str = " 🔥4%+" if c["net_roi"] >= 0.04 else ""
+        f2p_str = " `[F2P]`" if c["is_f2p"] else ""
         flow_lbl = "Buying" if c["flow_bucket"] == "F_BUYING" else ("Dumping" if c["flow_bucket"] == "F_DUMPING" else "Balanced")
         lines.append(
-            f"{i}. **{c['name']}** `{c['horizon_h']}h` [{c['status_tag']}{wr_str}]{hm_str}\n"
+            f"{i}. **{c['name']}** `{c['horizon_h']}h` [{c['status_tag']}{wr_str}]{hm_str}{f2p_str}\n"
             f"   Buy `{c['buy']:,}` → Sell `{c['sell']:,}` | Qty `{c['qty']:,}` (`{fmt_gp(c['capital'])}`)\n"
             f"   Net `+{fmt_gp(c['est_net_gp'])}` (`+{c['net_roi']*100:.1f}%`) | Flow: {flow_lbl} (`{c['flow_ratio']:.1f}x`)"
         )
 
+    if res["band_dips"]:
+        lines.append("\n**📉 [BAND DIP REBOUNDS] Below 7d Normal Range (Hold 6–36h):**")
+        for d in res["band_dips"]:
+            f2p_str = " `[F2P]`" if d["is_f2p"] else ""
+            lines.append(
+                f"• **{d['name']}**{f2p_str} — Instabuy `{d['buy']:,}` (**-{d['discount_pct']*100:.0f}%** vs 7d med `{d['med_7d']:,}`, `{d['bounces']}x` bounces)\n"
+                f"  1 Limit `{d['qty']:,}` (`{fmt_gp(d['capital'])}`) → Target `{d['sell']:,}` = **`+{fmt_gp(d['est_net_gp'])}`** (`+{d['net_roi']*100:.0f}%` net)"
+            )
+
     lines.append("\n**⏳ BEST 8–12H SET-AND-FORGET SWING OFFERS (Away From PC):**")
     if not res["swing_picks"]:
-        lines.append("• No clean 8–12h swings right now — keep GP liquid or check floor bids below.")
+        lines.append("• No clean 8–12h swings right now — keep GP liquid or check Band Dips / Floor bids.")
     else:
         for s in res["swing_picks"][:3]:
+            f2p_str = " `[F2P]`" if s["is_f2p"] else ""
             lines.append(
-                f"• **{s['name']}** — Buy `{s['buy']:,}` → Sell `{s['sell']:,}` | Qty `{s['qty']:,}` | Net `+{fmt_gp(s['est_net_gp'])}` (`+{s['net_roi']*100:.1f}%`)"
+                f"• **{s['name']}**{f2p_str} — Buy `{s['buy']:,}` → Sell `{s['sell']:,}` | Qty `{s['qty']:,}` | Net `+{fmt_gp(s['est_net_gp'])}` (`+{s['net_roi']*100:.1f}%`)"
             )
 
     if res["backups"]:
         lines.append("\n**🔄 BACKUPS (If on Buy-Limit):**")
         for idx, b in enumerate(res["backups"], 7):
-            lines.append(f"{idx}. **{b['name']}** (`{b['horizon_h']}h`) — Buy `{b['buy']:,}` → Sell `{b['sell']:,}` | Qty `{b['qty']:,}` | `+{fmt_gp(b['est_net_gp'])}`")
+            f2p_str = " `[F2P]`" if b["is_f2p"] else ""
+            lines.append(f"{idx}. **{b['name']}** (`{b['horizon_h']}h`){f2p_str} — Buy `{b['buy']:,}` → Sell `{b['sell']:,}` | Qty `{b['qty']:,}` | `+{fmt_gp(b['est_net_gp'])}`")
 
     if res["hot_buys"]:
         lines.append("\n**🔥 [CHECK MARGIN] High-Margin & Gear Alerts (Paste: `Item | IB | IS`):**")
@@ -1376,8 +1688,9 @@ def format_and_send_4h_brief(cfg, events, res):
     if res["overnight"]:
         lines.append("\n**🌙 [MULTI-LIMIT SWING / OVERNIGHT] Steep Dumps & Floor Plays:**")
         for o in res["overnight"]:
+            f2p_str = " `[F2P]`" if o["is_f2p"] else ""
             lines.append(
-                f"• **{o['name']}** — Bid `{o['buy']:,}` × `{o['qty']:,}` (`{fmt_gp(o['capital'])}`) → Target `{o['sell']:,}` (`+{o['net_roi']*100:.1f}%` net) | {o['reason']}"
+                f"• **{o['name']}**{f2p_str} — Bid `{o['buy']:,}` × `{o['qty']:,}` (`{fmt_gp(o['capital'])}`) → Target `{o['sell']:,}` (`+{o['net_roi']*100:.1f}%` net) | {o['reason']}"
             )
 
     send_discord(cfg["discord_webhook"], "\n".join(lines))
