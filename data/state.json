@@ -127,11 +127,6 @@
       108535
     ],
     [
-      31312,
-      "Elder energy",
-      104825
-    ],
-    [
       564,
       "Cosmic rune",
       99492
@@ -180,6 +175,11 @@
       536,
       "Dragon bones",
       63165
+    ],
+    [
+      1631,
+      "Uncut dragonstone",
+      62370
     ],
     [
       1444,
@@ -265,6 +265,11 @@
       42267,
       "Blue blubber jellyfish",
       31904
+    ],
+    [
+      882,
+      "Bronze arrow",
+      30688
     ],
     [
       11212,
@@ -367,11 +372,6 @@
       20717
     ],
     [
-      1664,
-      "Dragonstone necklace",
-      20419
-    ],
-    [
       241,
       "Dragon scale dust",
       20418
@@ -407,11 +407,6 @@
       19354
     ],
     [
-      54019,
-      "Catalytic anima stone",
-      19017
-    ],
-    [
       53093,
       "Sharp shell shard",
       18626
@@ -445,11 +440,6 @@
       267,
       "Clean dwarf weed",
       17737
-    ],
-    [
-      1747,
-      "Black dragonhide",
-      17538
     ],
     [
       42251,
@@ -507,9 +497,9 @@
       14997
     ],
     [
-      1391,
-      "Battlestaff",
-      14512
+      24372,
+      "Royal dragonhide",
+      14272
     ],
     [
       3138,
@@ -537,6 +527,11 @@
       13198
     ],
     [
+      6693,
+      "Crushed nest",
+      13023
+    ],
+    [
       42249,
       "Raw sailfish",
       12563
@@ -559,6 +554,11 @@
     [
       52299,
       "Deathspore arrows",
+      12000
+    ],
+    [
+      53060,
+      "Wen arrow",
       12000
     ],
     [
@@ -632,11 +632,6 @@
       10887
     ],
     [
-      62,
-      "Maple longbow (unstrung)",
-      10876
-    ],
-    [
       42748,
       "Blight bolts",
       10713
@@ -697,6 +692,11 @@
       10001
     ],
     [
+      49416,
+      "Kal'gerion Demon scroll (Crit-i-Kal)",
+      9926
+    ],
+    [
       12435,
       "Pack Yak scroll (Winter Storage)",
       9756
@@ -722,11 +722,6 @@
       9118
     ],
     [
-      49458,
-      "Soapstone",
-      9044
-    ],
-    [
       59756,
       "Meteorite cannonball",
       8830
@@ -747,6 +742,11 @@
       8132
     ],
     [
+      55595,
+      "Regular ghostly ink",
+      7943
+    ],
+    [
       31737,
       "Araxyte arrow",
       7898
@@ -755,11 +755,6 @@
       29317,
       "Sparkling energy",
       7871
-    ],
-    [
-      989,
-      "Crystal key",
-      7757
     ],
     [
       54924,
@@ -907,19 +902,9 @@
       6120
     ],
     [
-      49514,
-      "Zarosian insignia",
-      6061
-    ],
-    [
       41632,
       "Onyx bakriminel bolts (e)",
       6018
-    ],
-    [
-      34235,
-      "Wild arrow",
-      6004
     ],
     [
       41664,
@@ -1010,11 +995,6 @@
       1939,
       "Swamp tar",
       5026
-    ],
-    [
-      58036,
-      "Primal arrow",
-      5000
     ],
     [
       63289,
@@ -1117,11 +1097,6 @@
       4430
     ],
     [
-      44803,
-      "Gold stone spirit",
-      4421
-    ],
-    [
       377,
       "Raw lobster",
       4364
@@ -1130,6 +1105,11 @@
       5324,
       "Cabbage seed",
       4327
+    ],
+    [
+      24336,
+      "Royal bolts",
+      4321
     ],
     [
       48923,
@@ -1150,6 +1130,11 @@
       55596,
       "Greater ghostly ink",
       4221
+    ],
+    [
+      49504,
+      "Hellfire metal",
+      4203
     ],
     [
       245,
@@ -1285,6 +1270,11 @@
       63938,
       "Exalted essence",
       3603
+    ],
+    [
+      2434,
+      "Prayer potion (4)",
+      3572
     ],
     [
       44820,
@@ -1432,16 +1422,6 @@
       3000
     ],
     [
-      51873,
-      "Small plated orikalkum salvage",
-      2988
-    ],
-    [
-      21621,
-      "Fellstalk seed",
-      2919
-    ],
-    [
       1623,
       "Uncut sapphire",
       2910
@@ -1537,14 +1517,14 @@
       2365
     ],
     [
+      47284,
+      "Huge bladed rune salvage",
+      2354
+    ],
+    [
       49486,
       "Cobalt blue",
       2330
-    ],
-    [
-      3049,
-      "Grimy toadflax",
-      2308
     ],
     [
       861,
@@ -1722,6 +1702,11 @@
       1829
     ],
     [
+      1635,
+      "Gold ring",
+      1815
+    ],
+    [
       9380,
       "Adamant bolts (unf)",
       1805
@@ -1837,11 +1822,6 @@
       1487
     ],
     [
-      5305,
-      "Barley seed",
-      1485
-    ],
-    [
       48211,
       "Clean arbuck",
       1482
@@ -1890,11 +1870,6 @@
       11232,
       "Dragon dart tip",
       1404
-    ],
-    [
-      6010,
-      "Marigolds",
-      1401
     ],
     [
       2351,
@@ -2049,11 +2024,6 @@
     [
       14793,
       "Ourg bones (General Graardor)",
-      1187
-    ],
-    [
-      47282,
-      "Large bladed rune salvage",
       1187
     ],
     [
@@ -2362,6 +2332,11 @@
       840
     ],
     [
+      1131,
+      "Hard leather body",
+      821
+    ],
+    [
       1607,
       "Sapphire",
       818
@@ -2385,6 +2360,11 @@
       4697,
       "Smoke rune",
       803
+    ],
+    [
+      851,
+      "Maple longbow",
+      802
     ],
     [
       5307,
@@ -2500,11 +2480,31 @@
       1605,
       "Emerald",
       680
+    ],
+    [
+      49494,
+      "White marble",
+      680
+    ],
+    [
+      61701,
+      "Ivory",
+      680
+    ],
+    [
+      19162,
+      "Zamorak arrows",
+      675
+    ],
+    [
+      47312,
+      "Large plated rune salvage",
+      674
     ]
   ],
-  "last_4h_report_ts": 1798133198,
+  "last_4h_report_ts": 1798134750,
   "last_flash_dump_key": "1444_16:00-20:00",
-  "last_hourly_scan_ts": 1798133198,
+  "last_hourly_scan_ts": 1798134750,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180
 }
