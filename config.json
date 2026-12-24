@@ -33,7 +33,8 @@
   "flash_dump_drop_pct": 0.10,
   "overnight_limit_multiplier_max": 3,
 
-  "shadow_trades_per_hour": 18,
+   "shadow_trades_per_hour": 30,
+  "band_dip_max_shadow_per_hour": 8,
   "ab_spread_buffers": [0.05, 0.10, 0.18],
   "decay_half_life_days": 14,
   "report_interval_hours": 4,
