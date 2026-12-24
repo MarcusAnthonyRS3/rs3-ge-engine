@@ -22,11 +22,6 @@
       340565
     ],
     [
-      55338,
-      "Bone rune",
-      302724
-    ],
-    [
       63918,
       "Remnant energy",
       282685
@@ -157,6 +152,11 @@
       86587
     ],
     [
+      29323,
+      "Luminous energy",
+      80958
+    ],
+    [
       536,
       "Dragon bones",
       78657
@@ -170,6 +170,11 @@
       6332,
       "Mahogany logs",
       70690
+    ],
+    [
+      58250,
+      "Eternal magic logs",
+      68223
     ],
     [
       9193,
@@ -227,11 +232,6 @@
       51504
     ],
     [
-      9245,
-      "Onyx bolts (e)",
-      49511
-    ],
-    [
       1631,
       "Uncut dragonstone",
       47082
@@ -270,6 +270,11 @@
       29321,
       "Brilliant energy",
       39419
+    ],
+    [
+      1515,
+      "Yew logs",
+      38469
     ],
     [
       44803,
@@ -432,6 +437,11 @@
       21039
     ],
     [
+      63190,
+      "Eternal plank",
+      20591
+    ],
+    [
       49517,
       "Ancient gravel",
       20384
@@ -462,6 +472,11 @@
       18545
     ],
     [
+      1619,
+      "Uncut ruby",
+      18289
+    ],
+    [
       63289,
       "Orikalkum bolts",
       18000
@@ -475,6 +490,11 @@
       29315,
       "Bright energy",
       17822
+    ],
+    [
+      882,
+      "Bronze arrow",
+      17376
     ],
     [
       1391,
@@ -492,14 +512,14 @@
       17177
     ],
     [
+      569,
+      "Fire orb",
+      16003
+    ],
+    [
       267,
       "Clean dwarf weed",
       15625
-    ],
-    [
-      989,
-      "Crystal key",
-      15563
     ],
     [
       42748,
@@ -587,11 +607,6 @@
       12000
     ],
     [
-      383,
-      "Raw shark",
-      11992
-    ],
-    [
       1937,
       "Jug of water",
       11900
@@ -610,6 +625,11 @@
       6693,
       "Crushed nest",
       11591
+    ],
+    [
+      9978,
+      "Raw bird meat",
+      11562
     ],
     [
       49514,
@@ -687,11 +707,6 @@
       10607
     ],
     [
-      265,
-      "Clean cadantine",
-      10527
-    ],
-    [
       223,
       "Red spiders' eggs",
       10446
@@ -762,9 +777,19 @@
       8623
     ],
     [
+      28256,
+      "Wine of Saradomin",
+      8446
+    ],
+    [
       385,
       "Shark",
       8342
+    ],
+    [
+      1779,
+      "Flax",
+      8312
     ],
     [
       24116,
@@ -787,19 +812,9 @@
       7861
     ],
     [
-      3049,
-      "Grimy toadflax",
-      7692
-    ],
-    [
       35199,
       "Cooked eeligator",
       7621
-    ],
-    [
-      29313,
-      "Pale energy",
-      7600
     ],
     [
       55193,
@@ -825,11 +840,6 @@
       54866,
       "Yew plank",
       7050
-    ],
-    [
-      58971,
-      "Starbloom flower",
-      7048
     ],
     [
       41674,
@@ -1152,11 +1162,6 @@
       4016
     ],
     [
-      2351,
-      "Iron bar",
-      4016
-    ],
-    [
       19621,
       "Meerkat scroll (Fetch Casket)",
       4006
@@ -1412,6 +1417,11 @@
       2600
     ],
     [
+      1442,
+      "Fire talisman",
+      2599
+    ],
+    [
       10033,
       "Chinchompa",
       2544
@@ -1517,11 +1527,6 @@
       2119
     ],
     [
-      28227,
-      "Super Saradomin brew flask (6)",
-      2099
-    ],
-    [
       49281,
       "Flies",
       2077
@@ -1605,6 +1610,11 @@
       6685,
       "Saradomin brew (4)",
       1915
+    ],
+    [
+      532,
+      "Big bones",
+      1869
     ],
     [
       59361,
@@ -2092,11 +2102,6 @@
       1081
     ],
     [
-      5322,
-      "Tomato seed",
-      1076
-    ],
-    [
       9192,
       "Diamond bolt tips",
       1074
@@ -2189,6 +2194,11 @@
     [
       3194,
       "Steel halberd",
+      1000
+    ],
+    [
+      26313,
+      "Rocktail soup",
       1000
     ],
     [
@@ -2357,6 +2367,11 @@
       831
     ],
     [
+      5305,
+      "Barley seed",
+      828
+    ],
+    [
       48925,
       "Beak snot",
       824
@@ -2485,26 +2500,14 @@
       40295,
       "Catfish",
       673
-    ],
-    [
-      2444,
-      "Super ranging potion (4)",
-      649
-    ],
-    [
-      249,
-      "Clean guam",
-      636
-    ],
-    [
-      12079,
-      "Mithril minotaur pouch",
-      635
     ]
   ],
-  "last_4h_report_ts": 1798139941,
+  "alch_alerted_ts": {
+    "1305": 1798140655
+  },
+  "last_4h_report_ts": 1798140649,
   "last_flash_dump_key": "21621_16:00-20:00",
-  "last_hourly_scan_ts": 1798139941,
+  "last_hourly_scan_ts": 1798140649,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180
 }
