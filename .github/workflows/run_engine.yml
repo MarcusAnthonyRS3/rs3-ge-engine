@@ -1,9 +1,8 @@
 name: RS3 GE Self-Learning Engine
 
 on:
-  # UNCOMMENT THE 2 LINES BELOW AFTER YOUR FIRST TEST RUNS PASS:
-  # schedule:
-  #   - cron: '13,43 * * * *'
+  schedule:
+    - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
       mode:
