@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine (v3.5)
+RS3 GE Self-Learning Engine (v3.5.1)
 - Full-market scan via RuneScape Wiki RS3 Prices API v2 (/mapping, /latest, /5m, /1h)
 - Strict RS3 2% uncapped GE tax (floor(sell * 0.02), exempt <50 gp & Bonds 29492, 0% on High Alch)
 - Full-limit profit (Full_Limit_Net_GP) on every item across Brief, Dashboard, Alerts, and Categories
@@ -8,7 +8,7 @@ RS3 GE Self-Learning Engine (v3.5)
 - Velocity (Est_GP_Per_Hr) & freshness (Age_Min)
 - Bulk-only Alchemiser Mk. II sniper (min_alch_limit_gp filter + Mk2_Days)
 - Potion decant (3->4 dose) arbitrage scanner
-- Sequential shadow fill verification & 14-day decayed feature learning
+- Safe schema normalization for band_7d.json / macro_90d.json / alerts_log.json (dict or list)
 """
 
 from __future__ import annotations
@@ -19,8 +19,6 @@ import json
 import math
 import os
 import re
-import urllib.error
-import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -29,7 +27,7 @@ from typing import Any
 
 API_BASE = "https://prices.runescape.wiki/api/v2/rs"
 NEWS_RSS = "https://secure.runescape.com/m=news/latest_news.rss"
-USER_AGENT = "rs3-ge-engine/3.5 (MarcusAnthonyRS3; GitHub Actions)"
+USER_AGENT = "rs3-ge-engine/3.5.1 (MarcusAnthonyRS3; GitHub Actions)"
 
 BOND_ID = 29492
 NATURE_RUNE_ID = 561
@@ -87,12 +85,6 @@ def rs3_tax(item_id: int, sell_price: int) -> int:
     return int(math.floor(sell_price * 0.02))
 
 
-def rs3_breakeven_sell(item_id: int, buy_price: int) -> int:
-    if item_id == BOND_ID or buy_price < 50:
-        return buy_price
-    return int(math.ceil(buy_price / 0.98))
-
-
 def parse_number(raw: Any) -> float | None:
     if raw is None:
         return None
@@ -114,9 +106,10 @@ def load_config(repo_root: Path) -> dict[str, Any]:
     if cfg_path.exists():
         with cfg_path.open("r", encoding="utf-8") as f:
             file_cfg = json.load(f)
-        for k, v in file_cfg.items():
-            if v is not None:
-                cfg[k] = v
+        if isinstance(file_cfg, dict):
+            for k, v in file_cfg.items():
+                if v is not None:
+                    cfg[k] = v
 
     env_webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if env_webhook:
@@ -134,7 +127,14 @@ def load_config(repo_root: Path) -> dict[str, Any]:
                     continue
                 if key in {"mute_4h_discord_brief", "mute_stop_loss_alerts"}:
                     cfg[key] = val.lower() in {"true", "1", "yes"}
-                elif key in {"ge_slots", "shadow_trades_per_hour", "band_dip_max_shadow_per_hour", "alch_min_1h_vol", "alch_alert_min_1h_vol", "alch_mk2_per_day"}:
+                elif key in {
+                    "ge_slots",
+                    "shadow_trades_per_hour",
+                    "band_dip_max_shadow_per_hour",
+                    "alch_min_1h_vol",
+                    "alch_alert_min_1h_vol",
+                    "alch_mk2_per_day",
+                }:
                     num = parse_number(val)
                     if num is not None:
                         cfg[key] = int(num)
@@ -142,7 +142,18 @@ def load_config(repo_root: Path) -> dict[str, Any]:
                     num = parse_number(val)
                     if num is not None:
                         cfg[key] = num / 100.0 if num > 1.0 else num
-                elif key in {"bankroll_gp", "max_liquid_slot_gp", "max_swing_slot_gp", "max_gear_slot_gp", "liquid_min_net_gp", "swing_min_net_gp", "min_alch_limit_gp", "alch_max_buy_price", "alch_min_gp_per_alch", "alch_alert_gp_per_alch"}:
+                elif key in {
+                    "bankroll_gp",
+                    "max_liquid_slot_gp",
+                    "max_swing_slot_gp",
+                    "max_gear_slot_gp",
+                    "liquid_min_net_gp",
+                    "swing_min_net_gp",
+                    "min_alch_limit_gp",
+                    "alch_max_buy_price",
+                    "alch_min_gp_per_alch",
+                    "alch_alert_gp_per_alch",
+                }:
                     num = parse_number(val)
                     if num is not None:
                         cfg[key] = int(num)
@@ -216,9 +227,25 @@ def load_json(path: Path, default: Any) -> Any:
         return default
     try:
         with path.open("r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+        return data if data is not None else default
     except Exception:
         return default
+
+
+def normalize_id_map(raw: Any) -> dict[str, dict[str, Any]]:
+    """Accept dict keyed by item_id OR list of records containing item_id/id."""
+    if isinstance(raw, dict):
+        return {str(k): v for k, v in raw.items() if isinstance(v, dict)}
+    out: dict[str, dict[str, Any]] = {}
+    if isinstance(raw, list):
+        for entry in raw:
+            if not isinstance(entry, dict):
+                continue
+            iid = entry.get("item_id", entry.get("id"))
+            if iid is not None:
+                out[str(iid)] = entry
+    return out
 
 
 def save_json(path: Path, payload: Any) -> None:
@@ -273,14 +300,16 @@ def main() -> None:
     monday_guard = monday_window or monday_rss
 
     mapping_raw = http_get_json(f"{API_BASE}/mapping")
-    latest_raw = http_get_json(f"{API_BASE}/latest").get("data", {})
-    m5_raw = http_get_json(f"{API_BASE}/5m").get("data", {})
-    h1_raw = http_get_json(f"{API_BASE}/1h").get("data", {})
+    latest_raw = (http_get_json(f"{API_BASE}/latest") or {}).get("data") or {}
+    m5_raw = (http_get_json(f"{API_BASE}/5m") or {}).get("data") or {}
+    h1_raw = (http_get_json(f"{API_BASE}/1h") or {}).get("data") or {}
 
     mapping: dict[int, dict[str, Any]] = {}
     name_to_id: dict[str, int] = {}
     if isinstance(mapping_raw, list):
         for entry in mapping_raw:
+            if not isinstance(entry, dict):
+                continue
             try:
                 iid = int(entry["id"])
             except Exception:
@@ -297,15 +326,16 @@ def main() -> None:
             }
             name_to_id[name.lower()] = iid
 
-    # Alchemiser Mk. II overhead: Nature rune + ceil(Divine charge / 600)
-    nat_low = int((latest_raw.get(str(NATURE_RUNE_ID)) or {}).get("low") or 400)
-    chg_low = int((latest_raw.get(str(DIVINE_CHARGE_ID)) or {}).get("low") or 60_000)
+    nat_low = int(((latest_raw.get(str(NATURE_RUNE_ID)) or {}).get("low")) or 400)
+    chg_low = int(((latest_raw.get(str(DIVINE_CHARGE_ID)) or {}).get("low")) or 60_000)
     alch_overhead = nat_low + int(math.ceil(chg_low / 600.0))
 
-    band_7d: dict[str, dict[str, Any]] = load_json(data_dir / "band_7d.json", {})
-    macro_90d: dict[str, dict[str, Any]] = load_json(data_dir / "macro_90d.json", {})
-    open_trades: list[dict[str, Any]] = load_json(data_dir / "open_trades.json", [])
-    alerts_log: list[dict[str, Any]] = load_json(data_dir / "alerts_log.json", [])
+    band_7d = normalize_id_map(load_json(data_dir / "band_7d.json", {}))
+    _macro_90d = normalize_id_map(load_json(data_dir / "macro_90d.json", {}))
+    raw_open = load_json(data_dir / "open_trades.json", [])
+    open_trades: list[dict[str, Any]] = raw_open if isinstance(raw_open, list) else []
+    raw_alerts = load_json(data_dir / "alerts_log.json", [])
+    alerts_log: list[dict[str, Any]] = [a for a in raw_alerts if isinstance(a, dict)] if isinstance(raw_alerts, list) else []
 
     # 1. Sequential Shadow Fill Verification
     still_open: list[dict[str, Any]] = []
@@ -319,15 +349,19 @@ def main() -> None:
                 existing_closed = r[1:]
 
     for tr in open_trades:
+        if not isinstance(tr, dict) or "item_id" not in tr:
+            continue
         iid = int(tr["item_id"])
         sid = str(iid)
         lat = latest_raw.get(sid) or {}
         m5 = m5_raw.get(sid) or {}
         age_h = (now_ts - int(tr.get("opened_ts", now_ts))) / 3600.0
-        buy_target = int(tr["buy_target"])
-        sell_target = int(tr["sell_target"])
-        qty = int(tr["qty"])
+        buy_target = int(tr.get("buy_target") or 0)
+        sell_target = int(tr.get("sell_target") or 0)
+        qty = int(tr.get("qty") or 0)
         horizon_h = float(tr.get("horizon_h", 4.0))
+        if buy_target <= 0 or sell_target <= 0 or qty <= 0:
+            continue
 
         m5_low = m5.get("avgLowPrice")
         m5_sell_vol = int(m5.get("lowPriceVolume") or 0)
@@ -345,7 +379,7 @@ def main() -> None:
                 still_open.append(tr)
             elif age_h >= horizon_h:
                 closed_rows.append([
-                    now_ts, iid, tr["name"], tr.get("bucket", "GENERAL"), tr.get("trade_type", "SPREAD"),
+                    now_ts, iid, tr.get("name", str(iid)), tr.get("bucket", "GENERAL"), tr.get("trade_type", "SPREAD"),
                     buy_target, sell_target, qty, "NO_FILL", 0, 0.0, round(age_h, 2),
                 ])
             else:
@@ -366,7 +400,7 @@ def main() -> None:
                 net_gp = (sell_target - tax - buy_target) * qty
                 roi = net_gp / max(1, buy_target * qty)
                 closed_rows.append([
-                    now_ts, iid, tr["name"], tr.get("bucket", "GENERAL"), tr.get("trade_type", "SPREAD"),
+                    now_ts, iid, tr.get("name", str(iid)), tr.get("bucket", "GENERAL"), tr.get("trade_type", "SPREAD"),
                     buy_target, sell_target, qty, "WIN", net_gp, round(roi, 4), round(age_h, 2),
                 ])
             elif age_h >= horizon_h * 1.5:
@@ -375,7 +409,7 @@ def main() -> None:
                 net_gp = (exit_px - tax - buy_target) * qty
                 roi = net_gp / max(1, buy_target * qty)
                 closed_rows.append([
-                    now_ts, iid, tr["name"], tr.get("bucket", "GENERAL"), tr.get("trade_type", "SPREAD"),
+                    now_ts, iid, tr.get("name", str(iid)), tr.get("bucket", "GENERAL"), tr.get("trade_type", "SPREAD"),
                     buy_target, exit_px, qty, "MISS_BAGHELD", net_gp, round(roi, 4), round(age_h, 2),
                 ])
             else:
@@ -416,7 +450,7 @@ def main() -> None:
 
         lat = latest_raw.get(sid)
         h1 = h1_raw.get(sid)
-        if not lat or not h1:
+        if not isinstance(lat, dict) or not isinstance(h1, dict):
             continue
 
         ib = lat.get("high")
@@ -445,17 +479,14 @@ def main() -> None:
         if gross_roi > float(cfg["max_gross_roi_auto"]):
             continue
 
-        # Freshness (minutes since most recent trade)
         high_t = int(lat.get("highTime") or 0)
         low_t = int(lat.get("lowTime") or 0)
         last_t = max(high_t, low_t)
         age_min = round((now_ts - last_t) / 60.0, 1) if last_t > 0 else 999.0
 
-        # Flow ratio
         flow = round(h1_buy_vol / max(1, h1_sell_vol), 2)
         flow_tag = "F_BUYING" if flow >= 1.35 else ("F_DUMPING" if flow <= 0.70 else "F_BALANCED")
 
-        # Conservative 10% buffer pricing
         spread = ib - is_px
         buy_target = int(round(is_px + spread * 0.10))
         sell_target = int(round(ib - spread * 0.10))
@@ -467,18 +498,14 @@ def main() -> None:
         if net_per_item <= 0:
             continue
         net_roi = net_per_item / max(1, buy_target)
-
-        # Full-limit profit (exact profit if buying the entire 4h buy limit)
         full_limit_net_gp = net_per_item * limit
 
-        # Volume-capped qty (15% of thinner side or limit)
         thinner = min(h1_buy_vol, h1_sell_vol)
         vol_cap = max(1, int(math.floor(thinner * 0.15))) if thinner > 0 else 1
         qty = min(limit, vol_cap)
         capital_gp = buy_target * qty
         est_net_gp = net_per_item * qty
 
-        # Estimated fill hours
         est_fill_h = round(min(12.0, max(0.5, qty / max(1.0, thinner * 0.25))), 1)
         gp_per_hr = int(round(est_net_gp / max(0.5, est_fill_h)))
 
@@ -486,9 +513,8 @@ def main() -> None:
         is_gear = category == "PVM_GEAR" and (ib >= 5_000_000 or limit <= 10)
         is_swing = (est_fill_h >= 4.0) or (category in {"POUCHES_SCROLLS", "PVM_GEAR"})
 
-        # Band-dip / floor support check
-        band_entry = band_7d.get(sid) or {}
-        med_7d = float(band_entry.get("median_7d") or 0.0)
+        band_entry = band_7d.get(sid)
+        med_7d = float(band_entry.get("median_7d") or 0.0) if isinstance(band_entry, dict) else 0.0
         is_rebound = False
         if med_7d > 0 and is_px <= med_7d * 0.85:
             rebound_sell = int(round(med_7d * 0.90))
@@ -506,7 +532,6 @@ def main() -> None:
                 qty = min(limit, max(1, int(capital_gp // max(1, buy_target))))
                 est_net_gp = net_per_item * qty
 
-        # Alchemiser Mk. II scanner (bulk-only via min_alch_limit_gp)
         if highalch > 0 and ib <= int(cfg["alch_max_buy_price"]) and h1_vol >= int(cfg["alch_min_1h_vol"]):
             gp_per_alch = highalch - alch_overhead - ib
             full_alch_limit_gp = gp_per_alch * limit
@@ -538,7 +563,6 @@ def main() -> None:
                         "details": f"IB {ib:,} vs Alch {highalch:,} = +{gp_per_alch:,}/alch (0% tax) | Lim {limit:,} = +{full_alch_limit_gp:,} | {mk2_days}d Mk2",
                     })
 
-        # Flash dump alert
         if h1_avg_high and float(h1_avg_high) > 0:
             drop_pct = (float(h1_avg_high) - is_px) / float(h1_avg_high)
             if drop_pct >= 0.45 and limit >= 500 and h1_vol >= 20:
@@ -576,11 +600,9 @@ def main() -> None:
             "h1_vol": h1_vol,
         }
 
-        # Category Scanner (always populated with relaxed floor)
         if net_roi >= cat_min_roi and full_limit_net_gp >= cat_min_full_gp and age_min <= 120:
             category_buckets[category].append(rec)
 
-        # Primary flip eligibility
         if is_gear and not monday_guard and gross_roi >= gear_min_gross and h1_vol >= int(cfg["min_hourly_trades_gear"]):
             candidates.append(rec)
         elif is_swing and net_roi >= swing_min_roi and (est_net_gp >= swing_min_gp or full_limit_net_gp >= swing_min_gp):
@@ -589,7 +611,6 @@ def main() -> None:
         elif net_roi >= liq_min_roi and (est_net_gp >= liq_min_gp or full_limit_net_gp >= liq_min_gp):
             candidates.append(rec)
 
-    # Rank candidates
     gear_checks = sorted([c for c in candidates if c["is_gear"]], key=lambda x: x["full_limit_net_gp"], reverse=True)[:3]
     swing_picks = sorted([c for c in candidates if c["is_swing"] and not c["is_gear"]], key=lambda x: x["gp_per_hr"], reverse=True)[:3]
     featured_picks = sorted([c for c in candidates if not c["is_gear"]], key=lambda x: x["gp_per_hr"], reverse=True)[:5]
@@ -597,7 +618,6 @@ def main() -> None:
     alch_candidates.sort(key=lambda x: x["gp_per_alch"], reverse=True)
     top_alch = alch_candidates[:8]
 
-    # 8-12h Window signal
     market_flow = round(total_buy_vol_1h / max(1, total_sell_vol_1h), 2)
     if floor_dumps_count >= 3 and 0.65 <= market_flow <= 1.45:
         window_signal = "🟢 GOOD TIME"
@@ -606,7 +626,7 @@ def main() -> None:
     else:
         window_signal = "🔴 HOLD OFF"
 
-    # 3. Export latest_brief.csv & dashboard.csv (with Full_Limit_Net_GP & GP/Hr)
+    # 3. Export latest_brief.csv & dashboard.csv
     brief_headers = [
         "Updated_UTC", "Section", "Item_Name", "Tags", "Buy_Target", "Sell_Target",
         "Qty", "Buy_Limit_4h", "Capital_GP", "Est_Net_GP", "Full_Limit_Net_GP",
@@ -686,7 +706,7 @@ def main() -> None:
     write_csv(exports_dir / "latest_brief.csv", brief_headers, brief_rows)
     write_csv(exports_dir / "dashboard.csv", dash_headers, dash_rows)
 
-    # 4. Export category_scanner.csv (Top 5 per category)
+    # 4. Export category_scanner.csv
     cat_headers = [
         "Updated_UTC", "Category", "Item_Name", "F2P", "Buy_Target", "Sell_Target",
         "Buy_Limit_4h", "Full_Limit_Net_GP", "Net_ROI", "GP_Per_Hr", "Age_Min", "1h_Vol",
@@ -702,7 +722,7 @@ def main() -> None:
             ])
     write_csv(exports_dir / "category_scanner.csv", cat_headers, cat_rows)
 
-    # 5. Potion Decant (3-dose -> 4-dose) Arbitrage Scanner
+    # 5. Potion Decant (3->4 dose) Arbitrage Scanner
     decant_rows: list[list[Any]] = []
     for lower_name, iid3 in name_to_id.items():
         if not lower_name.endswith("(3)"):
@@ -722,7 +742,6 @@ def main() -> None:
             continue
         ib3 = int(ib3)
         is4 = int(is4)
-        # 4 doses of (3) = 3 potions of (4)
         cost_4_doses = ib3 * 4
         rev_3_pots = is4 * 3
         tax_3_pots = rs3_tax(iid4, is4) * 3
@@ -745,7 +764,7 @@ def main() -> None:
     # 6. Deduplicated alerts_log.csv
     seen_alerts: set[tuple[str, str, str]] = set()
     dedup_alerts: list[dict[str, Any]] = []
-    for a in sorted(alerts_log, key=lambda x: int(x.get("ts", 0)), reverse=True):
+    for a in sorted(alerts_log, key=lambda x: int(x.get("ts") or 0), reverse=True):
         key = (str(a.get("time_utc", "")), str(a.get("type", "")), str(a.get("item", "")))
         if key in seen_alerts:
             continue
@@ -757,12 +776,12 @@ def main() -> None:
     write_csv(
         exports_dir / "alerts_log.csv",
         ["TS", "Time_UTC", "Alert_Type", "Item_Name", "F2P", "Details"],
-        [[a["ts"], a["time_utc"], a["type"], a["item"], a["f2p"], a["details"]] for a in dedup_alerts],
+        [[a.get("ts", 0), a.get("time_utc", ""), a.get("type", ""), a.get("item", ""), a.get("f2p", "P2P"), a.get("details", "")] for a in dedup_alerts],
     )
 
-    # 7. Seed shadow trades for learning volume
+    # 7. Seed shadow trades
     shadow_target = int(cfg["shadow_trades_per_hour"])
-    existing_ids = {int(t["item_id"]) for t in still_open}
+    existing_ids = {int(t["item_id"]) for t in still_open if isinstance(t, dict) and "item_id" in t}
     seeded = 0
     for c in sorted(candidates, key=lambda x: x["gp_per_hr"], reverse=True):
         if seeded >= shadow_target:
@@ -787,7 +806,7 @@ def main() -> None:
         seeded += 1
     save_json(data_dir / "open_trades.json", still_open[-400:])
 
-    # 8. Urgent-only Discord alerts (routine 4h brief muted by default)
+    # 8. Urgent-only Discord alerts
     webhook = str(cfg.get("discord_webhook_url") or "").strip()
     if webhook and not cfg.get("mute_4h_discord_brief", True):
         lines = [f"**RS3 GE Brief ({utc_str})** — {window_signal}"]
