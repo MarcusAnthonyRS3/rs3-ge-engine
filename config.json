@@ -1,0 +1,56 @@
+{
+  "user_agent": "RS3-GE-SelfLearning-v3 (github: MarcusAnthonyRS)",
+  "wiki_api_bases": [
+    "https://prices.runescape.wiki/api/v2/rs",
+    "https://prices.runescape.wiki/api/v1/rs"
+  ],
+  "weird_gloop_base": "https://api.weirdgloop.org/exchange/history/rs",
+  "remote_config_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTJdCX8DKulA9RIGD5Y7OZKEKZC33u4oX5Iwmdly7Ph6SXZX0_FlQ91Sa1aPBaUIpjZTHbb5vSfG0-B/pub?gid=102&single=true&output=csv",
+
+  "bankroll_gp": 750000000,
+  "cash_reserve_pct": 0.20,
+  "ge_slots": 6,
+  "max_liquid_slot_gp": 100000000,
+  "max_swing_slot_gp": 85000000,
+  "max_gear_slot_gp": 75000000,
+
+  "liquid_min_net_roi": 0.012,
+  "liquid_min_net_gp": 400000,
+  "swing_min_net_roi": 0.020,
+  "swing_min_net_gp": 600000,
+  "gear_min_gross_roi": 0.045,
+
+  "vol_cap_pct": 0.15,
+  "min_hourly_trades_liquid": 5,
+  "min_hourly_trades_swing": 2,
+  "queue_fill_capture_pct": 0.25,
+  "bait_spread_spike_pct": 0.08,
+
+  "stop_loss_pct": 0.04,
+  "mute_stop_loss_alerts": false,
+  "stall_alert_hours_fast": 8,
+  "stall_alert_hours_swing": 14,
+  "flash_dump_drop_pct": 0.10,
+  "overnight_limit_multiplier_max": 3,
+
+  "shadow_trades_per_hour": 18,
+  "ab_spread_buffers": [0.05, 0.10, 0.18],
+  "decay_half_life_days": 14,
+  "report_interval_hours": 4,
+  "macro_sync_batch_per_night": 180,
+  "keep_closed_days": 180,
+
+  "excluded_item_ids": [29492],
+  "excluded_keywords": ["token", "override", "walk", "title scroll", "dye", "partyhat", "santa hat", "h'ween mask"],
+  "dxp_backtest_items": [
+    "Vulnerability bomb", "Powerburst of vitality (4)", "Powerburst of acceleration (4)",
+    "Saradomin brew (4)", "Super Saradomin brew (4)", "Super restore (4)", "Weapon poison+++ (4)",
+    "Primal extract", "Clean torstol", "Clean fellstalk", "Clean dwarf weed", "Clean arbuck",
+    "Wine of Zamorak", "Ripper demon pouch", "Blood reaver pouch", "Kal'gerion demon pouch",
+    "Pack yak pouch", "Pack mammoth pouch", "Steel titan pouch", "Water talisman", "Yak-hide",
+    "Uncut dragonstone", "Dragonstone", "Black dragonhide", "Royal dragonhide",
+    "Mahogany plank", "Elder logs", "Magic logs", "Onyx bolts (e)",
+    "Chronotes", "Third Age iron", "Blood of Orcus", "Hellfire metal", "Ancient vis",
+    "Sailfish", "Blue blubber jellyfish", "Rocktail", "Raw sailfish", "Dragon bones", "Frost dragon bones"
+  ]
+}
