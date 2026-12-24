@@ -62,6 +62,11 @@
       198181
     ],
     [
+      824,
+      "Rune dart tip",
+      174000
+    ],
+    [
       560,
       "Death rune",
       172798
@@ -157,6 +162,16 @@
       88375
     ],
     [
+      9194,
+      "Onyx bolt tips",
+      69965
+    ],
+    [
+      31613,
+      "Spring",
+      67607
+    ],
+    [
       31867,
       "Hydrix bolt tips",
       65245
@@ -165,11 +180,6 @@
       536,
       "Dragon bones",
       63165
-    ],
-    [
-      1631,
-      "Uncut dragonstone",
-      62370
     ],
     [
       1444,
@@ -255,11 +265,6 @@
       42267,
       "Blue blubber jellyfish",
       31904
-    ],
-    [
-      882,
-      "Bronze arrow",
-      30688
     ],
     [
       11212,
@@ -497,6 +502,16 @@
       15000
     ],
     [
+      10818,
+      "Yakhide",
+      14997
+    ],
+    [
+      1391,
+      "Battlestaff",
+      14512
+    ],
+    [
       3138,
       "Potato cactus",
       14128
@@ -520,11 +535,6 @@
       44844,
       "Elder rune bar",
       13198
-    ],
-    [
-      6693,
-      "Crushed nest",
-      13023
     ],
     [
       42249,
@@ -560,6 +570,11 @@
       532,
       "Big bones",
       11638
+    ],
+    [
+      32821,
+      "Summoning focus",
+      11605
     ],
     [
       1660,
@@ -682,14 +697,14 @@
       10001
     ],
     [
-      49416,
-      "Kal'gerion Demon scroll (Crit-i-Kal)",
-      9926
-    ],
-    [
       12435,
       "Pack Yak scroll (Winter Storage)",
       9756
+    ],
+    [
+      1393,
+      "Fire battlestaff",
+      9692
     ],
     [
       24116,
@@ -732,14 +747,14 @@
       8132
     ],
     [
-      55595,
-      "Regular ghostly ink",
-      7943
-    ],
-    [
       31737,
       "Araxyte arrow",
       7898
+    ],
+    [
+      29317,
+      "Sparkling energy",
+      7871
     ],
     [
       989,
@@ -815,6 +830,11 @@
       21624,
       "Clean fellstalk",
       7158
+    ],
+    [
+      569,
+      "Fire orb",
+      7124
     ],
     [
       49482,
@@ -1012,6 +1032,11 @@
       4844
     ],
     [
+      1779,
+      "Flax",
+      4843
+    ],
+    [
       40995,
       "Crystal skillchompa",
       4820
@@ -1125,11 +1150,6 @@
       55596,
       "Greater ghostly ink",
       4221
-    ],
-    [
-      49504,
-      "Hellfire metal",
-      4203
     ],
     [
       245,
@@ -1265,11 +1285,6 @@
       63938,
       "Exalted essence",
       3603
-    ],
-    [
-      2434,
-      "Prayer potion (4)",
-      3572
     ],
     [
       44820,
@@ -1417,6 +1432,11 @@
       3000
     ],
     [
+      51873,
+      "Small plated orikalkum salvage",
+      2988
+    ],
+    [
       21621,
       "Fellstalk seed",
       2919
@@ -1430,11 +1450,6 @@
       29313,
       "Pale energy",
       2828
-    ],
-    [
-      10476,
-      "Purple sweets",
-      2785
     ],
     [
       44809,
@@ -1592,6 +1607,11 @@
       2139
     ],
     [
+      47314,
+      "Huge plated rune salvage",
+      2133
+    ],
+    [
       5302,
       "Lantadyme seed",
       2111
@@ -1647,6 +1667,11 @@
       2000
     ],
     [
+      52325,
+      "Fungal spore",
+      2000
+    ],
+    [
       60537,
       "Masterwork sinew",
       2000
@@ -1695,11 +1720,6 @@
       203,
       "Grimy tarromin",
       1829
-    ],
-    [
-      1635,
-      "Gold ring",
-      1815
     ],
     [
       9380,
@@ -1897,6 +1917,11 @@
       1355
     ],
     [
+      847,
+      "Willow longbow",
+      1350
+    ],
+    [
       63279,
       "Bane arrow",
       1350
@@ -2072,11 +2097,6 @@
       1156
     ],
     [
-      55623,
-      "Broken memento",
-      1154
-    ],
-    [
       1955,
       "Cooking apple",
       1150
@@ -2192,11 +2212,6 @@
       1011
     ],
     [
-      47698,
-      "Infernal magic incense sticks",
-      1010
-    ],
-    [
       44802,
       "Silver stone spirit",
       1004
@@ -2214,11 +2229,6 @@
     [
       107,
       "Cadantine potion (unfinished)",
-      1000
-    ],
-    [
-      26313,
-      "Rocktail soup",
       1000
     ],
     [
@@ -2302,6 +2312,11 @@
       965
     ],
     [
+      41625,
+      "Jade bakriminel bolts (e)",
+      955
+    ],
+    [
       29318,
       "Gleaming energy",
       950
@@ -2370,6 +2385,11 @@
       4697,
       "Smoke rune",
       803
+    ],
+    [
+      5307,
+      "Hammerstone seed",
+      800
     ],
     [
       55627,
@@ -2480,31 +2500,11 @@
       1605,
       "Emerald",
       680
-    ],
-    [
-      49494,
-      "White marble",
-      680
-    ],
-    [
-      61701,
-      "Ivory",
-      680
-    ],
-    [
-      19162,
-      "Zamorak arrows",
-      675
-    ],
-    [
-      47312,
-      "Large plated rune salvage",
-      674
     ]
   ],
-  "last_4h_report_ts": 1798132592,
-  "last_flash_dump_key": "46652_16:00-20:00",
-  "last_hourly_scan_ts": 1798132592,
+  "last_4h_report_ts": 1798133198,
+  "last_flash_dump_key": "1444_16:00-20:00",
+  "last_hourly_scan_ts": 1798133198,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180
 }
