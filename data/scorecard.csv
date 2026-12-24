@@ -1,3 +1,4 @@
 Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_Net_GP,Avg_Net_ROI,Avg_Fill_H,Status
+36390,Divine charge,HIGH_VOL_STAPLES,3,3,3,0,100.0%,100.0%,1443326,2.84%,3.1h,TESTING
 57435,Primal bar,ARCH_INV_SKILLING,1,1,1,0,100.0%,100.0%,564573,2.62%,1.8h,TESTING
 1513,Magic logs,ARCH_INV_SKILLING,2,2,2,0,100.0%,100.0%,278304,6.46%,1.8h,TESTING
