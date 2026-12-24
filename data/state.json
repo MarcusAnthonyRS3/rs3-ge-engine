@@ -32,6 +32,11 @@
       282685
     ],
     [
+      2,
+      "Cannonball",
+      258133
+    ],
+    [
       1517,
       "Maple logs",
       257088
@@ -427,11 +432,6 @@
       21039
     ],
     [
-      63190,
-      "Eternal plank",
-      20591
-    ],
-    [
       49517,
       "Ancient gravel",
       20384
@@ -612,11 +612,6 @@
       11591
     ],
     [
-      9978,
-      "Raw bird meat",
-      11562
-    ],
-    [
       49514,
       "Zarosian insignia",
       11518
@@ -765,11 +760,6 @@
       53043,
       "Jas dragonbane arrow",
       8623
-    ],
-    [
-      28256,
-      "Wine of Saradomin",
-      8446
     ],
     [
       385,
@@ -1262,6 +1252,11 @@
       3335
     ],
     [
+      12786,
+      "Geyser titan pouch",
+      3330
+    ],
+    [
       379,
       "Lobster",
       3278
@@ -1442,11 +1437,6 @@
       2436
     ],
     [
-      3026,
-      "Super restore (3)",
-      2424
-    ],
-    [
       49486,
       "Cobalt blue",
       2417
@@ -1500,11 +1490,6 @@
       5324,
       "Cabbage seed",
       2195
-    ],
-    [
-      37952,
-      "Bloodweed seed",
-      2159
     ],
     [
       34729,
@@ -2500,11 +2485,26 @@
       40295,
       "Catfish",
       673
+    ],
+    [
+      2444,
+      "Super ranging potion (4)",
+      649
+    ],
+    [
+      249,
+      "Clean guam",
+      636
+    ],
+    [
+      12079,
+      "Mithril minotaur pouch",
+      635
     ]
   ],
-  "last_4h_report_ts": 1798139845,
+  "last_4h_report_ts": 1798139941,
   "last_flash_dump_key": "21621_16:00-20:00",
-  "last_hourly_scan_ts": 1798139845,
+  "last_hourly_scan_ts": 1798139941,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180
 }
