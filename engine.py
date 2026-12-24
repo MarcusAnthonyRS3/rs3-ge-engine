@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-RS3 Full-Market Self-Learning GE Engine & Multi-Year DXP Backtester (v3.3)
+RS3 Full-Market Self-Learning GE Engine & Multi-Year DXP Backtester (v3.4)
 - Plain-text JSON/CSV storage (zero binary SQLite repo bloat)
-- 30-min sequential fill verification, hourly full-market shadow trader, 4h briefs
+- 15/30-min sequential fill verification, hourly full-market shadow trader, 4h briefs
+- v3.4: Always-on Alchemiser Mk. II Scanner (ALCH_SNIPER) ranked by net GP/alch
+        (factors in live Nature rune + Divine charge/600 overhead, 0% GE tax, <500k cap)
 - v3.3: Exports data/latest_brief.csv & data/alerts_log.csv for Gemini Scheduled Actions;
         mutes routine 4h Discord briefs by default while keeping urgent Discord alerts live
 - v3.2: 7-Day Band-Dip Rebound Detector & 36h Mean-Reversion Paper Trader + [F2P] badges
-- Anti-outlier & liquidity guards + Gear strictly routed to [CHECK MARGIN]
 """
 import csv
 import datetime as dt
@@ -37,6 +38,8 @@ WEIGHTS_PATH = DATA_DIR / "learned_weights.json"
 LATEST_BRIEF_PATH = DATA_DIR / "latest_brief.csv"
 ALERTS_LOG_PATH = DATA_DIR / "alerts_log.csv"
 BOND_ID = 29492
+NATURE_RUNE_ID = "561"
+DIVINE_CHARGE_ID = "36390"
 
 CLOSED_FIELDS = [
     "trade_id", "opened_at", "open_ts", "utc_block", "item_id", "item_name",
@@ -47,7 +50,6 @@ CLOSED_FIELDS = [
     "z_band", "near_floor", "regime", "notes"
 ]
 
-# Verified historical RS3 Double XP start dates (10-day / 48h pauseable format)
 DXP_START_DATES = [
     "2022-02-18", "2022-05-20", "2022-08-12", "2022-11-11",
     "2023-02-17", "2023-05-19", "2023-08-18", "2023-11-10",
@@ -94,7 +96,7 @@ def write_csv(path, headers, rows):
 def append_alert_log(alert_type, item_name, details, is_f2p=False):
     now_ts = int(time.time())
     now_iso = utc_now().strftime("%Y-%m-%d %H:%M UTC")
-    cutoff = now_ts - 172800  # Keep rolling 48h of urgent alerts
+    cutoff = now_ts - 172800
     rows = []
     if ALERTS_LOG_PATH.exists():
         try:
@@ -202,8 +204,12 @@ def load_config():
     cfg.setdefault("band_dip_horizon_h", 36)
     cfg.setdefault("band_dip_max_shadow_per_hour", 5)
     cfg.setdefault("band_timeseries_backfill_cap", 25)
-    # v3.3 Gemini-first delivery (quiet routine 4h Discord posts)
+    # v3.3 Gemini-first delivery
     cfg.setdefault("mute_4h_discord_brief", True)
+    # v3.4 Alchemiser Mk. II Scanner settings
+    cfg.setdefault("alch_sniper_min_profit_per_item", 1000)
+    cfg.setdefault("alch_sniper_min_1h_vol", 20)
+    cfg.setdefault("alch_sniper_alert_profit_per_item", 3500)
 
     remote_url = cfg.get("remote_config_csv_url", "").strip()
     if remote_url:
@@ -626,7 +632,7 @@ def build_scorecard_map(closed_trades):
 
 
 # =============================================================================
-# 4. STEP A (30-MIN): SEQUENTIAL FILL VERIFICATION (SPREAD + REBOUND)
+# 4. STEP A (15/30-MIN): SEQUENTIAL FILL VERIFICATION (SPREAD + REBOUND)
 # =============================================================================
 def run_fill_verification(session, base, cfg):
     open_trades = load_json(OPEN_TRADES_PATH, [])
@@ -749,7 +755,7 @@ def run_fill_verification(session, base, cfg):
 
 
 # =============================================================================
-# 5. STEP B (HOURLY): FULL-MARKET SCAN, 7D BAND-DIP REBOUNDS & SHADOW TRADER
+# 5. STEP B (HOURLY): FULL-MARKET SCAN, ALCH SNIPER, BAND-DIPS & SHADOW TRADER
 # =============================================================================
 def evaluate_swing_window(events, utc_block, flow_ratios, swing_cands, band_dips, overnight_cands, weights):
     if events["monday_guard"]:
@@ -800,8 +806,14 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
     hourly = r1.json().get("data", {})
 
     band_store = update_7d_bands(session, base, hourly, latest, mapping, cfg)
-    nat_data = latest.get("561", {})
+
+    # Live Alchemiser Mk. II overhead: 1 Nature rune + 1/600 Divine charge (0% GE tax)
+    nat_data = latest.get(NATURE_RUNE_ID, {})
     nature_price = int(nat_data.get("high") or nat_data.get("low") or 650)
+    chg_data = latest.get(DIVINE_CHARGE_ID, {})
+    divine_charge_price = int(chg_data.get("high") or chg_data.get("low") or 100000)
+    charge_per_alch = int(math.ceil(divine_charge_price / 600.0))
+    alch_overhead = nature_price + charge_per_alch
 
     closed_trades = load_closed_trades()
     scorecard = build_scorecard_map(closed_trades)
@@ -814,7 +826,9 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
     excl_ids = set(cfg["excluded_item_ids"])
     excl_kw = [k.lower() for k in cfg["excluded_keywords"]]
 
-    fast_cands, swing_cands, gear_alerts, hot_buys, overnight_cands, band_dips, flash_dumps = [], [], [], [], [], [], []
+    fast_cands, swing_cands, gear_alerts, hot_buys, overnight_cands, band_dips, flash_dumps, alch_snipes = (
+        [], [], [], [], [], [], [], []
+    )
     active_ids_for_macro, market_flows = [], []
 
     for iid_str, lp in latest.items():
@@ -848,7 +862,32 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
 
         bucket, default_horizon = classify_item(meta, low, nature_price)
         is_gear = (bucket == "EXPENSIVE_GEAR")
-        alch_floor = max(0, meta["highalch"] - nature_price) if meta["highalch"] > 0 else 0
+        alch_val = meta.get("highalch", 0)
+        alch_floor = max(0, alch_val - alch_overhead) if alch_val > 0 else 0
+
+        # =====================================================================
+        # STRATEGY 0 (v3.4): ALWAYS-ON ALCHEMISER MK. II SCANNER (0% GE TAX)
+        # =====================================================================
+        if (
+            alch_val > 0
+            and not is_gear
+            and high <= 500_000
+            and total_1h_vol >= cfg["alch_sniper_min_1h_vol"]
+            and (now_ts - ht) <= 7200
+        ):
+            net_alch_instabuy = alch_val - int(high) - alch_overhead
+            if net_alch_instabuy >= cfg["alch_sniper_min_profit_per_item"]:
+                qty_1lim = min(meta["limit"], max(0, int(cfg["max_swing_slot_gp"] // int(high))))
+                if qty_1lim >= 1:
+                    alch_snipes.append({
+                        "id": iid, "name": meta["name"], "is_f2p": is_f2p,
+                        "buy": int(high), "low": int(low), "alch_val": alch_val,
+                        "overhead": alch_overhead, "net_per_alch": net_alch_instabuy,
+                        "qty": qty_1lim, "capital": int(high) * qty_1lim,
+                        "est_net_gp": net_alch_instabuy * qty_1lim,
+                        "net_roi": net_alch_instabuy / int(high),
+                        "vol_1h": total_1h_vol
+                    })
 
         sc = scorecard.get(iid)
         if sc and sc["status"] == "DEMOTED":
@@ -1058,6 +1097,8 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
     hot_buys.sort(key=lambda x: x["rank_score"], reverse=True)
     overnight_cands.sort(key=lambda x: x["est_net_gp"], reverse=True)
     band_dips.sort(key=lambda x: (x["est_net_gp"] * (1.0 + 0.1 * min(x["bounces"], 5))), reverse=True)
+    # Prioritize highest GP profit per single alch for Alchemiser Mk. II
+    alch_snipes.sort(key=lambda x: (x["net_per_alch"], x["est_net_gp"]), reverse=True)
 
     all_auto = sorted(fast_cands + swing_cands, key=lambda x: x["rank_score"], reverse=True)
     top_slots, backups = select_slots_and_backups(all_auto, cfg, deployable)
@@ -1074,10 +1115,38 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         "utc_block": utc_block, "top_slots": top_slots, "backups": backups,
         "swing_picks": swing_cands[:4], "band_dips": band_dips[:3],
         "hot_buys": combined_hot, "overnight": overnight_cands[:2],
+        "alch_snipes": alch_snipes[:8], "alch_overhead": alch_overhead,
+        "nature_price": nature_price,
         "swing_verdict": swing_verdict, "swing_reason": swing_reason
     }
-    export_dashboard_csv(top_slots, backups, band_dips[:4], overnight_cands[:3], combined_hot, swing_verdict, swing_reason)
+    export_dashboard_csv(top_slots, backups, band_dips[:4], overnight_cands[:3], combined_hot, alch_snipes[:6], swing_verdict, swing_reason)
     export_latest_brief_csv(cfg, events, res_bundle)
+
+    # Instant Deep Alch-Sniper Alert (logged to Alerts_Log + Discord, deduped 12h)
+    deep_alchs = [
+        a for a in alch_snipes[:3]
+        if a["net_per_alch"] >= cfg["alch_sniper_alert_profit_per_item"] and a["vol_1h"] >= 50
+    ]
+    if deep_alchs:
+        alch_map = state.get("alch_alerted_ts", {})
+        fresh_alchs = [a for a in deep_alchs if (now_ts - int(alch_map.get(str(a["id"]), 0))) >= 43200]
+        if fresh_alchs:
+            a_lines = [f"🔥 **RS3 Alchemiser Mk. II Deep Discount Alert** (Nat `{nature_price:,}` + Chg `{charge_per_alch:,}` = `{alch_overhead:,}` overhead)"]
+            for a in fresh_alchs:
+                f2p_tag = " `[F2P]`" if a["is_f2p"] else ""
+                append_alert_log(
+                    "ALCH_SNIPER", a["name"],
+                    f"IB {a['buy']:,} vs Alch {a['alch_val']:,} = +{a['net_per_alch']:,}/alch (0% tax) | 1 Lim {a['qty']:,} = +{fmt_gp(a['est_net_gp'])}",
+                    a["is_f2p"]
+                )
+                a_lines.append(
+                    f"• **{a['name']}**{f2p_tag} — Instabuy `{a['buy']:,}` (Low `{a['low']:,}`) vs Alch `{a['alch_val']:,}` → **`+{a['net_per_alch']:,} gp/alch`**\n"
+                    f"  1 Limit (`{a['qty']:,}`, cap `{fmt_gp(a['capital'])}`) = **`+{fmt_gp(a['est_net_gp'])}`** (`+{a['net_roi']*100:.1f}%`, 1h vol `{a['vol_1h']:,}`)"
+                )
+                alch_map[str(a["id"])] = now_ts
+            state["alch_alerted_ts"] = {k: v for k, v in alch_map.items() if (now_ts - int(v)) < 172800}
+            if cfg["discord_webhook"]:
+                send_discord(cfg["discord_webhook"], "\n".join(a_lines))
 
     # Instant Band-Dip Rebound Alert (logged to Alerts_Log + Discord ping, deduped 12h)
     if band_dips:
@@ -1166,7 +1235,7 @@ def open_shadow_batch(top_slots, fast_cands, swing_cands, band_dips, featured_id
     now_ts = int(time.time())
 
     high_margin_pool = sorted([c for c in (fast_cands + swing_cands) if c["net_roi"] >= 0.04], key=lambda x: x["rank_score"], reverse=True)[:5]
-    pool = top_slots + high_margin_pool + fast_cands[:10] + swing_cands[:8]
+    pool = top_slots + high_margin_pool + fast_cands[:15] + swing_cands[:12]
     opened = 0
     ab_buffers = cfg["ab_spread_buffers"]
 
@@ -1494,7 +1563,7 @@ def run_dxp_backtest(session, cfg):
 # =============================================================================
 # 8. CSV EXPORTS & DISCORD REPORTING
 # =============================================================================
-def export_dashboard_csv(top_slots, backups, band_dips, overnight, hot_buys, swing_verdict, swing_reason):
+def export_dashboard_csv(top_slots, backups, band_dips, overnight, hot_buys, alch_snipes, swing_verdict, swing_reason):
     now_iso = utc_now().strftime("%Y-%m-%d %H:%M UTC")
     rows = [[now_iso, "WINDOW", "8-12H SIGNAL", swing_verdict, "", "", "", "", "", "", "", swing_reason]]
     for idx, c in enumerate(top_slots, 1):
@@ -1505,6 +1574,13 @@ def export_dashboard_csv(top_slots, backups, band_dips, overnight, hot_buys, swi
             now_iso, f"SLOT {idx}", tag, c["name"], c["bucket"], c["buy"], c["sell"],
             c["qty"], c["capital"], c["est_net_gp"], f"{c['net_roi']:.2%}",
             f"Flow:{c['flow_ratio']:.2f}x | EstFill:{c['avg_fill_h']:.1f}h"
+        ])
+    for a in alch_snipes:
+        f2p = " [F2P]" if a["is_f2p"] else ""
+        rows.append([
+            now_iso, "ALCH_SNIPER", f"[ALCH MK2]{f2p}", a["name"], "ALCH_PROFIT", a["buy"], a["alch_val"],
+            a["qty"], a["capital"], a["est_net_gp"], f"{a['net_roi']:.2%}",
+            f"+{a['net_per_alch']:,}/alch (0% tax, overhead {a['overhead']:,}) | Low {a['low']:,} | 1h Vol {a['vol_1h']:,}"
         ])
     for d in band_dips:
         f2p = " [F2P]" if d["is_f2p"] else ""
@@ -1546,7 +1622,7 @@ def export_latest_brief_csv(cfg, events, res):
         now_iso, "SUMMARY", f"{res['utc_block']} UTC",
         f"MondayGuard={'ON' if events['monday_guard'] else 'OFF'} | DXP={'ACTIVE' if events['dxp_active'] else 'CLEAR'}",
         "", "", "", int(total_cap), int(total_net), "",
-        f"8-12h Window: {res['swing_verdict']} ({res['swing_reason']}) | Deployable: {fmt_gp(deployable)} | Event: {events['note']}"
+        f"8-12h Window: {res['swing_verdict']} ({res['swing_reason']}) | Deployable: {fmt_gp(deployable)} | Alch Overhead: {res['alch_overhead']:,} (Nat {res['nature_price']:,}) | Event: {events['note']}"
     ]]
     for i, c in enumerate(res["top_slots"], 1):
         tags = f"{c['horizon_h']}h | {c['status_tag']}" + (" | F2P" if c["is_f2p"] else "") + (" | 4%+" if c["net_roi"] >= 0.04 else "")
@@ -1554,6 +1630,13 @@ def export_latest_brief_csv(cfg, events, res):
             now_iso, f"TOP_{i}", c["name"], tags, c["buy"], c["sell"], c["qty"],
             c["capital"], c["est_net_gp"], f"{c['net_roi']:.2%}",
             f"Flow:{c['flow_ratio']:.2f}x ({c['flow_bucket']}) | EstFill:{c['avg_fill_h']:.1f}h"
+        ])
+    for a in res["alch_snipes"]:
+        tags = "ALCH_MK2" + (" | F2P" if a["is_f2p"] else "")
+        rows.append([
+            now_iso, "ALCH_SNIPER", a["name"], tags, a["buy"], a["alch_val"], a["qty"],
+            a["capital"], a["est_net_gp"], f"{a['net_roi']:.2%}",
+            f"+{a['net_per_alch']:,} gp/alch (0% tax) | Low {a['low']:,} | 1h Vol {a['vol_1h']:,}"
         ])
     for d in res["band_dips"]:
         tags = "REBOUND_36H" + (" | F2P" if d["is_f2p"] else "")
@@ -1680,6 +1763,13 @@ def format_and_send_4h_brief(cfg, events, res):
             f"   Buy `{c['buy']:,}` → Sell `{c['sell']:,}` | Qty `{c['qty']:,}` (`{fmt_gp(c['capital'])}`)\n"
             f"   Net `+{fmt_gp(c['est_net_gp'])}` (`+{c['net_roi']*100:.1f}%`) | Flow: {flow_lbl} (`{c['flow_ratio']:.1f}x`)"
         )
+    if res["alch_snipes"]:
+        lines.append(f"\n**🔥 [ALCH MK2] Top Below-Alch Picks (0% Tax, Overhead `{res['alch_overhead']:,}`):**")
+        for a in res["alch_snipes"][:5]:
+            f2p_str = " `[F2P]`" if a["is_f2p"] else ""
+            lines.append(
+                f"• **{a['name']}**{f2p_str} — IB `{a['buy']:,}` vs Alch `{a['alch_val']:,}` = **`+{a['net_per_alch']:,}/alch`** | 1 Lim `{a['qty']:,}` = `+{fmt_gp(a['est_net_gp'])}`"
+            )
     if res["band_dips"]:
         lines.append("\n**📉 [BAND DIP REBOUNDS] Below 7d Normal Range (Hold 6–36h):**")
         for d in res["band_dips"]:
