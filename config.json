@@ -41,7 +41,13 @@
   "keep_closed_days": 180,
 
   "excluded_item_ids": [29492],
-  "excluded_keywords": ["token", "override", "walk", "title scroll", "dye", "partyhat", "santa hat", "h'ween mask"],
+    "max_gross_roi_auto": 0.25,
+  "max_1h_avg_deviation": 0.15,
+  "min_hourly_trades_gear": 2,
+  "flash_dump_min_1h_vol": 150,
+  "flash_dump_min_hourly_gp": 5000000,
+  "excluded_keywords": ["token", "override", "walk", "title scroll", "dye", "partyhat", "santa hat", "h'ween mask", "furniture plans", "flatpack", "+ 1", "+ 2", "+ 3", "+ 4", "+ 5", "parchment", "scroll case", "damaged", "broken", "untradeable"],
+
   "dxp_backtest_items": [
     "Vulnerability bomb", "Powerburst of vitality (4)", "Powerburst of acceleration (4)",
     "Saradomin brew (4)", "Super Saradomin brew (4)", "Super restore (4)", "Weapon poison+++ (4)",
