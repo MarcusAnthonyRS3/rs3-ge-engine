@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-RS3 Full-Market Self-Learning GE Engine & Multi-Year DXP Backtester (v3 - Bloat-Free Plain-Text Storage)
-- Git-friendly JSON/CSV storage (zero binary SQLite repo bloat)
+RS3 Full-Market Self-Learning GE Engine & Multi-Year DXP Backtester (v3.1 - Patched)
+- Plain-text JSON/CSV storage (zero binary SQLite repo bloat)
 - 30-min sequential fill verification, hourly full-market shadow trader, 4h Discord briefs
-- Featured-only stop-loss alerts (no shadow-trade spam) + ROI-tier learning (1.2-2.5%, 2.5-5%, 5-10%, 10%+)
+- Anti-outlier & liquidity guards + Gear strictly routed to [CHECK MARGIN]
+- Featured-only stop-loss alerts + ROI-tier learning (1.2-2.5%, 2.5-5%, 5-10%, 10%+)
 - Always-on 8-12h Swing Offer Window Rating + Multi-Year Weird Gloop DXP Playbook
 """
 
@@ -19,6 +20,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -147,6 +149,13 @@ def append_closed_trades(trades):
 def load_config():
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         cfg = json.load(f)
+
+    # Safe defaults for v3.1 outlier/liquidity guards
+    cfg.setdefault("max_gross_roi_auto", 0.25)
+    cfg.setdefault("max_1h_avg_deviation", 0.15)
+    cfg.setdefault("min_hourly_trades_gear", 2)
+    cfg.setdefault("flash_dump_min_1h_vol", 150)
+    cfg.setdefault("flash_dump_min_hourly_gp", 5000000)
 
     remote_url = cfg.get("remote_config_csv_url", "").strip()
     if remote_url:
@@ -311,7 +320,7 @@ def classify_item(meta, price, nature_price):
         return "POUCHES_SCROLLS", 12
     if any(k in name for k in ("potion", "brew", "restore", "bomb", "powerburst", "poison", "grimy ", "clean ", "extract", "unfinished")):
         return "POTIONS_HERBLORE", 4
-    if price >= 12_000_000 or (price >= 4_000_000 and limit <= 10):
+    if price >= 10_000_000 or (price >= 3_500_000 and limit <= 10):
         return "EXPENSIVE_GEAR", 12
     if any(k in name for k in ("rune", "energy", "charge", "sailfish", "jellyfish", "rocktail", "arrow", "bolt", "ectoplasm", "shard")):
         return "HIGH_VOL_STAPLES", 4
@@ -458,9 +467,7 @@ def run_fill_verification(session, base, cfg):
 
     now_ts = int(time.time())
     capture = cfg["queue_fill_capture_pct"]
-    still_open = []
-    newly_closed = []
-    alerts = []
+    still_open, newly_closed, alerts = [], [], []
 
     for t in open_trades:
         iid = str(t["item_id"])
@@ -468,7 +475,6 @@ def run_fill_verification(session, base, cfg):
         tl = data_latest.get(iid, {})
         expired = (now_ts - t["open_ts"]) >= (t["horizon_h"] * 3600)
 
-        # PHASE 1: OPEN -> BUY_FILLED (partial fill tracking with 25% queue haircut)
         if t["status"] == "OPEN":
             avg_low = t5.get("avgLowPrice")
             low_vol = int(t5.get("lowPriceVolume") or 0)
@@ -482,7 +488,6 @@ def run_fill_verification(session, base, cfg):
                     t["status"] = "BUY_FILLED"
                     t["buy_fill_ts"] = now_ts
                     still_open.append(t)
-                    # Strict sequential rule: NEVER evaluate sell on same tick as buy fill
                     continue
 
             if expired:
@@ -502,7 +507,6 @@ def run_fill_verification(session, base, cfg):
             else:
                 still_open.append(t)
 
-        # PHASE 2: BUY_FILLED -> WIN or MISS_BAGHELD (strictly on a later tick)
         elif t["status"] == "BUY_FILLED" and now_ts > t["buy_fill_ts"]:
             filled_qty = max(1, int(t.get("filled_qty") or t["qty"]))
             avg_high = t5.get("avgHighPrice")
@@ -521,7 +525,6 @@ def run_fill_verification(session, base, cfg):
                 newly_closed.append(t)
                 continue
 
-            # Featured-Only Stop-Loss (>4% drop) or Stall alert
             live_low = int(tl.get("low") or 0)
             drop_pct = (t["buy_target"] - live_low) / t["buy_target"] if live_low > 0 else 0.0
             held_h = (now_ts - t["buy_fill_ts"]) / 3600.0
@@ -572,8 +575,7 @@ def evaluate_swing_window(events, utc_block, flow_ratios, swing_cands, overnight
     utc_wr = utc_stat.get("win_rate")
     utc_n = utc_stat.get("filled", 0)
 
-    reasons = []
-    score = 0
+    reasons, score = [], 0
 
     if len(overnight_cands) >= 2:
         score += 2
@@ -630,7 +632,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
     excl_ids = set(cfg["excluded_item_ids"])
     excl_kw = [k.lower() for k in cfg["excluded_keywords"]]
 
-    fast_cands, swing_cands, hot_buys, overnight_cands, flash_dumps = [], [], [], [], []
+    fast_cands, swing_cands, gear_alerts, hot_buys, overnight_cands, flash_dumps = [], [], [], [], [], []
     active_ids_for_macro, market_flows = [], []
 
     for iid_str, lp in latest.items():
@@ -656,6 +658,8 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         l_vol = int(h1.get("lowPriceVolume") or 0)
         thin_vol = min(h_vol, l_vol)
         total_1h_vol = h_vol + l_vol
+        avg_h1 = h1.get("avgHighPrice")
+        avg_l1 = h1.get("avgLowPrice")
 
         if total_1h_vol >= 20:
             active_ids_for_macro.append([iid, meta["name"], total_1h_vol])
@@ -673,8 +677,12 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         if (now_ts - ht) > max_age or (now_ts - lt) > max_age:
             continue
 
-        avg_h1 = h1.get("avgHighPrice")
-        avg_l1 = h1.get("avgLowPrice")
+        # Anti-bait & anti-outlier filter (nukes lone rogue prints on both sides)
+        max_dev = cfg["max_1h_avg_deviation"]
+        if avg_h1 and h_vol < 30 and high > avg_h1 * (1.0 + max_dev):
+            continue
+        if avg_l1 and l_vol < 30 and low < avg_l1 * (1.0 - max_dev):
+            continue
         if avg_h1 and h_vol < 5 and high > avg_h1 * (1.0 + cfg["bait_spread_spike_pct"]):
             continue
 
@@ -682,8 +690,17 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         if total_1h_vol >= 15:
             market_flows.append(flow_ratio)
 
+        # High-Liquidity Flash Dump Sniper (blocks junk smithing drops)
         alch_floor = max(0, meta["highalch"] - nature_price) if meta["highalch"] > 0 else 0
-        if not is_gear and total_1h_vol >= 25 and avg_l1 and low <= avg_l1 * (1.0 - cfg["flash_dump_drop_pct"]):
+        hourly_gp_turnover = low * total_1h_vol
+        if (
+            not is_gear
+            and total_1h_vol >= cfg["flash_dump_min_1h_vol"]
+            and l_vol >= 40
+            and hourly_gp_turnover >= cfg["flash_dump_min_hourly_gp"]
+            and avg_l1
+            and low <= avg_l1 * (1.0 - cfg["flash_dump_drop_pct"])
+        ):
             flash_dumps.append({
                 "id": iid, "name": meta["name"], "low": low, "avg_l1": int(avg_l1),
                 "drop_pct": (avg_l1 - low) / avg_l1, "alch_floor": alch_floor
@@ -695,18 +712,33 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         mean90 = macro["mean_90d"] if macro else 0
         near_floor = 1 if (alch_floor > 0 and low <= alch_floor * 1.015) or (p10 > 0 and low <= p10) else 0
 
-        if not is_gear:
+        # Volume gate (including real minimum volume for Expensive Gear!)
+        if is_gear:
+            if thin_vol < cfg["min_hourly_trades_gear"]:
+                continue
+        else:
             min_v = cfg["min_hourly_trades_swing"] if default_horizon >= 8 else cfg["min_hourly_trades_liquid"]
             if thin_vol < min_v:
                 continue
 
-        spread = high - low
-        gross_roi = spread / low
+        # Use conservative effective high/low (clamped to 1h avg when thin) so spreads stay real
+        eff_high = min(high, int(avg_h1 * 1.03)) if (avg_h1 and h_vol < 15) else high
+        eff_low = max(low, int(avg_l1 * 0.97)) if (avg_l1 and l_vol < 15) else low
+        if eff_high <= eff_low:
+            continue
+
+        spread = eff_high - eff_low
+        gross_roi = spread / eff_low
+
+        # Sanity ceiling: >25% gross spread on auto-priced items (or >35% on gear) = illiquid noise
+        if gross_roi > (0.35 if is_gear else cfg["max_gross_roi_auto"]):
+            continue
+
         prelim_vol_tier = "V_LOW_5_15" if thin_vol < 15 else ("V_MED_15_75" if thin_vol < 75 else ("V_HIGH_75_350" if thin_vol < 350 else "V_MEGA_350+"))
         best_buf = weights.get("best_buffer_by_vol", {}).get(prelim_vol_tier, 0.10)
 
-        buy_t = int(round(low + best_buf * spread))
-        sell_t = int(round(high - best_buf * spread))
+        buy_t = int(round(eff_low + best_buf * spread))
+        sell_t = int(round(eff_high - best_buf * spread))
         if sell_t <= buy_t:
             continue
 
@@ -715,7 +747,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         net_roi = net_per / buy_t
 
         spread_band, roi_tier, vol_tier, flow_bucket, price_tier, z_band = bucket_features(
-            gross_roi, net_roi, thin_vol, flow_ratio, low, z_score
+            gross_roi, net_roi, thin_vol, flow_ratio, eff_low, z_score
         )
 
         if is_gear:
@@ -736,17 +768,20 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         est_net_gp = net_per * max_qty
         capital = buy_t * max_qty
 
-        # Multi-limit steep dump / floor plays (any time of day)
-        if not is_gear and near_floor and total_1h_vol >= 20:
-            target_rebound = max(sell_t, int(mean90) if mean90 > buy_t else int(buy_t * 1.04))
-            reb_tax = calc_rs3_tax(target_rebound, iid)
-            reb_net = target_rebound - reb_tax - buy_t
+        # Multi-limit steep dump / floor plays (conservative realistic rebound target)
+        if not is_gear and near_floor and total_1h_vol >= 100 and l_vol >= 30:
+            ref_target = int(mean90) if (mean90 > buy_t) else (int(avg_h1) if (avg_h1 and avg_h1 > buy_t) else sell_t)
+            if avg_h1:
+                ref_target = min(ref_target, int(avg_h1 * 1.02))
+            reb_tax = calc_rs3_tax(ref_target, iid)
+            reb_net = ref_target - reb_tax - buy_t
+            reb_roi = reb_net / buy_t
             mult_qty = min(meta["limit"] * cfg["overnight_limit_multiplier_max"], int((deployable * 0.25) // buy_t))
-            if reb_net > 0 and mult_qty > meta["limit"]:
+            if 0.015 <= reb_roi <= 0.25 and mult_qty > meta["limit"]:
                 overnight_cands.append({
                     "id": iid, "name": meta["name"], "bucket": bucket, "buy": buy_t,
-                    "sell": target_rebound, "qty": mult_qty, "capital": buy_t * mult_qty,
-                    "est_net_gp": reb_net * mult_qty, "net_roi": reb_net / buy_t,
+                    "sell": ref_target, "qty": mult_qty, "capital": buy_t * mult_qty,
+                    "est_net_gp": reb_net * mult_qty, "net_roi": reb_roi,
                     "reason": f"Alch floor ~{alch_floor:,}" if (alch_floor > 0 and low <= alch_floor * 1.015) else f"<=90d P10 ({int(p10):,})"
                 })
 
@@ -773,7 +808,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
         cand = {
             "id": iid, "name": meta["name"], "bucket": bucket, "horizon_h": default_horizon,
             "group": shared_limit_group(meta["name"]), "buffer_pct": best_buf,
-            "low": low, "high": high, "buy": buy_t, "sell": sell_t, "qty": max_qty,
+            "low": eff_low, "high": eff_high, "buy": buy_t, "sell": sell_t, "qty": max_qty,
             "capital": capital, "est_net_gp": est_net_gp, "net_roi": net_roi, "gross_roi": gross_roi,
             "avg_fill_h": avg_fill_h, "flow_ratio": flow_ratio, "flow_bucket": flow_bucket,
             "thin_vol": thin_vol, "spread_band": spread_band, "roi_tier": roi_tier,
@@ -782,24 +817,32 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
             "wr": sc["win_rate"] if sc else None, "rank_score": rank_score, "is_gear": is_gear
         }
 
-        if default_horizon >= 8 or is_gear:
+        # Strict Rule: EXPENSIVE_GEAR goes ONLY to [CHECK MARGIN], never blind auto-priced Top 6/Swings
+        if is_gear:
+            gear_alerts.append(cand)
+        elif default_horizon >= 8:
             swing_cands.append(cand)
+            if net_roi >= 0.04:
+                hot_buys.append(cand)
         else:
             fast_cands.append(cand)
-
-        if is_gear or net_roi >= 0.04 or est_net_gp >= cfg["liquid_min_net_gp"] * 2.5:
-            hot_buys.append(cand)
+            if net_roi >= 0.04 or est_net_gp >= cfg["liquid_min_net_gp"] * 2.5:
+                hot_buys.append(cand)
 
     active_ids_for_macro.sort(key=lambda x: x[2], reverse=True)
     state["active_universe"] = active_ids_for_macro[:500]
 
     fast_cands.sort(key=lambda x: x["rank_score"], reverse=True)
     swing_cands.sort(key=lambda x: x["rank_score"], reverse=True)
+    gear_alerts.sort(key=lambda x: x["est_net_gp"], reverse=True)
     hot_buys.sort(key=lambda x: x["rank_score"], reverse=True)
     overnight_cands.sort(key=lambda x: x["est_net_gp"], reverse=True)
 
-    all_ranked = sorted(fast_cands + swing_cands, key=lambda x: x["rank_score"], reverse=True)
-    top_slots, backups = select_slots_and_backups(all_ranked, cfg, deployable)
+    all_auto = sorted(fast_cands + swing_cands, key=lambda x: x["rank_score"], reverse=True)
+    top_slots, backups = select_slots_and_backups(all_auto, cfg, deployable)
+
+    # Combine top liquid gear check + top high-margin liquid hot buys
+    combined_hot = (gear_alerts[:2] + hot_buys[:2])[:3]
 
     swing_verdict, swing_reason = evaluate_swing_window(
         events, utc_block, market_flows, swing_cands, overnight_cands, weights
@@ -809,9 +852,8 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
     if open_shadow:
         open_shadow_batch(top_slots, fast_cands, swing_cands, featured_ids, cfg, utc_block, events["regime"])
 
-    export_dashboard_csv(top_slots, backups, overnight_cands[:3], swing_verdict, swing_reason)
+    export_dashboard_csv(top_slots, backups, overnight_cands[:3], combined_hot, swing_verdict, swing_reason)
 
-    # Instant Flash Dump Sniper Ping
     if flash_dumps and cfg["discord_webhook"]:
         flash_dumps.sort(key=lambda x: x["drop_pct"], reverse=True)
         top_dump = flash_dumps[0]
@@ -828,7 +870,7 @@ def run_market_scan(state, session, base, cfg, events, open_shadow=True):
 
     return {
         "utc_block": utc_block, "top_slots": top_slots, "backups": backups,
-        "swing_picks": swing_cands[:4], "hot_buys": hot_buys[:3],
+        "swing_picks": swing_cands[:4], "hot_buys": combined_hot,
         "overnight": overnight_cands[:2], "swing_verdict": swing_verdict,
         "swing_reason": swing_reason
     }
@@ -838,7 +880,7 @@ def select_slots_and_backups(all_ranked, cfg, deployable):
     picks, backups = [], []
     used_groups = set()
     used_cap = 0
-    counts = {"liquid": 0, "swing": 0, "gear": 0}
+    counts = {"liquid": 0, "swing": 0}
 
     for c in all_ranked:
         if c["group"] in used_groups:
@@ -846,11 +888,7 @@ def select_slots_and_backups(all_ranked, cfg, deployable):
         if len(picks) < cfg["ge_slots"]:
             if used_cap + c["capital"] > deployable:
                 continue
-            if c["is_gear"]:
-                if counts["gear"] >= 1:
-                    continue
-                counts["gear"] += 1
-            elif c["horizon_h"] >= 8:
+            if c["horizon_h"] >= 8:
                 if counts["swing"] >= 3:
                     continue
                 counts["swing"] += 1
@@ -861,7 +899,7 @@ def select_slots_and_backups(all_ranked, cfg, deployable):
             used_groups.add(c["group"])
             used_cap += c["capital"]
             picks.append(c)
-        elif len(backups) < 2 and not c["is_gear"]:
+        elif len(backups) < 2:
             used_groups.add(c["group"])
             backups.append(c)
         if len(picks) >= cfg["ge_slots"] and len(backups) >= 2:
@@ -875,7 +913,6 @@ def open_shadow_batch(top_slots, fast_cands, swing_cands, featured_ids, cfg, utc
     now_iso = utc_now().isoformat()
     now_ts = int(time.time())
 
-    # Always include Top 6 + a balanced mix of high-margin, fast 4h, and 8-12h swing trades
     high_margin_pool = sorted([c for c in (fast_cands + swing_cands) if c["net_roi"] >= 0.04], key=lambda x: x["rank_score"], reverse=True)[:5]
     pool = top_slots + high_margin_pool + fast_cands[:10] + swing_cands[:8]
 
@@ -1080,8 +1117,33 @@ def prune_old_closed_trades(closed_trades, keep_days):
 
 
 # =============================================================================
-# 7. MULTI-YEAR DXP HISTORICAL BACKTESTER (WEIRD GLOOP /ALL)
+# 7. MULTI-YEAR DXP HISTORICAL BACKTESTER (WEIRD GLOOP /ALL — FIXED PIPE URL)
 # =============================================================================
+
+def fetch_weird_gloop_all(session, cfg, names):
+    """Uses literal '|' separator (Weird Gloop rejects %7C) with single-item fallback."""
+    encoded = "|".join(quote(n, safe="") for n in names)
+    url = f"{cfg['weird_gloop_base']}/all?name={encoded}"
+    r = session.get(url, timeout=30)
+    if r.status_code == 200:
+        data = r.json()
+        if isinstance(data, dict) and data.get("success") is not False:
+            return data
+
+    # Fallback: query one by one if a single bad item name broke the batch
+    merged = {}
+    for n in names:
+        try:
+            r1 = session.get(f"{cfg['weird_gloop_base']}/all?name={quote(n, safe='')}", timeout=20)
+            if r1.status_code == 200:
+                d1 = r1.json()
+                if isinstance(d1, dict) and d1.get("success") is not False:
+                    merged.update(d1)
+            time.sleep(0.15)
+        except Exception:
+            continue
+    return merged
+
 
 def run_dxp_backtest(session, cfg):
     print("Running multi-year RS3 DXP historical backtest...")
@@ -1089,15 +1151,14 @@ def run_dxp_backtest(session, cfg):
     dxp_dts = [dt.datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc) for d in DXP_START_DATES]
     rows_out = []
 
-    for i in range(0, len(items), 10):
-        chunk = items[i:i + 10]
+    for i in range(0, len(items), 8):
+        chunk = items[i:i + 8]
         try:
-            r = session.get(f"{cfg['weird_gloop_base']}/all", params={"name": "|".join(chunk)}, timeout=30)
-            if r.status_code != 200:
-                continue
-            payload = r.json()
+            payload = fetch_weird_gloop_all(session, cfg, chunk)
+            payload_low = {k.lower(): v for k, v in payload.items()}
+
             for item_name in chunk:
-                series = payload.get(item_name)
+                series = payload.get(item_name) or payload_low.get(item_name.lower())
                 if not isinstance(series, list) or len(series) < 90:
                     continue
 
@@ -1141,14 +1202,14 @@ def run_dxp_backtest(session, cfg):
 
                 pre_wr = sum(1 for x in pre_gains if x > 0) / max(1, len(pre_gains))
                 med_pre = statistics.median(pre_gains) if pre_gains else 0.0
-                crash_rate = sum(1 for x in crash_depths if x < -0.03) / max(1, len(crash_depths))
+                crash_rate = sum(1 for x in crash_depths if x < -0.02) / max(1, len(crash_depths))
                 med_crash = statistics.median(crash_depths) if crash_depths else 0.0
                 med_reb = statistics.median(rebounds) if rebounds else 0.0
                 med_days = int(round(statistics.median(rebound_days))) if rebound_days else 0
 
-                if med_reb >= 0.06 and crash_rate >= 0.50:
+                if med_reb >= 0.03 and crash_rate >= 0.45:
                     role = "DURING_DXP_CRASHER"
-                elif med_pre >= 0.05 and pre_wr >= 0.60:
+                elif med_pre >= 0.03 and pre_wr >= 0.55:
                     role = "PRE_DXP_CLIMBER"
                 else:
                     role = "MIXED_WATCH"
@@ -1158,16 +1219,17 @@ def run_dxp_backtest(session, cfg):
                     item_name, role, len(pre_gains), f"{pre_wr:.0%}", f"{med_pre:.1%}",
                     f"{crash_rate:.0%}", f"{med_crash:.1%}", f"{med_reb:.1%}", med_days, post_protean
                 ])
-            time.sleep(0.4)
+            time.sleep(0.35)
         except Exception as e:
             print(f"DXP backtest warning: {e}")
 
-    rows_out.sort(key=lambda r: (r[1], float(r[7].strip("%")) * -1))
+    rows_out.sort(key=lambda r: (r[1], -float(r[7].strip("%"))))
     headers = [
         "Item_Name", "Playbook_Role", "DXPs_Sampled", "PreDXP_Climb_Rate", "Median_PreDXP_NetROI",
         "DuringDXP_Crash_Rate", "Median_Crash_Depth", "Median_Rebound_NetROI", "Days_To_Peak", "Post_Nov2026_Protean_Impact"
     ]
     write_csv(DATA_DIR / "dxp_playbook.csv", headers, rows_out)
+    print(f"Saved DXP Playbook with {len(rows_out)} items.")
     return rows_out
 
 
@@ -1175,12 +1237,12 @@ def run_dxp_backtest(session, cfg):
 # 8. CSV EXPORTS & DISCORD REPORTING
 # =============================================================================
 
-def export_dashboard_csv(top_slots, backups, overnight, swing_verdict, swing_reason):
+def export_dashboard_csv(top_slots, backups, overnight, hot_buys, swing_verdict, swing_reason):
     now_iso = utc_now().strftime("%Y-%m-%d %H:%M UTC")
     rows = [[now_iso, "WINDOW", "8-12H SIGNAL", swing_verdict, "", "", "", "", "", "", "", swing_reason]]
     for idx, c in enumerate(top_slots, 1):
         hm_tag = " [HIGH MARGIN 4%+]" if c["net_roi"] >= 0.04 else ""
-        tag = f"{c['horizon_h']}H {'[CHECK MARGIN]' if c['is_gear'] else c['status_tag']}{hm_tag}"
+        tag = f"{c['horizon_h']}H {c['status_tag']}{hm_tag}"
         rows.append([
             now_iso, f"SLOT {idx}", tag, c["name"], c["bucket"], c["buy"], c["sell"],
             c["qty"], c["capital"], c["est_net_gp"], f"{c['net_roi']:.2%}",
@@ -1190,6 +1252,11 @@ def export_dashboard_csv(top_slots, backups, overnight, swing_verdict, swing_rea
         rows.append([
             now_iso, f"BACKUP {idx}", f"{b['horizon_h']}H", b["name"], b["bucket"],
             b["buy"], b["sell"], b["qty"], b["capital"], b["est_net_gp"], f"{b['net_roi']:.2%}", "Backup Alternate"
+        ])
+    for h in hot_buys:
+        rows.append([
+            now_iso, "CHECK", "[CHECK MARGIN]", h["name"], h["bucket"],
+            h["buy"], h["sell"], h["qty"], h["capital"], h["est_net_gp"], f"{h['net_roi']:.2%}", "Manual 1-item IB/IS check"
         ])
     for o in overnight:
         rows.append([
@@ -1274,7 +1341,7 @@ def format_and_send_4h_brief(cfg, events, res):
         ""
     ]
 
-    lines.append("**TOP 6 SLOTS (Velocity-Ranked):**")
+    lines.append("**TOP 6 SLOTS (Velocity-Ranked, Auto-Verified Liquid):**")
     if not res["top_slots"]:
         lines.append("• No setups cleared profit/liquidity floors this cycle.")
     for i, c in enumerate(res["top_slots"], 1):
@@ -1302,7 +1369,7 @@ def format_and_send_4h_brief(cfg, events, res):
             lines.append(f"{idx}. **{b['name']}** (`{b['horizon_h']}h`) — Buy `{b['buy']:,}` → Sell `{b['sell']:,}` | Qty `{b['qty']:,}` | `+{fmt_gp(b['est_net_gp'])}`")
 
     if res["hot_buys"]:
-        lines.append("\n**🔥 [CHECK MARGIN] High-Margin / Hot Buys (Paste: `Item | IB | IS`):**")
+        lines.append("\n**🔥 [CHECK MARGIN] High-Margin & Gear Alerts (Paste: `Item | IB | IS`):**")
         for h in res["hot_buys"]:
             lines.append(f"• `{h['name']} | ` (Est. net `+{h['net_roi']*100:.1f}%`, cap `{fmt_gp(h['capital'])}`)")
 
@@ -1330,17 +1397,17 @@ def main():
         if mode == "dxp_backtest":
             rows = run_dxp_backtest(session, cfg)
             if cfg["discord_webhook"]:
-                crashers = [r for r in rows if r[1] == "DURING_DXP_CRASHER"][:5]
-                climbers = [r for r in rows if r[1] == "PRE_DXP_CLIMBER"][:5]
-                msg = ["📈 **RS3 Multi-Year DXP Backtest Complete** (`DXP_Playbook` tab updated)"]
-                if climbers:
-                    msg.append("\n**Top Pre-DXP Climbers:**")
-                    for r in climbers:
-                        msg.append(f"• **{r[0]}** — Climbed {r[3]} of DXPs | Med Net `{r[4]}` ({r[9]})")
-                if crashers:
-                    msg.append("\n**Top During-DXP Crashers (Buy Days 3–10 → Sell Post-DXP):**")
-                    for r in crashers:
-                        msg.append(f"• **{r[0]}** — Crashed {r[5]} (`{r[6]}`) → Med Rebound `{r[7]}` in ~{r[8]}d ({r[9]})")
+                by_climb = sorted(rows, key=lambda r: float(r[4].strip("%")), reverse=True)[:5]
+                by_rebound = sorted(rows, key=lambda r: float(r[7].strip("%")), reverse=True)[:5]
+                msg = [f"📈 **RS3 Multi-Year DXP Backtest Complete** ({len(rows)} items analyzed → `DXP_Playbook` tab updated)"]
+                if by_climb:
+                    msg.append("\n**Top 5 Pre-DXP Climbers (T-30d → Day 1, post-2% tax):**")
+                    for r in by_climb:
+                        msg.append(f"• **{r[0]}** — Climbed `{r[3]}` of DXPs | Med Net `{r[4]}` ({r[9]})")
+                if by_rebound:
+                    msg.append("\n**Top 5 During-DXP Crashers → Post-DXP Rebounds (Buy Days 2–10):**")
+                    for r in by_rebound:
+                        msg.append(f"• **{r[0]}** — Crashed `{r[5]}` (`{r[6]}`) → Med Rebound `{r[7]}` in ~{r[8]}d ({r[9]})")
                 send_discord(cfg["discord_webhook"], "\n".join(msg))
             return
 
@@ -1348,7 +1415,6 @@ def main():
         events = check_event_shield(state, session, cfg)
         now_ts = int(time.time())
 
-        # 1. Run 30-min sequential fill verification; refresh Scorecard CSV if any trades closed
         any_closed = run_fill_verification(session, base, cfg)
         if any_closed:
             export_scorecard_and_heatmap(load_closed_trades())
@@ -1359,7 +1425,6 @@ def main():
             print("Manual learning cycle complete.")
             return
 
-        # 2. Run Hourly Market Scan & Shadow Paper Trader (or forced report_now)
         last_scan = int(state.get("last_hourly_scan_ts", 0))
         last_report = int(state.get("last_4h_report_ts", 0))
         need_report = (mode == "report_now") or ((now_ts - last_report) >= (cfg["report_interval_hours"] * 3600 - 300))
@@ -1372,7 +1437,6 @@ def main():
                 format_and_send_4h_brief(cfg, events, res)
                 state["last_4h_report_ts"] = now_ts
 
-        # 3. Nightly Learning + Rotating 90d Macro Sync (once per 24h)
         last_nightly = int(state.get("last_nightly_ts", 0))
         if (now_ts - last_nightly) >= 82800:
             run_nightly_learning(state, session, cfg)
