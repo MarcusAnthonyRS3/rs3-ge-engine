@@ -1,21 +1,29 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2026-12-25 08:28 UTC,SUMMARY,08:00-12:00 UTC,MondayGuard=OFF | DXP=CLEAR | Persist=BOOTSTRAPPING,,,,750000000,0,,8-12h Window: 🟡 SELECTIVE (healthy market flow (1.31x buy/sell)) | Fast8: 0/8 (0 -> +0) | Swing8: 1/8 (15.53M -> +1.03M) | Alch Overhead: 585
-2026-12-25 08:28 UTC,PROOF_GATE,Phase 1 Calibration (0/20 | WR 0%),RealLog=LINKED,,,0,,0,0.0%,Bot Calls: 0 | Real GP/Slot-Hr: 0/hr
-2026-12-25 08:28 UTC,FAST_1,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,FAST_2,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,SWING_1,Zamorak mjolnir,12h | VERIFY 1x | 1x | TESTING,517555,563042,30,15526650,1026810,6.61%,411k/hr | 1Lim 3.42M | Flow:4.14x | EstFill:2.5h
-2026-12-25 08:28 UTC,SWING_2,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,SWING_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,SWING_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,SWING_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,SWING_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,SWING_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-25 08:28 UTC,MACHINE_ARB,Godsword shard 3,1x Alchemiser mk. II (15/hr),137798,,,347250960,29274840,,Net/Item: 11617 gp | Daily: +4.18M | Weekly: +29.27M | 1 Lim (10) = +116k | 1h Vol 40
-2026-12-25 08:28 UTC,MACHINE_ARB,White marble,2x Auto Disassembler mk. II,2208,,,57408000,14866665,,Net/Item: 737.4 gp | Daily: +2.12M | Weekly: +14.87M | High Simple + Historic/Classic triple-dip
+2026-12-25 09:30 UTC,SUMMARY,08:00-12:00 UTC,MondayGuard=OFF | DXP=CLEAR | Persist=BOOTSTRAPPING,,,,750000000,1033062,,8-12h Window: 🟡 SELECTIVE (healthy market flow (1.33x buy/sell)) | Fast8: 1/8 (6.09M -> +1.03M) | Swing8: 1/8 (12.17M -> +2.07M) | Alch Overhead: 585
+2026-12-25 09:30 UTC,PROOF_GATE,Phase 1 Calibration (0/20 | WR 0%),RealLog=LINKED,,,0,,0,0.0%,Bot Calls: 0 | Real GP/Slot-Hr: 0/hr
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Black nails,Main 1 | STOP LOSS,94998,7955,9341,,,,"Down -91.6% vs cost 94,998 (Live IS 7,955) — cut or review"
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Super magic potion (3),Main 2 | HOLD,1007,1007,10000,,,,"Live IS 1,001 / IB 3,670 | Age 0.6h"
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Super magic potion (4),Main 3 | HOLD,1008,1008,9999,,,,"Live IS 1,003 / IB 6,510 | Age 0.6h"
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Iron arrowheads,Main 4 | HOLD,4,4,1000000,,,,Live IS 4 / IB 13 | Age 0.6h
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Nature rune,Main 5 | CANCEL BUY,316,0,25000,,,,Spread collapsed (1.4% net ROI after 2% tax) | Live 354→368
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Zamorak mjolnir,Main 6 | HOLD,500000,500000,200,,,,"Live IS 500,000 / IB 569,540 | Age 0.6h"
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Red chinchompa,Main 7 | HOLD,408,408,80000,,,,Live IS 408 / IB 450 | Age 0.6h
+2026-12-25 09:30 UTC,ACTIVE_OFFER,Super defence (3),Main 8 | HOLD,5101,5101,10000,,,,"Live IS 5,101 / IB 5,478 | Age 0.6h"
+2026-12-25 09:30 UTC,FAST_1,Meteorite cannonball,4h | VERIFY 1x | 1x | NEW,1968,2348,3093,6087024,1033062,16.97%,689k/hr | 1Lim 3.34M | Flow:1.94x | EstFill:1.5h
+2026-12-25 09:30 UTC,FAST_2,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,SWING_1,Meteorite cannonball,12h | VERIFY 1x | 1x | NEW,1968,2348,6186,12174048,2066124,16.97%,413k/hr | 1Lim 3.34M | Flow:1.94x | EstFill:5.0h
+2026-12-25 09:30 UTC,SWING_2,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,SWING_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,SWING_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,SWING_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,SWING_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,SWING_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-25 09:30 UTC,MACHINE_ARB,Godsword shard 3,1x Alchemiser mk. II (15/hr),137798,,,347250960,29274840,,Net/Item: 11617 gp | Daily: +4.18M | Weekly: +29.27M | 1 Lim (10) = +116k | 1h Vol 62
+2026-12-25 09:30 UTC,MACHINE_ARB,White marble,2x Auto Disassembler mk. II,2208,,,57408000,14866665,,Net/Item: 737.4 gp | Daily: +2.12M | Weekly: +14.87M | High Simple + Historic/Classic triple-dip

@@ -1,20 +1,21 @@
 Updated_UTC,Slot,Tag,Item_Name,Bucket,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Est_Net_ROI,Notes
-2026-12-25 08:28 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.31x buy/sell)
-2026-12-25 08:28 UTC,FAST 1,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 08:28 UTC,SWING 1,12H VERIFY 1x | 1x,Zamorak mjolnir,SWING_MID,517555,563042,30,15526650,1026810,6.61%,411k/hr | 1Lim 3.42M | Flow:4.14x | EstFill:2.5h
-2026-12-25 08:28 UTC,SWING 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 08:28 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 08:28 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 08:28 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 08:28 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 08:28 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 08:28 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 08:28 UTC,ALCH_MK2,[REFILL 15/HR],Godsword shard 3,ALCH_PROFIT,137798,150000,10,1377980,116170,8.43%,"+11,617/alch | Daily(360): +4.18M | 1h Vol 40"
-2026-12-25 08:28 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium blunt orikalkum salvage,ALCH_PROFIT,68400,75000,1754,119973600,10550310,8.79%,"+6,015/alch | Daily(360): +2.17M | 1h Vol 369"
+2026-12-25 09:30 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.33x buy/sell)
+2026-12-25 09:30 UTC,FAST 1,4H VERIFY 1x | 1x,Meteorite cannonball,LIQUID_GENERAL,1968,2348,3093,6087024,1033062,16.97%,689k/hr | 1Lim 3.34M | Flow:1.94x | EstFill:1.5h
+2026-12-25 09:30 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 09:30 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 09:30 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 09:30 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 09:30 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 09:30 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 09:30 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 09:30 UTC,SWING 1,12H VERIFY 1x | 1x,Meteorite cannonball,LIQUID_GENERAL,1968,2348,6186,12174048,2066124,16.97%,413k/hr | 1Lim 3.34M | Flow:1.94x | EstFill:5.0h
+2026-12-25 09:30 UTC,SWING 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 09:30 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 09:30 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 09:30 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 09:30 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 09:30 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 09:30 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 09:30 UTC,ALCH_MK2,[REFILL 15/HR],Godsword shard 3,ALCH_PROFIT,137798,150000,10,1377980,116170,8.43%,"+11,617/alch | Daily(360): +4.18M | 1h Vol 62"
+2026-12-25 09:30 UTC,ALCH_MK2,[REFILL 15/HR],Dormant anima core helm,ALCH_PROFIT,108000,120000,10,1080000,114150,10.57%,"+11,415/alch | Daily(360): +4.11M | 1h Vol 22"
+2026-12-25 09:30 UTC,ALCH_MK2,[REFILL 15/HR],Mystic water staff,ALCH_PROFIT,19417,25500,5000,97085000,27490000,28.32%,"+5,498/alch | Daily(360): +1.98M | 1h Vol 2,460"
