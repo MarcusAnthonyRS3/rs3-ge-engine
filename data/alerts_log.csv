@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798231118,2026-12-25 20:38 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (11.7h >= 8h) — free slot for fresher call
+1798231118,2026-12-25 20:38 UTC,OFFER_CANCEL_BUY,Dragon helm,P2P,"[Main 6] Spread collapsed (0.4% net ROI after 2% tax) | Live 58,157→59,990"
+1798231118,2026-12-25 20:38 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (11.7h >= 8h) — free slot for fresher call
+1798231118,2026-12-25 20:38 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (11.7h >= 8h) — free slot for fresher call
+1798231118,2026-12-25 20:38 UTC,OFFER_CANCEL_BUY,Royal dragon leather,P2P,"[Main 3] Spread collapsed (1.5% net ROI after 2% tax) | Live 2,395→2,500"
 1798228944,2026-12-25 20:02 UTC,FLASH_DUMP,Uncut moonstone,P2P,"Dropped -32.3% vs 1h avg | IB 67,999 | Low 33,501 (1h avg 49,483) | Lim 100"
 1798228935,2026-12-25 20:02 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (11.1h >= 8h) — free slot for fresher call
 1798228935,2026-12-25 20:02 UTC,OFFER_MODIFY_BUY,Dragon helm,P2P,"[Main 6] Outbid (39,935 < Live IS 56,400); reprice to 56,812 for 2.8% net ROI"
@@ -44,8 +49,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798213024,2026-12-25 15:37 UTC,OFFER_MODIFY_BUY,Magic potion (3),F2P,"[Main 2] Outbid (990 < Live IS 1,171); reprice to 1,227 for 34.1% net ROI"
 1798213024,2026-12-25 15:37 UTC,OFFER_STOP_LOSS,Black nails,P2P,"[Main 1] Down -91.6% vs cost 94,998 (Live IS 7,955) — cut or review"
 1798210668,2026-12-25 14:57 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,"[Main 8] Spread collapsed (1.4% net ROI after 2% tax) | Live 6,055→6,321"
-1798210668,2026-12-25 14:57 UTC,OFFER_CANCEL_BUY,Zamorak mjolnir,P2P,"[Main 6] Spread collapsed (0.9% net ROI after 2% tax) | Live 571,741→593,998"
-1798210668,2026-12-25 14:57 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Spread collapsed (-0.8% net ROI after 2% tax) | Live 368→372
-1798210668,2026-12-25 14:57 UTC,OFFER_STOP_LOSS,Black nails,P2P,"[Main 1] Down -91.6% vs cost 94,998 (Live IS 7,955) — cut or review"
-1798208161,2026-12-25 14:16 UTC,FLASH_DUMP,Spring,F2P,"Dropped -26.8% vs 1h avg | IB 1,108 | Low 1,051 (1h avg 1,435) | Lim 1,000"
-1798208155,2026-12-25 14:15 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,"[Main 8] Spread collapsed (-6.7% net ROI after 2% tax) | Live 6,055→5,767"

@@ -16,7 +16,7 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 55601,Powerful necroplasm,LIQUID_GENERAL,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 40310,Key to the Crossing,LIQUID_GENERAL,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 1395,Water battlestaff,FLOOR_BACKED,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
-6764,Zamorak mjolnir,SWING_MID,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+6764,Zamorak mjolnir,SWING_MID,6,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 50169,Large crate (vintage components),SWING_MID,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 36390,Divine charge,HIGH_VOL_STAPLES,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 49504,Hellfire metal,ARCH_INV_SKILLING,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
