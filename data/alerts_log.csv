@@ -1,4 +1,6 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798187305,2026-12-25 08:28 UTC,FLASH_DUMP,Red chinchompa,P2P,"Dropped -22.0% vs 1h avg | IB 546 | Low 407 (1h avg 521) | Lim 20,000"
+1798187297,2026-12-25 08:28 UTC,STOP_LOSS,Uncut dragonstone,P2P,"4h | Entry 5,208 -> Live Low 5,450 (--4.6%, held 13.2h)"
 1798143932,2026-12-24 20:25 UTC,FLASH_DUMP,Super strength (3),P2P,"Dropped -18.3% vs 1h avg | IB 6,439 | Low 5,520 (1h avg 6,759) | Lim 2,500"
 1798143932,2026-12-24 20:25 UTC,ALCH_SNIPER,Dragon helm,P2P,"IB 48,079 vs Alch 60,000 = +11,440/alch (0% tax) | 1 Lim 100 = +1.14M"
 1798140655,2026-12-24 19:30 UTC,ALCH_SNIPER,Dragon longsword,P2P,"IB 51,082 vs Alch 60,000 = +8,437/alch (0% tax) | 1 Lim 10 = +84k"
