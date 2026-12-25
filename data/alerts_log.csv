@@ -1,4 +1,10 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798208161,2026-12-25 14:16 UTC,FLASH_DUMP,Spring,F2P,"Dropped -26.8% vs 1h avg | IB 1,108 | Low 1,051 (1h avg 1,435) | Lim 1,000"
+1798208155,2026-12-25 14:15 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,"[Main 8] Spread collapsed (-6.7% net ROI after 2% tax) | Live 6,055→5,767"
+1798208155,2026-12-25 14:15 UTC,OFFER_MODIFY_BUY,Red chinchompa,P2P,[Main 7] Outbid (408 < Live IS 427); reprice to 429 for 2.6% net ROI
+1798208155,2026-12-25 14:15 UTC,OFFER_CANCEL_BUY,Zamorak mjolnir,P2P,"[Main 6] Spread collapsed (0.9% net ROI after 2% tax) | Live 571,741→593,998"
+1798208155,2026-12-25 14:15 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Spread collapsed (-0.8% net ROI after 2% tax) | Live 368→372
+1798208155,2026-12-25 14:15 UTC,OFFER_STOP_LOSS,Black nails,P2P,"[Main 1] Down -91.6% vs cost 94,998 (Live IS 7,955) — cut or review"
 1798205176,2026-12-25 13:26 UTC,FLASH_DUMP,Mechanised chinchompa,P2P,"Dropped -27.1% vs 1h avg | IB 5,035 | Low 3,100 (1h avg 4,251) | Lim 5,000"
 1798205170,2026-12-25 13:26 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,"[Main 8] Spread collapsed (-6.7% net ROI after 2% tax) | Live 6,055→5,767"
 1798205170,2026-12-25 13:26 UTC,OFFER_CANCEL_BUY,Zamorak mjolnir,P2P,"[Main 6] Spread collapsed (0.9% net ROI after 2% tax) | Live 571,741→593,998"
