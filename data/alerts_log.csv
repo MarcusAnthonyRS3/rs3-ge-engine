@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798196413,2026-12-25 11:00 UTC,FLASH_DUMP,Extreme defence (3),P2P,"Dropped -23.6% vs 1h avg | IB 9,948 | Low 8,002 (1h avg 10,472) | Lim 2,500"
+1798196403,2026-12-25 11:00 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,"[Main 8] Spread collapsed (-0.4% net ROI after 2% tax) | Live 5,101→5,204"
+1798196403,2026-12-25 11:00 UTC,OFFER_CANCEL_BUY,Super magic potion (3),P2P,"[Main 2] Spread collapsed (-3.0% net ROI after 2% tax) | Live 4,401→4,358"
+1798196403,2026-12-25 11:00 UTC,OFFER_STOP_LOSS,Black nails,P2P,"[Main 1] Down -91.6% vs cost 94,998 (Live IS 7,955) — cut or review"
 1798193848,2026-12-25 10:17 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Spread collapsed (-0.3% net ROI after 2% tax) | Live 342→349
 1798193848,2026-12-25 10:17 UTC,OFFER_CANCEL_BUY,Super magic potion (4),P2P,"[Main 3] Spread collapsed (1.6% net ROI after 2% tax) | Live 7,017→7,340"
 1798193848,2026-12-25 10:17 UTC,OFFER_CANCEL_BUY,Super magic potion (3),P2P,"[Main 2] Spread collapsed (-3.2% net ROI after 2% tax) | Live 4,401→4,347"
