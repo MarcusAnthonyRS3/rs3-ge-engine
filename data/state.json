@@ -4,2311 +4,2331 @@
     [
       29324,
       "Incandescent energy",
-      2950403
+      1909975
     ],
     [
       49430,
       "Chronotes",
-      2353665
-    ],
-    [
-      53,
-      "Headless shaft",
-      701733
-    ],
-    [
-      565,
-      "Blood rune",
-      490667
-    ],
-    [
-      892,
-      "Rune arrow",
-      483393
+      1628953
     ],
     [
       55337,
       "Spirit rune",
-      466355
-    ],
-    [
-      9075,
-      "Astral rune",
-      456659
-    ],
-    [
-      55667,
-      "Impure essence",
-      449966
-    ],
-    [
-      566,
-      "Soul rune",
-      292344
-    ],
-    [
-      55338,
-      "Bone rune",
-      257448
-    ],
-    [
-      560,
-      "Death rune",
-      246734
-    ],
-    [
-      1517,
-      "Maple logs",
-      235616
-    ],
-    [
-      2,
-      "Cannonball",
-      235211
-    ],
-    [
-      563,
-      "Law rune",
-      216521
-    ],
-    [
-      44,
-      "Rune arrowheads",
-      194398
+      515090
     ],
     [
       562,
       "Chaos rune",
-      190298
+      510169
+    ],
+    [
+      560,
+      "Death rune",
+      462925
+    ],
+    [
+      55338,
+      "Bone rune",
+      400481
     ],
     [
       55339,
       "Flesh rune",
-      171662
-    ],
-    [
-      453,
-      "Coal",
-      171208
-    ],
-    [
-      561,
-      "Nature rune",
-      165000
-    ],
-    [
-      55336,
-      "Ectoplasm",
-      145567
-    ],
-    [
-      29319,
-      "Vibrant energy",
-      133700
-    ],
-    [
-      58450,
-      "Time rune",
-      133363
-    ],
-    [
-      53083,
-      "Tempered fungal shaft",
-      125100
-    ],
-    [
-      564,
-      "Cosmic rune",
-      115970
-    ],
-    [
-      1513,
-      "Magic logs",
-      112751
-    ],
-    [
-      9245,
-      "Onyx bolts (e)",
-      108698
-    ],
-    [
-      9144,
-      "Rune bolts",
-      106997
-    ],
-    [
-      55340,
-      "Miasma rune",
-      105002
-    ],
-    [
-      29322,
-      "Radiant energy",
-      102388
-    ],
-    [
-      4698,
-      "Mud rune",
-      91802
-    ],
-    [
-      63346,
-      "Necronium bolts (unf)",
-      88275
-    ],
-    [
-      31312,
-      "Elder energy",
-      85840
-    ],
-    [
-      440,
-      "Iron ore",
-      84308
-    ],
-    [
-      57390,
-      "Primal abyssal armour spikes",
-      81528
-    ],
-    [
-      29323,
-      "Luminous energy",
-      80691
-    ],
-    [
-      58250,
-      "Eternal magic logs",
-      79337
-    ],
-    [
-      44820,
-      "Luminite",
-      69896
-    ],
-    [
-      31613,
-      "Spring",
-      64657
-    ],
-    [
-      359,
-      "Raw tuna",
-      62782
-    ],
-    [
-      63918,
-      "Remnant energy",
-      60717
-    ],
-    [
-      451,
-      "Runite ore",
-      60630
-    ],
-    [
-      2353,
-      "Steel bar",
-      59404
-    ],
-    [
-      28436,
-      "Ascension shard",
-      58602
-    ],
-    [
-      55600,
-      "Greater necroplasm",
-      54600
-    ],
-    [
-      22451,
-      "Ganodermic flake",
-      52950
-    ],
-    [
-      30372,
-      "Magic notepaper",
-      52210
-    ],
-    [
-      2363,
-      "Rune bar",
-      51095
+      339387
     ],
     [
       55599,
       "Lesser necroplasm",
-      50575
+      335583
     ],
     [
-      29321,
-      "Brilliant energy",
-      48573
+      44,
+      "Rune arrowheads",
+      334065
     ],
     [
-      9381,
-      "Rune bolts (unf)",
-      47400
+      565,
+      "Blood rune",
+      332942
     ],
     [
-      217,
-      "Grimy dwarf weed",
-      47348
+      31312,
+      "Elder energy",
+      320863
     ],
     [
-      377,
-      "Raw lobster",
-      44610
+      824,
+      "Rune dart tip",
+      311551
     ],
     [
-      882,
-      "Bronze arrow",
-      44464
+      55667,
+      "Impure essence",
+      264406
     ],
     [
-      11212,
-      "Dragon arrow",
-      43219
+      2,
+      "Cannonball",
+      238547
     ],
     [
-      15272,
-      "Rocktail",
-      42930
+      453,
+      "Coal",
+      238380
     ],
     [
-      890,
-      "Adamant arrow",
-      42603
+      892,
+      "Rune arrow",
+      212612
     ],
     [
-      44806,
-      "Luminite stone spirit",
-      42043
-    ],
-    [
-      63190,
-      "Eternal plank",
-      41531
-    ],
-    [
-      9194,
-      "Onyx bolt tips",
-      41400
-    ],
-    [
-      63279,
-      "Bane arrow",
-      39858
-    ],
-    [
-      1631,
-      "Uncut dragonstone",
-      37909
-    ],
-    [
-      44830,
-      "Light animica",
-      37412
-    ],
-    [
-      6332,
-      "Mahogany logs",
-      37352
-    ],
-    [
-      1615,
-      "Dragonstone",
-      37032
-    ],
-    [
-      31867,
-      "Hydrix bolt tips",
-      36580
-    ],
-    [
-      49517,
-      "Ancient gravel",
-      35442
-    ],
-    [
-      444,
-      "Gold ore",
-      35238
-    ],
-    [
-      44844,
-      "Elder rune bar",
-      34658
-    ],
-    [
-      53093,
-      "Sharp shell shard",
-      34577
-    ],
-    [
-      1617,
-      "Uncut diamond",
-      33232
-    ],
-    [
-      819,
-      "Bronze dart tip",
-      32800
-    ],
-    [
-      24336,
-      "Royal bolts",
-      31365
-    ],
-    [
-      59756,
-      "Meteorite cannonball",
-      30809
-    ],
-    [
-      40285,
-      "Acadia logs",
-      30649
-    ],
-    [
-      1519,
-      "Willow logs",
-      30224
-    ],
-    [
-      15270,
-      "Raw rocktail",
-      29983
-    ],
-    [
-      4697,
-      "Smoke rune",
-      29734
-    ],
-    [
-      53038,
-      "Dinarrow",
-      29000
-    ],
-    [
-      1939,
-      "Swamp tar",
-      28644
-    ],
-    [
-      371,
-      "Raw swordfish",
-      27026
-    ],
-    [
-      49504,
-      "Hellfire metal",
-      26887
-    ],
-    [
-      526,
-      "Bones",
-      26633
-    ],
-    [
-      49502,
-      "Eye of Dagon",
-      26234
-    ],
-    [
-      8782,
-      "Mahogany plank",
-      25828
-    ],
-    [
-      385,
-      "Shark",
-      25815
-    ],
-    [
-      1436,
-      "Rune essence",
-      25301
-    ],
-    [
-      4694,
-      "Steam rune",
-      25000
-    ],
-    [
-      25916,
-      "Off-hand dragon dart",
-      24840
-    ],
-    [
-      2509,
-      "Black dragon leather",
-      24388
-    ],
-    [
-      12539,
-      "Grenwall spikes",
-      24305
-    ],
-    [
-      592,
-      "Ashes",
-      24155
-    ],
-    [
-      49450,
-      "Goldrune",
-      24140
-    ],
-    [
-      806,
-      "Bronze dart",
-      23800
-    ],
-    [
-      1603,
-      "Ruby",
-      23584
-    ],
-    [
-      575,
-      "Earth orb",
-      23382
-    ],
-    [
-      20268,
-      "Infernal ashes",
-      23089
-    ],
-    [
-      1515,
-      "Yew logs",
-      22260
-    ],
-    [
-      267,
-      "Clean dwarf weed",
-      21990
-    ],
-    [
-      1753,
-      "Green dragonhide",
-      21940
-    ],
-    [
-      53055,
-      "Ful arrow",
-      21801
-    ],
-    [
-      49419,
-      "Ripper Demon scroll (Death From Above)",
-      21110
-    ],
-    [
-      9192,
-      "Diamond bolt tips",
-      21032
-    ],
-    [
-      63269,
-      "Orikalkum arrow",
-      20695
-    ],
-    [
-      37227,
-      "Congealed blood",
-      20452
-    ],
-    [
-      2357,
-      "Gold bar",
-      20265
-    ],
-    [
-      9978,
-      "Raw bird meat",
-      19950
-    ],
-    [
-      11232,
-      "Dragon dart tip",
-      19797
-    ],
-    [
-      42251,
-      "Sailfish",
-      19590
-    ],
-    [
-      29318,
-      "Gleaming energy",
-      19397
-    ],
-    [
-      6693,
-      "Crushed nest",
-      19392
-    ],
-    [
-      29317,
-      "Sparkling energy",
-      18590
-    ],
-    [
-      223,
-      "Red spiders' eggs",
-      18566
-    ],
-    [
-      58041,
-      "Primal bolts",
-      17701
-    ],
-    [
-      269,
-      "Clean torstol",
-      17501
-    ],
-    [
-      54868,
-      "Magic plank",
-      17413
-    ],
-    [
-      48962,
-      "Primal extract",
-      17307
-    ],
-    [
-      1747,
-      "Black dragonhide",
-      17148
-    ],
-    [
-      29316,
-      "Glowing energy",
-      16839
-    ],
-    [
-      63341,
-      "Orikalkum bolts (unf)",
-      16390
-    ],
-    [
-      53060,
-      "Wen arrow",
-      16349
-    ],
-    [
-      63386,
-      "Necronium arrowheads",
-      16200
-    ],
-    [
-      239,
-      "White berries",
-      15683
-    ],
-    [
-      44815,
-      "Dark animica stone spirit",
-      15651
-    ],
-    [
-      52937,
-      "Abyssal flesh",
-      15525
-    ],
-    [
-      2132,
-      "Raw beef",
-      15478
-    ],
-    [
-      1777,
-      "Bowstring",
-      15387
-    ],
-    [
-      1601,
-      "Diamond",
-      15383
-    ],
-    [
-      42954,
-      "Onyx dust",
-      15016
-    ],
-    [
-      53065,
-      "Bik arrow",
-      15000
-    ],
-    [
-      48966,
-      "Primal fruit pulp",
-      14847
-    ],
-    [
-      10818,
-      "Yakhide",
-      14715
-    ],
-    [
-      44813,
-      "Banite stone spirit",
-      14676
-    ],
-    [
-      373,
-      "Swordfish",
-      14003
-    ],
-    [
-      261,
-      "Clean avantoe",
-      13580
-    ],
-    [
-      48951,
-      "Vulnerability bomb",
-      13305
-    ],
-    [
-      29314,
-      "Flickering energy",
-      13284
-    ],
-    [
-      44811,
-      "Necrite stone spirit",
-      13234
-    ],
-    [
-      42748,
-      "Blight bolts",
-      13203
-    ],
-    [
-      48926,
-      "Bottled dinosaur roar",
-      12935
-    ],
-    [
-      10145,
-      "Harralander tar",
-      12912
-    ],
-    [
-      49514,
-      "Zarosian insignia",
-      12724
-    ],
-    [
-      48961,
-      "Bomb vial",
-      12647
-    ],
-    [
-      215,
-      "Grimy cadantine",
-      12417
-    ],
-    [
-      5292,
-      "Marrentill seed",
-      12404
-    ],
-    [
-      54019,
-      "Catalytic anima stone",
-      12284
-    ],
-    [
-      49460,
-      "Third Age iron",
-      12095
-    ],
-    [
-      36390,
-      "Divine charge",
-      11936
-    ],
-    [
-      48211,
-      "Clean arbuck",
-      11873
-    ],
-    [
-      32341,
-      "Ghostly essence",
-      11810
-    ],
-    [
-      29313,
-      "Pale energy",
-      11808
-    ],
-    [
-      379,
-      "Lobster",
-      11457
-    ],
-    [
-      11237,
-      "Dragon arrowheads",
-      11261
-    ],
-    [
-      48921,
-      "Poison slime",
-      11216
-    ],
-    [
-      49456,
-      "Samite silk",
-      11119
-    ],
-    [
-      35199,
-      "Cooked eeligator",
-      11103
-    ],
-    [
-      9342,
-      "Onyx bolts",
-      11044
-    ],
-    [
-      31868,
-      "Ascendri bolts",
-      11018
-    ],
-    [
-      20266,
-      "Accursed ashes",
-      11012
-    ],
-    [
-      21624,
-      "Clean fellstalk",
-      11009
-    ],
-    [
-      52938,
-      "Abyssal armour spikes",
-      11000
-    ],
-    [
-      49448,
-      "Fossilised bone",
-      10877
-    ],
-    [
-      2507,
-      "Red dragon leather",
-      10800
-    ],
-    [
-      41629,
-      "Ruby bakriminel bolts (e)",
-      10795
-    ],
-    [
-      1664,
-      "Dragonstone necklace",
-      10700
-    ],
-    [
-      1761,
-      "Soft clay",
-      10654
-    ],
-    [
-      361,
-      "Tuna",
-      10505
-    ],
-    [
-      40303,
-      "Feather of Ma'at",
-      10495
-    ],
-    [
-      44832,
-      "Dark animica",
-      10486
-    ],
-    [
-      219,
-      "Grimy torstol",
-      10404
-    ],
-    [
-      21778,
-      "Banite ore",
-      10380
-    ],
-    [
-      31737,
-      "Araxyte arrow",
-      10163
-    ],
-    [
-      44842,
-      "Bane bar",
-      10147
-    ],
-    [
-      567,
-      "Unpowered orb",
-      10026
-    ],
-    [
-      9338,
-      "Emerald bolts",
-      10000
-    ],
-    [
-      53050,
-      "Jas demonbane arrow",
-      10000
-    ],
-    [
-      58036,
-      "Primal arrow",
-      10000
-    ],
-    [
-      49452,
-      "Leather scraps",
-      9748
-    ],
-    [
-      2361,
-      "Adamant bar",
-      9445
-    ],
-    [
-      63294,
-      "Necronium bolts",
-      9050
-    ],
-    [
-      63894,
-      "Chima bowstring",
-      8924
-    ],
-    [
-      55595,
-      "Regular ghostly ink",
-      8834
-    ],
-    [
-      245,
-      "Wine of Zamorak",
-      8833
-    ],
-    [
-      823,
-      "Adamant dart tip",
-      8750
-    ],
-    [
-      960,
-      "Plank",
-      8674
-    ],
-    [
-      70,
-      "Magic longbow (unstrung)",
-      8445
-    ],
-    [
-      1619,
-      "Uncut ruby",
-      8325
-    ],
-    [
-      259,
-      "Clean irit",
-      8214
-    ],
-    [
-      52329,
-      "Croesus flakes",
-      8096
-    ],
-    [
-      49468,
-      "Armadylean yellow",
-      7940
-    ],
-    [
-      1751,
-      "Blue dragonhide",
-      7929
-    ],
-    [
-      18832,
-      "Frost dragon bones",
-      7858
-    ],
-    [
-      63391,
-      "Bane arrowheads",
-      7650
-    ],
-    [
-      241,
-      "Dragon scale dust",
-      7541
-    ],
-    [
-      2485,
-      "Grimy lantadyme",
-      7174
-    ],
-    [
-      1963,
-      "Banana",
-      7160
-    ],
-    [
-      2349,
-      "Bronze bar",
-      7043
-    ],
-    [
-      1660,
-      "Ruby necklace",
-      6919
-    ],
-    [
-      44803,
-      "Gold stone spirit",
-      6894
-    ],
-    [
-      6333,
-      "Teak logs",
-      6859
-    ],
-    [
-      44840,
-      "Necronium bar",
-      6758
-    ],
-    [
-      41632,
-      "Onyx bakriminel bolts (e)",
-      6730
-    ],
-    [
-      2481,
-      "Clean lantadyme",
-      6617
-    ],
-    [
-      63284,
-      "Elder rune arrow",
-      6415
-    ],
-    [
-      50694,
-      "Orgone",
-      6139
-    ],
-    [
-      9243,
-      "Diamond bolts (e)",
-      6100
-    ],
-    [
-      41674,
-      "Dragonstone bakriminel bolts",
-      6100
-    ],
-    [
-      49484,
-      "Yu'biusk clay",
-      6065
-    ],
-    [
-      6729,
-      "Dagannoth bones",
-      6027
-    ],
-    [
-      41631,
-      "Dragonstone bakriminel bolts (e)",
-      6025
-    ],
-    [
-      54924,
-      "Elder wood spirit",
-      6020
-    ],
-    [
-      59757,
-      "Meteorite chunk",
-      6000
-    ],
-    [
-      2150,
-      "Swamp toad",
-      5915
-    ],
-    [
-      225,
-      "Limpwurt root",
-      5911
-    ],
-    [
-      44838,
-      "Orikalkum bar",
-      5892
-    ],
-    [
-      49462,
-      "Vellum",
-      5845
-    ],
-    [
-      23191,
-      "Potion flask",
-      5813
-    ],
-    [
-      1783,
-      "Bucket of sand",
-      5780
-    ],
-    [
-      12435,
-      "Pack Yak scroll (Winter Storage)",
-      5757
-    ],
-    [
-      25796,
-      "Blue dragonhide shield",
-      5703
-    ],
-    [
-      41630,
-      "Diamond bakriminel bolts (e)",
-      5700
-    ],
-    [
-      49454,
-      "Orthenglass",
-      5648
-    ],
-    [
-      47314,
-      "Huge plated rune salvage",
-      5569
-    ],
-    [
-      53073,
-      "Dinosaur 'propellant'",
-      5500
-    ],
-    [
-      1440,
-      "Earth talisman",
-      5463
-    ],
-    [
-      49480,
-      "Vulcanised rubber",
-      5429
-    ],
-    [
-      42267,
-      "Blue blubber jellyfish",
-      5403
-    ],
-    [
-      49416,
-      "Kal'gerion Demon scroll (Crit-i-Kal)",
-      5400
-    ],
-    [
-      15321,
-      "Extreme magic (3)",
-      5385
-    ],
-    [
-      50686,
-      "Carbon black",
-      5370
-    ],
-    [
-      55601,
-      "Powerful necroplasm",
-      5366
-    ],
-    [
-      1135,
-      "Green dragonhide body",
-      5122
-    ],
-    [
-      4824,
-      "Rune nails",
-      5040
-    ],
-    [
-      3226,
-      "Raw rabbit",
-      5029
-    ],
-    [
-      1733,
-      "Needle",
-      5004
-    ],
-    [
-      9241,
-      "Emerald bolts (e)",
-      5000
-    ],
-    [
-      58064,
-      "Eternal magic shortbow",
-      4990
-    ],
-    [
-      57174,
-      "Primal stone spirit",
-      4891
-    ],
-    [
-      9339,
-      "Ruby bolts",
-      4719
-    ],
-    [
-      9242,
-      "Ruby bolts (e)",
-      4708
-    ],
-    [
-      5974,
-      "Coconut",
-      4658
-    ],
-    [
-      10476,
-      "Purple sweets",
-      4558
-    ],
-    [
-      49464,
-      "White oak",
-      4556
-    ],
-    [
-      213,
-      "Grimy kwuarm",
-      4493
-    ],
-    [
-      2359,
-      "Mithril bar",
-      4482
-    ],
-    [
-      54870,
-      "Elder plank",
-      4480
-    ],
-    [
-      3002,
-      "Toadflax potion (unfinished)",
-      4467
-    ],
-    [
-      50692,
-      "Felt",
-      4326
-    ],
-    [
-      29315,
-      "Bright energy",
-      4323
-    ],
-    [
-      40995,
-      "Crystal skillchompa",
-      4230
-    ],
-    [
-      48075,
-      "Dinosaur bones",
-      4199
-    ],
-    [
-      55596,
-      "Greater ghostly ink",
-      4172
-    ],
-    [
-      49508,
-      "Blood of Orcus",
-      4147
-    ],
-    [
-      58255,
-      "Eternal magic wood spirit",
-      4124
-    ],
-    [
-      859,
-      "Magic longbow",
-      4106
-    ],
-    [
-      44812,
-      "Phasmatite stone spirit",
-      4105
-    ],
-    [
-      1609,
-      "Opal",
-      4080
-    ],
-    [
-      2454,
-      "Antifire (3)",
-      4078
-    ],
-    [
-      442,
-      "Silver ore",
-      4034
-    ],
-    [
-      28465,
-      "Ascension bolts",
-      4029
-    ],
-    [
-      1397,
-      "Air battlestaff",
-      4022
-    ],
-    [
-      847,
-      "Willow longbow",
-      4003
-    ],
-    [
-      41664,
-      "Ruby bakriminel bolts",
-      4000
-    ],
-    [
-      24382,
-      "Royal dragonhide body",
-      3990
-    ],
-    [
-      1607,
-      "Sapphire",
-      3889
-    ],
-    [
-      2483,
-      "Lantadyme potion (unfinished)",
-      3846
-    ],
-    [
-      29556,
-      "Elder logs",
-      3793
-    ],
-    [
-      1937,
-      "Jug of water",
-      3784
-    ],
-    [
-      41073,
-      "Divine charge (empty)",
-      3640
-    ],
-    [
-      59000,
-      "Starbloom thread",
-      3631
-    ],
-    [
-      28227,
-      "Super Saradomin brew flask (6)",
-      3560
-    ],
-    [
-      49512,
-      "Tyrian purple",
-      3556
-    ],
-    [
-      55326,
-      "Extreme necromancy (3)",
-      3552
-    ],
-    [
-      49478,
-      "Mark of the Kyzaj",
-      3514
-    ],
-    [
-      8012,
-      "Watchtower teleport (item)",
-      3509
-    ],
-    [
-      58998,
-      "Soft porcelain clay",
-      3502
-    ],
-    [
-      52810,
-      "Hollyhocks",
-      3452
-    ],
-    [
-      2998,
-      "Clean toadflax",
-      3451
-    ],
-    [
-      35010,
-      "Reinforced dragon bones",
-      3435
-    ],
-    [
-      40293,
-      "Desert sole",
-      3429
-    ],
-    [
-      25800,
-      "Black dragonhide shield",
-      3421
-    ],
-    [
-      6034,
-      "Supercompost",
-      3400
-    ],
-    [
-      32843,
-      "Crystal flask",
-      3378
-    ],
-    [
-      54923,
-      "Magic wood spirit",
-      3336
-    ],
-    [
-      1521,
-      "Oak logs",
-      3320
-    ],
-    [
-      37953,
-      "Clean bloodweed",
-      3314
-    ],
-    [
-      44814,
-      "Light animica stone spirit",
-      3314
-    ],
-    [
-      51858,
-      "Dragonkin bones",
-      3271
-    ],
-    [
-      55597,
-      "Powerful ghostly ink",
-      3182
-    ],
-    [
-      34235,
-      "Wild arrow",
-      3173
-    ],
-    [
-      1927,
-      "Bucket of milk",
-      3156
-    ],
-    [
-      58,
-      "Willow longbow (unstrung)",
-      3066
-    ],
-    [
-      37963,
-      "Luck potion",
-      3062
-    ],
-    [
-      105,
-      "Kwuarm potion (unfinished)",
-      3022
-    ],
-    [
-      6979,
-      "Granite (500g)",
-      3001
-    ],
-    [
-      12181,
-      "Spirit weed potion (unfinished)",
-      3000
-    ],
-    [
-      47501,
-      "Black stone arrows",
-      3000
-    ],
-    [
-      6687,
-      "Saradomin brew (3)",
-      2994
-    ],
-    [
-      12093,
-      "Pack yak pouch",
-      2898
-    ],
-    [
-      5294,
-      "Harralander seed",
-      2880
-    ],
-    [
-      49496,
-      "Cadmium red",
-      2877
-    ],
-    [
-      1395,
-      "Water battlestaff",
-      2871
-    ],
-    [
-      47709,
-      "Kwuarm incense sticks",
-      2864
-    ],
-    [
-      15325,
-      "Extreme ranging (3)",
-      2852
-    ],
-    [
-      48925,
-      "Beak snot",
-      2830
-    ],
-    [
-      15329,
-      "Super prayer (3)",
-      2812
-    ],
-    [
-      47715,
-      "Torstol incense sticks",
-      2793
-    ],
-    [
-      47242,
-      "Large bladed adamant salvage",
-      2786
-    ],
-    [
-      1393,
-      "Fire battlestaff",
-      2728
-    ],
-    [
-      48922,
-      "Dinosaur claws",
-      2720
-    ],
-    [
-      169,
-      "Super ranging potion (3)",
-      2715
-    ],
-    [
-      9594,
-      "Ground mud runes",
-      2711
-    ],
-    [
-      1985,
-      "Cheese",
-      2710
-    ],
-    [
-      15313,
-      "Extreme strength (3)",
-      2701
-    ],
-    [
-      15309,
-      "Extreme attack (3)",
-      2700
-    ],
-    [
-      50690,
-      "Dragon metal",
-      2653
-    ],
-    [
-      32821,
-      "Summoning focus",
-      2650
-    ],
-    [
-      12786,
-      "Geyser titan pouch",
-      2642
-    ],
-    [
-      573,
-      "Air orb",
-      2633
-    ],
-    [
-      32707,
-      "Tortured soul",
-      2617
-    ],
-    [
-      25501,
-      "Weapon poison++ (4)",
-      2593
-    ],
-    [
-      3042,
-      "Super magic potion (3)",
-      2544
-    ],
-    [
-      52325,
-      "Fungal spore",
-      2493
-    ],
-    [
-      49492,
-      "Star of Saradomin",
-      2435
-    ],
-    [
-      5321,
-      "Watermelon seed",
-      2429
-    ],
-    [
-      231,
-      "Snape grass",
-      2409
-    ],
-    [
-      48675,
-      "Blessed sand",
-      2391
-    ],
-    [
-      44809,
-      "Orichalcite stone spirit",
-      2387
-    ],
-    [
-      19621,
-      "Meerkat scroll (Fetch Casket)",
-      2379
-    ],
-    [
-      59759,
-      "Meteorite dust",
-      2340
-    ],
-    [
-      5298,
-      "Avantoe seed",
-      2317
-    ],
-    [
-      3024,
-      "Super restore (4)",
-      2316
-    ],
-    [
-      53043,
-      "Jas dragonbane arrow",
-      2304
-    ],
-    [
-      47698,
-      "Infernal magic incense sticks",
-      2298
-    ],
-    [
-      1623,
-      "Uncut sapphire",
-      2257
-    ],
-    [
-      1605,
-      "Emerald",
-      2250
-    ],
-    [
-      205,
-      "Grimy harralander",
-      2234
-    ],
-    [
-      44810,
-      "Drakolith stone spirit",
-      2219
-    ],
-    [
-      49446,
-      "Animal furs",
-      2189
-    ],
-    [
-      28260,
-      "Fly trap seed",
-      2157
-    ],
-    [
-      52795,
-      "Plain whirligig shell",
-      2154
-    ],
-    [
-      63938,
-      "Exalted essence",
-      2145
-    ],
-    [
-      8780,
-      "Teak plank",
-      2127
-    ],
-    [
-      6812,
-      "Wyvern bones",
-      2099
-    ],
-    [
-      44800,
-      "Tin stone spirit",
-      2090
-    ],
-    [
-      12176,
-      "Spirit weed seed",
-      2079
-    ],
-    [
-      42249,
-      "Raw sailfish",
-      2057
-    ],
-    [
-      822,
-      "Mithril dart tip",
-      2000
-    ],
-    [
-      41684,
-      "Hydrix bakriminel bolts",
-      2000
-    ],
-    [
-      47694,
-      "Impious willow incense sticks",
-      2000
-    ],
-    [
-      52808,
-      "Irises",
-      2000
+      561,
+      "Nature rune",
+      208320
     ],
     [
       811,
       "Rune dart",
-      1999
+      203891
     ],
     [
-      5303,
-      "Dwarf weed seed",
-      1997
+      563,
+      "Law rune",
+      180655
     ],
     [
-      48674,
-      "Extra fine sand",
-      1988
+      1517,
+      "Maple logs",
+      163468
     ],
     [
-      235,
-      "Unicorn horn dust",
-      1986
+      9075,
+      "Astral rune",
+      161719
     ],
     [
-      12776,
-      "Swamp titan pouch",
-      1981
+      564,
+      "Cosmic rune",
+      158288
     ],
     [
-      63875,
-      "Crimson ichor",
-      1978
+      2353,
+      "Steel bar",
+      156341
     ],
     [
-      25900,
-      "Off-hand adamant knife",
-      1975
+      55336,
+      "Ectoplasm",
+      151824
     ],
     [
-      6685,
-      "Saradomin brew (4)",
-      1943
+      55340,
+      "Miasma rune",
+      127500
     ],
     [
-      49476,
-      "Malachite green",
-      1930
+      11232,
+      "Dragon dart tip",
+      125744
     ],
     [
-      6981,
-      "Granite (2kg)",
-      1924
+      566,
+      "Soul rune",
+      109249
     ],
     [
-      263,
-      "Clean kwuarm",
-      1922
+      1513,
+      "Magic logs",
+      83572
     ],
     [
-      47691,
-      "Magic incense sticks",
-      1909
+      6332,
+      "Mahogany logs",
+      80643
     ],
     [
-      6983,
-      "Granite (5kg)",
-      1881
+      436,
+      "Copper ore",
+      80135
     ],
     [
-      5972,
-      "Papaya fruit",
-      1866
+      438,
+      "Tin ore",
+      80084
     ],
     [
-      12172,
-      "Clean spirit weed",
-      1865
+      9194,
+      "Onyx bolt tips",
+      75926
     ],
     [
-      44808,
-      "Runite stone spirit",
-      1854
+      44824,
+      "Drakolith",
+      74346
     ],
     [
-      207,
-      "Grimy ranarr",
-      1837
+      383,
+      "Raw shark",
+      68548
     ],
     [
-      55635,
-      "Regular ritual candle",
-      1834
+      9144,
+      "Rune bolts",
+      68511
     ],
     [
-      43966,
-      "Ultracompost",
-      1821
+      536,
+      "Dragon bones",
+      66257
     ],
     [
-      3420,
-      "Limestone brick",
-      1811
+      29319,
+      "Vibrant energy",
+      65635
     ],
     [
-      59001,
-      "Starbloom cloth",
-      1811
+      1631,
+      "Uncut dragonstone",
+      63525
     ],
     [
-      47705,
-      "Spirit weed incense sticks",
-      1810
+      1617,
+      "Uncut diamond",
+      58201
     ],
     [
-      5299,
-      "Kwuarm seed",
-      1808
+      30372,
+      "Magic notepaper",
+      54913
     ],
     [
-      10034,
-      "Red chinchompa",
-      1794
+      58250,
+      "Eternal magic logs",
+      54232
     ],
     [
-      2136,
-      "Raw bear meat",
-      1758
+      882,
+      "Bronze arrow",
+      51844
     ],
     [
-      31881,
-      "Ascendri bolts (e)",
-      1753
+      1619,
+      "Uncut ruby",
+      49197
     ],
     [
-      49486,
-      "Cobalt blue",
-      1743
+      48962,
+      "Primal extract",
+      49121
     ],
     [
-      55318,
-      "Super necromancy (3)",
-      1739
-    ],
-    [
-      49470,
-      "Quintessence",
-      1715
-    ],
-    [
-      10148,
-      "Black salamander",
-      1708
-    ],
-    [
-      49466,
-      "Aetherium alloy",
-      1700
-    ],
-    [
-      48575,
-      "Inert adrenaline crystal",
-      1693
-    ],
-    [
-      5302,
-      "Lantadyme seed",
-      1686
-    ],
-    [
-      3018,
-      "Super energy (3)",
-      1637
-    ],
-    [
-      251,
-      "Clean marrentill",
-      1630
-    ],
-    [
-      20404,
-      "Decorated mining urn (no rune)",
-      1614
-    ],
-    [
-      5304,
-      "Torstol seed",
-      1594
-    ],
-    [
-      1625,
-      "Uncut opal",
-      1591
-    ],
-    [
-      49488,
-      "Everlight silvthril",
-      1589
-    ],
-    [
-      139,
-      "Prayer potion (3)",
-      1586
-    ],
-    [
-      2505,
-      "Blue dragon leather",
-      1570
-    ],
-    [
-      40338,
-      "Corrupted magic logs",
-      1562
-    ],
-    [
-      1965,
-      "Cabbage",
-      1555
-    ],
-    [
-      56073,
-      "Undead dragonhide",
-      1533
-    ],
-    [
-      49411,
-      "Binding contract (hellhound)",
-      1527
-    ],
-    [
-      62565,
-      "Mahogany long table",
-      1500
-    ],
-    [
-      49510,
-      "Imperial steel",
-      1441
-    ],
-    [
-      9380,
-      "Adamant bolts (unf)",
-      1434
-    ],
-    [
-      47286,
-      "Tiny spiky rune salvage",
-      1434
-    ],
-    [
-      8778,
-      "Oak plank",
-      1406
-    ],
-    [
-      1637,
-      "Sapphire ring",
-      1369
-    ],
-    [
-      42265,
-      "Raw blue blubber jellyfish",
-      1368
-    ],
-    [
-      532,
-      "Big bones",
-      1366
-    ],
-    [
-      534,
-      "Baby dragon bones",
-      1333
-    ],
-    [
-      12455,
-      "Karamthulu Overlord scroll (Doomsphere)",
-      1330
-    ],
-    [
-      49506,
-      "Ancient vis",
-      1330
-    ],
-    [
-      2134,
-      "Raw rat meat",
-      1321
-    ],
-    [
-      44822,
-      "Orichalcite ore",
-      1320
-    ],
-    [
-      49407,
-      "Blood Reaver scroll (Blood Siphon)",
-      1301
-    ],
-    [
-      5308,
-      "Asgarnian seed",
-      1300
-    ],
-    [
-      60537,
-      "Masterwork sinew",
-      1300
-    ],
-    [
-      1658,
-      "Emerald necklace",
-      1293
-    ],
-    [
-      47282,
-      "Large bladed rune salvage",
-      1270
-    ],
-    [
-      1745,
-      "Green dragon leather",
-      1265
-    ],
-    [
-      60778,
-      "Apex leather",
-      1263
-    ],
-    [
-      21621,
-      "Fellstalk seed",
-      1261
-    ],
-    [
-      41633,
-      "Hydrix bakriminel bolts (e)",
-      1255
-    ],
-    [
-      7946,
-      "Monkfish",
-      1250
-    ],
-    [
-      43945,
-      "Delicious honeycomb",
-      1248
-    ],
-    [
-      39067,
-      "Adrenaline crystal",
-      1244
-    ],
-    [
-      48711,
-      "Tombshroom",
-      1244
-    ],
-    [
-      5318,
-      "Potato seed",
-      1237
-    ],
-    [
-      55625,
-      "Fragile memento",
-      1202
-    ],
-    [
-      48957,
-      "Sticky bomb",
-      1200
-    ],
-    [
-      103,
-      "Avantoe potion (unfinished)",
-      1195
-    ],
-    [
-      571,
-      "Water orb",
-      1169
-    ],
-    [
-      40289,
-      "Raw catfish",
-      1166
-    ],
-    [
-      1957,
-      "Onion",
-      1162
-    ],
-    [
-      55631,
-      "Powerful memento",
-      1159
-    ],
-    [
-      1621,
-      "Uncut emerald",
-      1150
-    ],
-    [
-      753,
-      "Cadava berries",
-      1147
-    ],
-    [
-      2108,
-      "Orange",
-      1126
-    ],
-    [
-      53390,
-      "Infernus pyroclasts",
-      1110
-    ],
-    [
-      12109,
-      "Cockatrice egg",
-      1107
-    ],
-    [
-      21622,
-      "Morchella mushroom",
-      1106
-    ],
-    [
-      26313,
-      "Rocktail soup",
-      1100
-    ],
-    [
-      2130,
-      "Pot of cream",
-      1096
-    ],
-    [
-      8011,
-      "Ardougne teleport (item)",
-      1086
-    ],
-    [
-      59361,
-      "Necrotic anima stone",
-      1085
-    ],
-    [
-      47270,
-      "Medium plated adamant salvage",
-      1083
-    ],
-    [
-      49413,
-      "Hellhound scroll (Soul Food)",
-      1083
-    ],
-    [
-      63327,
-      "Acadia longbow",
-      1069
-    ],
-    [
-      55697,
-      "Ground miasma rune",
-      1061
-    ],
-    [
-      42258,
-      "Green blubber jellyfish",
-      1058
-    ],
-    [
-      1511,
-      "Logs",
-      1042
-    ],
-    [
-      48923,
-      "Spark chitin",
-      1040
-    ],
-    [
-      54860,
-      "Willow plank",
-      1037
-    ],
-    [
-      37973,
-      "Bloodweed potion (unfinished)",
-      1035
-    ],
-    [
-      23058,
-      "Raw wolf meat",
-      1025
-    ],
-    [
-      1743,
-      "Hard leather",
-      1015
-    ],
-    [
-      6667,
-      "Fishbowl",
-      1012
-    ],
-    [
-      8009,
-      "Falador teleport (item)",
-      1011
-    ],
-    [
-      50,
-      "Shortbow (unstrung)",
-      1009
-    ],
-    [
-      44768,
-      "Decorated smithing urn (no rune)",
-      1003
-    ],
-    [
-      2289,
-      "Plain pizza",
-      1000
-    ],
-    [
-      6155,
-      "Dagannoth hide",
-      1000
-    ],
-    [
-      10814,
-      "Hair",
-      1000
-    ],
-    [
-      10816,
-      "Raw yak meat",
-      1000
+      823,
+      "Adamant dart tip",
+      48000
     ],
     [
       24374,
       "Royal dragon leather",
-      1000
+      47204
     ],
     [
-      28259,
-      "Prickly pear seed",
-      1000
+      4740,
+      "Bolt rack",
+      47075
     ],
     [
-      32092,
-      "Vis wax",
-      1000
+      1761,
+      "Soft clay",
+      45514
+    ],
+    [
+      28436,
+      "Ascension shard",
+      44386
+    ],
+    [
+      9342,
+      "Onyx bolts",
+      42905
+    ],
+    [
+      2363,
+      "Rune bar",
+      41722
+    ],
+    [
+      1515,
+      "Yew logs",
+      40462
+    ],
+    [
+      11212,
+      "Dragon arrow",
+      40000
+    ],
+    [
+      63190,
+      "Eternal plank",
+      39314
+    ],
+    [
+      29317,
+      "Sparkling energy",
+      39032
+    ],
+    [
+      8782,
+      "Mahogany plank",
+      38659
+    ],
+    [
+      29322,
+      "Radiant energy",
+      38385
+    ],
+    [
+      29321,
+      "Brilliant energy",
+      37713
+    ],
+    [
+      24372,
+      "Royal dragonhide",
+      37343
+    ],
+    [
+      9245,
+      "Onyx bolts (e)",
+      37027
+    ],
+    [
+      15270,
+      "Raw rocktail",
+      36082
+    ],
+    [
+      44815,
+      "Dark animica stone spirit",
+      34742
+    ],
+    [
+      1601,
+      "Diamond",
+      34255
+    ],
+    [
+      28465,
+      "Ascension bolts",
+      34053
+    ],
+    [
+      1783,
+      "Bucket of sand",
+      33194
+    ],
+    [
+      1603,
+      "Ruby",
+      32818
+    ],
+    [
+      31867,
+      "Hydrix bolt tips",
+      31317
+    ],
+    [
+      440,
+      "Iron ore",
+      31309
+    ],
+    [
+      1436,
+      "Rune essence",
+      30928
+    ],
+    [
+      44803,
+      "Gold stone spirit",
+      30055
+    ],
+    [
+      57390,
+      "Primal abyssal armour spikes",
+      30000
+    ],
+    [
+      444,
+      "Gold ore",
+      29369
+    ],
+    [
+      12539,
+      "Grenwall spikes",
+      29307
+    ],
+    [
+      37227,
+      "Congealed blood",
+      28565
+    ],
+    [
+      890,
+      "Adamant arrow",
+      27621
+    ],
+    [
+      44830,
+      "Light animica",
+      27561
+    ],
+    [
+      40995,
+      "Crystal skillchompa",
+      27063
+    ],
+    [
+      42249,
+      "Raw sailfish",
+      26504
+    ],
+    [
+      217,
+      "Grimy dwarf weed",
+      26390
+    ],
+    [
+      31737,
+      "Araxyte arrow",
+      26353
+    ],
+    [
+      24116,
+      "Bakriminel bolts",
+      26183
+    ],
+    [
+      53055,
+      "Ful arrow",
+      26000
+    ],
+    [
+      9242,
+      "Ruby bolts (e)",
+      25017
+    ],
+    [
+      1963,
+      "Banana",
+      24751
+    ],
+    [
+      15272,
+      "Rocktail",
+      24699
+    ],
+    [
+      44842,
+      "Bane bar",
+      24111
+    ],
+    [
+      44820,
+      "Luminite",
+      23886
+    ],
+    [
+      267,
+      "Clean dwarf weed",
+      23358
+    ],
+    [
+      2485,
+      "Grimy lantadyme",
+      23159
+    ],
+    [
+      2357,
+      "Gold bar",
+      23112
+    ],
+    [
+      58450,
+      "Time rune",
+      22315
+    ],
+    [
+      1615,
+      "Dragonstone",
+      22125
+    ],
+    [
+      11237,
+      "Dragon arrowheads",
+      21739
+    ],
+    [
+      55600,
+      "Greater necroplasm",
+      21186
+    ],
+    [
+      20268,
+      "Infernal ashes",
+      20722
+    ],
+    [
+      63918,
+      "Remnant energy",
+      20547
+    ],
+    [
+      53038,
+      "Dinarrow",
+      20100
+    ],
+    [
+      2132,
+      "Raw beef",
+      19936
+    ],
+    [
+      9381,
+      "Rune bolts (unf)",
+      19360
+    ],
+    [
+      1753,
+      "Green dragonhide",
+      19093
+    ],
+    [
+      806,
+      "Bronze dart",
+      19000
+    ],
+    [
+      53093,
+      "Sharp shell shard",
+      19000
+    ],
+    [
+      18832,
+      "Frost dragon bones",
+      18796
+    ],
+    [
+      1777,
+      "Bowstring",
+      18343
+    ],
+    [
+      526,
+      "Bones",
+      18339
+    ],
+    [
+      9978,
+      "Raw bird meat",
+      18300
+    ],
+    [
+      55601,
+      "Powerful necroplasm",
+      17801
+    ],
+    [
+      12833,
+      "Geyser Titan scroll (Boil)",
+      17730
+    ],
+    [
+      51858,
+      "Dragonkin bones",
+      17428
+    ],
+    [
+      1747,
+      "Black dragonhide",
+      17402
+    ],
+    [
+      373,
+      "Swordfish",
+      17228
+    ],
+    [
+      2481,
+      "Clean lantadyme",
+      16966
+    ],
+    [
+      6693,
+      "Crushed nest",
+      16692
+    ],
+    [
+      377,
+      "Raw lobster",
+      16660
+    ],
+    [
+      21778,
+      "Banite ore",
+      16469
+    ],
+    [
+      40303,
+      "Feather of Ma'at",
+      16252
+    ],
+    [
+      44806,
+      "Luminite stone spirit",
+      16236
+    ],
+    [
+      44838,
+      "Orikalkum bar",
+      15648
+    ],
+    [
+      63274,
+      "Necronium arrow",
+      15155
+    ],
+    [
+      592,
+      "Ashes",
+      14619
+    ],
+    [
+      3049,
+      "Grimy toadflax",
+      14496
+    ],
+    [
+      21624,
+      "Clean fellstalk",
+      14284
+    ],
+    [
+      41629,
+      "Ruby bakriminel bolts (e)",
+      14225
+    ],
+    [
+      207,
+      "Grimy ranarr",
+      13677
+    ],
+    [
+      48951,
+      "Vulnerability bomb",
+      13665
+    ],
+    [
+      42265,
+      "Raw blue blubber jellyfish",
+      13484
+    ],
+    [
+      63279,
+      "Bane arrow",
+      13406
+    ],
+    [
+      59756,
+      "Meteorite cannonball",
+      13001
+    ],
+    [
+      52327,
+      "Enriched fungal spore",
+      13000
+    ],
+    [
+      1937,
+      "Jug of water",
+      12653
+    ],
+    [
+      54868,
+      "Magic plank",
+      12425
+    ],
+    [
+      3002,
+      "Toadflax potion (unfinished)",
+      12302
+    ],
+    [
+      1444,
+      "Water talisman",
+      11883
+    ],
+    [
+      451,
+      "Runite ore",
+      11874
+    ],
+    [
+      442,
+      "Silver ore",
+      11790
+    ],
+    [
+      10034,
+      "Red chinchompa",
+      11774
+    ],
+    [
+      12786,
+      "Geyser titan pouch",
+      11729
+    ],
+    [
+      12181,
+      "Spirit weed potion (unfinished)",
+      11724
+    ],
+    [
+      44844,
+      "Elder rune bar",
+      11704
+    ],
+    [
+      1605,
+      "Emerald",
+      11623
+    ],
+    [
+      8780,
+      "Teak plank",
+      11623
+    ],
+    [
+      48675,
+      "Blessed sand",
+      11568
+    ],
+    [
+      57174,
+      "Primal stone spirit",
+      11528
+    ],
+    [
+      49504,
+      "Hellfire metal",
+      11434
+    ],
+    [
+      44840,
+      "Necronium bar",
+      11432
+    ],
+    [
+      2505,
+      "Blue dragon leather",
+      11408
+    ],
+    [
+      53065,
+      "Bik arrow",
+      11000
+    ],
+    [
+      42954,
+      "Onyx dust",
+      10732
+    ],
+    [
+      2351,
+      "Iron bar",
+      10624
+    ],
+    [
+      63386,
+      "Necronium arrowheads",
+      10275
+    ],
+    [
+      359,
+      "Raw tuna",
+      10267
+    ],
+    [
+      63356,
+      "Elder rune bolts (unf)",
+      10250
+    ],
+    [
+      315,
+      "Shrimps",
+      10249
+    ],
+    [
+      1391,
+      "Battlestaff",
+      10174
+    ],
+    [
+      249,
+      "Clean guam",
+      10144
+    ],
+    [
+      53083,
+      "Tempered fungal shaft",
+      10065
+    ],
+    [
+      48926,
+      "Bottled dinosaur roar",
+      10027
+    ],
+    [
+      41674,
+      "Dragonstone bakriminel bolts",
+      10000
+    ],
+    [
+      63294,
+      "Necronium bolts",
+      10000
+    ],
+    [
+      6977,
+      "Sandstone (10kg)",
+      9751
+    ],
+    [
+      2998,
+      "Clean toadflax",
+      9551
+    ],
+    [
+      40285,
+      "Acadia logs",
+      9216
+    ],
+    [
+      989,
+      "Crystal key",
+      9110
+    ],
+    [
+      57187,
+      "Argonite ore",
+      8966
+    ],
+    [
+      21626,
+      "Grimy fellstalk",
+      8776
+    ],
+    [
+      54870,
+      "Elder plank",
+      8601
+    ],
+    [
+      49514,
+      "Zarosian insignia",
+      8586
+    ],
+    [
+      199,
+      "Grimy guam",
+      8386
+    ],
+    [
+      44813,
+      "Banite stone spirit",
+      8367
+    ],
+    [
+      49456,
+      "Samite silk",
+      8211
+    ],
+    [
+      57435,
+      "Primal bar",
+      8204
+    ],
+    [
+      32341,
+      "Ghostly essence",
+      8079
+    ],
+    [
+      1395,
+      "Water battlestaff",
+      7957
+    ],
+    [
+      58971,
+      "Starbloom flower",
+      7897
+    ],
+    [
+      55595,
+      "Regular ghostly ink",
+      7833
+    ],
+    [
+      54866,
+      "Yew plank",
+      7745
+    ],
+    [
+      52809,
+      "Hydrangeas",
+      7740
+    ],
+    [
+      2359,
+      "Mithril bar",
+      7572
+    ],
+    [
+      49460,
+      "Third Age iron",
+      7557
+    ],
+    [
+      44800,
+      "Tin stone spirit",
+      7477
+    ],
+    [
+      239,
+      "White berries",
+      7265
+    ],
+    [
+      245,
+      "Wine of Zamorak",
+      7237
+    ],
+    [
+      49464,
+      "White oak",
+      7220
+    ],
+    [
+      101,
+      "Irit potion (unfinished)",
+      7117
+    ],
+    [
+      385,
+      "Shark",
+      7087
+    ],
+    [
+      237,
+      "Unicorn horn",
+      7069
+    ],
+    [
+      12468,
+      "Smoke Devil scroll (Dust Cloud)",
+      7000
+    ],
+    [
+      48966,
+      "Primal fruit pulp",
+      7000
+    ],
+    [
+      3024,
+      "Super restore (4)",
+      6945
+    ],
+    [
+      1664,
+      "Dragonstone necklace",
+      6925
+    ],
+    [
+      44811,
+      "Necrite stone spirit",
+      6806
+    ],
+    [
+      447,
+      "Mithril ore",
+      6751
+    ],
+    [
+      44832,
+      "Dark animica",
+      6693
+    ],
+    [
+      12069,
+      "Granite lobster pouch",
+      6652
+    ],
+    [
+      12172,
+      "Clean spirit weed",
+      6645
+    ],
+    [
+      31881,
+      "Ascendri bolts (e)",
+      6595
+    ],
+    [
+      49517,
+      "Ancient gravel",
+      6493
+    ],
+    [
+      2509,
+      "Black dragon leather",
+      6457
+    ],
+    [
+      36390,
+      "Divine charge",
+      6449
+    ],
+    [
+      49458,
+      "Soapstone",
+      6438
+    ],
+    [
+      29316,
+      "Glowing energy",
+      6269
+    ],
+    [
+      52810,
+      "Hollyhocks",
+      6227
+    ],
+    [
+      2349,
+      "Bronze bar",
+      6158
+    ],
+    [
+      10818,
+      "Yakhide",
+      6065
+    ],
+    [
+      31868,
+      "Ascendri bolts",
+      6000
+    ],
+    [
+      41630,
+      "Diamond bakriminel bolts (e)",
+      6000
+    ],
+    [
+      52329,
+      "Croesus flakes",
+      5939
+    ],
+    [
+      49448,
+      "Fossilised bone",
+      5913
+    ],
+    [
+      49480,
+      "Vulcanised rubber",
+      5893
+    ],
+    [
+      55596,
+      "Greater ghostly ink",
+      5804
+    ],
+    [
+      532,
+      "Big bones",
+      5802
+    ],
+    [
+      49452,
+      "Leather scraps",
+      5601
+    ],
+    [
+      40338,
+      "Corrupted magic logs",
+      5596
+    ],
+    [
+      4698,
+      "Mud rune",
+      5582
+    ],
+    [
+      829,
+      "Adamant javelin",
+      5539
+    ],
+    [
+      169,
+      "Super ranging potion (3)",
+      5509
+    ],
+    [
+      49468,
+      "Armadylean yellow",
+      5470
+    ],
+    [
+      1759,
+      "Ball of wool",
+      5382
+    ],
+    [
+      1660,
+      "Ruby necklace",
+      5257
+    ],
+    [
+      48674,
+      "Extra fine sand",
+      5234
+    ],
+    [
+      52796,
+      "Gliding whirligig shell",
+      5231
+    ],
+    [
+      1985,
+      "Cheese",
+      5179
+    ],
+    [
+      52325,
+      "Fungal spore",
+      5179
+    ],
+    [
+      5982,
+      "Watermelon",
+      5138
+    ],
+    [
+      1519,
+      "Willow logs",
+      5084
+    ],
+    [
+      3138,
+      "Potato cactus",
+      5044
+    ],
+    [
+      49407,
+      "Blood Reaver scroll (Blood Siphon)",
+      5025
+    ],
+    [
+      12435,
+      "Pack Yak scroll (Winter Storage)",
+      5000
+    ],
+    [
+      44808,
+      "Runite stone spirit",
+      4984
+    ],
+    [
+      63391,
+      "Bane arrowheads",
+      4875
+    ],
+    [
+      859,
+      "Magic longbow",
+      4866
+    ],
+    [
+      1939,
+      "Swamp tar",
+      4860
+    ],
+    [
+      1775,
+      "Molten glass",
+      4830
+    ],
+    [
+      55597,
+      "Powerful ghostly ink",
+      4776
+    ],
+    [
+      47284,
+      "Huge bladed rune salvage",
+      4775
+    ],
+    [
+      32821,
+      "Summoning focus",
+      4743
+    ],
+    [
+      29313,
+      "Pale energy",
+      4702
+    ],
+    [
+      19621,
+      "Meerkat scroll (Fetch Casket)",
+      4676
+    ],
+    [
+      2483,
+      "Lantadyme potion (unfinished)",
+      4601
+    ],
+    [
+      42254,
+      "Sailfish soup",
+      4597
+    ],
+    [
+      1393,
+      "Fire battlestaff",
+      4592
+    ],
+    [
+      19162,
+      "Zamorak arrows",
+      4579
+    ],
+    [
+      63938,
+      "Exalted essence",
+      4567
+    ],
+    [
+      9594,
+      "Ground mud runes",
+      4500
+    ],
+    [
+      42748,
+      "Blight bolts",
+      4448
+    ],
+    [
+      49525,
+      "Earthen clay",
+      4422
+    ],
+    [
+      44805,
+      "Mithril stone spirit",
+      4289
+    ],
+    [
+      47715,
+      "Torstol incense sticks",
+      4212
+    ],
+    [
+      34235,
+      "Wild arrow",
+      4173
+    ],
+    [
+      1635,
+      "Gold ring",
+      4142
+    ],
+    [
+      800,
+      "Bronze throwing axe",
+      4119
+    ],
+    [
+      41073,
+      "Divine charge (empty)",
+      4106
+    ],
+    [
+      48075,
+      "Dinosaur bones",
+      4089
+    ],
+    [
+      44812,
+      "Phasmatite stone spirit",
+      4060
+    ],
+    [
+      41631,
+      "Dragonstone bakriminel bolts (e)",
+      4000
+    ],
+    [
+      23351,
+      "Saradomin brew flask (6)",
+      3987
+    ],
+    [
+      1521,
+      "Oak logs",
+      3923
+    ],
+    [
+      32843,
+      "Crystal flask",
+      3909
+    ],
+    [
+      22451,
+      "Ganodermic flake",
+      3885
+    ],
+    [
+      1927,
+      "Bucket of milk",
+      3836
+    ],
+    [
+      50690,
+      "Dragon metal",
+      3808
+    ],
+    [
+      29556,
+      "Elder logs",
+      3802
+    ],
+    [
+      42267,
+      "Blue blubber jellyfish",
+      3779
+    ],
+    [
+      2361,
+      "Adamant bar",
+      3757
+    ],
+    [
+      1607,
+      "Sapphire",
+      3747
+    ],
+    [
+      12434,
+      "Unicorn Stallion scroll (Healing Aura)",
+      3731
+    ],
+    [
+      63439,
+      "Eternal frame",
+      3701
+    ],
+    [
+      29315,
+      "Bright energy",
+      3700
+    ],
+    [
+      59001,
+      "Starbloom cloth",
+      3640
+    ],
+    [
+      213,
+      "Grimy kwuarm",
+      3611
+    ],
+    [
+      58094,
+      "Primal arrowheads",
+      3610
+    ],
+    [
+      48957,
+      "Sticky bomb",
+      3600
+    ],
+    [
+      49450,
+      "Goldrune",
+      3582
+    ],
+    [
+      52937,
+      "Abyssal flesh",
+      3480
+    ],
+    [
+      50688,
+      "Compass rose",
+      3438
+    ],
+    [
+      2434,
+      "Prayer potion (4)",
+      3424
+    ],
+    [
+      5974,
+      "Coconut",
+      3374
+    ],
+    [
+      49508,
+      "Blood of Orcus",
+      3367
+    ],
+    [
+      12093,
+      "Pack yak pouch",
+      3354
+    ],
+    [
+      34727,
+      "Raw great white shark",
+      3330
+    ],
+    [
+      1643,
+      "Diamond ring",
+      3282
+    ],
+    [
+      63875,
+      "Crimson ichor",
+      3268
+    ],
+    [
+      55318,
+      "Super necromancy (3)",
+      3259
+    ],
+    [
+      225,
+      "Limpwurt root",
+      3215
+    ],
+    [
+      1745,
+      "Green dragon leather",
+      3212
+    ],
+    [
+      29314,
+      "Flickering energy",
+      3200
+    ],
+    [
+      55635,
+      "Regular ritual candle",
+      3200
+    ],
+    [
+      48923,
+      "Spark chitin",
+      3195
+    ],
+    [
+      2452,
+      "Antifire (4)",
+      3154
+    ],
+    [
+      5321,
+      "Watermelon seed",
+      3142
+    ],
+    [
+      5298,
+      "Avantoe seed",
+      3134
+    ],
+    [
+      6034,
+      "Supercompost",
+      3133
+    ],
+    [
+      31597,
+      "Azure skillchompa",
+      3120
+    ],
+    [
+      5292,
+      "Marrentill seed",
+      3068
+    ],
+    [
+      10033,
+      "Chinchompa",
+      3005
+    ],
+    [
+      41623,
+      "Opal bakriminel bolts (e)",
+      3000
+    ],
+    [
+      41633,
+      "Hydrix bakriminel bolts (e)",
+      3000
+    ],
+    [
+      41664,
+      "Ruby bakriminel bolts",
+      3000
+    ],
+    [
+      251,
+      "Clean marrentill",
+      2994
+    ],
+    [
+      6685,
+      "Saradomin brew (4)",
+      2964
+    ],
+    [
+      4697,
+      "Smoke rune",
+      2955
+    ],
+    [
+      49416,
+      "Kal'gerion Demon scroll (Crit-i-Kal)",
+      2902
+    ],
+    [
+      28261,
+      "Sunchoke seed",
+      2861
+    ],
+    [
+      5303,
+      "Dwarf weed seed",
+      2792
+    ],
+    [
+      70,
+      "Magic longbow (unstrung)",
+      2753
+    ],
+    [
+      44828,
+      "Phasmatite",
+      2726
+    ],
+    [
+      6687,
+      "Saradomin brew (3)",
+      2723
+    ],
+    [
+      6760,
+      "Guthix mjolnir",
+      2710
+    ],
+    [
+      107,
+      "Cadantine potion (unfinished)",
+      2693
+    ],
+    [
+      51873,
+      "Small plated orikalkum salvage",
+      2645
+    ],
+    [
+      15329,
+      "Super prayer (3)",
+      2633
+    ],
+    [
+      49413,
+      "Hellhound scroll (Soul Food)",
+      2623
+    ],
+    [
+      49462,
+      "Vellum",
+      2583
+    ],
+    [
+      2114,
+      "Pineapple",
+      2562
+    ],
+    [
+      1623,
+      "Uncut sapphire",
+      2543
+    ],
+    [
+      44826,
+      "Necrite ore",
+      2538
+    ],
+    [
+      50694,
+      "Orgone",
+      2507
+    ],
+    [
+      20002,
+      "Samaden potion (unfinished)",
+      2500
+    ],
+    [
+      55193,
+      "Overload ingredient set",
+      2500
+    ],
+    [
+      11230,
+      "Dragon dart",
+      2470
+    ],
+    [
+      12045,
+      "Stranger plant pouch",
+      2450
+    ],
+    [
+      139,
+      "Prayer potion (3)",
+      2430
+    ],
+    [
+      960,
+      "Plank",
+      2423
+    ],
+    [
+      2436,
+      "Super attack (4)",
+      2421
+    ],
+    [
+      263,
+      "Clean kwuarm",
+      2408
+    ],
+    [
+      15243,
+      "Hand cannon shot",
+      2400
+    ],
+    [
+      11115,
+      "Dragonstone bracelet",
+      2393
+    ],
+    [
+      861,
+      "Magic shortbow",
+      2371
+    ],
+    [
+      215,
+      "Grimy cadantine",
+      2309
+    ],
+    [
+      3420,
+      "Limestone brick",
+      2301
+    ],
+    [
+      15321,
+      "Extreme magic (3)",
+      2290
+    ],
+    [
+      47290,
+      "Medium spiky rune salvage",
+      2262
+    ],
+    [
+      205,
+      "Grimy harralander",
+      2242
     ],
     [
       40287,
       "Raw desert sole",
+      2200
+    ],
+    [
+      60684,
+      "Raw giant crayfish",
+      2184
+    ],
+    [
+      2138,
+      "Raw chicken",
+      2183
+    ],
+    [
+      534,
+      "Baby dragon bones",
+      2182
+    ],
+    [
+      2970,
+      "Mort myre fungus",
+      2175
+    ],
+    [
+      1389,
+      "Magic staff",
+      2157
+    ],
+    [
+      10476,
+      "Purple sweets",
+      2154
+    ],
+    [
+      371,
+      "Raw swordfish",
+      2148
+    ],
+    [
+      52323,
+      "Enriched fungal algae",
+      2122
+    ],
+    [
+      449,
+      "Adamantite ore",
+      2116
+    ],
+    [
+      59757,
+      "Meteorite chunk",
+      2114
+    ],
+    [
+      32707,
+      "Tortured soul",
+      2109
+    ],
+    [
+      103,
+      "Avantoe potion (unfinished)",
+      2103
+    ],
+    [
+      47716,
+      "Fellstalk incense sticks",
+      2098
+    ],
+    [
+      6703,
+      "Potato with butter",
+      2092
+    ],
+    [
+      32092,
+      "Vis wax",
+      2065
+    ],
+    [
+      52299,
+      "Deathspore arrows",
+      2059
+    ],
+    [
+      4694,
+      "Steam rune",
+      2050
+    ],
+    [
+      5297,
+      "Irit seed",
+      2050
+    ],
+    [
+      855,
+      "Yew longbow",
+      2022
+    ],
+    [
+      157,
+      "Super strength (3)",
+      2010
+    ],
+    [
+      379,
+      "Lobster",
+      2010
+    ],
+    [
+      47314,
+      "Huge plated rune salvage",
+      2007
+    ],
+    [
+      49474,
+      "Wings of War",
+      2000
+    ],
+    [
+      49411,
+      "Binding contract (hellhound)",
+      1991
+    ],
+    [
+      49506,
+      "Ancient vis",
+      1987
+    ],
+    [
+      43945,
+      "Delicious honeycomb",
+      1983
+    ],
+    [
+      1609,
+      "Opal",
+      1949
+    ],
+    [
+      397,
+      "Sea turtle",
+      1902
+    ],
+    [
+      1442,
+      "Fire talisman",
+      1896
+    ],
+    [
+      58255,
+      "Eternal magic wood spirit",
+      1893
+    ],
+    [
+      29318,
+      "Gleaming energy",
+      1860
+    ],
+    [
+      20264,
+      "Impious ashes",
+      1856
+    ],
+    [
+      37973,
+      "Bloodweed potion (unfinished)",
+      1846
+    ],
+    [
+      97,
+      "Harralander potion (unfinished)",
+      1841
+    ],
+    [
+      25915,
+      "Off-hand rune dart",
+      1821
+    ],
+    [
+      21621,
+      "Fellstalk seed",
+      1743
+    ],
+    [
+      1511,
+      "Logs",
+      1728
+    ],
+    [
+      203,
+      "Grimy tarromin",
+      1711
+    ],
+    [
+      12802,
+      "Fire titan pouch",
+      1706
+    ],
+    [
+      105,
+      "Kwuarm potion (unfinished)",
+      1701
+    ],
+    [
+      12061,
+      "Bloated leech pouch",
+      1690
+    ],
+    [
+      44809,
+      "Orichalcite stone spirit",
+      1676
+    ],
+    [
+      53060,
+      "Wen arrow",
+      1664
+    ],
+    [
+      830,
+      "Rune javelin",
+      1658
+    ],
+    [
+      1621,
+      "Uncut emerald",
+      1652
+    ],
+    [
+      1944,
+      "Egg",
+      1646
+    ],
+    [
+      50692,
+      "Felt",
+      1616
+    ],
+    [
+      49510,
+      "Imperial steel",
+      1579
+    ],
+    [
+      12176,
+      "Spirit weed seed",
+      1571
+    ],
+    [
+      48211,
+      "Clean arbuck",
+      1555
+    ],
+    [
+      1658,
+      "Emerald necklace",
+      1546
+    ],
+    [
+      1625,
+      "Uncut opal",
+      1540
+    ],
+    [
+      23191,
+      "Potion flask",
+      1509
+    ],
+    [
+      851,
+      "Maple longbow",
+      1504
+    ],
+    [
+      34159,
+      "Searing ashes",
+      1504
+    ],
+    [
+      50686,
+      "Carbon black",
+      1504
+    ],
+    [
+      5299,
+      "Kwuarm seed",
+      1503
+    ],
+    [
+      145,
+      "Super attack (3)",
+      1496
+    ],
+    [
+      10149,
+      "Green salamander",
+      1485
+    ],
+    [
+      5318,
+      "Potato seed",
+      1473
+    ],
+    [
+      62565,
+      "Mahogany long table",
+      1464
+    ],
+    [
+      231,
+      "Snape grass",
+      1430
+    ],
+    [
+      30004,
+      "Barrows totem",
+      1427
+    ],
+    [
+      6333,
+      "Teak logs",
+      1426
+    ],
+    [
+      5304,
+      "Torstol seed",
+      1415
+    ],
+    [
+      47694,
+      "Impious willow incense sticks",
+      1415
+    ],
+    [
+      47312,
+      "Large plated rune salvage",
+      1411
+    ],
+    [
+      4696,
+      "Dust rune",
+      1408
+    ],
+    [
+      15320,
+      "Extreme magic (4)",
+      1399
+    ],
+    [
+      39067,
+      "Adrenaline crystal",
+      1384
+    ],
+    [
+      47713,
+      "Lantadyme incense sticks",
+      1376
+    ],
+    [
+      59361,
+      "Necrotic anima stone",
+      1369
+    ],
+    [
+      20404,
+      "Decorated mining urn (no rune)",
+      1361
+    ],
+    [
+      9140,
+      "Iron bolts",
+      1335
+    ],
+    [
+      8778,
+      "Oak plank",
+      1330
+    ],
+    [
+      55636,
+      "Greater ritual candle",
+      1329
+    ],
+    [
+      35010,
+      "Reinforced dragon bones",
+      1309
+    ],
+    [
+      47695,
+      "Accursed maple incense sticks",
+      1290
+    ],
+    [
+      2440,
+      "Super strength (4)",
+      1259
+    ],
+    [
+      55627,
+      "Spirit memento",
+      1248
+    ],
+    [
+      23399,
+      "Super restore flask (6)",
+      1243
+    ],
+    [
+      1743,
+      "Hard leather",
+      1220
+    ],
+    [
+      47691,
+      "Magic incense sticks",
+      1218
+    ],
+    [
+      49521,
+      "Fiery brimstone",
+      1206
+    ],
+    [
+      55302,
+      "Raw ghostly sole",
+      1203
+    ],
+    [
+      15325,
+      "Extreme ranging (3)",
+      1202
+    ],
+    [
+      47270,
+      "Medium plated adamant salvage",
+      1194
+    ],
+    [
+      58998,
+      "Soft porcelain clay",
+      1188
+    ],
+    [
+      47709,
+      "Kwuarm incense sticks",
+      1170
+    ],
+    [
+      567,
+      "Unpowered orb",
+      1168
+    ],
+    [
+      5972,
+      "Papaya fruit",
+      1168
+    ],
+    [
+      53390,
+      "Infernus pyroclasts",
+      1153
+    ],
+    [
+      55326,
+      "Extreme necromancy (3)",
+      1153
+    ],
+    [
+      389,
+      "Raw manta ray",
+      1152
+    ],
+    [
+      40838,
+      "Decorated farming urn (no rune)",
+      1149
+    ],
+    [
+      219,
+      "Grimy torstol",
+      1148
+    ],
+    [
+      54844,
+      "Refined magic planks",
+      1148
+    ],
+    [
+      15313,
+      "Extreme strength (3)",
+      1146
+    ],
+    [
+      15309,
+      "Extreme attack (3)",
+      1141
+    ],
+    [
+      54924,
+      "Elder wood spirit",
+      1129
+    ],
+    [
+      5294,
+      "Harralander seed",
+      1127
+    ],
+    [
+      12085,
+      "Smoke devil pouch",
+      1116
+    ],
+    [
+      49512,
+      "Tyrian purple",
+      1115
+    ],
+    [
+      12535,
+      "Raw pawya meat",
+      1109
+    ],
+    [
+      47282,
+      "Large bladed rune salvage",
+      1109
+    ],
+    [
+      5295,
+      "Ranarr seed",
+      1101
+    ],
+    [
+      28193,
+      "Super Saradomin brew (3)",
+      1101
+    ],
+    [
+      41632,
+      "Onyx bakriminel bolts (e)",
+      1101
+    ],
+    [
+      20014,
+      "Juju farming potion (1)",
+      1086
+    ],
+    [
+      29543,
+      "Dragon throwing axe",
+      1086
+    ],
+    [
+      48925,
+      "Beak snot",
+      1084
+    ],
+    [
+      12776,
+      "Swamp titan pouch",
+      1075
+    ],
+    [
+      1641,
+      "Ruby ring",
+      1065
+    ],
+    [
+      5986,
+      "Sweetcorn",
+      1060
+    ],
+    [
+      5952,
+      "Antipoison++ (4)",
+      1048
+    ],
+    [
+      28227,
+      "Super Saradomin brew flask (6)",
+      1043
+    ],
+    [
+      163,
+      "Super defence (3)",
+      1042
+    ],
+    [
+      7060,
+      "Tuna potato",
+      1029
+    ],
+    [
+      40798,
+      "Decorated divination urn (no rune)",
+      1024
+    ],
+    [
+      28266,
+      "Barberry seed",
+      1019
+    ],
+    [
+      64011,
+      "Raw hogfish",
+      1019
+    ],
+    [
+      1942,
+      "Raw potato",
+      1015
+    ],
+    [
+      23525,
+      "Super prayer flask (6)",
+      1012
+    ],
+    [
+      49472,
+      "Stormguard steel",
+      1006
+    ],
+    [
+      43983,
+      "Zygomite fruit",
+      1004
+    ],
+    [
+      41654,
+      "Emerald bakriminel bolts",
+      1002
+    ],
+    [
+      60338,
+      "Silver spines",
+      1001
+    ],
+    [
+      10117,
+      "Polar kebbit fur",
+      1000
+    ],
+    [
+      10144,
+      "Tarromin tar",
+      1000
+    ],
+    [
+      29448,
+      "Guthix rest flask (6)",
+      1000
+    ],
+    [
+      29729,
+      "Dark arrowheads",
+      1000
+    ],
+    [
+      36023,
+      "Mammoth tusk",
       1000
     ],
     [
@@ -2317,224 +2337,207 @@
       1000
     ],
     [
-      41679,
-      "Onyx bakriminel bolts",
+      41649,
+      "Pearl bakriminel bolts",
       1000
     ],
     [
-      48712,
-      "Stinkfly",
+      41669,
+      "Diamond bakriminel bolts",
       1000
     ],
     [
-      52321,
-      "Fungal algae",
+      44047,
+      "Divination potion (3)",
       1000
     ],
     [
-      54846,
-      "Refined elder planks",
+      52938,
+      "Abyssal armour spikes",
       1000
     ],
     [
-      63274,
-      "Necronium arrow",
+      57177,
+      "Bathus ore",
       1000
     ],
     [
-      111,
-      "Torstol potion (unfinished)",
-      999
+      59200,
+      "Exquisite woodcutting urn (no rune)",
+      1000
     ],
     [
-      55316,
-      "Super necromancy (4)",
-      974
+      4824,
+      "Rune nails",
+      995
     ],
     [
-      3010,
-      "Energy potion (3)",
-      966
+      12531,
+      "Ibis pouch",
+      988
     ],
     [
-      63439,
-      "Eternal frame",
-      965
-    ],
-    [
-      2434,
-      "Prayer potion (4)",
-      957
-    ],
-    [
-      436,
-      "Copper ore",
+      52808,
+      "Irises",
       952
     ],
     [
-      2436,
-      "Super attack (4)",
-      950
+      49417,
+      "Binding contract (ripper demon)",
+      909
     ],
     [
-      438,
-      "Tin ore",
-      945
+      1987,
+      "Grapes",
+      907
     ],
     [
-      20344,
-      "Decorated fishing urn (no rune)",
-      930
+      60339,
+      "Sanguine spines",
+      902
     ],
     [
-      9436,
-      "Sinew",
-      926
+      57179,
+      "Marmaros ore",
+      900
     ],
     [
-      58976,
-      "Starbloom flower seed",
-      901
+      57181,
+      "Kratonium ore",
+      900
     ],
     [
-      237,
-      "Unicorn horn",
-      898
+      49494,
+      "White marble",
+      897
     ],
     [
-      2440,
-      "Super strength (4)",
-      898
+      12123,
+      "Barker toad pouch",
+      869
     ],
     [
-      2442,
-      "Super defence (4)",
-      893
+      49484,
+      "Yu'biusk clay",
+      850
+    ],
+    [
+      10087,
+      "Stripy feather",
+      844
+    ],
+    [
+      10145,
+      "Harralander tar",
+      844
+    ],
+    [
+      15263,
+      "Living minerals",
+      835
+    ],
+    [
+      47248,
+      "Small spiky adamant salvage",
+      834
+    ],
+    [
+      5291,
+      "Guam seed",
+      818
+    ],
+    [
+      3018,
+      "Super energy (3)",
+      808
+    ],
+    [
+      49502,
+      "Eye of Dagon",
+      800
     ],
     [
       57191,
       "Gorgonite ore",
-      884
-    ],
-    [
-      43165,
-      "Draconic energy",
-      881
-    ],
-    [
-      44805,
-      "Mithril stone spirit",
-      877
-    ],
-    [
-      247,
-      "Jangerberries",
-      864
-    ],
-    [
-      3040,
-      "Super magic potion (4)",
-      859
-    ],
-    [
-      1662,
-      "Diamond necklace",
-      856
-    ],
-    [
-      1759,
-      "Ball of wool",
-      843
-    ],
-    [
-      9736,
-      "Goat horn dust",
-      841
-    ],
-    [
-      55627,
-      "Spirit memento",
-      841
-    ],
-    [
-      49490,
-      "Keramos",
-      823
-    ],
-    [
-      49521,
-      "Fiery brimstone",
-      819
-    ],
-    [
-      8010,
-      "Camelot teleport (item)",
-      816
-    ],
-    [
-      10012,
-      "Butterfly jar",
-      816
-    ],
-    [
-      47312,
-      "Large plated rune salvage",
-      812
-    ],
-    [
-      55636,
-      "Greater ritual candle",
-      810
-    ],
-    [
-      44824,
-      "Drakolith",
-      809
-    ],
-    [
-      57435,
-      "Primal bar",
-      802
-    ],
-    [
-      59133,
-      "Exquisite divination urn (no rune)",
       800
+    ],
+    [
+      91,
+      "Guam potion (unfinished)",
+      779
+    ],
+    [
+      985,
+      "Tooth half of a key",
+      778
+    ],
+    [
+      7218,
+      "Summer pie",
+      769
+    ],
+    [
+      40295,
+      "Catfish",
+      764
+    ],
+    [
+      95,
+      "Tarromin potion (unfinished)",
+      755
+    ],
+    [
+      47705,
+      "Spirit weed incense sticks",
+      751
+    ],
+    [
+      43164,
+      "Ancient scale",
+      743
+    ],
+    [
+      39010,
+      "Decorated woodcutting urn (no rune)",
+      720
     ]
   ],
   "alch_alerted_ts": {
     "1149": 1798220906,
     "11714": 1798191002,
     "1305": 1798140655,
-    "1407": 1798238062
+    "1407": 1798238062,
+    "56400": 1798240637
   },
   "last_4h_report_ts": 1798235600,
-  "last_flash_dump_key": "48966_20:00-24:00",
-  "last_hourly_scan_ts": 1798238053,
+  "last_flash_dump_key": "21626_20:00-24:00",
+  "last_hourly_scan_ts": 1798240628,
   "last_nightly_ts": 1798215819,
   "macro_cursor": 360,
   "offer_alerted_ts": {
-    "Main 1|31613|CANCEL BUY": 1798226898,
+    "Main 1|31613|CANCEL BUY": 1798240629,
     "Main 1|4821|STOP LOSS": 1798220899,
-    "Main 2|27514|MODIFY BUY": 1798233470,
+    "Main 2|27514|MODIFY BUY": 1798240629,
     "Main 2|3042|CANCEL BUY": 1798205170,
     "Main 3|24374|CANCEL BUY": 1798235602,
+    "Main 3|24374|MODIFY BUY": 1798240629,
     "Main 3|3040|CANCEL BUY": 1798193848,
     "Main 3|3040|MODIFY BUY": 1798205170,
-    "Main 4|40|CANCEL BUY": 1798238055,
-    "Main 5|561|CANCEL BUY": 1798238055,
+    "Main 4|40|CANCEL BUY": 1798240629,
+    "Main 5|561|CANCEL BUY": 1798240629,
     "Main 5|561|MODIFY BUY": 1798205170,
-    "Main 6|1149|CANCEL BUY": 1798238055,
+    "Main 6|1149|CANCEL BUY": 1798240629,
     "Main 6|1149|MODIFY BUY": 1798235602,
     "Main 6|6764|CANCEL BUY": 1798220899,
+    "Main 7|10034|CANCEL BUY": 1798240629,
     "Main 7|10034|MODIFY BUY": 1798208155,
-    "Main 8|163|CANCEL BUY": 1798238055
+    "Main 8|163|CANCEL BUY": 1798240629
   },
   "offer_undercut_streaks": {
     "Main 1|31613|OPEN_BUY": 0,
-    "Main 2|27514|OPEN_BUY": 12,
+    "Main 2|27514|OPEN_BUY": 13,
     "Main 2|3042|OPEN_BUY": 0,
-    "Main 3|24374|OPEN_BUY": 1,
+    "Main 3|24374|OPEN_BUY": 2,
     "Main 3|3040|OPEN_BUY": 5,
     "Main 4|40|OPEN_BUY": 0,
     "Main 5|561|OPEN_BUY": 2,
@@ -2543,5 +2546,5 @@
     "Main 7|10034|OPEN_BUY": 0,
     "Main 8|163|OPEN_BUY": 0
   },
-  "persistence_scans_completed": 20
+  "persistence_scans_completed": 21
 }

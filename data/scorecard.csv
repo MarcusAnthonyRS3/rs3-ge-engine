@@ -1,7 +1,9 @@
 Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_Net_GP,Avg_Net_ROI,Avg_Fill_H,Status
 1631,Uncut dragonstone,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,839016,2.48%,2.5h,DEMOTED
 33505,Puzzle box skipping ticket,SWING_MID,3,3,0,3,100.0%,0.0%,335932,5.46%,2.5h,DEMOTED
+440,Iron ore,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,164520,14.68%,2.5h,DEMOTED
 989,Crystal key,LIQUID_GENERAL,3,3,0,3,100.0%,0.0%,114124,4.42%,2.5h,DEMOTED
+58255,Eternal magic wood spirit,LIQUID_GENERAL,3,3,0,3,100.0%,0.0%,37128,0.52%,2.5h,DEMOTED
 63176,Furniture plans: Vault door,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 6737,Berserker ring,SWING_MID,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 45965,Masterwork melee boots,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
@@ -93,6 +95,7 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 59756,Meteorite cannonball,LIQUID_GENERAL,6,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 51816,Manuscript of Bik,SWING_MID,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 48962,Primal extract,POTIONS_HERBLORE,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+57193,Promethium ore,ARCH_INV_SKILLING,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 565,Blood rune,HIGH_VOL_STAPLES,3,3,0,3,100.0%,0.0%,-33,-0.38%,2.5h,DEMOTED
 63875,Crimson ichor,LIQUID_GENERAL,1,1,0,1,100.0%,0.0%,-17454,-3.91%,2.5h,TESTING
 48674,Extra fine sand,LIQUID_GENERAL,1,1,0,1,100.0%,0.0%,-25894,-4.71%,2.5h,TESTING
