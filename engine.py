@@ -1161,6 +1161,22 @@ def run_fill_verification(session, base, cfg, data_5m=None, data_latest=None):
     still_open, newly_closed, alerts = [], [], []
 
     for t in open_trades:
+        if not isinstance(t, dict) or "item_id" not in t or "buy_target" not in t or "sell_target" not in t:
+            continue
+        open_ts = t.get("open_ts") or t.get("opened_ts")
+        if not open_ts and t.get("opened_at"):
+            try:
+                open_ts = int(dt.datetime.fromisoformat(str(t["opened_at"]).replace("Z", "+00:00")).timestamp())
+            except Exception:
+                open_ts = 0
+        if not open_ts:
+            continue
+        t["open_ts"] = int(open_ts)
+        t.setdefault("horizon_h", 4)
+        t.setdefault("status", "OPEN")
+        t.setdefault("qty", 1)
+        t.setdefault("buy_fill_ts", 0)
+        t.setdefault("item_name", f"Item {t['item_id']}")
         iid = str(t["item_id"])
         t5 = data_5m.get(iid, {})
         tl = data_latest.get(iid, {})
@@ -1506,9 +1522,9 @@ def run_market_scan(state, session, base, cfg, events, mapping, latest, hourly, 
         if total_1h_vol >= 15:
             market_flows.append(flow_ratio)
 
-        macro = macro_map.get(iid_str)
-        z_score = macro["z_score"] if macro else None
-        p10 = macro["p10_90d"] if macro else 0
+        macro = macro_map.get(iid_str) if isinstance(macro_map.get(iid_str), dict) else None
+        z_score = macro.get("z_score") if macro else None
+        p10 = macro.get("p10_90d", 0) if macro else 0
         near_floor = 1 if (p10 > 0 and low <= p10) else 0
 
         # STRATEGY 1: 7-DAY BAND-DIP REBOUND DETECTOR
