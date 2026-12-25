@@ -5,6 +5,11 @@ on:
     - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
     inputs:
+      item:
+        description: 'Single item name for GE price check'
+        required: false
+        default: ''
+        type: string
       mode:
         description: 'Run mode'
         required: true
