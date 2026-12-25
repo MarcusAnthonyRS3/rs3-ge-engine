@@ -1,14 +1,14 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2026-12-25 12:20 UTC,1x Alchemiser mk. II (15/hr),Godsword shard 3,"High Alch (150,000, 0% tax)",137798,11617,4182120,29274840,347250960,1 Lim (10) = +116k | 1h Vol 40
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,White marble,Historic+Classic+EmptyChg,2208,770.4,2218887,15532212,57408000,High Simple + Historic/Classic triple-dip
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2183,613.6,1767254,12370777,56758000,2 mats/DA; very liquid Arch material
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2387,491.6,1415882,9911176,62062000,2 mats/DA; very liquid Arch material
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2290,488.8,1407757,9854300,59540000,Arch triple-dip + bonus Living components
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2675,444.3,1279487,8956408,69550000,Conservative 27.2% eff junk; verify if 0% junk in-game (1.00 Simple)
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2198,367.8,1059244,7414711,57148000,Self-funds Padded parts for Large crates
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2395,360.6,1038620,7270337,62270000,Arch triple-dip candidate
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2386,307.2,884861,6194030,62036000,Arch triple-dip candidate
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Tempered fungal shaft,Empty Divine Charge,149,272.4,784518,5491624,3874000,Low working-capital baseline (~3.3M for 26k)
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Goldrune,Historic+Classic+EmptyChg,2651,220.5,635028,4445194,68926000,Arch triple-dip candidate
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Mahogany logs,Empty Divine Charge,301,181.0,521302,3649116,7826000,Higher Simple yield baseline logs
-2026-12-25 12:20 UTC,2x Auto Disassembler mk. II,Maple logs,Empty Divine Charge,305,137.8,396842,2777892,7930000,Ultra-liquid baseline logs
+2026-12-25 13:26 UTC,1x Alchemiser mk. II (15/hr),Godsword shard 3,"High Alch (150,000, 0% tax)",137798,11617,4182120,29274840,347250960,1 Lim (10) = +116k | 1h Vol 29
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,White marble,Historic+Classic+EmptyChg,2208,781.3,2250258,15751809,57408000,High Simple + Historic/Classic triple-dip
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2201,602.6,1735557,12148901,57226000,2 mats/DA; very liquid Arch material
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2290,495.4,1426800,9987600,59540000,Arch triple-dip + bonus Living components
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2402,485.4,1397889,9785224,62452000,2 mats/DA; very liquid Arch material
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2199,368.8,1062253,7435774,57174000,Self-funds Padded parts for Large crates
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2395,366.7,1056231,7393619,62270000,Arch triple-dip candidate
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2798,335.2,965314,6757196,72748000,Conservative 27.2% eff junk; verify if 0% junk in-game (1.00 Simple)
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2386,312.0,898621,6290344,62036000,Arch triple-dip candidate
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Tempered fungal shaft,Empty Divine Charge,149,283.2,815669,5709680,3874000,Low working-capital baseline (~3.3M for 26k)
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Goldrune,Historic+Classic+EmptyChg,2606,274.1,789394,5525760,67756000,Arch triple-dip candidate
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Maple logs,Empty Divine Charge,280,174.1,501313,3509194,7280000,Ultra-liquid baseline logs
+2026-12-25 13:26 UTC,2x Auto Disassembler mk. II,Mahogany logs,Empty Divine Charge,338,156.1,449636,3147450,8788000,Higher Simple yield baseline logs

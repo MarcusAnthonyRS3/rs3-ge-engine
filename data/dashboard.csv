@@ -1,21 +1,21 @@
 Updated_UTC,Slot,Tag,Item_Name,Bucket,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Est_Net_ROI,Notes
-2026-12-25 12:20 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.21x buy/sell)
-2026-12-25 12:20 UTC,FAST 1,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 12:20 UTC,SWING 1,12H WAIT (Dumping) | 2x,Onyx bolt tips,HIGH_VOL_STAPLES,3579,3888,6000,21474000,1392000,6.48%,557k/hr | 1Lim 2.32M | Flow:0.55x | EstFill:2.5h
-2026-12-25 12:20 UTC,SWING 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 12:20 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 12:20 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 12:20 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 12:20 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 12:20 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 12:20 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 12:20 UTC,ALCH_MK2,[REFILL 15/HR],Godsword shard 3,ALCH_PROFIT,137798,150000,10,1377980,116170,8.43%,"+11,617/alch | Daily(360): +4.18M | 1h Vol 40"
-2026-12-25 12:20 UTC,CHECK,[CHECK MARGIN],Black Christmas scythe,EXPENSIVE_GEAR,20521600,22983400,2,41043200,4004264,9.76%,Manual 1-item IB/IS check before committing GP
-2026-12-25 12:20 UTC,CHECK,[CHECK MARGIN],Mazcab ability codex,EXPENSIVE_GEAR,28174540,29518863,2,56349080,1507892,2.68%,Manual 1-item IB/IS check before committing GP
+2026-12-25 13:26 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.17x buy/sell)
+2026-12-25 13:26 UTC,FAST 1,4H BUY NOW | 2x,Puzzle box skipping ticket,SWING_MID,1025991,1100675,31,31805721,1632801,5.13%,1.09M/hr | 1Lim 10.53M | Flow:1.91x | EstFill:1.5h
+2026-12-25 13:26 UTC,FAST 2,4H BUY NOW | 3x,Crystal key,LIQUID_GENERAL,11272,12724,1000,11272000,1198000,10.63%,799k/hr | 1Lim 1.20M | Flow:2.54x | EstFill:1.5h
+2026-12-25 13:26 UTC,FAST 3,4H BUY NOW | 3x,Onyx bolt tips,HIGH_VOL_STAPLES,3623,3893,8128,29447744,1568704,5.33%,627k/hr | 1Lim 1.93M | Flow:2.52x | EstFill:2.5h
+2026-12-25 13:26 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 13:26 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 13:26 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 13:26 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 13:26 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 13:26 UTC,SWING 1,12H BUY NOW (Overnight) | 3x,Onyx bolt tips,HIGH_VOL_STAPLES,3623,3893,10000,36230000,1930000,5.33%,772k/hr | 1Lim 1.93M | Flow:2.52x | EstFill:2.5h
+2026-12-25 13:26 UTC,SWING 2,12H BUY NOW (Overnight) | 2x,Puzzle box skipping ticket,SWING_MID,1025991,1100675,62,63611442,3265602,5.13%,467k/hr | 1Lim 10.53M | Flow:1.91x | EstFill:7.0h
+2026-12-25 13:26 UTC,SWING 3,12H BUY NOW (Overnight) | 3x,Crystal key,LIQUID_GENERAL,11272,12724,1000,11272000,1198000,10.63%,240k/hr | 1Lim 1.20M | Flow:2.54x | EstFill:5.0h
+2026-12-25 13:26 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 13:26 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 13:26 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 13:26 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 13:26 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 13:26 UTC,ALCH_MK2,[REFILL 15/HR],Godsword shard 3,ALCH_PROFIT,137798,150000,10,1377980,116170,8.43%,"+11,617/alch | Daily(360): +4.18M | 1h Vol 29"
+2026-12-25 13:26 UTC,CHECK,[CHECK MARGIN],Essence of finality ornament kit,EXPENSIVE_GEAR,33566038,36851341,2,67132076,5096554,7.59%,Manual 1-item IB/IS check before committing GP
+2026-12-25 13:26 UTC,CHECK,[CHECK MARGIN],Vampyrism gloves,EXPENSIVE_GEAR,10801130,12459957,2,21602260,2819256,13.05%,Manual 1-item IB/IS check before committing GP
