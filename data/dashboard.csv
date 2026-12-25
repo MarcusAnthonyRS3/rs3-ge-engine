@@ -1,23 +1,22 @@
 Updated_UTC,Slot,Tag,Item_Name,Bucket,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Est_Net_ROI,Notes
-2026-12-25 19:28 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.43x buy/sell)
-2026-12-25 19:28 UTC,FAST 1,4H BUY NOW | 2x,Super Saradomin brew flask (6),POTIONS_HERBLORE,121250,128954,303,36738750,1552875,4.23%,1.04M/hr | 1Lim 12.81M | Flow:4.78x | EstFill:1.5h
-2026-12-25 19:28 UTC,FAST 2,4H BUY NOW | 8x,Manuscript of Bik,SWING_MID,6111676,6544896,5,30558380,1511615,4.95%,605k/hr | 1Lim 3.02M | Flow:1.55x | EstFill:2.5h
-2026-12-25 19:28 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 19:28 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 19:28 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 19:28 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 19:28 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 19:28 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 19:28 UTC,SWING 1,12H BUY NOW (Overnight) | 8x,Manuscript of Bik,SWING_MID,6111676,6544896,10,61116760,3023230,4.95%,1.21M/hr | 1Lim 3.02M | Flow:1.55x | EstFill:2.5h
-2026-12-25 19:28 UTC,SWING 2,12H BUY NOW (Overnight) | 2x,Super Saradomin brew flask (6),POTIONS_HERBLORE,121250,128954,606,73477500,3105750,4.23%,621k/hr | 1Lim 12.81M | Flow:4.78x | EstFill:5.0h
-2026-12-25 19:28 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 19:28 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 19:28 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 19:28 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 19:28 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 19:28 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 19:28 UTC,ALCH_MK2,[REFILL 15/HR],Dragon longsword,ALCH_PROFIT,52055,60000,10,520550,73700,14.16%,"+7,370/alch | Daily(360): +2.65M | 1h Vol 191"
-2026-12-25 19:28 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium blunt orikalkum salvage,ALCH_PROFIT,68400,75000,1754,119973600,10567850,8.81%,"+6,025/alch | Daily(360): +2.17M | 1h Vol 792"
-2026-12-25 19:28 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Large plated orikalkum salvage,ALCH_PROFIT,93871,100000,1278,119967138,7098012,5.92%,"+5,554/alch | Daily(360): +2.00M | 1h Vol 105"
-2026-12-25 19:28 UTC,ALCH_MK2,[REFILL 15/HR],Off-hand dragon mace,ALCH_PROFIT,23892,30000,10,238920,55330,23.16%,"+5,533/alch | Daily(360): +1.99M | 1h Vol 20"
-2026-12-25 19:28 UTC,CHECK,[CHECK MARGIN],Dracolich hauberk,EXPENSIVE_GEAR,87671369,94329645,1,87671369,4771684,5.44%,Manual 1-item IB/IS check before committing GP
+2026-12-25 20:02 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.25x buy/sell)
+2026-12-25 20:02 UTC,FAST 1,4H BUY NOW | 3x,Torn grimoire page,SWING_MID,2769548,3227655,10,27695480,3935540,14.21%,1.57M/hr | 1Lim 3.94M | Flow:0.84x | EstFill:2.5h
+2026-12-25 20:02 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 20:02 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 20:02 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 20:02 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 20:02 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 20:02 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 20:02 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 20:02 UTC,SWING 1,12H BUY NOW (Overnight) | 3x,Torn grimoire page,SWING_MID,2769548,3227655,10,27695480,3935540,14.21%,1.57M/hr | 1Lim 3.94M | Flow:0.84x | EstFill:2.5h
+2026-12-25 20:02 UTC,SWING 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 20:02 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 20:02 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 20:02 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 20:02 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 20:02 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 20:02 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 20:02 UTC,ALCH_MK2,[REFILL 15/HR],Dragon longsword,ALCH_PROFIT,52055,60000,10,520550,73700,14.16%,"+7,370/alch | Daily(360): +2.65M | 1h Vol 302"
+2026-12-25 20:02 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium bladed orikalkum salvage,ALCH_PROFIT,68333,75000,1756,119992748,10697552,8.92%,"+6,092/alch | Daily(360): +2.19M | 1h Vol 204"
+2026-12-25 20:02 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium blunt orikalkum salvage,ALCH_PROFIT,68400,75000,1754,119973600,10567850,8.81%,"+6,025/alch | Daily(360): +2.17M | 1h Vol 496"
+2026-12-25 20:02 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Large plated orikalkum salvage,ALCH_PROFIT,93871,100000,1278,119967138,7098012,5.92%,"+5,554/alch | Daily(360): +2.00M | 1h Vol 313"
