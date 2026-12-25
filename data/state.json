@@ -32,6 +32,11 @@
       254322
     ],
     [
+      560,
+      "Death rune",
+      244516
+    ],
+    [
       824,
       "Rune dart tip",
       243680
@@ -45,6 +50,11 @@
       2,
       "Cannonball",
       195714
+    ],
+    [
+      44,
+      "Rune arrowheads",
+      186161
     ],
     [
       63918,
@@ -117,9 +127,9 @@
       80002
     ],
     [
-      63396,
-      "Elder rune arrowheads",
-      72002
+      359,
+      "Raw tuna",
+      74759
     ],
     [
       562,
@@ -132,6 +142,11 @@
       67851
     ],
     [
+      1515,
+      "Yew logs",
+      67833
+    ],
+    [
       55339,
       "Flesh rune",
       66001
@@ -140,11 +155,6 @@
       1631,
       "Uncut dragonstone",
       64302
-    ],
-    [
-      9144,
-      "Rune bolts",
-      62375
     ],
     [
       563,
@@ -157,11 +167,6 @@
       58283
     ],
     [
-      536,
-      "Dragon bones",
-      55675
-    ],
-    [
       1615,
       "Dragonstone",
       54449
@@ -170,6 +175,11 @@
       30372,
       "Magic notepaper",
       54413
+    ],
+    [
+      11232,
+      "Dragon dart tip",
+      54203
     ],
     [
       55336,
@@ -302,11 +312,6 @@
       24608
     ],
     [
-      10145,
-      "Harralander tar",
-      24455
-    ],
-    [
       20268,
       "Infernal ashes",
       24314
@@ -352,9 +357,9 @@
       19837
     ],
     [
-      890,
-      "Adamant arrow",
-      19081
+      53093,
+      "Sharp shell shard",
+      18893
     ],
     [
       1607,
@@ -392,6 +397,11 @@
       16823
     ],
     [
+      1779,
+      "Flax",
+      16767
+    ],
+    [
       9342,
       "Onyx bolts",
       16703
@@ -425,6 +435,11 @@
       263,
       "Clean kwuarm",
       15202
+    ],
+    [
+      2363,
+      "Rune bar",
+      15058
     ],
     [
       444,
@@ -472,6 +487,11 @@
       13580
     ],
     [
+      52284,
+      "Splintering arrow tips",
+      13441
+    ],
+    [
       440,
       "Iron ore",
       13249
@@ -480,11 +500,6 @@
       2509,
       "Black dragon leather",
       13021
-    ],
-    [
-      31881,
-      "Ascendri bolts (e)",
-      12968
     ],
     [
       1444,
@@ -510,6 +525,11 @@
       40995,
       "Crystal skillchompa",
       12100
+    ],
+    [
+      24374,
+      "Royal dragon leather",
+      12065
     ],
     [
       15272,
@@ -552,11 +572,6 @@
       11203
     ],
     [
-      32341,
-      "Ghostly essence",
-      11173
-    ],
-    [
       48926,
       "Bottled dinosaur roar",
       11100
@@ -592,11 +607,6 @@
       10664
     ],
     [
-      9143,
-      "Adamant bolts",
-      10500
-    ],
-    [
       6979,
       "Granite (500g)",
       10451
@@ -620,6 +630,11 @@
       253,
       "Clean tarromin",
       10079
+    ],
+    [
+      3049,
+      "Grimy toadflax",
+      10057
     ],
     [
       442,
@@ -647,9 +662,9 @@
       10000
     ],
     [
-      211,
-      "Grimy avantoe",
-      9842
+      11237,
+      "Dragon arrowheads",
+      9855
     ],
     [
       49460,
@@ -660,11 +675,6 @@
       52937,
       "Abyssal flesh",
       9784
-    ],
-    [
-      1963,
-      "Banana",
-      9725
     ],
     [
       1601,
@@ -737,6 +747,11 @@
       7938
     ],
     [
+      1519,
+      "Willow logs",
+      7830
+    ],
+    [
       44808,
       "Runite stone spirit",
       7750
@@ -762,6 +777,11 @@
       7575
     ],
     [
+      58255,
+      "Eternal magic wood spirit",
+      7556
+    ],
+    [
       35199,
       "Cooked eeligator",
       7449
@@ -777,6 +797,11 @@
       7422
     ],
     [
+      53055,
+      "Ful arrow",
+      7310
+    ],
+    [
       48674,
       "Extra fine sand",
       7233
@@ -785,6 +810,16 @@
       859,
       "Magic longbow",
       7223
+    ],
+    [
+      23351,
+      "Saradomin brew flask (6)",
+      7221
+    ],
+    [
+      53390,
+      "Infernus pyroclasts",
+      7141
     ],
     [
       15317,
@@ -800,11 +835,6 @@
       385,
       "Shark",
       6940
-    ],
-    [
-      36390,
-      "Divine charge",
-      6741
     ],
     [
       103,
@@ -962,11 +992,6 @@
       4977
     ],
     [
-      19162,
-      "Zamorak arrows",
-      4974
-    ],
-    [
       41632,
       "Onyx bakriminel bolts (e)",
       4942
@@ -992,6 +1017,11 @@
       4894
     ],
     [
+      2349,
+      "Bronze bar",
+      4880
+    ],
+    [
       10149,
       "Green salamander",
       4815
@@ -1000,6 +1030,11 @@
       49454,
       "Orthenglass",
       4801
+    ],
+    [
+      44820,
+      "Luminite",
+      4782
     ],
     [
       5974,
@@ -1022,11 +1057,6 @@
       4575
     ],
     [
-      50690,
-      "Dragon metal",
-      4568
-    ],
-    [
       52329,
       "Croesus flakes",
       4513
@@ -1040,11 +1070,6 @@
       51858,
       "Dragonkin bones",
       4499
-    ],
-    [
-      42265,
-      "Raw blue blubber jellyfish",
-      4489
     ],
     [
       49512,
@@ -1132,6 +1157,11 @@
       3630
     ],
     [
+      1436,
+      "Rune essence",
+      3544
+    ],
+    [
       29315,
       "Bright energy",
       3514
@@ -1182,14 +1212,14 @@
       3126
     ],
     [
+      44814,
+      "Light animica stone spirit",
+      3123
+    ],
+    [
       49446,
       "Animal furs",
       3109
-    ],
-    [
-      36391,
-      "Mechanised chinchompa",
-      3100
     ],
     [
       1395,
@@ -1225,6 +1255,11 @@
       1637,
       "Sapphire ring",
       2997
+    ],
+    [
+      48923,
+      "Spark chitin",
+      2905
     ],
     [
       2452,
@@ -1312,11 +1347,6 @@
       2607
     ],
     [
-      48961,
-      "Bomb vial",
-      2566
-    ],
-    [
       10034,
       "Red chinchompa",
       2519
@@ -1385,6 +1415,11 @@
       15313,
       "Extreme strength (3)",
       2187
+    ],
+    [
+      438,
+      "Tin ore",
+      2174
     ],
     [
       44840,
@@ -1502,6 +1537,11 @@
       1907
     ],
     [
+      1625,
+      "Uncut opal",
+      1892
+    ],
+    [
       311,
       "Harpoon",
       1888
@@ -1510,6 +1550,11 @@
       5304,
       "Torstol seed",
       1879
+    ],
+    [
+      5296,
+      "Toadflax seed",
+      1862
     ],
     [
       55595,
@@ -1535,6 +1580,11 @@
       1751,
       "Blue dragonhide",
       1727
+    ],
+    [
+      239,
+      "White berries",
+      1703
     ],
     [
       44826,
@@ -1627,6 +1677,11 @@
       1430
     ],
     [
+      15304,
+      "Super antifire (4)",
+      1423
+    ],
+    [
       5982,
       "Watermelon",
       1383
@@ -1635,6 +1690,11 @@
       213,
       "Grimy kwuarm",
       1379
+    ],
+    [
+      44809,
+      "Orichalcite stone spirit",
+      1378
     ],
     [
       25915,
@@ -1675,11 +1735,6 @@
       1731,
       "Amulet of power",
       1332
-    ],
-    [
-      19157,
-      "Guthix arrows",
-      1329
     ],
     [
       61701,
@@ -1750,11 +1805,6 @@
       5986,
       "Sweetcorn",
       1247
-    ],
-    [
-      42254,
-      "Sailfish soup",
-      1244
     ],
     [
       6685,
@@ -1855,11 +1905,6 @@
       63875,
       "Crimson ichor",
       1100
-    ],
-    [
-      2108,
-      "Orange",
-      1082
     ],
     [
       44813,
@@ -2027,6 +2072,11 @@
       990
     ],
     [
+      41623,
+      "Opal bakriminel bolts (e)",
+      956
+    ],
+    [
       22449,
       "Fungal flake",
       946
@@ -2130,16 +2180,6 @@
       52810,
       "Hollyhocks",
       811
-    ],
-    [
-      12176,
-      "Spirit weed seed",
-      792
-    ],
-    [
-      5319,
-      "Onion seed",
-      789
     ],
     [
       1442,
@@ -2282,6 +2322,11 @@
       650
     ],
     [
+      63894,
+      "Chima bowstring",
+      625
+    ],
+    [
       49462,
       "Vellum",
       623
@@ -2297,19 +2342,9 @@
       596
     ],
     [
-      13083,
-      "Black bolts",
-      594
-    ],
-    [
       10087,
       "Stripy feather",
       590
-    ],
-    [
-      1942,
-      "Raw potato",
-      582
     ],
     [
       50696,
@@ -2350,6 +2385,11 @@
       54852,
       "Acadia frame",
       573
+    ],
+    [
+      1149,
+      "Dragon helm",
+      570
     ],
     [
       12181,
@@ -2437,11 +2477,6 @@
       502
     ],
     [
-      11115,
-      "Dragonstone bracelet",
-      500
-    ],
-    [
       35010,
       "Reinforced dragon bones",
       499
@@ -2465,68 +2500,33 @@
       36919,
       "The Heart teleport",
       472
-    ],
-    [
-      249,
-      "Clean guam",
-      469
-    ],
-    [
-      447,
-      "Mithril ore",
-      461
-    ],
-    [
-      12009,
-      "Granite crab pouch",
-      461
-    ],
-    [
-      12045,
-      "Stranger plant pouch",
-      450
-    ],
-    [
-      9339,
-      "Ruby bolts",
-      444
-    ],
-    [
-      52806,
-      "Powder of penance",
-      440
-    ],
-    [
-      12071,
-      "Macaw pouch",
-      429
     ]
   ],
   "alch_alerted_ts": {
-    "1149": 1798143932,
+    "1149": 1798220906,
     "11714": 1798191002,
     "1305": 1798140655
   },
-  "last_4h_report_ts": 1798205169,
-  "last_flash_dump_key": "50690_16:00-20:00",
-  "last_hourly_scan_ts": 1798218537,
+  "last_4h_report_ts": 1798220898,
+  "last_flash_dump_key": "1149_16:00-20:00",
+  "last_hourly_scan_ts": 1798220898,
   "last_nightly_ts": 1798215819,
   "macro_cursor": 360,
   "offer_alerted_ts": {
-    "Main 1|4821|STOP LOSS": 1798218539,
+    "Main 1|4821|STOP LOSS": 1798220899,
     "Main 2|27514|MODIFY BUY": 1798218539,
     "Main 2|3042|CANCEL BUY": 1798205170,
     "Main 3|3040|CANCEL BUY": 1798193848,
     "Main 3|3040|MODIFY BUY": 1798205170,
-    "Main 4|40|CANCEL BUY": 1798218539,
-    "Main 5|561|CANCEL BUY": 1798218539,
+    "Main 4|40|CANCEL BUY": 1798220899,
+    "Main 5|561|CANCEL BUY": 1798220899,
     "Main 5|561|MODIFY BUY": 1798205170,
-    "Main 6|6764|CANCEL BUY": 1798218539,
+    "Main 6|6764|CANCEL BUY": 1798220899,
     "Main 7|10034|MODIFY BUY": 1798208155,
-    "Main 8|163|CANCEL BUY": 1798218539
+    "Main 8|163|CANCEL BUY": 1798220899
   },
   "offer_undercut_streaks": {
-    "Main 2|27514|OPEN_BUY": 4,
+    "Main 2|27514|OPEN_BUY": 5,
     "Main 2|3042|OPEN_BUY": 0,
     "Main 3|3040|OPEN_BUY": 5,
     "Main 4|40|OPEN_BUY": 0,
@@ -2535,5 +2535,5 @@
     "Main 7|10034|OPEN_BUY": 0,
     "Main 8|163|OPEN_BUY": 0
   },
-  "persistence_scans_completed": 12
+  "persistence_scans_completed": 13
 }
