@@ -1,4 +1,10 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798238062,2026-12-25 22:34 UTC,FLASH_DUMP,Primal fruit pulp,P2P,"Dropped -28.6% vs 1h avg | IB 1,027 | Low 1,000 (1h avg 1,400) | Lim 5,000"
+1798238062,2026-12-25 22:34 UTC,ALCH_MK2,Mystic earth staff,P2P,"IB 14,106 vs Alch 25,500 = +10,814/alch | Daily(360): +3.89M"
+1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
+1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Dragon helm,P2P,"[Main 6] Spread collapsed (-1.0% net ROI after 2% tax) | Live 53,275→54,003"
+1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
+1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
 1798235613,2026-12-25 21:53 UTC,FLASH_DUMP,Uncut moonstone,P2P,"Dropped -33.2% vs 1h avg | IB 36,799 | Low 33,056 (1h avg 49,483) | Lim 100"
 1798235602,2026-12-25 21:53 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (13.0h >= 8h) — free slot for fresher call
 1798235602,2026-12-25 21:53 UTC,OFFER_MODIFY_BUY,Dragon helm,P2P,"[Main 6] Outbid (39,935 < Live IS 53,945); reprice to 54,621 for 6.4% net ROI"
@@ -43,9 +49,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798220899,2026-12-25 17:48 UTC,OFFER_CANCEL_BUY,Zamorak mjolnir,P2P,[Main 6] Zero-fill timeout (8.9h >= 8h) — free slot for fresher call
 1798220899,2026-12-25 17:48 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (8.9h >= 8h) — free slot for fresher call
 1798220899,2026-12-25 17:48 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (8.9h >= 8h) — free slot for fresher call
-1798220899,2026-12-25 17:48 UTC,OFFER_STOP_LOSS,Black nails,P2P,"[Main 1] Down -91.6% vs cost 94,998 (Live IS 7,955) — cut or review"
-1798218548,2026-12-25 17:09 UTC,FLASH_DUMP,Dragon metal,P2P,"Dropped -25.6% vs 1h avg | IB 3,072 | Low 2,103 (1h avg 2,826) | Lim 5,000"
-1798218539,2026-12-25 17:08 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (8.2h >= 8h) — free slot for fresher call
-1798218539,2026-12-25 17:08 UTC,OFFER_CANCEL_BUY,Zamorak mjolnir,P2P,[Main 6] Zero-fill timeout (8.2h >= 8h) — free slot for fresher call
-1798218539,2026-12-25 17:08 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (8.2h >= 8h) — free slot for fresher call
-1798218539,2026-12-25 17:08 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (8.2h >= 8h) — free slot for fresher call
