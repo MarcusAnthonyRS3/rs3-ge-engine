@@ -152,19 +152,9 @@
       61800
     ],
     [
-      53055,
-      "Ful arrow",
-      61001
-    ],
-    [
       31312,
       "Elder energy",
       60058
-    ],
-    [
-      63269,
-      "Orikalkum arrow",
-      60000
     ],
     [
       9144,
@@ -212,11 +202,6 @@
       40051
     ],
     [
-      53060,
-      "Wen arrow",
-      39745
-    ],
-    [
       9245,
       "Onyx bolts (e)",
       39359
@@ -230,11 +215,6 @@
       1779,
       "Flax",
       38213
-    ],
-    [
-      24374,
-      "Royal dragon leather",
-      37910
     ],
     [
       2351,
@@ -367,11 +347,6 @@
       20810
     ],
     [
-      1747,
-      "Black dragonhide",
-      20559
-    ],
-    [
       890,
       "Adamant arrow",
       20371
@@ -485,6 +460,11 @@
       24116,
       "Bakriminel bolts",
       14027
+    ],
+    [
+      1745,
+      "Green dragon leather",
+      13860
     ],
     [
       49514,
@@ -627,6 +607,11 @@
       10152
     ],
     [
+      1623,
+      "Uncut sapphire",
+      10076
+    ],
+    [
       37953,
       "Clean bloodweed",
       10038
@@ -662,11 +647,6 @@
       9966
     ],
     [
-      48921,
-      "Poison slime",
-      9946
-    ],
-    [
       44815,
       "Dark animica stone spirit",
       9419
@@ -682,11 +662,6 @@
       9038
     ],
     [
-      42249,
-      "Raw sailfish",
-      8963
-    ],
-    [
       41629,
       "Ruby bakriminel bolts (e)",
       8957
@@ -695,11 +670,6 @@
       54019,
       "Catalytic anima stone",
       8804
-    ],
-    [
-      48926,
-      "Bottled dinosaur roar",
-      8580
     ],
     [
       44812,
@@ -822,16 +792,6 @@
       5975
     ],
     [
-      52294,
-      "Deathspore arrow tips",
-      5924
-    ],
-    [
-      223,
-      "Red spiders' eggs",
-      5888
-    ],
-    [
       10034,
       "Red chinchompa",
       5862
@@ -880,11 +840,6 @@
       8780,
       "Teak plank",
       5269
-    ],
-    [
-      263,
-      "Clean kwuarm",
-      5246
     ],
     [
       55300,
@@ -952,14 +907,14 @@
       4668
     ],
     [
+      48966,
+      "Primal fruit pulp",
+      4578
+    ],
+    [
       169,
       "Super ranging potion (3)",
       4560
-    ],
-    [
-      989,
-      "Crystal key",
-      4514
     ],
     [
       29556,
@@ -1077,11 +1032,6 @@
       3231
     ],
     [
-      5291,
-      "Guam seed",
-      3220
-    ],
-    [
       37973,
       "Bloodweed potion (unfinished)",
       3210
@@ -1100,11 +1050,6 @@
       49446,
       "Animal furs",
       3122
-    ],
-    [
-      3049,
-      "Grimy toadflax",
-      3062
     ],
     [
       49281,
@@ -1152,9 +1097,9 @@
       2842
     ],
     [
-      569,
-      "Fire orb",
-      2829
+      5318,
+      "Potato seed",
+      2836
     ],
     [
       6687,
@@ -1289,11 +1234,6 @@
     [
       40324,
       "Vital spark",
-      2267
-    ],
-    [
-      48075,
-      "Dinosaur bones",
       2267
     ],
     [
@@ -1447,11 +1387,6 @@
       1817
     ],
     [
-      567,
-      "Unpowered orb",
-      1803
-    ],
-    [
       58998,
       "Soft porcelain clay",
       1799
@@ -1505,11 +1440,6 @@
       47284,
       "Huge bladed rune salvage",
       1682
-    ],
-    [
-      52498,
-      "Alchemist's key",
-      1675
     ],
     [
       269,
@@ -1645,11 +1575,6 @@
       54460,
       "Stone wall segment",
       1307
-    ],
-    [
-      235,
-      "Unicorn horn dust",
-      1278
     ],
     [
       45,
@@ -1877,11 +1802,6 @@
       1000
     ],
     [
-      63289,
-      "Orikalkum bolts",
-      1000
-    ],
-    [
       5075,
       "Bird's nest (empty)",
       981
@@ -1967,11 +1887,6 @@
       883
     ],
     [
-      2434,
-      "Prayer potion (4)",
-      880
-    ],
-    [
       1775,
       "Molten glass",
       869
@@ -1994,11 +1909,6 @@
     [
       1511,
       "Logs",
-      850
-    ],
-    [
-      49512,
-      "Tyrian purple",
       850
     ],
     [
@@ -2067,11 +1977,6 @@
       763
     ],
     [
-      1975,
-      "Chocolate dust",
-      742
-    ],
-    [
       41669,
       "Diamond bakriminel bolts",
       740
@@ -2080,6 +1985,11 @@
       1627,
       "Uncut jade",
       730
+    ],
+    [
+      28256,
+      "Wine of Saradomin",
+      724
     ],
     [
       444,
@@ -2100,6 +2010,16 @@
       49416,
       "Kal'gerion Demon scroll (Crit-i-Kal)",
       700
+    ],
+    [
+      59143,
+      "Exquisite farming urn (no rune)",
+      700
+    ],
+    [
+      53390,
+      "Infernus pyroclasts",
+      694
     ],
     [
       23399,
@@ -2172,6 +2092,11 @@
       630
     ],
     [
+      29544,
+      "Off-hand dragon throwing axe",
+      615
+    ],
+    [
       47310,
       "Medium plated rune salvage",
       613
@@ -2205,6 +2130,11 @@
       60774,
       "Apex sinew",
       600
+    ],
+    [
+      20374,
+      "Decorated cooking urn (no rune)",
+      593
     ],
     [
       43983,
@@ -2500,6 +2430,76 @@
       59361,
       "Necrotic anima stone",
       364
+    ],
+    [
+      10476,
+      "Purple sweets",
+      362
+    ],
+    [
+      40310,
+      "Key to the Crossing",
+      362
+    ],
+    [
+      55324,
+      "Extreme necromancy (4)",
+      360
+    ],
+    [
+      44832,
+      "Dark animica",
+      355
+    ],
+    [
+      48925,
+      "Beak snot",
+      351
+    ],
+    [
+      60338,
+      "Silver spines",
+      351
+    ],
+    [
+      41223,
+      "Mystic cloth",
+      350
+    ],
+    [
+      47280,
+      "Medium bladed rune salvage",
+      350
+    ],
+    [
+      49452,
+      "Leather scraps",
+      350
+    ],
+    [
+      40263,
+      "Sophanem Slayer Dungeon teleport",
+      348
+    ],
+    [
+      54919,
+      "Maple wood spirit",
+      342
+    ],
+    [
+      15304,
+      "Super antifire (4)",
+      338
+    ],
+    [
+      47286,
+      "Tiny spiky rune salvage",
+      337
+    ],
+    [
+      1448,
+      "Mind talisman",
+      324
     ]
   ],
   "alch_alerted_ts": {
@@ -2509,28 +2509,29 @@
   },
   "last_4h_report_ts": 1798205169,
   "last_flash_dump_key": "31613_12:00-16:00",
-  "last_hourly_scan_ts": 1798208154,
+  "last_hourly_scan_ts": 1798210667,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180,
   "offer_alerted_ts": {
-    "Main 1|4821|STOP LOSS": 1798208155,
+    "Main 1|4821|STOP LOSS": 1798210668,
     "Main 2|3042|CANCEL BUY": 1798205170,
     "Main 3|3040|CANCEL BUY": 1798193848,
     "Main 3|3040|MODIFY BUY": 1798205170,
-    "Main 5|561|CANCEL BUY": 1798208155,
+    "Main 5|561|CANCEL BUY": 1798210668,
     "Main 5|561|MODIFY BUY": 1798205170,
-    "Main 6|6764|CANCEL BUY": 1798208155,
+    "Main 6|6764|CANCEL BUY": 1798210668,
     "Main 7|10034|MODIFY BUY": 1798208155,
-    "Main 8|163|CANCEL BUY": 1798208155
+    "Main 8|163|CANCEL BUY": 1798210668
   },
   "offer_undercut_streaks": {
+    "Main 2|27514|OPEN_BUY": 1,
     "Main 2|3042|OPEN_BUY": 0,
     "Main 3|3040|OPEN_BUY": 5,
     "Main 4|40|OPEN_BUY": 0,
     "Main 5|561|OPEN_BUY": 2,
     "Main 6|6764|OPEN_BUY": 0,
-    "Main 7|10034|OPEN_BUY": 2,
+    "Main 7|10034|OPEN_BUY": 0,
     "Main 8|163|OPEN_BUY": 0
   },
-  "persistence_scans_completed": 8
+  "persistence_scans_completed": 9
 }

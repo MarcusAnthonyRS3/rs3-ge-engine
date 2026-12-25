@@ -1,22 +1,22 @@
 Updated_UTC,Slot,Tag,Item_Name,Bucket,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Est_Net_ROI,Notes
-2026-12-25 14:16 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.29x buy/sell)
-2026-12-25 14:16 UTC,FAST 1,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 14:16 UTC,SWING 1,12H BUY NOW (Overnight) | 4x,Crystal key,LIQUID_GENERAL,11403,12749,1000,11403000,1092000,9.58%,218k/hr | 1Lim 1.09M | Flow:0.82x | EstFill:5.0h
-2026-12-25 14:16 UTC,SWING 2,12H BUY NOW (Overnight) | 2x,Dragon Rider lance,SWING_MID,8901976,9620411,2,17803952,1052054,5.91%,150k/hr | 1Lim 1.05M | Flow:2.17x | EstFill:7.0h
-2026-12-25 14:16 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 14:16 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 14:16 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 14:16 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 14:16 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 14:16 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 14:16 UTC,ALCH_MK2,[REFILL 15/HR],Dormant anima core helm,ALCH_PROFIT,112279,120000,10,1122790,71350,6.35%,"+7,135/alch | Daily(360): +2.57M | 1h Vol 33"
-2026-12-25 14:16 UTC,ALCH_MK2,[REFILL 15/HR],Mystic water staff,ALCH_PROFIT,19417,25500,5000,97085000,27485000,28.31%,"+5,497/alch | Daily(360): +1.98M | 1h Vol 170"
-2026-12-25 14:16 UTC,CHECK,[CHECK MARGIN],Dark ice sliver,EXPENSIVE_GEAR,26348136,27895793,2,52696272,1979484,3.76%,Manual 1-item IB/IS check before committing GP
-2026-12-25 14:16 UTC,CHECK,[CHECK MARGIN],Winter Hat (Aurora),EXPENSIVE_GEAR,10132038,11137343,2,20264076,1565118,7.72%,Manual 1-item IB/IS check before committing GP
+2026-12-25 14:57 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,healthy market flow (1.37x buy/sell)
+2026-12-25 14:57 UTC,FAST 1,4H BUY NOW | 2x,Manuscript of Bik,SWING_MID,6050660,6448340,10,60506600,2687140,4.44%,1.07M/hr | 1Lim 2.69M | Flow:1.21x | EstFill:2.5h
+2026-12-25 14:57 UTC,FAST 2,4H CAUTION (Dumping) | 4x,Primal extract,POTIONS_HERBLORE,1634,1782,6927,11318718,782751,6.92%,522k/hr | 1Lim 1.13M | Flow:0.58x | EstFill:1.5h
+2026-12-25 14:57 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 14:57 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 14:57 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 14:57 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 14:57 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 14:57 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 14:57 UTC,SWING 1,12H BUY NOW (Overnight) | 2x,Manuscript of Bik,SWING_MID,6050660,6448340,10,60506600,2687140,4.44%,384k/hr | 1Lim 2.69M | Flow:1.21x | EstFill:7.0h
+2026-12-25 14:57 UTC,SWING 2,12H WAIT (Dumping) | 4x,Primal extract,POTIONS_HERBLORE,1634,1782,10000,16340000,1130000,6.92%,226k/hr | 1Lim 1.13M | Flow:0.58x | EstFill:5.0h
+2026-12-25 14:57 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 14:57 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 14:57 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 14:57 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 14:57 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 14:57 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 14:57 UTC,ALCH_MK2,[REFILL 15/HR],Mystic water staff,ALCH_PROFIT,19417,25500,5000,97085000,27470000,28.29%,"+5,494/alch | Daily(360): +1.98M | 1h Vol 170"
+2026-12-25 14:57 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Small spiky orikalkum salvage,ALCH_PROFIT,44146,50000,2718,119988828,14310270,11.93%,"+5,265/alch | Daily(360): +1.90M | 1h Vol 31"
+2026-12-25 14:57 UTC,CHECK,[CHECK MARGIN],Dark ice sliver,EXPENSIVE_GEAR,26348136,27895793,2,52696272,1979484,3.76%,Manual 1-item IB/IS check before committing GP
+2026-12-25 14:57 UTC,CHECK,[CHECK MARGIN],Winter Hat (Aurora),EXPENSIVE_GEAR,10132038,11137343,2,20264076,1565118,7.72%,Manual 1-item IB/IS check before committing GP
