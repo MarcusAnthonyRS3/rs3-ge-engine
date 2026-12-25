@@ -7,11 +7,6 @@
       1140888
     ],
     [
-      49430,
-      "Chronotes",
-      1040373
-    ],
-    [
       53,
       "Headless shaft",
       656044
@@ -212,9 +207,9 @@
       38421
     ],
     [
-      1779,
-      "Flax",
-      38213
+      24374,
+      "Royal dragon leather",
+      37910
     ],
     [
       2351,
@@ -312,11 +307,6 @@
       23230
     ],
     [
-      29322,
-      "Radiant energy",
-      22160
-    ],
-    [
       526,
       "Bones",
       22151
@@ -335,6 +325,11 @@
       52329,
       "Croesus flakes",
       21994
+    ],
+    [
+      55600,
+      "Greater necroplasm",
+      21000
     ],
     [
       447,
@@ -637,14 +632,14 @@
       10000
     ],
     [
-      58036,
-      "Primal arrow",
-      10000
-    ],
-    [
       359,
       "Raw tuna",
       9966
+    ],
+    [
+      245,
+      "Wine of Zamorak",
+      9624
     ],
     [
       44815,
@@ -662,6 +657,11 @@
       9038
     ],
     [
+      55601,
+      "Powerful necroplasm",
+      9000
+    ],
+    [
       41629,
       "Ruby bakriminel bolts (e)",
       8957
@@ -670,6 +670,11 @@
       54019,
       "Catalytic anima stone",
       8804
+    ],
+    [
+      48926,
+      "Bottled dinosaur roar",
+      8580
     ],
     [
       44812,
@@ -705,11 +710,6 @@
       1621,
       "Uncut emerald",
       7596
-    ],
-    [
-      15270,
-      "Raw rocktail",
-      7566
     ],
     [
       10145,
@@ -792,6 +792,11 @@
       5975
     ],
     [
+      223,
+      "Red spiders' eggs",
+      5888
+    ],
+    [
       10034,
       "Red chinchompa",
       5862
@@ -840,6 +845,11 @@
       8780,
       "Teak plank",
       5269
+    ],
+    [
+      263,
+      "Clean kwuarm",
+      5246
     ],
     [
       55300,
@@ -915,6 +925,11 @@
       169,
       "Super ranging potion (3)",
       4560
+    ],
+    [
+      989,
+      "Crystal key",
+      4514
     ],
     [
       29556,
@@ -1007,6 +1022,11 @@
       3675
     ],
     [
+      52284,
+      "Splintering arrow tips",
+      3656
+    ],
+    [
       1519,
       "Willow logs",
       3483
@@ -1032,6 +1052,11 @@
       3231
     ],
     [
+      5291,
+      "Guam seed",
+      3220
+    ],
+    [
       37973,
       "Bloodweed potion (unfinished)",
       3210
@@ -1047,9 +1072,9 @@
       3154
     ],
     [
-      49446,
-      "Animal furs",
-      3122
+      3049,
+      "Grimy toadflax",
+      3062
     ],
     [
       49281,
@@ -1087,6 +1112,11 @@
       2983
     ],
     [
+      48922,
+      "Dinosaur claws",
+      2930
+    ],
+    [
       1664,
       "Dragonstone necklace",
       2844
@@ -1097,9 +1127,14 @@
       2842
     ],
     [
-      5318,
-      "Potato seed",
-      2836
+      9143,
+      "Adamant bolts",
+      2837
+    ],
+    [
+      569,
+      "Fire orb",
+      2829
     ],
     [
       6687,
@@ -1130,6 +1165,11 @@
       29315,
       "Bright energy",
       2701
+    ],
+    [
+      1781,
+      "Soda ash",
+      2695
     ],
     [
       49450,
@@ -1237,6 +1277,11 @@
       2267
     ],
     [
+      48075,
+      "Dinosaur bones",
+      2267
+    ],
+    [
       2505,
       "Blue dragon leather",
       2220
@@ -1250,6 +1295,11 @@
       1751,
       "Blue dragonhide",
       2207
+    ],
+    [
+      47282,
+      "Large bladed rune salvage",
+      2178
     ],
     [
       19621,
@@ -1287,11 +1337,6 @@
       2086
     ],
     [
-      26313,
-      "Rocktail soup",
-      2081
-    ],
-    [
       451,
       "Runite ore",
       2063
@@ -1310,11 +1355,6 @@
       44800,
       "Tin stone spirit",
       2034
-    ],
-    [
-      401,
-      "Seaweed",
-      2005
     ],
     [
       2503,
@@ -1387,6 +1427,11 @@
       1817
     ],
     [
+      567,
+      "Unpowered orb",
+      1803
+    ],
+    [
       58998,
       "Soft porcelain clay",
       1799
@@ -1395,16 +1440,6 @@
       55595,
       "Regular ghostly ink",
       1789
-    ],
-    [
-      40293,
-      "Desert sole",
-      1780
-    ],
-    [
-      1393,
-      "Fire battlestaff",
-      1775
     ],
     [
       5303,
@@ -1502,6 +1537,11 @@
       1512
     ],
     [
+      9381,
+      "Rune bolts (unf)",
+      1492
+    ],
+    [
       213,
       "Grimy kwuarm",
       1465
@@ -1562,14 +1602,19 @@
       1340
     ],
     [
+      3226,
+      "Raw rabbit",
+      1324
+    ],
+    [
+      47300,
+      "Medium blunt rune salvage",
+      1323
+    ],
+    [
       5974,
       "Coconut",
       1316
-    ],
-    [
-      49496,
-      "Cadmium red",
-      1308
     ],
     [
       54460,
@@ -1625,11 +1670,6 @@
       59001,
       "Starbloom cloth",
       1146
-    ],
-    [
-      5304,
-      "Torstol seed",
-      1143
     ],
     [
       54866,
@@ -1727,6 +1767,11 @@
       1010
     ],
     [
+      6979,
+      "Granite (500g)",
+      1007
+    ],
+    [
       57189,
       "Katagon ore",
       1004
@@ -1802,14 +1847,14 @@
       1000
     ],
     [
+      60791,
+      "Black chinchompa",
+      1000
+    ],
+    [
       5075,
       "Bird's nest (empty)",
       981
-    ],
-    [
-      5296,
-      "Toadflax seed",
-      977
     ],
     [
       573,
@@ -1842,6 +1887,11 @@
       934
     ],
     [
+      1759,
+      "Ball of wool",
+      928
+    ],
+    [
       57185,
       "Zephyrium ore",
       927
@@ -1855,6 +1905,11 @@
       2442,
       "Super defence (4)",
       912
+    ],
+    [
+      5297,
+      "Irit seed",
+      910
     ],
     [
       49027,
@@ -1887,6 +1942,11 @@
       883
     ],
     [
+      2434,
+      "Prayer potion (4)",
+      880
+    ],
+    [
       1775,
       "Molten glass",
       869
@@ -1909,6 +1969,11 @@
     [
       1511,
       "Logs",
+      850
+    ],
+    [
+      49512,
+      "Tyrian purple",
       850
     ],
     [
@@ -1977,6 +2042,11 @@
       763
     ],
     [
+      1975,
+      "Chocolate dust",
+      742
+    ],
+    [
       41669,
       "Diamond bakriminel bolts",
       740
@@ -2020,6 +2090,11 @@
       53390,
       "Infernus pyroclasts",
       694
+    ],
+    [
+      44805,
+      "Mithril stone spirit",
+      690
     ],
     [
       23399,
@@ -2092,6 +2167,11 @@
       630
     ],
     [
+      12176,
+      "Spirit weed seed",
+      618
+    ],
+    [
       29544,
       "Off-hand dragon throwing axe",
       615
@@ -2127,9 +2207,19 @@
       603
     ],
     [
+      9338,
+      "Emerald bolts",
+      600
+    ],
+    [
       60774,
       "Apex sinew",
       600
+    ],
+    [
+      6010,
+      "Marigolds",
+      598
     ],
     [
       20374,
@@ -2155,11 +2245,6 @@
       3028,
       "Super restore (2)",
       559
-    ],
-    [
-      47270,
-      "Medium plated adamant salvage",
-      557
     ],
     [
       201,
@@ -2397,11 +2482,6 @@
       391
     ],
     [
-      49470,
-      "Quintessence",
-      390
-    ],
-    [
       847,
       "Willow longbow",
       386
@@ -2420,86 +2500,6 @@
       44828,
       "Phasmatite",
       375
-    ],
-    [
-      68,
-      "Yew shortbow (unstrung)",
-      374
-    ],
-    [
-      59361,
-      "Necrotic anima stone",
-      364
-    ],
-    [
-      10476,
-      "Purple sweets",
-      362
-    ],
-    [
-      40310,
-      "Key to the Crossing",
-      362
-    ],
-    [
-      55324,
-      "Extreme necromancy (4)",
-      360
-    ],
-    [
-      44832,
-      "Dark animica",
-      355
-    ],
-    [
-      48925,
-      "Beak snot",
-      351
-    ],
-    [
-      60338,
-      "Silver spines",
-      351
-    ],
-    [
-      41223,
-      "Mystic cloth",
-      350
-    ],
-    [
-      47280,
-      "Medium bladed rune salvage",
-      350
-    ],
-    [
-      49452,
-      "Leather scraps",
-      350
-    ],
-    [
-      40263,
-      "Sophanem Slayer Dungeon teleport",
-      348
-    ],
-    [
-      54919,
-      "Maple wood spirit",
-      342
-    ],
-    [
-      15304,
-      "Super antifire (4)",
-      338
-    ],
-    [
-      47286,
-      "Tiny spiky rune salvage",
-      337
-    ],
-    [
-      1448,
-      "Mind talisman",
-      324
     ]
   ],
   "alch_alerted_ts": {
@@ -2508,23 +2508,24 @@
     "1305": 1798140655
   },
   "last_4h_report_ts": 1798205169,
-  "last_flash_dump_key": "31613_12:00-16:00",
-  "last_hourly_scan_ts": 1798210667,
+  "last_flash_dump_key": "24374_12:00-16:00",
+  "last_hourly_scan_ts": 1798213023,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180,
   "offer_alerted_ts": {
-    "Main 1|4821|STOP LOSS": 1798210668,
+    "Main 1|4821|STOP LOSS": 1798213024,
+    "Main 2|27514|MODIFY BUY": 1798213024,
     "Main 2|3042|CANCEL BUY": 1798205170,
     "Main 3|3040|CANCEL BUY": 1798193848,
     "Main 3|3040|MODIFY BUY": 1798205170,
-    "Main 5|561|CANCEL BUY": 1798210668,
+    "Main 5|561|CANCEL BUY": 1798213024,
     "Main 5|561|MODIFY BUY": 1798205170,
-    "Main 6|6764|CANCEL BUY": 1798210668,
+    "Main 6|6764|CANCEL BUY": 1798213024,
     "Main 7|10034|MODIFY BUY": 1798208155,
-    "Main 8|163|CANCEL BUY": 1798210668
+    "Main 8|163|CANCEL BUY": 1798213024
   },
   "offer_undercut_streaks": {
-    "Main 2|27514|OPEN_BUY": 1,
+    "Main 2|27514|OPEN_BUY": 2,
     "Main 2|3042|OPEN_BUY": 0,
     "Main 3|3040|OPEN_BUY": 5,
     "Main 4|40|OPEN_BUY": 0,
@@ -2533,5 +2534,5 @@
     "Main 7|10034|OPEN_BUY": 0,
     "Main 8|163|OPEN_BUY": 0
   },
-  "persistence_scans_completed": 9
+  "persistence_scans_completed": 10
 }
