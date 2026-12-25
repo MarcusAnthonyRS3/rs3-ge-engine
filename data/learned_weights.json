@@ -1,6 +1,200 @@
 {
-  "best_buffer_by_vol": {},
-  "features": {},
-  "updated_at": "2026-12-24T17:16:34.788234+00:00",
-  "utc_swing_stats": {}
+  "best_buffer_by_vol": {
+    "V_MEGA_350+": 0.1
+  },
+  "features": {
+    "flow:F_BALANCED": {
+      "avg_roi": -0.0174,
+      "expectancy": -0.00545,
+      "fill_rate": 0.3125,
+      "samples": 16,
+      "win_rate": 0.0
+    },
+    "flow:F_BUYING": {
+      "avg_roi": -0.019,
+      "expectancy": -0.0038,
+      "fill_rate": 0.1996,
+      "samples": 20,
+      "win_rate": 0.0
+    },
+    "flow:F_DUMPING": {
+      "avg_roi": 0.0088,
+      "expectancy": 0.00185,
+      "fill_rate": 0.2105,
+      "samples": 19,
+      "win_rate": 0.0
+    },
+    "horizon:12": {
+      "avg_roi": -0.0227,
+      "expectancy": -0.00118,
+      "fill_rate": 0.052,
+      "samples": 96,
+      "win_rate": 0.0
+    },
+    "horizon:4": {
+      "avg_roi": -0.0053,
+      "expectancy": -0.00177,
+      "fill_rate": 0.3329,
+      "samples": 27,
+      "win_rate": 0.0
+    },
+    "price:P_100k_1M": {
+      "avg_roi": -0.0391,
+      "expectancy": -0.00489,
+      "fill_rate": 0.125,
+      "samples": 8,
+      "win_rate": 0.0
+    },
+    "price:P_10k_100k": {
+      "avg_roi": 0.0,
+      "expectancy": 0.0,
+      "fill_rate": 0.0,
+      "samples": 3,
+      "win_rate": 0.0
+    },
+    "price:P_15M+": {
+      "avg_roi": 0.0,
+      "expectancy": 0.0,
+      "fill_rate": 0.0,
+      "samples": 7,
+      "win_rate": 0.0
+    },
+    "price:P_1M_15M": {
+      "avg_roi": -0.0172,
+      "expectancy": -0.00397,
+      "fill_rate": 0.2308,
+      "samples": 13,
+      "win_rate": 0.0
+    },
+    "price:P_<10k": {
+      "avg_roi": -0.0041,
+      "expectancy": -0.00155,
+      "fill_rate": 0.3744,
+      "samples": 24,
+      "win_rate": 0.0
+    },
+    "roi_tier:R_1.2_2.5%": {
+      "avg_roi": -0.0339,
+      "expectancy": -0.03387,
+      "fill_rate": 1.0,
+      "samples": 2,
+      "win_rate": 0.0
+    },
+    "roi_tier:R_10%+": {
+      "avg_roi": -0.0146,
+      "expectancy": -0.00254,
+      "fill_rate": 0.1736,
+      "samples": 23,
+      "win_rate": 0.0
+    },
+    "roi_tier:R_2.5_5%": {
+      "avg_roi": 0.0248,
+      "expectancy": 0.00743,
+      "fill_rate": 0.3,
+      "samples": 10,
+      "win_rate": 0.0
+    },
+    "roi_tier:R_5_10%": {
+      "avg_roi": -0.019,
+      "expectancy": -0.00381,
+      "fill_rate": 0.2,
+      "samples": 20,
+      "win_rate": 0.0
+    },
+    "spread:S_12%+": {
+      "avg_roi": -0.0168,
+      "expectancy": -0.00336,
+      "fill_rate": 0.1998,
+      "samples": 40,
+      "win_rate": 0.0
+    },
+    "spread:S_4_7%": {
+      "avg_roi": -0.0339,
+      "expectancy": -0.01355,
+      "fill_rate": 0.4,
+      "samples": 5,
+      "win_rate": 0.0
+    },
+    "spread:S_7_12%": {
+      "avg_roi": 0.0248,
+      "expectancy": 0.00743,
+      "fill_rate": 0.3,
+      "samples": 10,
+      "win_rate": 0.0
+    },
+    "trade_type:SPREAD": {
+      "avg_roi": -0.0115,
+      "expectancy": -0.00131,
+      "fill_rate": 0.1136,
+      "samples": 123,
+      "win_rate": 0.0
+    },
+    "utc:08:00-12:00": {
+      "avg_roi": 0.0,
+      "expectancy": 0.0,
+      "fill_rate": 0.0,
+      "samples": 3,
+      "win_rate": 0.0
+    },
+    "utc:16:00-20:00": {
+      "avg_roi": -0.0099,
+      "expectancy": -0.0032,
+      "fill_rate": 0.325,
+      "samples": 40,
+      "win_rate": 0.0
+    },
+    "utc:20:00-24:00": {
+      "avg_roi": 0.0,
+      "expectancy": 0.0,
+      "fill_rate": 0.0,
+      "samples": 12,
+      "win_rate": 0.0
+    },
+    "vol:V_HIGH_75_350": {
+      "avg_roi": 0.0,
+      "expectancy": 0.0,
+      "fill_rate": 0.0,
+      "samples": 3,
+      "win_rate": 0.0
+    },
+    "vol:V_LOW_5_15": {
+      "avg_roi": 0.0,
+      "expectancy": 0.0,
+      "fill_rate": 0.0,
+      "samples": 9,
+      "win_rate": 0.0
+    },
+    "vol:V_MED_15_75": {
+      "avg_roi": -0.0172,
+      "expectancy": -0.00344,
+      "fill_rate": 0.2,
+      "samples": 15,
+      "win_rate": 0.0
+    },
+    "vol:V_MEGA_350+": {
+      "avg_roi": -0.0076,
+      "expectancy": -0.00273,
+      "fill_rate": 0.3567,
+      "samples": 28,
+      "win_rate": 0.0
+    },
+    "z:Z_UNKNOWN": {
+      "avg_roi": -0.0099,
+      "expectancy": -0.00233,
+      "fill_rate": 0.2362,
+      "samples": 55,
+      "win_rate": 0.0
+    }
+  },
+  "updated_at": "2026-12-25T16:23:47.191306+00:00",
+  "utc_swing_stats": {
+    "": {
+      "filled": 1,
+      "win_rate": 0.0
+    },
+    "16:00-20:00": {
+      "filled": 4,
+      "win_rate": 0.0
+    }
+  }
 }
