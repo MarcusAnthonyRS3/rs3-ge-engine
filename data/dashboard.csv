@@ -1,23 +1,24 @@
 Updated_UTC,Slot,Tag,Item_Name,Bucket,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Est_Net_ROI,Notes
-2026-12-25 16:23 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,Mixed spreads — stick to high-persistence setups
-2026-12-25 16:23 UTC,FAST 1,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 16:23 UTC,SWING 1,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,SWING 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 16:23 UTC,ALCH_MK2,[REFILL 15/HR],Godsword shard 3,ALCH_PROFIT,140000,150000,10,1400000,94110,6.72%,"+9,411/alch | Daily(360): +3.39M | 1h Vol 47"
-2026-12-25 16:23 UTC,ALCH_MK2,[REFILL 15/HR],Dragon longsword,ALCH_PROFIT,52055,60000,10,520550,73560,14.13%,"+7,356/alch | Daily(360): +2.65M | 1h Vol 84"
-2026-12-25 16:23 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium bladed orikalkum salvage,ALCH_PROFIT,68333,75000,1756,119992748,10672968,8.89%,"+6,078/alch | Daily(360): +2.19M | 1h Vol 85"
-2026-12-25 16:23 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium blunt orikalkum salvage,ALCH_PROFIT,68400,75000,1754,119973600,10543294,8.79%,"+6,011/alch | Daily(360): +2.16M | 1h Vol 107"
-2026-12-25 16:23 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Large plated orikalkum salvage,ALCH_PROFIT,93871,100000,1278,119967138,7080120,5.90%,"+5,540/alch | Daily(360): +1.99M | 1h Vol 42"
+2026-12-25 17:09 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,Mixed spreads — stick to high-persistence setups
+2026-12-25 17:09 UTC,FAST 1,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 17:09 UTC,SWING 1,12H BUY NOW (Overnight) | 2x,Divine charge (empty),HIGH_VOL_STAPLES,17238,18772,1000,17238000,1159000,6.72%,232k/hr | 1Lim 1.16M | Flow:0.84x | EstFill:5.0h
+2026-12-25 17:09 UTC,SWING 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 17:09 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 17:09 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 17:09 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 17:09 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 17:09 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 17:09 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 17:09 UTC,ALCH_MK2,[REFILL 15/HR],Dragon longsword,ALCH_PROFIT,52055,60000,10,520550,73560,14.13%,"+7,356/alch | Daily(360): +2.65M | 1h Vol 154"
+2026-12-25 17:09 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium bladed orikalkum salvage,ALCH_PROFIT,68333,75000,1756,119992748,10672968,8.89%,"+6,078/alch | Daily(360): +2.19M | 1h Vol 277"
+2026-12-25 17:09 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium blunt orikalkum salvage,ALCH_PROFIT,68400,75000,1754,119973600,10543294,8.79%,"+6,011/alch | Daily(360): +2.16M | 1h Vol 5,006"
+2026-12-25 17:09 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Large plated orikalkum salvage,ALCH_PROFIT,93871,100000,1278,119967138,7080120,5.90%,"+5,540/alch | Daily(360): +1.99M | 1h Vol 66"
+2026-12-25 17:09 UTC,CHECK,[CHECK MARGIN],Pink hallowe'en mask,EXPENSIVE_GEAR,31305800,33694200,2,62611600,3429032,5.48%,Manual 1-item IB/IS check before committing GP
+2026-12-25 17:09 UTC,CHECK,[CHECK MARGIN],Pernix body,EXPENSIVE_GEAR,87346742,92100682,1,87346742,2911927,3.33%,Manual 1-item IB/IS check before committing GP
