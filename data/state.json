@@ -12,6 +12,11 @@
       1331791
     ],
     [
+      53,
+      "Headless shaft",
+      586702
+    ],
+    [
       55337,
       "Spirit rune",
       349245
@@ -42,14 +47,14 @@
       189897
     ],
     [
+      63918,
+      "Remnant energy",
+      182204
+    ],
+    [
       2,
       "Cannonball",
       179791
-    ],
-    [
-      63396,
-      "Elder rune arrowheads",
-      177575
     ],
     [
       55667,
@@ -127,11 +132,6 @@
       95170
     ],
     [
-      13278,
-      "Broad arrowheads",
-      90050
-    ],
-    [
       55340,
       "Miasma rune",
       87976
@@ -197,6 +197,11 @@
       56270
     ],
     [
+      30372,
+      "Magic notepaper",
+      54867
+    ],
+    [
       9144,
       "Rune bolts",
       52895
@@ -215,6 +220,11 @@
       882,
       "Bronze arrow",
       47377
+    ],
+    [
+      31867,
+      "Hydrix bolt tips",
+      46570
     ],
     [
       57390,
@@ -322,19 +332,14 @@
       28345
     ],
     [
-      361,
-      "Tuna",
-      26826
+      22451,
+      "Ganodermic flake",
+      28000
     ],
     [
       15270,
       "Raw rocktail",
       26714
-    ],
-    [
-      20268,
-      "Infernal ashes",
-      25908
     ],
     [
       59361,
@@ -345,6 +350,11 @@
       49460,
       "Third Age iron",
       24995
+    ],
+    [
+      44809,
+      "Orichalcite stone spirit",
+      24774
     ],
     [
       1515,
@@ -445,11 +455,6 @@
       245,
       "Wine of Zamorak",
       14113
-    ],
-    [
-      8782,
-      "Mahogany plank",
-      13773
     ],
     [
       215,
@@ -567,11 +572,6 @@
       10898
     ],
     [
-      359,
-      "Raw tuna",
-      10828
-    ],
-    [
       28436,
       "Ascension shard",
       10789
@@ -652,11 +652,6 @@
       8887
     ],
     [
-      3002,
-      "Toadflax potion (unfinished)",
-      8719
-    ],
-    [
       49456,
       "Samite silk",
       8692
@@ -722,6 +717,11 @@
       7634
     ],
     [
+      9193,
+      "Dragonstone bolt tips",
+      7598
+    ],
+    [
       42954,
       "Onyx dust",
       7523
@@ -777,6 +777,11 @@
       6835
     ],
     [
+      6685,
+      "Saradomin brew (4)",
+      6740
+    ],
+    [
       49452,
       "Leather scraps",
       6731
@@ -785,6 +790,11 @@
       5292,
       "Marrentill seed",
       6579
+    ],
+    [
+      211,
+      "Grimy avantoe",
+      6576
     ],
     [
       9341,
@@ -800,11 +810,6 @@
       383,
       "Raw shark",
       6445
-    ],
-    [
-      5974,
-      "Coconut",
-      6379
     ],
     [
       55601,
@@ -847,11 +852,6 @@
       5862
     ],
     [
-      20266,
-      "Accursed ashes",
-      5776
-    ],
-    [
       47242,
       "Large bladed adamant salvage",
       5716
@@ -862,9 +862,14 @@
       5700
     ],
     [
-      52937,
-      "Abyssal flesh",
-      5690
+      217,
+      "Grimy dwarf weed",
+      5694
+    ],
+    [
+      1753,
+      "Green dragonhide",
+      5654
     ],
     [
       55595,
@@ -977,11 +982,6 @@
       4359
     ],
     [
-      24372,
-      "Royal dragonhide",
-      4281
-    ],
-    [
       44838,
       "Orikalkum bar",
       4218
@@ -1027,6 +1027,11 @@
       4046
     ],
     [
+      49476,
+      "Malachite green",
+      4007
+    ],
+    [
       109,
       "Dwarf weed potion (unfinished)",
       4000
@@ -1052,6 +1057,11 @@
       3871
     ],
     [
+      11237,
+      "Dragon arrowheads",
+      3807
+    ],
+    [
       139,
       "Prayer potion (3)",
       3744
@@ -1065,6 +1075,11 @@
       1955,
       "Cooking apple",
       3705
+    ],
+    [
+      1751,
+      "Blue dragonhide",
+      3702
     ],
     [
       44805,
@@ -1117,6 +1132,11 @@
       3189
     ],
     [
+      36391,
+      "Mechanised chinchompa",
+      3153
+    ],
+    [
       449,
       "Adamantite ore",
       3149
@@ -1142,6 +1162,11 @@
       3054
     ],
     [
+      5318,
+      "Potato seed",
+      3031
+    ],
+    [
       47698,
       "Infernal magic incense sticks",
       3023
@@ -1160,11 +1185,6 @@
       49506,
       "Ancient vis",
       2991
-    ],
-    [
-      44803,
-      "Gold stone spirit",
-      2979
     ],
     [
       5982,
@@ -1195,6 +1215,11 @@
       49525,
       "Earthen clay",
       2789
+    ],
+    [
+      60338,
+      "Silver spines",
+      2779
     ],
     [
       1511,
@@ -1377,11 +1402,6 @@
       2123
     ],
     [
-      239,
-      "White berries",
-      2119
-    ],
-    [
       10034,
       "Red chinchompa",
       2109
@@ -1497,6 +1517,11 @@
       1769
     ],
     [
+      54924,
+      "Elder wood spirit",
+      1769
+    ],
+    [
       14793,
       "Ourg bones (General Graardor)",
       1758
@@ -1522,11 +1547,6 @@
       1676
     ],
     [
-      44842,
-      "Bane bar",
-      1617
-    ],
-    [
       4698,
       "Mud rune",
       1601
@@ -1540,11 +1560,6 @@
       29556,
       "Elder logs",
       1558
-    ],
-    [
-      1662,
-      "Diamond necklace",
-      1533
     ],
     [
       9192,
@@ -1787,6 +1802,11 @@
       1007
     ],
     [
+      48925,
+      "Beak snot",
+      1005
+    ],
+    [
       49510,
       "Imperial steel",
       1003
@@ -1809,6 +1829,11 @@
     [
       10814,
       "Hair",
+      1000
+    ],
+    [
+      41073,
+      "Divine charge (empty)",
       1000
     ],
     [
@@ -1907,16 +1932,6 @@
       960
     ],
     [
-      40289,
-      "Raw catfish",
-      956
-    ],
-    [
-      1942,
-      "Raw potato",
-      930
-    ],
-    [
       5320,
       "Sweetcorn seed",
       907
@@ -2007,9 +2022,9 @@
       808
     ],
     [
-      311,
-      "Harpoon",
-      802
+      2359,
+      "Mithril bar",
+      804
     ],
     [
       5301,
@@ -2055,11 +2070,6 @@
       4740,
       "Bolt rack",
       752
-    ],
-    [
-      1129,
-      "Leather body",
-      723
     ],
     [
       5322,
@@ -2122,11 +2132,6 @@
       665
     ],
     [
-      830,
-      "Rune javelin",
-      664
-    ],
-    [
       31595,
       "Cobalt skillchompa",
       660
@@ -2137,9 +2142,9 @@
       645
     ],
     [
-      54862,
-      "Maple plank",
-      625
+      532,
+      "Big bones",
+      641
     ],
     [
       960,
@@ -2150,6 +2155,11 @@
       49484,
       "Yu'biusk clay",
       623
+    ],
+    [
+      5300,
+      "Snapdragon seed",
+      621
     ],
     [
       63279,
@@ -2227,6 +2237,11 @@
       568
     ],
     [
+      49281,
+      "Flies",
+      567
+    ],
+    [
       10033,
       "Chinchompa",
       559
@@ -2245,11 +2260,6 @@
       61705,
       "Triskelion",
       551
-    ],
-    [
-      50686,
-      "Carbon black",
-      545
     ],
     [
       49482,
@@ -2362,6 +2372,11 @@
       458
     ],
     [
+      62561,
+      "Mahogany table",
+      457
+    ],
+    [
       4824,
       "Rune nails",
       450
@@ -2390,6 +2405,11 @@
       47709,
       "Kwuarm incense sticks",
       440
+    ],
+    [
+      48921,
+      "Poison slime",
+      435
     ],
     [
       47312,
@@ -2437,11 +2457,6 @@
       412
     ],
     [
-      829,
-      "Adamant javelin",
-      410
-    ],
-    [
       40838,
       "Decorated farming urn (no rune)",
       410
@@ -2485,21 +2500,6 @@
       1923,
       "Bowl",
       384
-    ],
-    [
-      42748,
-      "Blight bolts",
-      383
-    ],
-    [
-      43973,
-      "Chinchompa residue",
-      382
-    ],
-    [
-      12140,
-      "Summoning potion (4)",
-      380
     ]
   ],
   "alch_alerted_ts": {
@@ -2509,12 +2509,14 @@
   },
   "last_4h_report_ts": 1798187297,
   "last_flash_dump_key": "3138_08:00-12:00",
-  "last_hourly_scan_ts": 1798190994,
+  "last_hourly_scan_ts": 1798193847,
   "last_nightly_ts": 1798132592,
   "macro_cursor": 180,
   "offer_alerted_ts": {
-    "Main 1|4821|STOP LOSS": 1798190994,
-    "Main 5|561|CANCEL BUY": 1798190994
+    "Main 1|4821|STOP LOSS": 1798193848,
+    "Main 2|3042|CANCEL BUY": 1798193848,
+    "Main 3|3040|CANCEL BUY": 1798193848,
+    "Main 5|561|CANCEL BUY": 1798193848
   },
   "offer_undercut_streaks": {
     "Main 2|3042|OPEN_BUY": 0,
@@ -2524,5 +2526,5 @@
     "Main 7|10034|OPEN_BUY": 0,
     "Main 8|163|OPEN_BUY": 0
   },
-  "persistence_scans_completed": 2
+  "persistence_scans_completed": 3
 }
