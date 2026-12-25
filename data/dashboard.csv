@@ -1,21 +1,21 @@
 Updated_UTC,Slot,Tag,Item_Name,Bucket,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Est_Net_ROI,Notes
-2026-12-25 21:17 UTC,WINDOW,8-12H SIGNAL,🟢 GOOD TIME,,,,,,,,5 qualifying 4%+ overnight swings | healthy market flow (1.38x buy/sell)
-2026-12-25 21:17 UTC,FAST 1,4H BUY NOW | 3x,Archers' ring,SWING_MID,8292240,9242759,5,41461200,3828320,9.23%,1.53M/hr | 1Lim 7.66M | Flow:1.21x | EstFill:2.5h
-2026-12-25 21:17 UTC,FAST 2,4H CAUTION (Dumping) | 3x [F2P],Rune dart tip,HIGH_VOL_STAPLES,273,293,75330,20565090,1129950,5.49%,753k/hr | 1Lim 1.50M | Flow:0.35x | EstFill:1.5h
-2026-12-25 21:17 UTC,FAST 3,4H BUY NOW | 4x,Divine charge,HIGH_VOL_STAPLES,59553,62558,856,50977368,1501424,2.95%,601k/hr | 1Lim 1.75M | Flow:3.71x | EstFill:2.5h
-2026-12-25 21:17 UTC,FAST 4,4H BUY NOW | 5x,Zamorak mjolnir,SWING_MID,510050,583946,15,7650750,933270,12.20%,373k/hr | 1Lim 6.22M | Flow:9.73x | EstFill:2.5h
-2026-12-25 21:17 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 21:17 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 21:17 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 21:17 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-25 21:17 UTC,SWING 1,12H BUY NOW (Overnight) | 3x,Archers' ring,SWING_MID,8292240,9242759,10,82922400,7656640,9.23%,1.09M/hr | 1Lim 7.66M | Flow:1.21x | EstFill:7.0h
-2026-12-25 21:17 UTC,SWING 2,12H BUY NOW (Overnight) | 5x,Zamorak mjolnir,SWING_MID,510050,583946,30,15301500,1866540,12.20%,747k/hr | 1Lim 6.22M | Flow:9.73x | EstFill:2.5h
-2026-12-25 21:17 UTC,SWING 3,12H WAIT (Dumping) | 3x [F2P],Rune dart tip,HIGH_VOL_STAPLES,273,293,100000,27300000,1500000,5.49%,300k/hr | 1Lim 1.50M | Flow:0.35x | EstFill:5.0h
-2026-12-25 21:17 UTC,SWING 4,12H BUY NOW (Overnight) | 2x,Torstol incense sticks,LIQUID_GENERAL,13877,15333,1000,13877000,1150000,8.29%,230k/hr | 1Lim 1.15M | Flow:1.47x | EstFill:5.0h
-2026-12-25 21:17 UTC,SWING 5,12H BUY NOW (Overnight) | 3x,Lumberjack's courage,SWING_MID,2531241,2876623,4,10124964,1151400,11.37%,164k/hr | 1Lim 28.79M | Flow:2.62x | EstFill:7.0h
-2026-12-25 21:17 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 21:17 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 21:17 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-25 21:17 UTC,ALCH_MK2,[REFILL 15/HR],Dragon longsword,ALCH_PROFIT,52055,60000,10,520550,73670,14.15%,"+7,367/alch | Daily(360): +2.65M | 1h Vol 302"
-2026-12-25 21:17 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium blunt orikalkum salvage,ALCH_PROFIT,68400,75000,1754,119973600,10562588,8.80%,"+6,022/alch | Daily(360): +2.17M | 1h Vol 496"
-2026-12-25 21:17 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Large plated orikalkum salvage,ALCH_PROFIT,93871,100000,1278,119967138,7094178,5.91%,"+5,551/alch | Daily(360): +2.00M | 1h Vol 313"
+2026-12-25 21:53 UTC,WINDOW,8-12H SIGNAL,🟢 GOOD TIME,,,,,,,,6 qualifying 4%+ overnight swings | healthy market flow (1.34x buy/sell)
+2026-12-25 21:53 UTC,FAST 1,4H CAUTION (Dumping) | 2x,Soul rune,HIGH_VOL_STAPLES,943,1046,11322,10676646,939726,8.80%,626k/hr | 1Lim 2.08M | Flow:0.71x | EstFill:1.5h
+2026-12-25 21:53 UTC,FAST 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 21:53 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 21:53 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 21:53 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 21:53 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 21:53 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 21:53 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-25 21:53 UTC,SWING 1,12H BUY NOW (Overnight) | 4x,Archers' ring,SWING_MID,8290731,9242591,10,82907310,7670090,9.25%,1.10M/hr | 1Lim 7.67M | Flow:1.21x | EstFill:7.0h
+2026-12-25 21:53 UTC,SWING 2,12H BUY NOW (Overnight) | 5x,Scrimshaw of sacrifice (inactive),SWING_MID,12435718,13832463,2,24871436,2240192,9.01%,320k/hr | 1Lim 112.01M | Flow:4.40x | EstFill:7.0h
+2026-12-25 21:53 UTC,SWING 3,12H BUY NOW (Overnight) | 6x,Zamorak mjolnir,SWING_MID,507603,561926,30,15228090,1292550,8.49%,517k/hr | 1Lim 4.31M | Flow:9.73x | EstFill:2.5h
+2026-12-25 21:53 UTC,SWING 4,12H WAIT (Dumping) | 2x,Soul rune,HIGH_VOL_STAPLES,943,1046,22644,21353292,1879452,8.80%,376k/hr | 1Lim 2.08M | Flow:0.71x | EstFill:5.0h
+2026-12-25 21:53 UTC,SWING 5,12H BUY NOW (Overnight) | 5x,Powder of penance,SWING_MID,852019,908399,34,28968646,1299242,4.48%,186k/hr | 1Lim 3.82M | Flow:8.07x | EstFill:7.0h
+2026-12-25 21:53 UTC,SWING 6,12H BUY NOW (Overnight) | 4x,Lumberjack's courage,SWING_MID,2531241,2876623,4,10124964,1151400,11.37%,164k/hr | 1Lim 28.79M | Flow:2.62x | EstFill:7.0h
+2026-12-25 21:53 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 21:53 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-25 21:53 UTC,ALCH_MK2,[REFILL 15/HR],Dragon longsword,ALCH_PROFIT,52055,60000,10,520550,73660,14.15%,"+7,366/alch | Daily(360): +2.65M | 1h Vol 302"
+2026-12-25 21:53 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium blunt orikalkum salvage,ALCH_PROFIT,68400,75000,1754,119973600,10560834,8.80%,"+6,021/alch | Daily(360): +2.17M | 1h Vol 496"
+2026-12-25 21:53 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Large plated orikalkum salvage,ALCH_PROFIT,93871,100000,1278,119967138,7092900,5.91%,"+5,550/alch | Daily(360): +2.00M | 1h Vol 313"
