@@ -1,27 +1,27 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2026-12-26 09:23 UTC,SUMMARY,v3.8.9 | 09:23 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,14861139,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 21 | Roster: 119 items
-2026-12-26 09:23 UTC,PROOF_GATE,Phase 1 Calibration (9/20 | WR 100%),RealLog=LINKED,,,9,,12046693,100.00%,Real Net GP: 12.05M
-2026-12-26 09:23 UTC,FAST_1,Zamorakian essence,4h | BUY NOW | 3x,2081317,2259278,32,66602144,4248832,6.38%,1.08M/hr | Vol:229/d | Flow:1.26x | EstFill:4.0h
-2026-12-26 09:23 UTC,FAST_2,Impure essence,4h | BUY NOW | 5x,104,141,25000,2600000,875000,33.65%,1.07M/hr | Vol:4.35M/d | Flow:0.99x | EstFill:0.8h
-2026-12-26 09:23 UTC,FAST_3,Zamorak mjolnir,4h | BUY NOW | 22x,507062,562597,58,29409596,2568472,8.73%,644k/hr | Vol:11.3k/d | Flow:1.41x | EstFill:4.0h
-2026-12-26 09:23 UTC,FAST_4,Mithril ore,4h | BUY NOW | 19x,543,707,14143,7679649,2121450,27.62%,530k/hr | Vol:100.1k/d | Flow:1.10x | EstFill:4.0h
-2026-12-26 09:23 UTC,FAST_5,Huge plated rune salvage,4h | CAUTION (Dumping) | 9x,33994,37111,699,23761806,1660125,6.99%,415k/hr | Vol:38.0k/d | Flow:0.09x | EstFill:4.0h
-2026-12-26 09:23 UTC,FAST_6,Onyx bolt tips,4h | CAUTION (Dumping) | 6x,4026,4218,10000,40260000,1080000,2.68%,371k/hr | Vol:1.87M/d | Flow:0.21x | EstFill:2.9h
-2026-12-26 09:23 UTC,FAST_7,Manuscript of Bik,4h | BUY NOW | 3x,5846101,6206901,5,29230505,1183310,4.05%,"319k/hr | Vol:1,512/d | Flow:6.33x | EstFill:3.7h"
-2026-12-26 09:23 UTC,FAST_8,Masterwork sinew,4h | BUY NOW | 22x,68330,77370,150,10249500,1123950,10.97%,281k/hr | Vol:20.1k/d | Flow:1.00x | EstFill:4.0h
-2026-12-26 09:23 UTC,SWING_1,Zamorakian essence,12h | BUY NOW (Overnight) | 3x,2081317,2259278,81,168586677,10754856,6.38%,1.08M/hr | Vol:229/d | Flow:1.26x | EstFill:10.0h
-2026-12-26 09:23 UTC,SWING_2,Zamorak mjolnir,12h | BUY NOW (Overnight) | 22x,507062,562597,145,73523990,6421180,8.73%,644k/hr | Vol:11.3k/d | Flow:1.41x | EstFill:10.0h
-2026-12-26 09:23 UTC,SWING_3,Mithril ore,12h | BUY NOW (Overnight) | 19x,543,707,35359,19199937,5303850,27.62%,530k/hr | Vol:100.1k/d | Flow:1.10x | EstFill:10.0h
-2026-12-26 09:23 UTC,SWING_4,Huge plated rune salvage,12h | WAIT (Dumping) | 9x,33994,37111,1747,59387518,4149125,6.99%,415k/hr | Vol:38.0k/d | Flow:0.09x | EstFill:10.0h
-2026-12-26 09:23 UTC,SWING_5,Manuscript of Bik,12h | BUY NOW (Overnight) | 3x,5846101,6206901,13,75999313,3076606,4.05%,"319k/hr | Vol:1,512/d | Flow:6.33x | EstFill:9.6h"
-2026-12-26 09:23 UTC,SWING_6,Masterwork sinew,12h | BUY NOW (Overnight) | 22x,68330,77370,375,25623750,2809875,10.97%,281k/hr | Vol:20.1k/d | Flow:1.00x | EstFill:10.0h
-2026-12-26 09:23 UTC,SWING_7,Impure essence,12h | BUY NOW (Overnight) | 5x,104,141,75000,7800000,2625000,33.65%,1.07M/hr | Vol:4.35M/d | Flow:0.99x | EstFill:2.5h
-2026-12-26 09:23 UTC,SWING_8,Crystal skillchompa,12h | BUY NOW (Overnight) | 2x,2261,2474,14145,31981845,2319780,7.25%,232k/hr | Vol:199.5k/d | Flow:1.67x | EstFill:10.0h
-2026-12-26 09:23 UTC,HIGH_TICKET,Fractured Staff of Armadyl,⚡ INSTANT ARB,920000000,974160000,2,1840000000,69353600,3.77%,"Vol:36/d | Comps IB: 1x Fractured Armadyl symbol@307.00M (Vol 9/d) + 1x Fractured stabilisation gem@308.00M (Vol 5/d) + 1x Staff of Armadyl's fractured shaft@305.00M (Vol 4/d) (Tot 920.00M) | Finished Spread: IS 960,000,000 / IB 984,000,000 | Instabuy Net: 69.35M (+3.8%) | Vol 36/d"
-2026-12-26 09:23 UTC,HIGH_TICKET,Eldritch crossbow,⚡ INSTANT ARB,842084139,903870000,1,842084139,43708461,5.19%,"Vol:10/d | Comps IB: 1x Eldritch crossbow limb@280.00M (Vol 4/d) + 1x Eldritch crossbow mechanism@285.00M (Vol 2/d) + 1x Eldritch crossbow stock@277.08M (Vol 6/d) (Tot 842.08M) | Finished Spread: IS 884,000,000 / IB 913,000,000 | Instabuy Net: 43.71M (+5.2%) | Vol 10/d"
-2026-12-26 09:23 UTC,HIGH_TICKET,Alchemical hydrix,🔥 BUY DIP NOW [WKND],76484525,82532107,10,764845250,43969400,5.75%,Vol:113/d | Live 76.41M/78.00M | p10 79.63M | WkndDisc -1.0% | Reb 70% (27h) | 30d +2.0% | Vol 113/d
-2026-12-26 09:23 UTC,HIGH_TICKET,Torva armour set (Pack),⚡ INSTANT ARB,128336583,152460000,1,128336583,21074217,16.42%,"Vol:12/d | Comps IB: Torva full helm@20.19M (Vol 28/d) + Torva platebody@56.89M (Vol 28/d) + Torva platelegs@30.69M (Vol 34/d) + Torva gloves@10.26M (Vol 28/d) + Torva boots@10.30M (Vol 26/d) (Tot 128.34M) | Finished Spread: IS 144,000,000 / IB 154,000,000 | Instabuy Net: 21.07M (+16.4%) | Vol 12/d"
-2026-12-26 09:23 UTC,HIGH_TICKET,Cryptbloom boots,🔥 BUY DIP NOW [WKND],24231619,30723137,4,96926476,23508224,24.25%,Vol:33/d | Live 24.21M/29.50M | p10 25.47M | WkndDisc -7.8% | Reb 82% (39h) | 30d +0.0% | Vol 33/d
-2026-12-26 09:23 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],304971667,330660990,1,304971667,19076104,6.26%,Vol:4/d | Live 304.67M/305.00M | p10 305.53M | WkndDisc +0.0% | Reb 100% (56h) | 30d +0.0% | Vol 4/d
-2026-12-26 09:23 UTC,MACHINE_ARB,Zarosian essence,1x Alchemiser mk. II (15/hr),27337,,,68889240,80836560,,Net/Item: 32078 | Daily: +11.55M | Weekly: +80.84M
-2026-12-26 09:23 UTC,MACHINE_ARB,Dormant anima core helm,1x Alchemiser mk. II (15/hr),111012,,,279750240,21175560,,Net/Item: 8403 | Daily: +3.03M | Weekly: +21.18M
+2026-12-26 09:31 UTC,SUMMARY,v3.9.0 | 09:31 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,137286813,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 21 | Roster: 119 items
+2026-12-26 09:31 UTC,PROOF_GATE,Phase 1 Calibration (9/20 | WR 100%),RealLog=LINKED,,,9,,12046693,100.00%,Real Net GP: 12.05M
+2026-12-26 09:31 UTC,FAST_1,Bond,4h | BUY NOW | 2x,130713232,138968137,15,1960698480,123823575,6.32%,"43.34M/hr | Vol:2,506/d | Flow:1.66x | EstFill:2.9h"
+2026-12-26 09:31 UTC,FAST_2,Zamorakian essence,4h | BUY NOW | 4x,2081317,2259278,32,66602144,4248832,6.38%,1.08M/hr | Vol:229/d | Flow:1.26x | EstFill:4.0h
+2026-12-26 09:31 UTC,FAST_3,Zamorak mjolnir,4h | BUY NOW | 23x,507062,562597,58,29409596,2568472,8.73%,644k/hr | Vol:11.3k/d | Flow:1.41x | EstFill:4.0h
+2026-12-26 09:31 UTC,FAST_4,Huge plated rune salvage,4h | CAUTION (Dumping) | 10x,33994,37111,699,23761806,1660125,6.99%,415k/hr | Vol:38.0k/d | Flow:0.09x | EstFill:4.0h
+2026-12-26 09:31 UTC,FAST_5,Onyx bolt tips,4h | CAUTION (Dumping) | 7x,4024,4217,10000,40240000,1090000,2.71%,375k/hr | Vol:1.87M/d | Flow:0.21x | EstFill:2.9h
+2026-12-26 09:31 UTC,FAST_6,Mithril ore,4h | BUY NOW | 20x,537,651,14143,7594791,1428443,18.81%,357k/hr | Vol:100.1k/d | Flow:1.10x | EstFill:4.0h
+2026-12-26 09:31 UTC,FAST_7,Magic logs,4h | BUY NOW | 3x,763,841,21668,16532684,1343416,8.13%,336k/hr | Vol:2.93M/d | Flow:2.09x | EstFill:4.0h
+2026-12-26 09:31 UTC,FAST_8,Masterwork sinew,4h | BUY NOW | 23x,68330,77370,150,10249500,1123950,10.97%,281k/hr | Vol:20.1k/d | Flow:1.00x | EstFill:4.0h
+2026-12-26 09:31 UTC,SWING_1,Bond,12h | BUY NOW (Overnight) | 2x,130713232,138968137,15,1960698480,123823575,6.32%,"43.34M/hr | Vol:2,506/d | Flow:1.66x | EstFill:2.9h"
+2026-12-26 09:31 UTC,SWING_2,Zamorakian essence,12h | BUY NOW (Overnight) | 4x,2081317,2259278,81,168586677,10754856,6.38%,1.08M/hr | Vol:229/d | Flow:1.26x | EstFill:10.0h
+2026-12-26 09:31 UTC,SWING_3,Zamorak mjolnir,12h | BUY NOW (Overnight) | 23x,507062,562597,145,73523990,6421180,8.73%,644k/hr | Vol:11.3k/d | Flow:1.41x | EstFill:10.0h
+2026-12-26 09:31 UTC,SWING_4,Huge plated rune salvage,12h | WAIT (Dumping) | 10x,33994,37111,1747,59387518,4149125,6.99%,415k/hr | Vol:38.0k/d | Flow:0.09x | EstFill:10.0h
+2026-12-26 09:31 UTC,SWING_5,Mithril ore,12h | BUY NOW (Overnight) | 20x,537,651,35359,18987783,3571259,18.81%,357k/hr | Vol:100.1k/d | Flow:1.10x | EstFill:10.0h
+2026-12-26 09:31 UTC,SWING_6,Magic logs,12h | BUY NOW (Overnight) | 3x,763,841,54171,41332473,3358602,8.13%,336k/hr | Vol:2.93M/d | Flow:2.09x | EstFill:10.0h
+2026-12-26 09:31 UTC,SWING_7,Masterwork sinew,12h | BUY NOW (Overnight) | 23x,68330,77370,375,25623750,2809875,10.97%,281k/hr | Vol:20.1k/d | Flow:1.00x | EstFill:10.0h
+2026-12-26 09:31 UTC,SWING_8,Crystal skillchompa,12h | BUY NOW (Overnight) | 3x,2261,2474,14145,31981845,2319780,7.25%,232k/hr | Vol:199.5k/d | Flow:1.67x | EstFill:10.0h
+2026-12-26 09:31 UTC,HIGH_TICKET,Fractured Staff of Armadyl,⚡ INSTANT ARB,920000000,974160000,2,1840000000,69353600,3.77%,"Vol:36/d | Comps IB: 1x Fractured Armadyl symbol@307.00M (Vol 9/d) + 1x Fractured stabilisation gem@308.00M (Vol 5/d) + 1x Staff of Armadyl's fractured shaft@305.00M (Vol 4/d) (Tot 920.00M) | Finished Spread: IS 960,000,000 / IB 984,000,000 | Instabuy Net: 69.35M (+3.8%) | Vol 36/d"
+2026-12-26 09:31 UTC,HIGH_TICKET,Eldritch crossbow,⚡ INSTANT ARB,842084139,903870000,1,842084139,43708461,5.19%,"Vol:10/d | Comps IB: 1x Eldritch crossbow limb@280.00M (Vol 4/d) + 1x Eldritch crossbow mechanism@285.00M (Vol 2/d) + 1x Eldritch crossbow stock@277.08M (Vol 6/d) (Tot 842.08M) | Finished Spread: IS 884,000,000 / IB 913,000,000 | Instabuy Net: 43.71M (+5.2%) | Vol 10/d"
+2026-12-26 09:31 UTC,HIGH_TICKET,Alchemical hydrix,🔥 BUY DIP NOW [WKND],76484525,82532107,10,764845250,43969400,5.75%,Vol:113/d | Live 76.41M/78.00M | p10 79.63M | WkndDisc -1.0% | Reb 70% (27h) | 30d +2.0% | Vol 113/d
+2026-12-26 09:31 UTC,HIGH_TICKET,Torva armour set (Pack),⚡ INSTANT ARB,128336583,152460000,1,128336583,21074217,16.42%,"Vol:12/d | Comps IB: Torva full helm@20.19M (Vol 28/d) + Torva platebody@56.89M (Vol 28/d) + Torva platelegs@30.69M (Vol 34/d) + Torva gloves@10.26M (Vol 28/d) + Torva boots@10.30M (Vol 26/d) (Tot 128.34M) | Finished Spread: IS 144,000,000 / IB 154,000,000 | Instabuy Net: 21.07M (+16.4%) | Vol 12/d"
+2026-12-26 09:31 UTC,HIGH_TICKET,Cryptbloom boots,🔥 BUY DIP NOW [WKND],24231619,30723137,4,96926476,23508224,24.25%,Vol:33/d | Live 24.21M/29.50M | p10 25.47M | WkndDisc -7.8% | Reb 82% (39h) | 30d +0.0% | Vol 33/d
+2026-12-26 09:31 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],304971667,330660990,1,304971667,19076104,6.26%,Vol:4/d | Live 304.67M/305.00M | p10 305.53M | WkndDisc +0.0% | Reb 100% (56h) | 30d +0.0% | Vol 4/d
+2026-12-26 09:31 UTC,MACHINE_ARB,Zarosian essence,1x Alchemiser mk. II (15/hr),27337,,,68889240,80836560,,Net/Item: 32078 | Daily: +11.55M | Weekly: +80.84M
+2026-12-26 09:31 UTC,MACHINE_ARB,Dormant anima core helm,1x Alchemiser mk. II (15/hr),111012,,,279750240,21175560,,Net/Item: 8403 | Daily: +3.03M | Weekly: +21.18M
