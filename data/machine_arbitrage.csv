@@ -1,16 +1,16 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2026-12-26 03:57 UTC,1x Alchemiser mk. II (15/hr),Splitbark legs,"High Alch (24,000, 0% tax)",16025,7389,2660040,18620280,40383000,1 Lim (100) = +739k | 1h Vol 258
-2026-12-26 03:57 UTC,1x Alchemiser mk. II (15/hr),Mystic earth staff,"High Alch (25,500, 0% tax)",18059,6855,2467800,17274600,45508680,"1 Lim (5,000) = +34.27M | 1h Vol 35"
-2026-12-26 03:57 UTC,1x Alchemiser mk. II (15/hr),Dragon mace,"High Alch (30,000, 0% tax)",24153,5261,1893960,13257720,60865560,1 Lim (10) = +53k | 1h Vol 50
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,White marble,Historic+Classic+EmptyChg,2208,740.5,2132580,14928059,57408000,High Simple + Historic/Classic triple-dip
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2230,542.1,1561391,10929738,57980000,2 mats/DA; very liquid Arch material
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2610,475.0,1368138,9576968,67860000,Conservative 27.2% eff junk; verify if 0% junk in-game (1.00 Simple)
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2387,464.7,1338252,9367764,62062000,2 mats/DA; very liquid Arch material
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2325,429.9,1238004,8666028,60450000,Arch triple-dip + bonus Living components
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2199,349.3,1005928,7041494,57174000,Self-funds Padded parts for Large crates
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2385,347.4,1000481,7003365,62010000,Arch triple-dip candidate
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Goldrune,Historic+Classic+EmptyChg,2534,310.8,894977,6264840,65884000,Arch triple-dip candidate
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2386,285.9,823346,5763420,62036000,Arch triple-dip candidate
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Tempered fungal shaft,Empty Divine Charge,155,251.5,724392,5070741,4030000,Low working-capital baseline (~3.3M for 26k)
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Mahogany logs,Empty Divine Charge,302,163.3,470308,3292155,7852000,Higher Simple yield baseline logs
-2026-12-26 03:57 UTC,2x Auto Disassembler mk. II,Maple logs,Empty Divine Charge,280,147.3,424136,2968953,7280000,Ultra-liquid baseline logs
+2026-12-26 04:40 UTC,1x Alchemiser mk. II (15/hr),Large blunt orikalkum salvage,"High Alch (100,000, 0% tax)",92511,6909,2487240,17410680,233127720,"1 Lim (1,297) = +8.96M | 1h Vol 23"
+2026-12-26 04:40 UTC,1x Alchemiser mk. II (15/hr),Off-hand dragon mace,"High Alch (30,000, 0% tax)",22809,6611,2379960,16659720,57478680,1 Lim (10) = +66k | 1h Vol 34
+2026-12-26 04:40 UTC,1x Alchemiser mk. II (15/hr),Dragon longsword,"High Alch (60,000, 0% tax)",52855,6565,2363400,16543800,133194600,1 Lim (10) = +66k | 1h Vol 290
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,White marble,Historic+Classic+EmptyChg,2208,740.1,2131601,14921207,57408000,High Simple + Historic/Classic triple-dip
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2230,541.8,1560412,10922886,57980000,2 mats/DA; very liquid Arch material
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2626,458.7,1321079,9247556,68276000,Conservative 27.2% eff junk; verify if 0% junk in-game (1.00 Simple)
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2325,429.5,1237025,8659176,60450000,Arch triple-dip + bonus Living components
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2199,348.9,1004949,7034642,57174000,Self-funds Padded parts for Large crates
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2510,341.3,983033,6881231,65260000,2 mats/DA; very liquid Arch material
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Goldrune,Historic+Classic+EmptyChg,2534,310.4,893998,6257987,65884000,Arch triple-dip candidate
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2386,285.5,822367,5756568,62036000,Arch triple-dip candidate
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Tempered fungal shaft,Empty Divine Charge,155,251.2,723413,5063889,4030000,Low working-capital baseline (~3.3M for 26k)
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Mahogany logs,Empty Divine Charge,302,163.0,469329,3285303,7852000,Higher Simple yield baseline logs
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Maple logs,Empty Divine Charge,292,134.9,388597,2720181,7592000,Ultra-liquid baseline logs
+2026-12-26 04:40 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2748,-16.0,-45938,-321567,71448000,Arch triple-dip candidate

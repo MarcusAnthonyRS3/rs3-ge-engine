@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798260030,2026-12-26 04:40 UTC,FLASH_DUMP,Vibrant energy,P2P,"Dropped -50.6% vs 1h avg | IB 240 | Low 55 (1h avg 111) | Lim 25,000"
+1798260022,2026-12-26 04:40 UTC,OFFER_CANCEL_BUY,Dragon arrowheads,P2P,[Main 8] Spread collapsed (-12.8% net ROI after 2% tax) | Live 383→340
+1798260022,2026-12-26 04:40 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (13.8h >= 8h) — free slot for fresher call
+1798260022,2026-12-26 04:40 UTC,OFFER_STOP_LOSS,Invoke Lord of Bones incantation codex,P2P,"[Main 6] Down -9.6% vs cost 27,127,038 (Live IS 24,520,418) — cut or review"
 1798257432,2026-12-26 03:57 UTC,OFFER_CANCEL_BUY,Dragon arrowheads,P2P,[Main 8] Spread collapsed (-12.8% net ROI after 2% tax) | Live 383→340
 1798257432,2026-12-26 03:57 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (13.1h >= 8h) — free slot for fresher call
 1798257432,2026-12-26 03:57 UTC,OFFER_STOP_LOSS,Crimson skillchompa,P2P,"[Main 6] Down -10.8% vs cost 2,241 (Live IS 2,000) — cut or review"
@@ -45,7 +49,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798242582,2026-12-25 23:49 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (14.9h >= 8h) — free slot for fresher call
 1798242582,2026-12-25 23:49 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (14.9h >= 8h) — free slot for fresher call
 1798242582,2026-12-25 23:49 UTC,OFFER_CANCEL_BUY,Spring,F2P,"[Main 1] Spread collapsed (-1.6% net ROI after 2% tax) | Live 1,160→1,167"
-1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (14.9h >= 8h) — free slot for fresher call
-1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (8.9h >= 8h) — free slot for fresher call
-1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Dragon helm,P2P,"[Main 6] Spread collapsed (-4.0% net ROI after 2% tax) | Live 55,131→54,003"
-1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (14.9h >= 8h) — free slot for fresher call
