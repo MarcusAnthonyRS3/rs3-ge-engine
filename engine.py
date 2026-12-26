@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.7.6"
+VERSION = "3.8.0"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -79,7 +79,7 @@ BOND_ITEM_ID = 29492
 DEFAULT_CONFIG: Dict[str, Any] = {
     "github_username": "MarcusAnthonyRS3",
     "github_repo": "rs3-ge-engine",
-    "bankroll_gp": 750_000_000,
+    "bankroll_gp": 2_000_000_000,
     "cash_reserve_pct": 0.0,
     "ge_slots": 8,
     "vol_cap_pct": 0.25,
@@ -251,24 +251,123 @@ HIGH_TICKET_ROSTER: Dict[str, List[str]] = {
     ],
 }
 
-# Multi-piece assembly recipes: (output_name, [(component_name, qty), ...])
-ASSEMBLY_RECIPES: List[Tuple[str, List[Tuple[str, int]]]] = [
-    ("Essence of Finality amulet", [("Alchemical hydrix", 1), ("Amulet of souls", 1), ("Reaper necklace", 1)]),
-    ("Noxious scythe", [("Spider leg", 1), ("Araxxi's fang", 1)]),
-    ("Noxious longbow", [("Spider leg", 1), ("Araxxi's web", 1)]),
-    ("Noxious staff", [("Spider leg", 1), ("Araxxi's eye", 1)]),
-    ("Eldritch crossbow", [("Eldritch crossbow limb", 1), ("Eldritch crossbow mechanism", 1), ("Eldritch crossbow stock", 1)]),
-    ("Fractured Staff of Armadyl", [("Fractured Armadyl symbol", 1), ("Fractured stabilisation gem", 1), ("Staff of Armadyl's fractured shaft", 1)]),
-    ("Reavers' ring", [("Heart of the Berserker", 1), ("Berserker ring", 10)]),
-    ("Stalker's ring", [("Heart of the Archer", 1), ("Archers' ring", 10)]),
-    ("Channeller's ring", [("Heart of the Seer", 1), ("Seers' ring", 10)]),
-    ("Champion's ring", [("Heart of the Warrior", 1), ("Warrior ring", 10)]),
-    ("Anima Core helm of Zaros", [("Dormant Anima Core helm", 1), ("Crest of Zaros", 1)]),
-    ("Anima Core body of Zaros", [("Dormant Anima Core body", 1), ("Crest of Zaros", 1)]),
-    ("Anima Core legs of Zaros", [("Dormant Anima Core legs", 1), ("Crest of Zaros", 1)]),
+# Multi-piece assembly & craft recipes: (output_name, category_tag, [(component_name, qty), ...])
+ASSEMBLY_RECIPES: List[Tuple[str, str, List[Tuple[str, int]]]] = [
+    # T92-T95 Weapons & High-Ticket Gear
+    ("Bow of the Last Guardian", "ASSEMBLY_ARB", [("Bowstring of the Last Guardian", 1), ("Top of the Last Guardian", 1), ("Bottom of the Last Guardian", 1)]),
+    ("Ek-ZekKil", "ASSEMBLY_ARB", [("Obsidian blade", 1), ("Magma core", 1), ("Igneous hilt", 1)]),
+    ("Fractured Staff of Armadyl", "ASSEMBLY_ARB", [("Fractured Armadyl symbol", 1), ("Fractured stabilisation gem", 1), ("Staff of Armadyl's fractured shaft", 1)]),
+    ("Eldritch crossbow", "ASSEMBLY_ARB", [("Eldritch crossbow limb", 1), ("Eldritch crossbow mechanism", 1), ("Eldritch crossbow stock", 1)]),
+    ("Noxious scythe", "ASSEMBLY_ARB", [("Spider leg", 1), ("Araxxi's fang", 1)]),
+    ("Noxious longbow", "ASSEMBLY_ARB", [("Spider leg", 1), ("Araxxi's web", 1)]),
+    ("Noxious staff", "ASSEMBLY_ARB", [("Spider leg", 1), ("Araxxi's eye", 1)]),
+    ("Inquisitor staff", "ASSEMBLY_ARB", [("Inquisitor staff rod", 1), ("Inquisitor staff ornament", 1), ("Inquisitor staff censer", 1)]),
+    ("Terrasaur maul", "ASSEMBLY_ARB", [("Superior long bone", 1), ("Tribal fin", 1), ("Volcanic fragments", 1)]),
+    # High-Ticket Jewellery & Rings
+    ("Essence of Finality amulet", "ASSEMBLY_ARB", [("Alchemical hydrix", 1), ("Amulet of souls", 1), ("Reaper necklace", 1)]),
+    ("Reavers' ring", "ASSEMBLY_ARB", [("Heart of the Berserker", 1), ("Berserker ring", 10)]),
+    ("Stalker's ring", "ASSEMBLY_ARB", [("Heart of the Archer", 1), ("Archers' ring", 10)]),
+    ("Channeller's ring", "ASSEMBLY_ARB", [("Heart of the Seer", 1), ("Seers' ring", 10)]),
+    ("Champion's ring", "ASSEMBLY_ARB", [("Heart of the Warrior", 1), ("Warrior ring", 10)]),
+    # Hydrix 1-Click Craft + Enchant Jewellery
+    ("Amulet of souls", "HYDRIX_CRAFT", [("Hydrix", 1), ("Gold bar", 1)]),
+    ("Reaper necklace", "HYDRIX_CRAFT", [("Hydrix", 1), ("Gold bar", 1)]),
+    ("Ring of death", "HYDRIX_CRAFT", [("Hydrix", 1), ("Gold bar", 1)]),
+    ("Deathtouch bracelet", "HYDRIX_CRAFT", [("Hydrix", 1), ("Gold bar", 1)]),
+    # Alchemical Onyx & Hydrix Direct Jewelry Upgrades
+    ("Grace of the elves", "ALCH_JEWELRY", [("Alchemical onyx", 1), ("Gold bar", 1)]),
+    ("Luck of the dwarves", "ALCH_JEWELRY", [("Alchemical onyx", 1), ("Gold bar", 1)]),
+    ("Passage of the abyss", "ALCH_JEWELRY", [("Alchemical onyx", 1), ("Gold bar", 1)]),
+    ("Brooch of the gods", "ALCH_JEWELRY", [("Alchemical hydrix", 1), ("Gold bar", 1)]),
+    # GWD2 Anima Core (All 4 Factions)
+    ("Anima Core helm of Zaros", "ASSEMBLY_ARB", [("Dormant Anima Core helm", 1), ("Crest of Zaros", 1)]),
+    ("Anima Core body of Zaros", "ASSEMBLY_ARB", [("Dormant Anima Core body", 1), ("Crest of Zaros", 1)]),
+    ("Anima Core legs of Zaros", "ASSEMBLY_ARB", [("Dormant Anima Core legs", 1), ("Crest of Zaros", 1)]),
+    ("Anima Core helm of Seren", "ASSEMBLY_ARB", [("Dormant Anima Core helm", 1), ("Crest of Seren", 1)]),
+    ("Anima Core body of Seren", "ASSEMBLY_ARB", [("Dormant Anima Core body", 1), ("Crest of Seren", 1)]),
+    ("Anima Core legs of Seren", "ASSEMBLY_ARB", [("Dormant Anima Core legs", 1), ("Crest of Seren", 1)]),
+    ("Anima Core helm of Zamorak", "ASSEMBLY_ARB", [("Dormant Anima Core helm", 1), ("Crest of Zamorak", 1)]),
+    ("Anima Core body of Zamorak", "ASSEMBLY_ARB", [("Dormant Anima Core body", 1), ("Crest of Zamorak", 1)]),
+    ("Anima Core legs of Zamorak", "ASSEMBLY_ARB", [("Dormant Anima Core legs", 1), ("Crest of Zamorak", 1)]),
+    ("Anima Core helm of Sliske", "ASSEMBLY_ARB", [("Dormant Anima Core helm", 1), ("Crest of Sliske", 1)]),
+    ("Anima Core body of Sliske", "ASSEMBLY_ARB", [("Dormant Anima Core body", 1), ("Crest of Sliske", 1)]),
+    ("Anima Core legs of Sliske", "ASSEMBLY_ARB", [("Dormant Anima Core legs", 1), ("Crest of Sliske", 1)]),
+    # T90 Energy / Scale Armour Crafting
+    ("Sirenic mask", "T90_CRAFT", [("Sirenic scale", 14), ("Algarum thread", 1)]),
+    ("Sirenic hauberk", "T90_CRAFT", [("Sirenic scale", 42), ("Algarum thread", 3)]),
+    ("Sirenic chaps", "T90_CRAFT", [("Sirenic scale", 28), ("Algarum thread", 2)]),
+    ("Tectonic mask", "T90_CRAFT", [("Tectonic energy", 14), ("Stone of binding", 1)]),
+    ("Tectonic robe top", "T90_CRAFT", [("Tectonic energy", 42), ("Stone of binding", 3)]),
+    ("Tectonic robe bottom", "T90_CRAFT", [("Tectonic energy", 28), ("Stone of binding", 2)]),
+    ("Malevolent helm", "T90_CRAFT", [("Malevolent energy", 14), ("Reinforcing plate", 1)]),
+    ("Malevolent cuirass", "T90_CRAFT", [("Malevolent energy", 42), ("Reinforcing plate", 3)]),
+    ("Malevolent greaves", "T90_CRAFT", [("Malevolent energy", 28), ("Reinforcing plate", 2)]),
 ]
 
-# Decant arbitrage potions (3-dose -> 4-dose, 4x 3-dose = 3x 4-dose)
+# GE Armour Set Pack & Unpack (1-click at GE Clerk, both directions)
+GE_ARMOUR_SETS: List[Tuple[str, List[str]]] = [
+    ("Torva armour set", ["Torva full helm", "Torva platebody", "Torva platelegs", "Torva gloves", "Torva boots"]),
+    ("Pernix armour set", ["Pernix cowl", "Pernix body", "Pernix chaps", "Pernix gloves", "Pernix boots"]),
+    ("Virtus armour set", ["Virtus mask", "Virtus robe top", "Virtus robe legs", "Virtus gloves", "Virtus boots"]),
+    ("Masterwork armour set", ["Masterwork helm", "Masterwork platebody", "Masterwork platelegs", "Masterwork gloves", "Masterwork boots"]),
+    ("Trimmed masterwork armour set", ["Trimmed masterwork helm", "Trimmed masterwork platebody", "Trimmed masterwork platelegs", "Trimmed masterwork gloves", "Trimmed masterwork boots"]),
+    ("Bandos armour set", ["Bandos helmet", "Bandos chestplate", "Bandos tassets", "Bandos boots", "Bandos gloves"]),
+    ("Armadyl armour set", ["Armadyl helmet", "Armadyl chestplate", "Armadyl chainskirt", "Armadyl boots", "Armadyl gloves"]),
+    ("Subjugation armour set", ["Hood of subjugation", "Garb of subjugation", "Gown of subjugation", "Boots of subjugation", "Gloves of subjugation"]),
+    ("Dharok's armour set", ["Dharok's helm", "Dharok's platebody", "Dharok's platelegs", "Dharok's greataxe"]),
+    ("Guthan's armour set", ["Guthan's helm", "Guthan's platebody", "Guthan's chainskirt", "Guthan's warspear"]),
+    ("Ahrim's armour set", ["Ahrim's hood", "Ahrim's robe top", "Ahrim's robe skirt", "Ahrim's staff"]),
+    ("Karil's armour set", ["Karil's coif", "Karil's top", "Karil's skirt", "Karil's pistol crossbow"]),
+    ("Torag's armour set", ["Torag's helm", "Torag's platebody", "Torag's platelegs", "Torag's hammer"]),
+    ("Verac's armour set", ["Verac's helm", "Verac's brassard", "Verac's plateskirt", "Verac's flail"]),
+]
+
+# Verified Fortunate-component Clue scroll items (for live Alchemical Onyx/Hydrix crafting cost)
+FORTUNATE_CLUE_ITEMS: List[str] = [
+    "Rune platebody (g)", "Rune platebody (t)", "Rune platelegs (g)", "Rune platelegs (t)",
+    "Rune full helm (g)", "Rune full helm (t)", "Rune kiteshield (g)", "Rune kiteshield (t)",
+    "Zamorak platebody", "Saradomin platebody", "Guthix platebody", "Armadyl platebody",
+    "Bandos platebody", "Ancient platebody", "Black dragonhide body (g)", "Black dragonhide body (t)",
+    "Magic comp bow", "Yew comp bow", "Willow comp bow", "Amulet of glory (t)",
+    "Amulet of fury (t)", "Robin Hood hat", "Ranger boots",
+]
+
+# Verified Rumbling-component Drygore sources (5 Rumbling comps per Drygore)
+RUMBLING_DRYGORE_ITEMS: List[str] = [
+    "Drygore mace", "Off-hand drygore mace", "Drygore longsword", "Off-hand drygore longsword",
+    "Drygore rapier", "Off-hand drygore rapier",
+]
+
+# Exact RS3 Divine Charge energy counts per 1 Divine charge (+20 simple parts ~3k gp)
+DIVINE_CHARGE_ENERGIES: List[Tuple[str, int]] = [
+    ("Incandescent energy", 225),
+    ("Luminous energy", 350),
+    ("Radiant energy", 400),
+    ("Brilliant energy", 450),
+    ("Elder energy", 500),
+    ("Lustrous energy", 550),
+    ("Vibrant energy", 650),
+]
+
+# Herblore 99 Cape 1-tick Unfinished (unf) potion conversions: (grimy_name, clean_name, unf_name)
+HERB_UNF_RECIPES: List[Tuple[str, str, str]] = [
+    ("Grimy dwarf weed", "Clean dwarf weed", "Dwarf weed potion (unf)"),
+    ("Grimy lantadyme", "Clean lantadyme", "Lantadyme potion (unf)"),
+    ("Grimy torstol", "Clean torstol", "Torstol potion (unf)"),
+    ("Grimy fellstalk", "Clean fellstalk", "Fellstalk potion (unf)"),
+    ("Grimy bloodweed", "Clean bloodweed", "Bloodweed potion (unf)"),
+    ("Grimy arbuck", "Clean arbuck", "Arbuck potion (unf)"),
+    ("Grimy spirit weed", "Clean spirit weed", "Spirit weed potion (unf)"),
+    ("Grimy snapdragon", "Clean snapdragon", "Snapdragon potion (unf)"),
+    ("Grimy toadflax", "Clean toadflax", "Toadflax potion (unf)"),
+    ("Grimy kwuarm", "Clean kwuarm", "Kwuarm potion (unf)"),
+    ("Grimy cadantine", "Clean cadantine", "Cadantine potion (unf)"),
+    ("Grimy avantoe", "Clean avantoe", "Avantoe potion (unf)"),
+    ("Grimy irit", "Clean irit", "Irit potion (unf)"),
+    ("Grimy ranarr", "Clean ranarr", "Ranarr potion (unf)"),
+]
+
+# All-dose potion & flask decant roster (vials 1/2/3->4, partial flasks 1-5->6, vials+flask->6)
 DECANT_POTIONS: List[str] = [
     "Aggression potion",
     "Weapon poison+++",
@@ -278,12 +377,17 @@ DECANT_POTIONS: List[str] = [
     "Super attack",
     "Super defence",
     "Super ranging potion",
-    "Super restore",
     "Saradomin brew",
-    "Zamorak brew",
+    "Super Saradomin brew",
+    "Super Guthix brew",
+    "Super restore",
     "Prayer potion",
-    "Antifire",
+    "Prayer renewal",
+    "Spiritual prayer",
     "Super antifire",
+    "Antifire",
+    "Extreme necromancy",
+    "Super adrenaline",
 ]
 
 # Auto Disassembler mk. II Archaeology material triple-dip baseline
@@ -919,57 +1023,391 @@ def build_high_ticket_radar(
         ]
         rows.append((rank_tier, -net_gp_fast, row))
 
-    # Multi-Piece Assembly Arbitrage rows
-    name_to_id = {info["name"].strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
-    for out_name, parts in ASSEMBLY_RECIPES:
+    # Comprehensive Conversion & Arbitrage Engine (Assembly, Sets, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine, Unf)
+    conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1)
+    for cp in conv_plays:
+        if cp["slow_net_total"] >= min_net_gp and cp["slow_roi"] >= 0.025:
+            is_inst = cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
+            sig = "⚡ INSTANT ARB" if is_inst else cp["signal"]
+            row = [
+                now_str,
+                sig,
+                cp["bucket"],
+                cp["title"],
+                cp["slow_cost_unit"],
+                cp["sell_fast_unit"],
+                cp["sell_greedy_unit"],
+                cp["qty"],
+                cp["slow_cap_total"],
+                cp["slow_net_total"],
+                f"{cp['slow_roi']*100:.2f}%",
+                cp["greedy_net_total"],
+                "N/A",
+                "N/A",
+                "N/A",
+                cp["notes"],
+            ]
+            rows.append((0 if is_inst else 1, -cp["slow_net_total"], row))
+            if is_inst and cp["inst_net_total"] >= 5_000_000:
+                urgent_dips.append({
+                    "id": cp["alert_key"],
+                    "name": f"{cp['title']} ({sig})",
+                    "bucket": cp["bucket"],
+                    "bid": cp["inst_cost_unit"],
+                    "fast_sell": cp["sell_fast_unit"],
+                    "greedy_sell": cp["sell_greedy_unit"],
+                    "qty": cp["qty"],
+                    "net_fast": cp["inst_net_total"],
+                    "roi_fast": cp["inst_roi"],
+                    "reb_rate": 1.0,
+                })
+            elif cp["slow_net_total"] >= 10_000_000 and cp["bucket"] in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT"):
+                urgent_dips.append({
+                    "id": cp["alert_key"],
+                    "name": f"{cp['title']} ({sig})",
+                    "bucket": cp["bucket"],
+                    "bid": cp["slow_cost_unit"],
+                    "fast_sell": cp["sell_fast_unit"],
+                    "greedy_sell": cp["sell_greedy_unit"],
+                    "qty": cp["qty"],
+                    "net_fast": cp["slow_net_total"],
+                    "roi_fast": cp["slow_roi"],
+                    "reb_rate": 1.0,
+                })
+
+    rows.sort(key=lambda x: (x[0], x[1]))
+    return [r[2] for r in rows], urgent_dips
+
+
+def _cheapest_fortunate_and_rumbling(
+    name_to_id: Dict[str, int],
+    latest: Dict[str, Any],
+) -> Tuple[Optional[Tuple[str, int, int]], Optional[Tuple[str, int, int]]]:
+    """Return cheapest live (name, low, high) Fortunate Clue item and Drygore Rumbling item."""
+    best_fort = None
+    for nm in FORTUNATE_CLUE_ITEMS:
+        iid = name_to_id.get(nm.lower())
+        if not iid:
+            continue
+        row = latest.get(str(iid), {})
+        lo = int(row.get("low") or row.get("high") or 0)
+        hi = int(row.get("high") or row.get("low") or 0)
+        if lo >= 200_000 and (best_fort is None or lo < best_fort[1]):
+            best_fort = (nm, lo, hi)
+    best_rumb = None
+    for nm in RUMBLING_DRYGORE_ITEMS:
+        iid = name_to_id.get(nm.lower())
+        if not iid:
+            continue
+        row = latest.get(str(iid), {})
+        lo = int(row.get("low") or row.get("high") or 0)
+        hi = int(row.get("high") or row.get("low") or 0)
+        if lo >= 1_000_000 and (best_rumb is None or lo < best_rumb[1]):
+            best_rumb = (nm, lo, hi)
+    return best_fort, best_rumb
+
+
+def evaluate_all_conversions(
+    now_str: str,
+    cfg: Dict[str, Any],
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+    filter_item_lower: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Evaluate Assembly, GE Set Pack/Unpack, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine Charges, Herb (unf)."""
+    bankroll = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000) * (1.0 - parse_num(cfg.get("cash_reserve_pct"), 0.0)))
+    name_to_id: Dict[str, int] = {}
+    for iid, info in mapping.items():
+        nm = str(info.get("name") or "").strip()
+        if nm:
+            name_to_id[nm.lower()] = iid
+
+    plays: List[Dict[str, Any]] = []
+
+    def _add_play(
+        alert_key: str,
+        signal: str,
+        bucket: str,
+        title: str,
+        involved_names: List[str],
+        slow_cost_u: int,
+        inst_cost_u: int,
+        sell_fast_u: int,
+        sell_greedy_u: int,
+        sell_out_id: Optional[int],
+        max_qty_lim: int,
+        part_desc: str,
+        piece_sells: Optional[List[Tuple[int, int]]] = None,
+    ) -> None:
+        if filter_item_lower:
+            if not any(filter_item_lower == nm.lower() for nm in involved_names):
+                return
+        if slow_cost_u <= 0 or sell_fast_u <= 0:
+            return
+        if piece_sells is not None:
+            # Unpacking: tax applies per individual piece sold
+            fast_after_tax = sum(p - rs3_ge_tax(p, pid) for pid, p in piece_sells)
+            greedy_after_tax = fast_after_tax
+        else:
+            fast_after_tax = sell_fast_u - rs3_ge_tax(sell_fast_u, sell_out_id)
+            greedy_after_tax = sell_greedy_u - rs3_ge_tax(sell_greedy_u, sell_out_id)
+
+        slow_net_u = fast_after_tax - slow_cost_u
+        inst_net_u = fast_after_tax - inst_cost_u if inst_cost_u > 0 else -1
+        greedy_net_u = greedy_after_tax - slow_cost_u
+        if slow_net_u <= 0 and not filter_item_lower:
+            return
+
+        qty_cap = bankroll // slow_cost_u if slow_cost_u > 0 else 0
+        qty = max(1, min(max_qty_lim, qty_cap)) if qty_cap >= 1 else 0
+        if qty <= 0 and not filter_item_lower:
+            return
+        qty = max(1, qty)
+
+        slow_roi = slow_net_u / float(slow_cost_u)
+        inst_roi = (inst_net_u / float(inst_cost_u)) if inst_cost_u > 0 else -1.0
+        inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u * qty)} ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
+        notes = f"{part_desc} | {inst_tag}" if inst_tag else part_desc
+        plays.append({
+            "alert_key": alert_key,
+            "signal": signal,
+            "bucket": bucket,
+            "title": title,
+            "involved": involved_names,
+            "slow_cost_unit": slow_cost_u,
+            "inst_cost_unit": inst_cost_u,
+            "sell_fast_unit": sell_fast_u,
+            "sell_greedy_unit": sell_greedy_u,
+            "qty": qty,
+            "slow_cap_total": slow_cost_u * qty,
+            "slow_net_total": slow_net_u * qty,
+            "slow_net_unit": slow_net_u,
+            "slow_roi": slow_roi,
+            "inst_net_total": inst_net_u * qty,
+            "inst_net_unit": inst_net_u,
+            "inst_roi": inst_roi,
+            "greedy_net_total": greedy_net_u * qty,
+            "notes": notes,
+        })
+
+    # 1. Multi-Piece Assembly, Hydrix Jewellery, Alch Jewellery, T90 Energy Armour
+    for out_name, bkt, parts in ASSEMBLY_RECIPES:
         out_id = name_to_id.get(out_name.lower())
         if not out_id:
             continue
-        out_high = int(latest.get(str(out_id), {}).get("high") or 0)
+        out_row = latest.get(str(out_id), {})
+        out_high = int(out_row.get("high") or 0)
         if out_high <= 0:
             continue
-        total_cost = 0
+        slow_cost = 0
+        inst_cost = 0
+        lim_sets = 10
         ok = True
-        part_desc = []
+        desc_parts = []
+        inv_names = [out_name]
         for pname, pqty in parts:
+            inv_names.append(pname)
             pid = name_to_id.get(pname.lower())
             if not pid:
                 ok = False
                 break
-            plo = int(latest.get(str(pid), {}).get("low") or latest.get(str(pid), {}).get("high") or 0)
+            prow = latest.get(str(pid), {})
+            plo = int(prow.get("low") or prow.get("high") or 0)
+            phi = int(prow.get("high") or prow.get("low") or 0)
             if plo <= 0:
                 ok = False
                 break
-            total_cost += plo * pqty
-            part_desc.append(f"{pqty}x {pname}@{fmt_gp(plo)}")
-        if not ok or total_cost <= 0 or total_cost > bankroll:
+            plim = int(mapping[pid].get("limit") or 10)
+            if plim > 0:
+                lim_sets = min(lim_sets, max(1, plim // max(1, pqty)))
+            slow_cost += plo * pqty
+            inst_cost += phi * pqty
+            desc_parts.append(f"{pqty}x {pname}@{fmt_gp(plo)}")
+        if not ok:
             continue
-        sell_target = int(out_high * 0.99)
-        net_gp = rs3_net_per_item(total_cost, sell_target, out_id)
-        net_roi = net_gp / float(total_cost)
-        if net_gp >= min_net_gp and net_roi >= 0.03:
-            row = [
-                now_str,
-                "🧩 ASSEMBLE ARB",
-                "ASSEMBLY_ARB",
-                out_name,
-                total_cost,
-                sell_target,
-                out_high,
-                1,
-                total_cost,
-                net_gp,
-                f"{net_roi*100:.2f}%",
-                rs3_net_per_item(total_cost, out_high, out_id),
-                "N/A",
-                "N/A",
-                "N/A",
-                " + ".join(part_desc),
-            ]
-            rows.append((1, -net_gp, row))
+        sig_map = {
+            "ASSEMBLY_ARB": "🧩 ASSEMBLE ARB",
+            "HYDRIX_CRAFT": "💎 HYDRIX CRAFT",
+            "ALCH_JEWELRY": "✨ ALCH JEWELRY",
+            "T90_CRAFT": "🛡️ T90 CRAFT",
+        }
+        _add_play(
+            f"asm:{out_id}", sig_map.get(bkt, "🧩 ASSEMBLE ARB"), bkt, out_name, inv_names,
+            slow_cost, inst_cost, int(out_high * 0.99), out_high, out_id, lim_sets,
+            " + ".join(desc_parts),
+        )
 
-    rows.sort(key=lambda x: (x[0], x[1]))
-    return [r[2] for r in rows], urgent_dips
+    # 2. GE Armour Set Packing & Unpacking (1-click at GE Clerk, both directions)
+    for set_name, pieces in GE_ARMOUR_SETS:
+        sid = name_to_id.get(set_name.lower())
+        if not sid:
+            continue
+        srow = latest.get(str(sid), {})
+        s_lo = int(srow.get("low") or srow.get("high") or 0)
+        s_hi = int(srow.get("high") or srow.get("low") or 0)
+        if s_lo <= 0 or s_hi <= 0:
+            continue
+        piece_ids = [name_to_id.get(pn.lower()) for pn in pieces]
+        if any(pid is None for pid in piece_ids):
+            continue
+        p_slow_sum = 0
+        p_inst_sum = 0
+        p_sell_list: List[Tuple[int, int]] = []
+        ok = True
+        for pid in piece_ids:
+            prow = latest.get(str(pid), {})
+            plo = int(prow.get("low") or prow.get("high") or 0)
+            phi = int(prow.get("high") or prow.get("low") or 0)
+            if plo <= 0 or phi <= 0:
+                ok = False
+                break
+            p_slow_sum += plo
+            p_inst_sum += phi
+            p_sell_list.append((int(pid), int(phi * 0.99)))
+        if not ok:
+            continue
+        inv_names = [set_name] + list(pieces)
+        # PACK: buy pieces -> box into Set -> sell Set
+        _add_play(
+            f"setpack:{sid}", "📦 PACK SET", "SET_PACK", f"{set_name} (Pack)", inv_names,
+            p_slow_sum, p_inst_sum, int(s_hi * 0.99), s_hi, sid, 2,
+            f"Buy {len(pieces)} pieces ({fmt_gp(p_slow_sum)}) → Pack & sell Set@{fmt_gp(int(s_hi*0.99))}",
+        )
+        # UNPACK: buy Set -> unbox into pieces -> sell pieces
+        unpack_gross = sum(p for _, p in p_sell_list)
+        _add_play(
+            f"setunpack:{sid}", "📂 UNPACK SET", "SET_UNPACK", f"{set_name} (Unpack)", inv_names,
+            s_lo, s_hi, unpack_gross, unpack_gross, None, 2,
+            f"Buy Set@{fmt_gp(s_lo)} → Unpack & sell {len(pieces)} pieces ({fmt_gp(unpack_gross)})",
+            piece_sells=p_sell_list,
+        )
+
+    # 3. CoinShare 120-Shard Combining (auto-discovered from /mapping)
+    for nm_l, sh_id in name_to_id.items():
+        if not nm_l.endswith(" shard"):
+            continue
+        base_l = nm_l[:-6].strip()
+        full_id = name_to_id.get(base_l)
+        if not full_id:
+            continue
+        sh_row = latest.get(str(sh_id), {})
+        fu_row = latest.get(str(full_id), {})
+        sh_lo = int(sh_row.get("low") or sh_row.get("high") or 0)
+        sh_hi = int(sh_row.get("high") or sh_row.get("low") or 0)
+        fu_hi = int(fu_row.get("high") or 0)
+        if sh_lo <= 0 or fu_hi < 5_000_000:
+            continue
+        sh_name = str(mapping[sh_id].get("name", ""))
+        fu_name = str(mapping[full_id].get("name", ""))
+        sh_lim = int(mapping[sh_id].get("limit") or 120)
+        max_sets = max(1, min(5, sh_lim // 120))
+        _add_play(
+            f"shard:{full_id}", "🔷 120-SHARD COMBINE", "SHARD_COMBINE", f"{fu_name} (120 Shards)",
+            [fu_name, sh_name],
+            sh_lo * 120, sh_hi * 120, int(fu_hi * 0.99), fu_hi, full_id, max_sets,
+            f"120x {sh_name}@{sh_lo:,} → Combine into {fu_name}",
+        )
+
+    # 4. Alchemical Onyx & Alchemical Hydrix Crafting (live 50 Fortunate + Rumbling pricing)
+    best_fort, best_rumb = _cheapest_fortunate_and_rumbling(name_to_id, latest)
+    if best_fort:
+        f_nm, f_lo, f_hi = best_fort
+        refined_overhead = 250_000  # 10 Refined + Precious comps rough estimate
+        onyx_id = name_to_id.get("onyx")
+        alch_onyx_id = name_to_id.get("alchemical onyx")
+        if onyx_id and alch_onyx_id:
+            o_row = latest.get(str(onyx_id), {})
+            ao_row = latest.get(str(alch_onyx_id), {})
+            o_lo = int(o_row.get("low") or o_row.get("high") or 0)
+            o_hi = int(o_row.get("high") or o_row.get("low") or 0)
+            ao_hi = int(ao_row.get("high") or 0)
+            if o_lo > 0 and ao_hi > 0:
+                _add_play(
+                    f"alchcraft:{alch_onyx_id}", "⚗️ ALCH ONYX CRAFT", "ALCH_CRAFT", "Alchemical onyx (50 Fort)",
+                    ["Alchemical onyx", "Onyx", f_nm],
+                    o_lo + 50 * f_lo + refined_overhead,
+                    o_hi + 50 * f_hi + refined_overhead,
+                    int(ao_hi * 0.99), ao_hi, alch_onyx_id, 5,
+                    f"1x Onyx@{fmt_gp(o_lo)} + 50x Fort ({f_nm}@{fmt_gp(f_lo)})",
+                )
+        hydrix_id = name_to_id.get("hydrix")
+        alch_hydrix_id = name_to_id.get("alchemical hydrix")
+        if hydrix_id and alch_hydrix_id and best_rumb:
+            r_nm, r_lo, r_hi = best_rumb
+            h_row = latest.get(str(hydrix_id), {})
+            ah_row = latest.get(str(alch_hydrix_id), {})
+            h_lo = int(h_row.get("low") or h_row.get("high") or 0)
+            h_hi = int(h_row.get("high") or h_row.get("low") or 0)
+            ah_hi = int(ah_row.get("high") or 0)
+            rumb_2_lo = int(r_lo * 0.4)  # 2 of 5 Rumbling comps from 1 Drygore
+            rumb_2_hi = int(r_hi * 0.4)
+            if h_lo > 0 and ah_hi > 0:
+                _add_play(
+                    f"alchcraft:{alch_hydrix_id}", "⚗️ ALCH HYDRIX CRAFT", "ALCH_CRAFT", "Alchemical hydrix (50 Fort)",
+                    ["Alchemical hydrix", "Hydrix", f_nm, r_nm],
+                    h_lo + 50 * f_lo + rumb_2_lo + refined_overhead,
+                    h_hi + 50 * f_hi + rumb_2_hi + refined_overhead,
+                    int(ah_hi * 0.99), ah_hi, alch_hydrix_id, 4,
+                    f"1x Hydrix@{fmt_gp(h_lo)} + 50x Fort ({f_nm}@{fmt_gp(f_lo)}) + 2 Rumb ({r_nm})",
+                )
+
+    # 5. Divine Charge Weaving (exact Wiki energy counts per charge)
+    dc_id = name_to_id.get("divine charge")
+    if dc_id:
+        dc_hi = int(latest.get(str(dc_id), {}).get("high") or 0)
+        if dc_hi > 0:
+            for e_name, e_qty in DIVINE_CHARGE_ENERGIES:
+                eid = name_to_id.get(e_name.lower())
+                if not eid:
+                    continue
+                erow = latest.get(str(eid), {})
+                elo = int(erow.get("low") or erow.get("high") or 0)
+                ehi = int(erow.get("high") or erow.get("low") or 0)
+                if elo <= 0:
+                    continue
+                elim = int(mapping[eid].get("limit") or 25000)
+                max_dc = max(1, elim // e_qty)
+                simple_est = 3000  # ~20 simple parts
+                _add_play(
+                    f"divcharge:{eid}", "🔋 DIVINE CHARGE", "DIVINE_CHARGE", f"Divine charge ({e_name})",
+                    ["Divine charge", e_name],
+                    elo * e_qty + simple_est, ehi * e_qty + simple_est,
+                    int(dc_hi * 0.99), dc_hi, dc_id, max_dc,
+                    f"{e_qty}x {e_name}@{elo:,} + 20 Simple parts → Divine charge",
+                )
+
+    # 6. Herblore 99 Cape 1-Tick Unfinished (unf) Potions
+    vial_id = name_to_id.get("vial of water")
+    vial_lo = int(latest.get(str(vial_id), {}).get("low") or 10) if vial_id else 10
+    vial_hi = int(latest.get(str(vial_id), {}).get("high") or 15) if vial_id else 15
+    for grimy_nm, clean_nm, unf_nm in HERB_UNF_RECIPES:
+        uid = name_to_id.get(unf_nm.lower())
+        if not uid:
+            continue
+        u_hi = int(latest.get(str(uid), {}).get("high") or 0)
+        if u_hi <= 0:
+            continue
+        for src_nm in (clean_nm, grimy_nm):
+            hid = name_to_id.get(src_nm.lower())
+            if not hid:
+                continue
+            hrow = latest.get(str(hid), {})
+            hlo = int(hrow.get("low") or hrow.get("high") or 0)
+            hhi = int(hrow.get("high") or hrow.get("low") or 0)
+            if hlo <= 0:
+                continue
+            hlim = int(mapping[hid].get("limit") or 10000)
+            _add_play(
+                f"herbunf:{hid}", "🌿 HERB (UNF)", "HERB_UNF", f"{unf_nm} (from {src_nm})",
+                [unf_nm, src_nm],
+                hlo + vial_lo, hhi + vial_hi,
+                int(u_hi * 0.99), u_hi, uid, hlim,
+                f"{src_nm}@{hlo:,} + Vial → {unf_nm} (99 Herb cape)",
+            )
+
+    plays.sort(key=lambda x: -x["slow_net_total"])
+    return plays
 
 
 # =============================================================================
@@ -1191,30 +1629,71 @@ def scan_fast_and_swing(
     return fast_out, swing_out, flash_alerts, [r[1] for r in cat_rows[:50]]
 
 
-def scan_decant_arb(now_str: str, mapping: Dict[int, Dict[str, Any]], latest: Dict[str, Any], h1: Dict[str, Any]) -> List[List[Any]]:
+def scan_decant_arb(
+    now_str: str,
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+    filter_item_lower: Optional[str] = None,
+) -> List[List[Any]]:
+    """All-dose decant arbitrage: (1)/(2)/(3)->(4) vials, (1)-(5)->(6) flasks, and (1)-(4) vials + Potion flask -> (6) flasks."""
     by_name = {info["name"].strip().lower(): (iid, info) for iid, info in mapping.items() if info.get("name")}
+    pf_entry = by_name.get("potion flask")
+    pf_cost = int(latest.get(str(pf_entry[0]), {}).get("low") or latest.get(str(pf_entry[0]), {}).get("high") or 0) if pf_entry else 0
     out: List[Tuple[float, List[Any]]] = []
-    for base in DECANT_POTIONS:
-        p3 = by_name.get(f"{base.lower()} (3)")
-        p4 = by_name.get(f"{base.lower()} (4)")
-        if not p3 or not p4:
-            continue
-        id3, info3 = p3
-        id4, _ = p4
-        buy3 = int(latest.get(str(id3), {}).get("low") or 0)
-        sell4 = int(latest.get(str(id4), {}).get("high") or 0)
-        if buy3 <= 0 or sell4 <= 0:
-            continue
-        lim = int(info3.get("limit") or 2500)
-        sets = lim // 4  # 4x 3-dose -> 3x 4-dose
-        cap = sets * 4 * buy3
-        gross4 = sets * 3 * (sell4 - rs3_ge_tax(sell4, id4))
-        net = gross4 - cap
+
+    def _eval_ratio(label: str, in_entry: Tuple[int, Dict[str, Any]], out_entry: Tuple[int, Dict[str, Any]],
+                    in_per_set: int, out_per_set: int, extra_cost_per_out: int = 0) -> None:
+        id_in, info_in = in_entry
+        id_out, info_out = out_entry
+        nm_in = str(info_in.get("name", ""))
+        nm_out = str(info_out.get("name", ""))
+        if filter_item_lower and filter_item_lower not in (nm_in.lower(), nm_out.lower()):
+            return
+        buy_in = int(latest.get(str(id_in), {}).get("low") or 0)
+        sell_out = int(latest.get(str(id_out), {}).get("high") or 0)
+        if buy_in <= 0 or sell_out <= 0:
+            return
+        lim = int(info_in.get("limit") or 2500)
+        sets = max(1, lim // max(1, in_per_set))
+        cap = sets * (in_per_set * buy_in + out_per_set * extra_cost_per_out)
+        gross = sets * out_per_set * (sell_out - rs3_ge_tax(sell_out, id_out))
+        net = gross - cap
         roi = net / float(cap) if cap > 0 else 0.0
-        v3 = int((h1.get(str(id3), {}).get("lowPriceVolume") or 0) + (h1.get(str(id3), {}).get("highPriceVolume") or 0))
-        v4 = int((h1.get(str(id4), {}).get("lowPriceVolume") or 0) + (h1.get(str(id4), {}).get("highPriceVolume") or 0))
-        if net > 500_000 and min(v3, v4) >= 15:
-            out.append((net, [now_str, base, buy3, sell4, lim, sets, cap, net, f"{roi*100:.2f}%", min(v3, v4)]))
+        v_in = int((h1.get(str(id_in), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_in), {}).get("highPriceVolume") or 0))
+        v_out = int((h1.get(str(id_out), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_out), {}).get("highPriceVolume") or 0))
+        if filter_item_lower:
+            if net > 0:
+                out.append((net, [now_str, label, buy_in, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out)]))
+        elif net > 500_000 and roi >= 0.03 and (max(v_in, v_out) >= 10):
+            out.append((net, [now_str, label, buy_in, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out)]))
+
+    for base in DECANT_POTIONS:
+        bl = base.lower()
+        p4 = by_name.get(f"{bl} (4)")
+        # 1. Vials: (1)->(4) [4:1], (2)->(4) [2:1], (3)->(4) [4:3]
+        if p4:
+            for d_in, in_q, out_q in [(1, 4, 1), (2, 2, 1), (3, 4, 3)]:
+                pin = by_name.get(f"{bl} ({d_in})")
+                if pin:
+                    _eval_ratio(f"{base} ({d_in})→(4)", pin, p4, in_q, out_q)
+
+        # Find matching 6-dose flask name (e.g. "Saradomin brew flask (6)" or "Super restore flask (6)")
+        flask_base = bl[:-7].strip() if bl.endswith(" potion") else bl
+        f6 = by_name.get(f"{flask_base} flask (6)") or by_name.get(f"{bl} flask (6)")
+        if f6:
+            # 2. Partial flasks (1)-(5) -> (6)
+            for d_in, in_q, out_q in [(1, 6, 1), (2, 3, 1), (3, 2, 1), (4, 3, 2), (5, 6, 5)]:
+                fin = by_name.get(f"{flask_base} flask ({d_in})") or by_name.get(f"{bl} flask ({d_in})")
+                if fin:
+                    _eval_ratio(f"{base} flask ({d_in})→(6)", fin, f6, in_q, out_q)
+            # 3. Vials (1)-(4) + empty Potion flask -> (6) flask
+            if pf_cost > 0:
+                for d_in, in_q, out_q in [(1, 6, 1), (2, 3, 1), (3, 2, 1), (4, 3, 2)]:
+                    pin = by_name.get(f"{bl} ({d_in})")
+                    if pin:
+                        _eval_ratio(f"{base} ({d_in})+Flask→(6)", pin, f6, in_q, out_q, extra_cost_per_out=pf_cost)
+
     out.sort(key=lambda x: -x[0])
     return [r[1] for r in out]
 
@@ -1642,6 +2121,23 @@ def run_single_item_check(
         "**Suggested Plan**",
         f"• Bid: `{semi_bid:,}` → Fast Sell: `{fast_sell:,}` (`{fast_net_1:+,}` / `{fast_roi*100:+.1f}%`) | Greedy: `{greedy_sell:,}` (`{greedy_net_1:+,}` / `{greedy_roi*100:+.1f}%`)",
     ])
+    # Craft / Convert / Set / Shard / All-Dose Decant Breakdown for this item
+    conv_hits = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, filter_item_lower=name.lower())
+    dec_hits = scan_decant_arb(now_str, mapping, latest, h1, filter_item_lower=name.lower())
+    arb_lines: List[str] = []
+    for cp in conv_hits[:3]:
+        inst_part = f" | Instabuy: `{fmt_gp(cp['inst_net_unit'])}`" if cp["inst_cost_unit"] > 0 else ""
+        arb_lines.append(
+            f"• {cp['signal']} **{cp['title']}**: Slow `{fmt_gp(cp['slow_net_unit'])}` ({cp['slow_roi']*100:+.1f}%){inst_part} | {cp['notes'].split(' | ')[0]}"
+        )
+    for dr in dec_hits[:2]:
+        arb_lines.append(
+            f"• 🧪 **{dr[1]}**: Buy `{dr[2]:,}` → Sell `{dr[3]:,}` | 4h Net **`+{fmt_gp(dr[7])}`** ({dr[8]})"
+        )
+    if arb_lines:
+        lines.extend(["", "**Craft / Convert Arbitrage**"])
+        lines.extend(arb_lines)
+
     if exposure_lines:
         lines.append("• **Your Exposure:** " + " ; ".join(exposure_lines))
     if alts:
@@ -1828,7 +2324,7 @@ def main() -> None:
     interval_sec = max(600, int(float(cfg.get("report_interval_hours", 0.25)) * 3600) - 120)
     last_brief_ts = int(alert_state.get("last_periodic_brief_ts", 0))
     if not cfg.get("mute_4h_discord_brief", False) and (now_ts - last_brief_ts) >= interval_sec:
-        top_ht = [r for r in radar_rows if r[1].startswith(("🔥", "🎯", "🧩"))][:5]
+        top_ht = [r for r in radar_rows if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️"))][:6]
         ht_lines = [
             f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Reb {r[13]}"
             for r in top_ht
