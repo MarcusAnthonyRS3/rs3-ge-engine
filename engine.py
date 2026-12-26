@@ -34,10 +34,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.7.0"
+VERSION = "3.7.1"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -94,8 +95,8 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "high_ticket_min_rebound_rate": 0.50,
     "stop_loss_pct": 0.04,
     "mute_stop_loss_alerts": False,
-    "mute_4h_discord_brief": True,
-    "report_interval_hours": 4.0,
+    "mute_4h_discord_brief": False,
+    "report_interval_hours": 1.0,
     "overnight_limit_multiplier_max": 3.0,
     "flash_dump_min_drop_pct": 0.25,
     "flash_dump_min_net_gp": 3_000_000,
@@ -674,26 +675,53 @@ def analyze_timeseries_points(points: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def _probe_timeseries_template(sample_id: int) -> Optional[str]:
+    """Probe RS3 Wiki /timeseries query format once (avoids 200+ wasted 400s)."""
+    candidates = [
+        f"{WIKI_BASE}/timeseries?lookback=30d&id={{iid}}",
+        f"{WIKI_BASE}/timeseries?lookback=7d&id={{iid}}",
+        f"{WIKI_BASE}/timeseries?id={{iid}}&lookback=30d",
+        f"{WIKI_BASE}/timeseries?timestep=1h&id={{iid}}",
+    ]
+    for tmpl in candidates:
+        resp = http_get_json(tmpl.format(iid=sample_id), timeout=10)
+        if isinstance(resp, dict) and isinstance(resp.get("data"), list) and resp["data"]:
+            print(f"[INFO] Wiki /timeseries active format: {tmpl}")
+            return tmpl
+    print("[WARN] Wiki /timeseries probe returned no data; using Weird Gloop 90d + local ticks.")
+    return None
+
+
 def sync_wiki_timeseries(item_ids: List[int], now_ts: int, force: bool = False) -> Dict[str, Any]:
-    """Layer 1: RS3 Wiki /timeseries (6h executed trades) cached every 6 hours."""
+    """Layer 1: RS3 Wiki /timeseries (concurrent, self-probing, cached 6h)."""
     cache = load_json(HT_TIMESERIES_PATH, {"updated_ts": 0, "items": {}})
     if not force and (now_ts - cache.get("updated_ts", 0)) < 21000 and len(cache.get("items", {})) >= max(1, len(item_ids) // 2):
         return cache
 
     items_ts: Dict[str, Any] = cache.get("items", {})
-    for iid in item_ids:
-        url = f"{WIKI_BASE}/timeseries?timestep=6h&id={iid}"
-        resp = http_get_json(url, timeout=15)
+    if not item_ids:
+        return cache
+
+    tmpl = _probe_timeseries_template(item_ids[0])
+    if not tmpl:
+        cache = {"updated_ts": now_ts, "items": items_ts}
+        save_json(HT_TIMESERIES_PATH, cache)
+        return cache
+
+    def fetch_one(iid: int) -> Tuple[int, Dict[str, Any]]:
+        resp = http_get_json(tmpl.format(iid=iid), timeout=12)
         pts = resp.get("data", []) if isinstance(resp, dict) else []
-        if len(pts) < 8:
-            resp24 = http_get_json(f"{WIKI_BASE}/timeseries?timestep=24h&id={iid}", timeout=15)
-            pts24 = resp24.get("data", []) if isinstance(resp24, dict) else []
-            if len(pts24) > len(pts):
-                pts = pts24
-        stats = analyze_timeseries_points(pts)
-        if stats:
-            items_ts[str(iid)] = stats
-        time.sleep(0.12)
+        return iid, analyze_timeseries_points(pts) if pts else {}
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = [pool.submit(fetch_one, iid) for iid in item_ids]
+        for fut in as_completed(futs):
+            try:
+                iid, stats = fut.result()
+                if stats:
+                    items_ts[str(iid)] = stats
+            except Exception:
+                continue
 
     cache = {"updated_ts": now_ts, "items": items_ts}
     save_json(HT_TIMESERIES_PATH, cache)
@@ -1091,7 +1119,9 @@ def scan_fast_and_swing(
             continue
 
         # Spread persistence counter
-        p_count = int(persist.get(sk, 0)) + 1
+        raw_p = persist.get(sk, 0)
+        prev_p = int(raw_p.get("count", raw_p.get("streak", 0))) if isinstance(raw_p, dict) else int(parse_num(raw_p, 0))
+        p_count = prev_p + 1
         new_persist[sk] = p_count
         if p_count < 2:
             continue
@@ -1399,6 +1429,23 @@ def main() -> None:
         if now_ts - int(alert_state.get(key, 0)) >= 5400:
             discord_chunks.append(f"⚡ **RS3 Flash Dump Sniper (3M+)**\n• **{fa[3]}**: {fa[5]}")
             alert_state[key] = now_ts
+
+    # Periodic Action Brief (default hourly: report_interval_hours = 1.0)
+    interval_sec = max(1800, int(float(cfg.get("report_interval_hours", 1.0)) * 3600) - 120)
+    last_brief_ts = int(alert_state.get("last_periodic_brief_ts", 0))
+    if not cfg.get("mute_4h_discord_brief", False) and (now_ts - last_brief_ts) >= interval_sec:
+        top_ht = [r for r in radar_rows if r[1].startswith(("🔥", "🎯", "🧩"))][:5]
+        ht_lines = [
+            f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Reb {r[13]}"
+            for r in top_ht
+        ] or ["• No qualifying 3M+ high-ticket dips right now — hold cash."]
+        brief_msg = (
+            f"📊 **RS3 GE Hourly Brief ({now_str})**\n"
+            f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})\n"
+            f"**Top High-Ticket Radar (Uncapped):**\n" + "\n".join(ht_lines)
+        )
+        discord_chunks.insert(0, brief_msg)
+        alert_state["last_periodic_brief_ts"] = now_ts
 
     if webhook and discord_chunks:
         post_discord(webhook, "\n\n".join(discord_chunks))
