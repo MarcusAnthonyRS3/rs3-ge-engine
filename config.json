@@ -49,7 +49,7 @@
   "alch_alert_gp_per_alch": 3500,
   "alch_alert_min_1h_vol": 50,
   "alch_mk2_per_day": 1200,
-  "mute_4h_discord_brief": true,
+  "mute_4h_discord_brief": false,
 
   "excluded_item_ids": [29492],
     "max_gross_roi_auto": 0.25,
