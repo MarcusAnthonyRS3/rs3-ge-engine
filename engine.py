@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine — v3.9.3 (Explicit IB + Slow-Buy IS Component Margins)
+RS3 GE Self-Learning Engine — v3.9.4 (Fix Pipe Split on Multi-Line ARB Components)
 =======================================================================
 Automated RuneScape 3 Grand Exchange scanner, high-ticket semi-lowball
 fishing engine, multi-piece assembly arbitrage detector, active-offer
@@ -38,8 +38,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.9.3"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.3 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "3.9.4"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -1294,7 +1294,7 @@ def evaluate_all_conversions(
 
     def _fmt_comp_entry(label: str, hi: int, lo: int, qty: int = 1, vol_s: str = "", exact_gp: bool = False) -> str:
         hi_s = f"{hi:,}" if exact_gp else fmt_gp(hi)
-        vol_bit = f" | Vol `{vol_s}`" if vol_s else ""
+        vol_bit = f" (Vol `{vol_s}`)" if vol_s else ""
         if lo > 0 and lo < hi:
             lo_s = f"{lo:,}" if exact_gp else fmt_gp(lo)
             save_tot = (hi - lo) * max(1, qty)
