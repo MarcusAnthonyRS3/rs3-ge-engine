@@ -2493,6 +2493,37 @@ def main():
             send_discord(cfg["discord_webhook"], err)
         raise
 
+def run_item_check():
+    import os, urllib.parse, requests
+    item = os.getenv("CHECK_ITEM", "").strip()
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if not item or not webhook:
+        return
 
+    url = f"https://api.weirdgloop.org/exchange/history/rs/all?name={urllib.parse.quote(item)}"
+    r = requests.get(url, headers={"User-Agent": "rs3-ge-engine"}, timeout=15)
+    data = r.json()
+
+    if not isinstance(data, dict) or not data:
+        requests.post(webhook, json={"content": f"❌ GE Check: `{item}` not found."})
+        return
+
+    name, history = next(iter(data.items()))
+    prices = [p["price"] for p in history if "price" in p]
+    if not prices:
+        return
+
+    latest = prices[-1]
+    avg = lambda n: round(sum(prices[-n:]) / min(len(prices), n))
+    be = round(latest / 0.98) if latest >= 50 else latest
+
+    msg = (
+        f"📊 **GE History: {name}**\n"
+        f"• **Guide:** {latest:,} gp (2% tax break-even: {be:,} gp)\n"
+        f"• **7d avg:** {avg(7):,} gp | **30d avg:** {avg(30):,} gp\n"
+        f"• **90d avg:** {avg(90):,} gp | **1y avg:** {avg(365):,} gp"
+    )
+    requests.post(webhook, json={"content": msg}, timeout=15)
 if __name__ == "__main__":
     main()
+    run_item_check()
