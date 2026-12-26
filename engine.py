@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine — v3.9.0 (Clean Decant + Dip & ARB Radar)
+RS3 GE Self-Learning Engine — v3.9.1 (Step-by-Step Decant + Est. Success %)
 =======================================================================
 Automated RuneScape 3 Grand Exchange scanner, high-ticket semi-lowball
 fishing engine, multi-piece assembly arbitrage detector, active-offer
 watchdog, and 14-day decayed self-learning paper trader.
 
-Key v3.9.0 Upgrades (Real Liquid Decant ARBs, 25% Vol Cap, Top-5 Brief):
+Key v3.9.1 Upgrades (Step-by-Step Decant Instructions, Est. Success % & Best-Odds Pick per Section):
 - 4-Layer Multi-Source Data Stack:
   1. RS3 Wiki Prices API v2 (/mapping, /latest, /5m, /1h, AND /timeseries 6h/24h)
   2. Weird Gloop 90-Day History (/last90d + /annotations)
@@ -38,8 +38,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.9.0"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "3.9.1"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.1 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -1948,7 +1948,24 @@ def scan_decant_arb(
         vol_pair = f"In {fmt_daily_vol(in_dvol)} / Out {fmt_daily_vol(out_dvol)}"
         qty_in = sets * in_per_set
         qty_out = sets * out_per_set
-        flask_note = f"+Flask@{pf_cost_ib:,}" if extra_ib_per_out > 0 else ""
+        pf_use = pf_cost_ib if is_instant else pf_cost_slow
+        flask_note = f"+{qty_out:,}× Potion flask @ {pf_use:,}" if extra_ib_per_out > 0 else ""
+        if extra_ib_per_out > 0:
+            step_desc = (
+                f"Buy `{qty_in:,}×` {nm_in} @ `{use_buy:,}` + `{qty_out:,}×` Potion flask @ `{pf_use:,}` "
+                f"→ Decant (War's Retreat/Bob Barter) into `{qty_out:,}×` {nm_out} → Sell @ `{fin_spread}`"
+            )
+        else:
+            step_desc = (
+                f"Buy `{qty_in:,}×` {nm_in} @ `{use_buy:,}` "
+                f"→ Decant into `{qty_out:,}×` {nm_out} → Sell @ `{fin_spread}`"
+            )
+        if is_instant and floor_safe:
+            dec_win = 94 if min(in_dvol, out_dvol) >= 500 else 90
+        elif is_instant:
+            dec_win = 84 if out_dvol >= 500 else 78
+        else:
+            dec_win = 68 if in_dvol >= 500 else 60
         row = [
             now_str,
             f"{mode_tag} | {label}",
@@ -1963,6 +1980,8 @@ def scan_decant_arb(
             fin_spread,
             vol_pair,
             flask_note,
+            step_desc,
+            dec_win,
         ]
         if filter_item_lower:
             all_filtered.append((rank_score, row))
@@ -2679,63 +2698,166 @@ def main() -> None:
             if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️"))
             and int(parse_num(r[9], 0)) >= min_brief_gp
         ]
-        dip_lines: List[str] = []
-        arb_brief_lines: List[str] = []
+        def _parse_vol_num(vs: Any) -> float:
+            s = str(vs or "").lower().replace("/d", "").replace("vol:", "").replace(",", "").strip()
+            try:
+                if s.endswith("m"):
+                    return float(s[:-1]) * 1_000_000
+                if s.endswith("k"):
+                    return float(s[:-1]) * 1_000
+                return float(s)
+            except Exception:
+                return 0.0
+
+        def _best_odds_footer(items: List[Tuple[int, int, str, str]]) -> str:
+            if not items:
+                return ""
+            best_idx, best_item = max(enumerate(items), key=lambda x: (x[1][0], x[1][1]))
+            b_win, b_net, b_name, _ = best_item
+            if best_idx == 0:
+                return f"🎯 **Highest-Odds Pick:** #1 **{b_name}** (~{b_win}% Est. Success | +{fmt_gp(b_net)} — best balance of profit & reliability)"
+            return f"🎯 **Highest-Odds Pick:** **{b_name}** (~{b_win}% Est. Success | +{fmt_gp(b_net)})"
+
+        dip_items: List[Tuple[int, int, str, str]] = []
+        arb_items: List[Tuple[int, int, str, str]] = []
         for r in all_qual:
+            dvol_n = _parse_vol_num(r[15])
+            net_v = int(parse_num(r[9], 0))
             if r[2] in arb_buckets or r[1] == "⚡ INSTANT ARB":
                 note_parts = [p.strip() for p in str(r[16]).split("|")]
                 comp_ib_part = next((p for p in note_parts if p.startswith("Comps IB:")), "")
                 spread_part = next((p.replace("Finished Spread:", "").strip() for p in note_parts if p.startswith("Finished Spread:")), f"IS N/A / IB {r[6]:,}")
+                is_thin = "[THIN]" in spread_part or "THIN" in str(r[1])
+                is_inst = "INSTANT" in str(r[1])
+                # Check if finished IS after 2% tax beats component IB cost
+                fin_is_val = 0
+                if spread_part.startswith("IS ") and " / " in spread_part:
+                    fin_is_str = spread_part.split(" / ")[0].replace("IS ", "").strip()
+                    if fin_is_str != "N/A":
+                        fin_is_val = int(parse_num(fin_is_str, 0))
+                is_floor_ok = fin_is_val > 0 and int(fin_is_val * 0.98) > int(parse_num(r[4], 0))
+                if is_thin:
+                    win_pct = 25
+                elif is_inst and is_floor_ok:
+                    win_pct = 94 if dvol_n >= 20 else 88
+                elif is_inst:
+                    win_pct = 78 if dvol_n >= 20 else 70
+                else:
+                    win_pct = 64 if dvol_n >= 20 else 56
                 line = (
-                    f"• **{r[3]}** (`{r[1]}`): Comps IB `{r[4]:,}` → Finished Spread `{spread_part}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Vol `{r[15]}`"
+                    f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**): Comps IB `{r[4]:,}` → Finished Spread `{spread_part}` | ×{r[7]} | **+{fmt_gp(net_v)}** ({r[10]}) | Vol `{r[15]}`"
                 )
                 if comp_ib_part:
                     line += f"\n  ↳ `{comp_ib_part}`"
-                arb_brief_lines.append(line)
+                arb_items.append((win_pct, net_v, str(r[3]), line))
             else:
-                dip_lines.append(
-                    f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Vol `{r[15]}` | Reb {r[13]}"
+                reb_s = str(r[13] or "").replace("%", "").strip()
+                base_w = float(parse_num(reb_s, 65.0)) if reb_s and reb_s != "N/A" else 65.0
+                slope_v = float(parse_num(str(r[14] or "0").replace("%", "").replace("+", ""), 0.0))
+                adj = 0.0
+                if slope_v >= 0.0:
+                    adj += 5.0
+                elif slope_v < -5.0:
+                    adj -= 10.0
+                if dvol_n >= 20:
+                    adj += 5.0
+                elif dvol_n < 5:
+                    adj -= 10.0
+                # Parse avg rebound hours from Notes if present, e.g. "(27h)"
+                note_s = str(r[16] or "")
+                if "Reb " in note_s and "h)" in note_s:
+                    try:
+                        h_part = note_s.split("Reb ")[1].split("h)")[0].split("(")[-1]
+                        h_val = float(h_part)
+                        if h_val <= 24.0:
+                            adj += 5.0
+                        elif h_val > 48.0:
+                            adj -= 5.0
+                    except Exception:
+                        pass
+                win_pct = int(max(35, min(92, round(base_w + adj))))
+                line = (
+                    f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(net_v)}** ({r[10]}) | Vol `{r[15]}` | Reb {r[13]}"
                 )
+                dip_items.append((win_pct, net_v, str(r[3]), line))
 
-        flip_lines: List[str] = []
+        flip_items: List[Tuple[int, int, str, str]] = []
         for fr in fast_rows + swing_rows:
             if fr[3] == "HOLD":
                 continue
             f_net = int(parse_num(fr[8], 0))
             if f_net >= min_brief_gp:
-                flip_lines.append(
-                    f"• **{fr[2]}** (`{fr[1]}` | {fr[3]}): Buy `{int(parse_num(fr[4])):,}` → Sell `{int(parse_num(fr[5])):,}` | ×{int(parse_num(fr[6])):,} | **+{fmt_gp(f_net)}** ({fr[9]}) | {fr[10]}"
+                tag_s = str(fr[3])
+                det_s = str(fr[10])
+                base_f = 72 if "BUY NOW" in tag_s and "Overnight" not in tag_s else (62 if "Overnight" in tag_s else 45)
+                if "x" in tag_s:
+                    try:
+                        px = int(tag_s.split("|")[-1].replace("x", "").strip())
+                        base_f += 6 if px >= 5 else (3 if px >= 3 else 0)
+                    except Exception:
+                        pass
+                if "Flow:" in det_s:
+                    try:
+                        fl = float(det_s.split("Flow:")[1].split("x")[0].strip())
+                        base_f += 5 if fl >= 1.0 else (-10 if fl < 0.5 else 0)
+                    except Exception:
+                        pass
+                if "Vol:" in det_s:
+                    v_str = det_s.split("Vol:")[1].split("|")[0].strip()
+                    if _parse_vol_num(v_str) >= 1000:
+                        base_f += 5
+                win_pct = int(max(35, min(88, base_f)))
+                line = (
+                    f"• **{fr[2]}** (`{fr[1]}` | {fr[3]} | **~{win_pct}% Win**): Buy `{int(parse_num(fr[4])):,}` → Sell `{int(parse_num(fr[5])):,}` | ×{int(parse_num(fr[6])):,} | **+{fmt_gp(f_net)}** ({fr[9]}) | {fr[10]}"
                 )
+                flip_items.append((win_pct, f_net, str(fr[2]), line))
 
-        dec_brief_lines: List[str] = []
+        dec_items: List[Tuple[int, int, str, str]] = []
         for dr in decant_rows:
             d_net = int(parse_num(dr[7], 0))
             if d_net >= 500_000:
-                fin_sp = dr[10] if len(dr) > 10 else f"IB {int(parse_num(dr[3])):,}"
                 d_vol = dr[11] if len(dr) > 11 else "N/A"
-                flask_s = f" {dr[12]}" if len(dr) > 12 and dr[12] else ""
-                qty_in = int(parse_num(dr[4], 0))
-                dec_brief_lines.append(
-                    f"• **{dr[1]}**: Buy `{int(parse_num(dr[2])):,}` ×{qty_in:,}{flask_s} → `{fin_sp}` | Est Net **+{fmt_gp(d_net)}** ({dr[8]}) | Vol `{d_vol}`"
+                step_desc = dr[13] if len(dr) > 13 and dr[13] else f"Buy `{int(parse_num(dr[2])):,}` ×{int(parse_num(dr[4], 0)):,} → `{dr[10]}`"
+                win_pct = int(parse_num(dr[14], 75)) if len(dr) > 14 else 75
+                line = (
+                    f"• **{dr[1]}** (**~{win_pct}% Win** | Est Net **+{fmt_gp(d_net)}**, {dr[8]} | Vol `{d_vol}`)\n"
+                    f"  ↳ {step_desc}"
                 )
+                dec_items.append((win_pct, d_net, str(dr[1]), line))
 
         sections = [
             f"📊 **RS3 GE Brief ({now_str})**",
             f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})",
         ]
-        if dip_lines:
-            top_d = dip_lines[:5]
-            sections.append(f"**🔥 High-Ticket Dips (Top {len(top_d)} of {len(dip_lines)} | Ranked by Realistic Expected GP):**\n" + "\n".join(top_d))
-        if arb_brief_lines:
-            top_a = arb_brief_lines[:5]
-            sections.append(f"**⚡ Craft / Assembly / Set / Shard ARBs (Top {len(top_a)} of {len(arb_brief_lines)}):**\n" + "\n".join(top_a))
-        if flip_lines:
-            top_f = flip_lines[:5]
-            sections.append(f"**📈 Fast 4h & Swing Flips (Top {len(top_f)} of {len(flip_lines)} ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(top_f))
-        if dec_brief_lines:
-            top_dec = dec_brief_lines[:5]
-            sections.append(f"**🧪 All-Dose Decant ARBs (Top {len(top_dec)} of {len(dec_brief_lines)} ≥ 500k | 25% Vol Cap):**\n" + "\n".join(top_dec))
-        if not (dip_lines or arb_brief_lines or flip_lines or dec_brief_lines):
+        if dip_items:
+            top_d = dip_items[:5]
+            sections.append(
+                f"**🔥 High-Ticket Dips (Top {len(top_d)} of {len(dip_items)} | Ranked by Realistic Expected GP):**\n"
+                + "\n".join(x[3] for x in top_d)
+                + "\n" + _best_odds_footer(top_d)
+            )
+        if arb_items:
+            top_a = arb_items[:5]
+            sections.append(
+                f"**⚡ Craft / Assembly / Set / Shard ARBs (Top {len(top_a)} of {len(arb_items)}):**\n"
+                + "\n".join(x[3] for x in top_a)
+                + "\n" + _best_odds_footer(top_a)
+            )
+        if flip_items:
+            top_f = flip_items[:5]
+            sections.append(
+                f"**📈 Fast 4h & Swing Flips (Top {len(top_f)} of {len(flip_items)} ≥ {fmt_gp(min_brief_gp)}):**\n"
+                + "\n".join(x[3] for x in top_f)
+                + "\n" + _best_odds_footer(top_f)
+            )
+        if dec_items:
+            top_dec = dec_items[:5]
+            sections.append(
+                f"**🧪 All-Dose Decant ARBs (Top {len(top_dec)} of {len(dec_items)} ≥ 500k | 25% Vol Cap):**\n"
+                + "\n".join(x[3] for x in top_dec)
+                + "\n" + _best_odds_footer(top_dec)
+            )
+        if not (dip_items or arb_items or flip_items or dec_items):
             sections.append("• No qualifying 3M+ plays right now — hold cash.")
 
         brief_msg = "\n\n".join(sections)
