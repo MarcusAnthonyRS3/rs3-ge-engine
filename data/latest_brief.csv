@@ -1,30 +1,30 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2026-12-26 00:45 UTC,SUMMARY,00:00-04:00 UTC,MondayGuard=OFF | DXP=CLEAR | Persist=ON,,,,750000000,1766218,,8-12h Window: 🟡 SELECTIVE (Mixed spreads — stick to high-persistence setups) | Fast8: 2/8 (39.14M -> +1.77M) | Swing8: 1/8 (20.42M -> +1.60M) | Alch Overhead: 575
-2026-12-26 00:45 UTC,PROOF_GATE,Phase 1 Calibration (0/20 | WR 0%),RealLog=LINKED,,,0,,0,0.0%,Bot Calls: 0 | Real GP/Slot-Hr: 0/hr
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Spring,Main 1 | HOLD,1168,1168,10000,,,,"Live IS 1,100 / IB 1,167 | Age 6.7h"
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Magic potion (3),Main 2 | CANCEL BUY,990,0,10000,,,,"Spread collapsed (-35.3% net ROI after 2% tax) | Live 2,630→1,735"
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Royal dragon leather,Main 3 | MODIFY BUY,1013,2392,50000,,,,"Outbid (1,013 < Live IS 2,380); reprice to 2,392 for 1.8% net ROI"
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Iron arrowheads,Main 4 | CANCEL BUY,4,0,1000000,,,,Zero-fill timeout (15.8h >= 8h) — free slot for fresher call
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Nature rune,Main 5 | CANCEL BUY,316,0,25000,,,,Zero-fill timeout (15.8h >= 8h) — free slot for fresher call
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Dragon helm,Main 6 | CANCEL BUY,39935,0,500,,,,"Spread collapsed (0.4% net ROI after 2% tax) | Live 58,157→59,990"
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Red chinchompa,Main 7 | CANCEL BUY,429,0,60000,,,,Zero-fill timeout (9.9h >= 8h) — free slot for fresher call
-2026-12-26 00:45 UTC,ACTIVE_OFFER,Super defence (3),Main 8 | CANCEL BUY,5101,0,10000,,,,Zero-fill timeout (15.8h >= 8h) — free slot for fresher call
-2026-12-26 00:45 UTC,FAST_1,Powder of penance,4h | BUY NOW | 2x | NEW,850758,897056,34,28925772,964138,3.33%,643k/hr | 1Lim 2.84M | Flow:4.86x | EstFill:1.5h
-2026-12-26 00:45 UTC,FAST_2,Dragonstone,4h | CAUTION (Dumping) | 2x | TESTING,3055,3362,3342,10209810,802080,7.86%,201k/hr | 1Lim 2.40M | Flow:0.15x | EstFill:4.0h
-2026-12-26 00:45 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,SWING_1,Dragonstone,12h | WAIT (Dumping) | 2x | TESTING,3055,3362,6685,20422675,1604400,7.86%,292k/hr | 1Lim 2.40M | Flow:0.15x | EstFill:5.5h
-2026-12-26 00:45 UTC,SWING_2,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,SWING_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,SWING_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,SWING_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,SWING_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,SWING_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 00:45 UTC,MACHINE_ARB,Medium bladed orikalkum salvage,1x Alchemiser mk. II (15/hr),68333,,,172199160,15351840,,"Net/Item: 6092 gp | Daily: +2.19M | Weekly: +15.35M | 1 Lim (1,756) = +10.70M | 1h Vol 594"
-2026-12-26 00:45 UTC,MACHINE_ARB,White marble,2x Auto Disassembler mk. II,2208,,,57408000,16251278,,Net/Item: 806.1 gp | Daily: +2.32M | Weekly: +16.25M | High Simple + Historic/Classic triple-dip
-2026-12-26 00:45 UTC,CHECK_MARGIN,Enhanced nightmare gauntlets,EXPENSIVE_GEAR,31071590,36714530,1,31071590,4908650,15.80%,Manual 1-item IB/IS check
+2026-12-26 01:43 UTC,SUMMARY,00:00-04:00 UTC,MondayGuard=OFF | DXP=CLEAR | Persist=ON,,,,750000000,1684890,,8-12h Window: 🟡 SELECTIVE (6 qualifying 4%+ overnight swings) | Fast8: 2/8 (22.34M -> +1.68M) | Swing8: 6/8 (98.24M -> +8.05M) | Alch Overhead: 575
+2026-12-26 01:43 UTC,PROOF_GATE,Phase 1 Calibration (3/20 | WR 100%),RealLog=LINKED,,,3,,909111,100.0%,Bot Calls: 0 | Real GP/Slot-Hr: 43k/hr
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Super defence (4),Main 1 | HOLD,8149,8149,1583,,,,"Live IS 8,100 / IB 7,441 | Age 0.9h"
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Dragon helm,Main 2 | HOLD,59989,59989,52,,,,"Live IS 55,000 / IB 59,990 | Age 0.4h"
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Red chinchompa,Main 3 | HOLD,474,474,38008,,,,Live IS 429 / IB 474 | Age 0.4h
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Wine of Saradomin,Main 4 | HOLD,36001,36001,5000,,,,"Live IS 36,001 / IB 46,466 | Age 0.3h"
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Black dragonhide shield,Main 5 | STOP LOSS,7799,5975,5000,,,,"Down -23.4% vs cost 7,799 (Live IS 5,975) — cut or review"
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Crimson skillchompa,Main 6 | STOP LOSS,2241,2035,180,,,,"Down -9.2% vs cost 2,241 (Live IS 2,035) — cut or review"
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Red chinchompa,Main 7 | CANCEL BUY,429,0,60000,,,,Zero-fill timeout (10.9h >= 8h) — free slot for fresher call
+2026-12-26 01:43 UTC,ACTIVE_OFFER,Powder of penance,Main 8 | CANCEL BUY,844422,0,100,,,,"Spread collapsed (0.3% net ROI after 2% tax) | Live 844,421→870,566"
+2026-12-26 01:43 UTC,FAST_1,Blessed sand,4h | BUY NOW | 3x | NEW,4548,4928,3000,13644000,846000,6.20%,564k/hr | 1Lim 2.82M | Flow:1.00x | EstFill:1.5h
+2026-12-26 01:43 UTC,FAST_2,Orthenglass,4h | CAUTION (Dumping) | 2x | NEW,2426,2714,3585,8697210,838890,9.65%,559k/hr | 1Lim 1.17M | Flow:0.39x | EstFill:1.5h
+2026-12-26 01:43 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,SWING_1,Magic logs,12h | BUY NOW (Overnight) | 6x | TESTING | F2P,747,839,18697,13966659,1420972,10.17%,568k/hr | 1Lim 1.90M | Flow:2.35x | EstFill:2.5h
+2026-12-26 01:43 UTC,SWING_2,Blessed sand,12h | BUY NOW (Overnight) | 3x | NEW,4548,4928,6000,27288000,1692000,6.20%,338k/hr | 1Lim 2.82M | Flow:1.00x | EstFill:5.0h
+2026-12-26 01:43 UTC,SWING_3,Spirit memento,12h | BUY NOW (Overnight) | 20x | NEW,27359,30048,623,17044657,1301447,7.64%,260k/hr | 1Lim 2.09M | Flow:1.76x | EstFill:5.0h
+2026-12-26 01:43 UTC,SWING_4,Elder rune bar,12h | BUY NOW (Overnight) | 3x | NEW,13877,15207,1255,17415635,1287630,7.39%,258k/hr | 1Lim 10.26M | Flow:2.56x | EstFill:5.0h
+2026-12-26 01:43 UTC,SWING_5,Orthenglass,12h | WAIT (Dumping) | 2x | NEW,2426,2714,5000,12130000,1170000,9.65%,234k/hr | 1Lim 1.17M | Flow:0.39x | EstFill:5.0h
+2026-12-26 01:43 UTC,SWING_6,Tower skipping ticket,12h | BUY NOW (Overnight) | 2x | NEW,866219,984333,12,10394628,1181136,11.36%,169k/hr | 1Lim 19.69M | Flow:0.88x | EstFill:7.0h
+2026-12-26 01:43 UTC,SWING_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-26 01:43 UTC,MACHINE_ARB,Archer helm,1x Alchemiser mk. II (15/hr),38279,,,96463080,20023920,,Net/Item: 7946 gp | Daily: +2.86M | Weekly: +20.02M | 1 Lim (100) = +795k | 1h Vol 22
+2026-12-26 01:43 UTC,MACHINE_ARB,White marble,2x Auto Disassembler mk. II,2208,,,57408000,16251304,,Net/Item: 806.1 gp | Daily: +2.32M | Weekly: +16.25M | High Simple + Historic/Classic triple-dip
+2026-12-26 01:43 UTC,CHECK_MARGIN,Essence of finality ornament kit,EXPENSIVE_GEAR,33643300,37506700,2,67286600,6226532,9.25%,Manual 1-item IB/IS check

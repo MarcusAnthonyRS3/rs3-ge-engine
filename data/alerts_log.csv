@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798249412,2026-12-26 01:43 UTC,FLASH_DUMP,Dragon arrowheads,P2P,"Dropped -38.4% vs 1h avg | IB 260 | Low 236 (1h avg 383) | Lim 100,000"
+1798249404,2026-12-26 01:43 UTC,OFFER_CANCEL_BUY,Powder of penance,P2P,"[Main 8] Spread collapsed (0.3% net ROI after 2% tax) | Live 844,421→870,566"
+1798249404,2026-12-26 01:43 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (10.9h >= 8h) — free slot for fresher call
+1798249404,2026-12-26 01:43 UTC,OFFER_STOP_LOSS,Crimson skillchompa,P2P,"[Main 6] Down -9.2% vs cost 2,241 (Live IS 2,035) — cut or review"
+1798249404,2026-12-26 01:43 UTC,OFFER_STOP_LOSS,Black dragonhide shield,P2P,"[Main 5] Down -23.4% vs cost 7,799 (Live IS 5,975) — cut or review"
 1798245898,2026-12-26 00:44 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (15.8h >= 8h) — free slot for fresher call
 1798245898,2026-12-26 00:44 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (9.9h >= 8h) — free slot for fresher call
 1798245898,2026-12-26 00:44 UTC,OFFER_CANCEL_BUY,Dragon helm,P2P,"[Main 6] Spread collapsed (0.4% net ROI after 2% tax) | Live 58,157→59,990"
@@ -44,8 +49,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
 1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
 1798235613,2026-12-25 21:53 UTC,FLASH_DUMP,Uncut moonstone,P2P,"Dropped -33.2% vs 1h avg | IB 36,799 | Low 33,056 (1h avg 49,483) | Lim 100"
-1798235602,2026-12-25 21:53 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (13.0h >= 8h) — free slot for fresher call
-1798235602,2026-12-25 21:53 UTC,OFFER_MODIFY_BUY,Dragon helm,P2P,"[Main 6] Outbid (39,935 < Live IS 53,945); reprice to 54,621 for 6.4% net ROI"
-1798235602,2026-12-25 21:53 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (13.0h >= 8h) — free slot for fresher call
-1798235602,2026-12-25 21:53 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (13.0h >= 8h) — free slot for fresher call
-1798235602,2026-12-25 21:53 UTC,OFFER_CANCEL_BUY,Royal dragon leather,P2P,"[Main 3] Spread collapsed (-1.8% net ROI after 2% tax) | Live 2,380→2,386"

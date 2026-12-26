@@ -1,11 +1,10 @@
 Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_Net_GP,Avg_Net_ROI,Avg_Fill_H,Status
 6733,Archers' ring,SWING_MID,4,4,4,0,100.0%,100.0%,2816666,8.50%,4.0h,TESTING
 1615,Dragonstone,ARCH_INV_SKILLING,6,6,3,3,100.0%,50.0%,2496397,1.51%,5.5h,TESTING
+33505,Puzzle box skipping ticket,SWING_MID,4,4,0,4,100.0%,0.0%,1019296,6.87%,2.5h,DEMOTED
 1631,Uncut dragonstone,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,839016,2.48%,2.5h,DEMOTED
-33505,Puzzle box skipping ticket,SWING_MID,3,3,0,3,100.0%,0.0%,335932,5.46%,2.5h,DEMOTED
 440,Iron ore,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,164520,14.68%,2.5h,DEMOTED
 45991,Glorious bar,ARCH_INV_SKILLING,4,4,1,3,100.0%,25.0%,138834,-1.30%,8.2h,TESTING
-989,Crystal key,LIQUID_GENERAL,3,3,0,3,100.0%,0.0%,114124,4.42%,2.5h,DEMOTED
 58255,Eternal magic wood spirit,LIQUID_GENERAL,3,3,0,3,100.0%,0.0%,37128,0.52%,2.5h,DEMOTED
 63176,Furniture plans: Vault door,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 6737,Berserker ring,SWING_MID,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
@@ -22,7 +21,7 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 1395,Water battlestaff,FLOOR_BACKED,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 6764,Zamorak mjolnir,SWING_MID,7,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 50169,Large crate (vintage components),SWING_MID,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
-36390,Divine charge,HIGH_VOL_STAPLES,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+36390,Divine charge,HIGH_VOL_STAPLES,6,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 49504,Hellfire metal,ARCH_INV_SKILLING,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 50167,Large crate (timeworn components),SWING_MID,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 52805,Powder of burials,SWING_MID,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
@@ -101,6 +100,7 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 54858,Elder frame,LIQUID_GENERAL,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 824,Rune dart tip,HIGH_VOL_STAPLES,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 565,Blood rune,HIGH_VOL_STAPLES,3,3,0,3,100.0%,0.0%,-33,-0.38%,2.5h,DEMOTED
+989,Crystal key,LIQUID_GENERAL,4,4,0,4,100.0%,0.0%,-13484,2.41%,2.5h,DEMOTED
 63875,Crimson ichor,LIQUID_GENERAL,1,1,0,1,100.0%,0.0%,-17454,-3.91%,2.5h,TESTING
 48674,Extra fine sand,LIQUID_GENERAL,1,1,0,1,100.0%,0.0%,-25894,-4.71%,2.5h,TESTING
 28227,Super Saradomin brew flask (6),POTIONS_HERBLORE,3,3,0,3,100.0%,0.0%,-143565,-2.63%,2.5h,DEMOTED
