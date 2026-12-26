@@ -16,12 +16,11 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 51098,Divert ability codex,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 52931,Abyssal scourge,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 25664,Virtus book,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
-43357,Torn grimoire page,SWING_MID,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
-9194,Onyx bolt tips,FLOOR_BACKED,6,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+9194,Onyx bolt tips,FLOOR_BACKED,9,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 55601,Powerful necroplasm,LIQUID_GENERAL,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 40310,Key to the Crossing,LIQUID_GENERAL,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 1395,Water battlestaff,FLOOR_BACKED,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
-6764,Zamorak mjolnir,SWING_MID,6,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+6764,Zamorak mjolnir,SWING_MID,7,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 50169,Large crate (vintage components),SWING_MID,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 36390,Divine charge,HIGH_VOL_STAPLES,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 49504,Hellfire metal,ARCH_INV_SKILLING,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
@@ -99,6 +98,8 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 51816,Manuscript of Bik,SWING_MID,6,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 48962,Primal extract,POTIONS_HERBLORE,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 57193,Promethium ore,ARCH_INV_SKILLING,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+54858,Elder frame,LIQUID_GENERAL,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+824,Rune dart tip,HIGH_VOL_STAPLES,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 565,Blood rune,HIGH_VOL_STAPLES,3,3,0,3,100.0%,0.0%,-33,-0.38%,2.5h,DEMOTED
 63875,Crimson ichor,LIQUID_GENERAL,1,1,0,1,100.0%,0.0%,-17454,-3.91%,2.5h,TESTING
 48674,Extra fine sand,LIQUID_GENERAL,1,1,0,1,100.0%,0.0%,-25894,-4.71%,2.5h,TESTING
@@ -106,4 +107,5 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 1513,Magic logs,ARCH_INV_SKILLING,1,1,0,1,100.0%,0.0%,-152856,-2.45%,2.5h,TESTING
 48022,Dinosaur hide,SWING_MID,3,3,0,3,100.0%,0.0%,-160091,-1.72%,2.5h,DEMOTED
 9245,Onyx bolts (e),FLOOR_BACKED,1,1,0,1,100.0%,0.0%,-2434831,-2.86%,2.5h,TESTING
+43357,Torn grimoire page,SWING_MID,6,3,0,3,50.0%,0.0%,-2821029,-11.29%,2.5h,DEMOTED
 6920,Item 6920,PVM_GEAR,1,1,0,1,100.0%,0.0%,-2960000,-3.32%,2.5h,TESTING

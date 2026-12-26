@@ -1,21 +1,20 @@
 Updated_UTC,Slot,Tag,Item_Name,Bucket,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Est_Net_ROI,Notes
-2026-12-26 00:09 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,4 qualifying 4%+ overnight swings
-2026-12-26 00:09 UTC,FAST 1,4H CAUTION (Dumping) | 4x [F2P],Steel bar,ARCH_INV_SKILLING,1230,1448,3950,4858500,750500,15.45%,500k/hr | 1Lim 1.90M | Flow:0.22x | EstFill:1.5h
-2026-12-26 00:09 UTC,FAST 2,4H BUY NOW | 4x [F2P],Magic logs,ARCH_INV_SKILLING,747,839,15195,11350665,1154820,10.17%,462k/hr | 1Lim 1.90M | Flow:3.16x | EstFill:2.5h
-2026-12-26 00:09 UTC,FAST 3,4H BUY NOW | 10x,Torn grimoire page,SWING_MID,2529770,2669654,10,25297700,864910,3.42%,346k/hr | 1Lim 865k | Flow:0.91x | EstFill:2.5h
-2026-12-26 00:09 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-26 00:09 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-26 00:09 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-26 00:09 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-26 00:09 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
-2026-12-26 00:09 UTC,SWING 1,12H BUY NOW (Overnight) | 4x [F2P],Magic logs,ARCH_INV_SKILLING,747,839,25000,18675000,1900000,10.17%,760k/hr | 1Lim 1.90M | Flow:3.16x | EstFill:2.5h
-2026-12-26 00:09 UTC,SWING 2,12H WAIT (Dumping) | 4x [F2P],Steel bar,ARCH_INV_SKILLING,1230,1448,7901,9718230,1501190,15.45%,300k/hr | 1Lim 1.90M | Flow:0.22x | EstFill:5.0h
-2026-12-26 00:09 UTC,SWING 3,12H BUY NOW (Overnight) | 4x [F2P],Luminite,LIQUID_GENERAL,1803,1978,9219,16621857,1253784,7.54%,251k/hr | 1Lim 3.40M | Flow:4.79x | EstFill:5.0h
-2026-12-26 00:09 UTC,SWING 4,12H BUY NOW (Overnight) | 2x,Soul rune,HIGH_VOL_STAPLES,971,1058,15799,15340829,1042734,6.80%,209k/hr | 1Lim 1.65M | Flow:2.29x | EstFill:5.0h
-2026-12-26 00:09 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-26 00:09 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-26 00:09 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-26 00:09 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
-2026-12-26 00:09 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium bladed orikalkum salvage,ALCH_PROFIT,68333,75000,1756,119992748,10695796,8.91%,"+6,091/alch | Daily(360): +2.19M | 1h Vol 594"
-2026-12-26 00:09 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Small bladed rune salvage,ALCH_PROFIT,9887,16000,12137,119998519,67202569,56.00%,"+5,537/alch | Daily(360): +1.99M | 1h Vol 3,235"
-2026-12-26 00:09 UTC,CHECK,[CHECK MARGIN],Enhanced nightmare gauntlets,EXPENSIVE_GEAR,30750202,36678821,1,30750202,5195043,16.89%,Manual 1-item IB/IS check before committing GP
+2026-12-26 00:45 UTC,WINDOW,8-12H SIGNAL,🟡 SELECTIVE,,,,,,,,Mixed spreads — stick to high-persistence setups
+2026-12-26 00:45 UTC,FAST 1,4H BUY NOW | 2x,Powder of penance,SWING_MID,850758,897056,34,28925772,964138,3.33%,643k/hr | 1Lim 2.84M | Flow:4.86x | EstFill:1.5h
+2026-12-26 00:45 UTC,FAST 2,4H CAUTION (Dumping) | 2x,Dragonstone,ARCH_INV_SKILLING,3055,3362,3342,10209810,802080,7.86%,201k/hr | 1Lim 2.40M | Flow:0.15x | EstFill:4.0h
+2026-12-26 00:45 UTC,FAST 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-26 00:45 UTC,FAST 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-26 00:45 UTC,FAST 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-26 00:45 UTC,FAST 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-26 00:45 UTC,FAST 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-26 00:45 UTC,FAST 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 2.5% ROI / 750k / persistence gate
+2026-12-26 00:45 UTC,SWING 1,12H WAIT (Dumping) | 2x,Dragonstone,ARCH_INV_SKILLING,3055,3362,6685,20422675,1604400,7.86%,292k/hr | 1Lim 2.40M | Flow:0.15x | EstFill:5.5h
+2026-12-26 00:45 UTC,SWING 2,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-26 00:45 UTC,SWING 3,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-26 00:45 UTC,SWING 4,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-26 00:45 UTC,SWING 5,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-26 00:45 UTC,SWING 6,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-26 00:45 UTC,SWING 7,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-26 00:45 UTC,SWING 8,HOLD,NO QUALIFYING PLAY — HOLD SLOT,,,,,,,,Did not clear 4.0% ROI / 1.0M / persistence gate
+2026-12-26 00:45 UTC,ALCH_MK2,[REFILL 15/HR] [F2P],Medium bladed orikalkum salvage,ALCH_PROFIT,68333,75000,1756,119992748,10697552,8.92%,"+6,092/alch | Daily(360): +2.19M | 1h Vol 594"
+2026-12-26 00:45 UTC,CHECK,[CHECK MARGIN],Enhanced nightmare gauntlets,EXPENSIVE_GEAR,31071590,36714530,1,31071590,4908650,15.80%,Manual 1-item IB/IS check before committing GP

@@ -32,11 +32,6 @@
       407338
     ],
     [
-      2,
-      "Cannonball",
-      274754
-    ],
-    [
       54019,
       "Catalytic anima stone",
       258686
@@ -80,11 +75,6 @@
       560,
       "Death rune",
       189141
-    ],
-    [
-      55340,
-      "Miasma rune",
-      169342
     ],
     [
       453,
@@ -187,11 +177,6 @@
       73318
     ],
     [
-      2353,
-      "Steel bar",
-      72793
-    ],
-    [
       562,
       "Chaos rune",
       69768
@@ -245,6 +230,11 @@
       9194,
       "Onyx bolt tips",
       50832
+    ],
+    [
+      810,
+      "Adamant dart",
+      45896
     ],
     [
       29321,
@@ -342,6 +332,11 @@
       33118
     ],
     [
+      15270,
+      "Raw rocktail",
+      32420
+    ],
+    [
       1777,
       "Bowstring",
       31850
@@ -355,6 +350,11 @@
       57183,
       "Fractite ore",
       30395
+    ],
+    [
+      1751,
+      "Blue dragonhide",
+      30171
     ],
     [
       444,
@@ -385,11 +385,6 @@
       1619,
       "Uncut ruby",
       28855
-    ],
-    [
-      29323,
-      "Luminous energy",
-      28029
     ],
     [
       40995,
@@ -432,6 +427,11 @@
       25889
     ],
     [
+      31312,
+      "Elder energy",
+      25600
+    ],
+    [
       823,
       "Adamant dart tip",
       24500
@@ -472,11 +472,6 @@
       20840
     ],
     [
-      59759,
-      "Meteorite dust",
-      20000
-    ],
-    [
       52939,
       "Abyssal armour spikes (alloy)",
       19620
@@ -510,11 +505,6 @@
       6693,
       "Crushed nest",
       18525
-    ],
-    [
-      4740,
-      "Bolt rack",
-      18150
     ],
     [
       49460,
@@ -682,11 +672,6 @@
       13011
     ],
     [
-      52321,
-      "Fungal algae",
-      13005
-    ],
-    [
       4696,
       "Dust rune",
       13000
@@ -852,6 +837,11 @@
       10283
     ],
     [
+      379,
+      "Lobster",
+      10225
+    ],
+    [
       11230,
       "Dragon dart",
       10218
@@ -887,9 +877,19 @@
       9776
     ],
     [
+      575,
+      "Earth orb",
+      9675
+    ],
+    [
       57191,
       "Gorgonite ore",
       9546
+    ],
+    [
+      48921,
+      "Poison slime",
+      9480
     ],
     [
       49464,
@@ -917,11 +917,6 @@
       8657
     ],
     [
-      245,
-      "Wine of Zamorak",
-      8572
-    ],
-    [
       592,
       "Ashes",
       8491
@@ -930,6 +925,11 @@
       49504,
       "Hellfire metal",
       8410
+    ],
+    [
+      57181,
+      "Kratonium ore",
+      8371
     ],
     [
       267,
@@ -957,11 +957,6 @@
       8094
     ],
     [
-      12786,
-      "Geyser titan pouch",
-      7933
-    ],
-    [
       29316,
       "Glowing energy",
       7800
@@ -975,6 +970,11 @@
       49502,
       "Eye of Dagon",
       7725
+    ],
+    [
+      32843,
+      "Crystal flask",
+      7693
     ],
     [
       54866,
@@ -1012,11 +1012,6 @@
       7544
     ],
     [
-      15313,
-      "Extreme strength (3)",
-      7511
-    ],
-    [
       1973,
       "Chocolate bar",
       7444
@@ -1045,6 +1040,11 @@
       49448,
       "Fossilised bone",
       7127
+    ],
+    [
+      49454,
+      "Orthenglass",
+      7116
     ],
     [
       49508,
@@ -1192,11 +1192,6 @@
       5269
     ],
     [
-      63875,
-      "Crimson ichor",
-      5231
-    ],
-    [
       225,
       "Limpwurt root",
       5207
@@ -1252,19 +1247,9 @@
       5000
     ],
     [
-      49462,
-      "Vellum",
-      4901
-    ],
-    [
       48966,
       "Primal fruit pulp",
       4865
-    ],
-    [
-      3049,
-      "Grimy toadflax",
-      4822
     ],
     [
       55597,
@@ -1282,6 +1267,11 @@
       4649
     ],
     [
+      52937,
+      "Abyssal flesh",
+      4629
+    ],
+    [
       145,
       "Super attack (3)",
       4574
@@ -1295,6 +1285,11 @@
       34159,
       "Searing ashes",
       4536
+    ],
+    [
+      48674,
+      "Extra fine sand",
+      4520
     ],
     [
       9193,
@@ -1357,11 +1352,6 @@
       3888
     ],
     [
-      6979,
-      "Granite (500g)",
-      3879
-    ],
-    [
       23351,
       "Saradomin brew flask (6)",
       3806
@@ -1380,11 +1370,6 @@
       361,
       "Tuna",
       3693
-    ],
-    [
-      217,
-      "Grimy dwarf weed",
-      3660
     ],
     [
       60778,
@@ -1422,11 +1407,6 @@
       3533
     ],
     [
-      1391,
-      "Battlestaff",
-      3497
-    ],
-    [
       3420,
       "Limestone brick",
       3474
@@ -1447,11 +1427,6 @@
       3386
     ],
     [
-      44826,
-      "Necrite ore",
-      3385
-    ],
-    [
       57189,
       "Katagon ore",
       3324
@@ -1460,16 +1435,6 @@
       57175,
       "Novite ore",
       3262
-    ],
-    [
-      47278,
-      "Small bladed rune salvage",
-      3235
-    ],
-    [
-      49452,
-      "Leather scraps",
-      3228
     ],
     [
       15304,
@@ -1547,11 +1512,6 @@
       2830
     ],
     [
-      12069,
-      "Granite lobster pouch",
-      2818
-    ],
-    [
       49514,
       "Zarosian insignia",
       2807
@@ -1560,6 +1520,11 @@
       49484,
       "Yu'biusk clay",
       2776
+    ],
+    [
+      1743,
+      "Hard leather",
+      2742
     ],
     [
       6729,
@@ -1595,6 +1560,11 @@
       66,
       "Yew longbow (unstrung)",
       2680
+    ],
+    [
+      63346,
+      "Necronium bolts (unf)",
+      2675
     ],
     [
       48925,
@@ -1635,11 +1605,6 @@
       55324,
       "Extreme necromancy (4)",
       2510
-    ],
-    [
-      2114,
-      "Pineapple",
-      2507
     ],
     [
       163,
@@ -1737,11 +1702,6 @@
       2230
     ],
     [
-      54864,
-      "Acadia plank",
-      2220
-    ],
-    [
       54868,
       "Magic plank",
       2202
@@ -1777,14 +1737,14 @@
       2131
     ],
     [
+      57185,
+      "Zephyrium ore",
+      2131
+    ],
+    [
       47716,
       "Fellstalk incense sticks",
       2116
-    ],
-    [
-      35010,
-      "Reinforced dragon bones",
-      2101
     ],
     [
       44809,
@@ -1815,11 +1775,6 @@
       2859,
       "Wolf bones",
       2037
-    ],
-    [
-      2442,
-      "Super defence (4)",
-      2029
     ],
     [
       3002,
@@ -1887,11 +1842,6 @@
       1939
     ],
     [
-      1611,
-      "Jade",
-      1918
-    ],
-    [
       54460,
       "Stone wall segment",
       1913
@@ -1937,6 +1887,11 @@
       1809
     ],
     [
+      5296,
+      "Toadflax seed",
+      1792
+    ],
+    [
       2349,
       "Bronze bar",
       1780
@@ -1945,6 +1900,11 @@
       49480,
       "Vulcanised rubber",
       1765
+    ],
+    [
+      55193,
+      "Overload ingredient set",
+      1752
     ],
     [
       20404,
@@ -1985,11 +1945,6 @@
       263,
       "Clean kwuarm",
       1660
-    ],
-    [
-      169,
-      "Super ranging potion (3)",
-      1652
     ],
     [
       829,
@@ -2052,6 +2007,11 @@
       1526
     ],
     [
+      23191,
+      "Potion flask",
+      1520
+    ],
+    [
       20374,
       "Decorated cooking urn (no rune)",
       1500
@@ -2070,6 +2030,11 @@
       47248,
       "Small spiky adamant salvage",
       1443
+    ],
+    [
+      6034,
+      "Supercompost",
+      1430
     ],
     [
       28227,
@@ -2177,11 +2142,6 @@
       1251
     ],
     [
-      161,
-      "Super strength (1)",
-      1237
-    ],
-    [
       32707,
       "Tortured soul",
       1234
@@ -2217,14 +2177,14 @@
       1189
     ],
     [
+      19157,
+      "Guthix arrows",
+      1185
+    ],
+    [
       48201,
       "Arbuck seed",
       1184
-    ],
-    [
-      5303,
-      "Dwarf weed seed",
-      1170
     ],
     [
       47290,
@@ -2250,6 +2210,11 @@
       37963,
       "Luck potion",
       1128
+    ],
+    [
+      53390,
+      "Infernus pyroclasts",
+      1118
     ],
     [
       5302,
@@ -2347,11 +2312,6 @@
       1032
     ],
     [
-      63894,
-      "Chima bowstring",
-      1026
-    ],
-    [
       1942,
       "Raw potato",
       1024
@@ -2409,11 +2369,6 @@
     [
       47697,
       "Infernal yew incense sticks",
-      1000
-    ],
-    [
-      48922,
-      "Dinosaur claws",
       1000
     ],
     [
@@ -2500,6 +2455,51 @@
       49468,
       "Armadylean yellow",
       860
+    ],
+    [
+      39010,
+      "Decorated woodcutting urn (no rune)",
+      857
+    ],
+    [
+      49458,
+      "Soapstone",
+      855
+    ],
+    [
+      49494,
+      "White marble",
+      838
+    ],
+    [
+      47292,
+      "Large spiky rune salvage",
+      828
+    ],
+    [
+      44768,
+      "Decorated smithing urn (no rune)",
+      821
+    ],
+    [
+      5298,
+      "Avantoe seed",
+      814
+    ],
+    [
+      44810,
+      "Drakolith stone spirit",
+      804
+    ],
+    [
+      8009,
+      "Falador teleport (item)",
+      798
+    ],
+    [
+      49095,
+      "Powerburst of vitality (4)",
+      791
     ]
   ],
   "alch_alerted_ts": {
@@ -2511,34 +2511,34 @@
   },
   "last_4h_report_ts": 1798243735,
   "last_flash_dump_key": "54019_00:00-04:00",
-  "last_hourly_scan_ts": 1798243735,
+  "last_hourly_scan_ts": 1798245896,
   "last_nightly_ts": 1798215819,
   "macro_cursor": 360,
   "offer_alerted_ts": {
     "Main 1|31613|CANCEL BUY": 1798243736,
     "Main 1|4821|STOP LOSS": 1798220899,
-    "Main 2|27514|CANCEL BUY": 1798243736,
+    "Main 2|27514|CANCEL BUY": 1798245898,
     "Main 2|27514|MODIFY BUY": 1798240629,
     "Main 2|3042|CANCEL BUY": 1798205170,
     "Main 3|24374|CANCEL BUY": 1798235602,
     "Main 3|24374|MODIFY BUY": 1798240629,
     "Main 3|3040|CANCEL BUY": 1798193848,
     "Main 3|3040|MODIFY BUY": 1798205170,
-    "Main 4|40|CANCEL BUY": 1798243736,
-    "Main 5|561|CANCEL BUY": 1798243736,
+    "Main 4|40|CANCEL BUY": 1798245898,
+    "Main 5|561|CANCEL BUY": 1798245898,
     "Main 5|561|MODIFY BUY": 1798205170,
-    "Main 6|1149|CANCEL BUY": 1798242582,
+    "Main 6|1149|CANCEL BUY": 1798245898,
     "Main 6|1149|MODIFY BUY": 1798243736,
     "Main 6|6764|CANCEL BUY": 1798220899,
-    "Main 7|10034|CANCEL BUY": 1798243736,
+    "Main 7|10034|CANCEL BUY": 1798245898,
     "Main 7|10034|MODIFY BUY": 1798208155,
-    "Main 8|163|CANCEL BUY": 1798243736
+    "Main 8|163|CANCEL BUY": 1798245898
   },
   "offer_undercut_streaks": {
     "Main 1|31613|OPEN_BUY": 0,
     "Main 2|27514|OPEN_BUY": 15,
     "Main 2|3042|OPEN_BUY": 0,
-    "Main 3|24374|OPEN_BUY": 5,
+    "Main 3|24374|OPEN_BUY": 6,
     "Main 3|3040|OPEN_BUY": 5,
     "Main 4|40|OPEN_BUY": 0,
     "Main 5|561|OPEN_BUY": 2,
@@ -2547,5 +2547,5 @@
     "Main 7|10034|OPEN_BUY": 0,
     "Main 8|163|OPEN_BUY": 0
   },
-  "persistence_scans_completed": 23
+  "persistence_scans_completed": 24
 }
