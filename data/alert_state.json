@@ -1,13 +1,13 @@
 {
   "dip:51094": 1798261033,
-  "dip:50457": 1798266659,
-  "dip:40600": 1798266659,
-  "dip:56100": 1798266659,
-  "dip:56096": 1798266659,
+  "dip:50457": 1798272120,
+  "dip:40600": 1798272120,
+  "dip:56100": 1798272120,
+  "dip:56096": 1798272120,
   "flash:Adrenaline crystal": 1798261033,
   "flash:Aggression potion (4)": 1798261033,
   "flash:Banite stone spirit": 1798261033,
-  "last_periodic_brief_ts": 1798271296,
+  "last_periodic_brief_ts": 1798272120,
   "flash:Acadia frame": 1798261962,
   "flash:Adamant dart tip": 1798261962,
   "dip:20139": 1798262523,
@@ -20,5 +20,7 @@
   "flash:Super invention (3)": 1798269010,
   "flash:Raw trout": 1798269413,
   "flash:Orichalcite stone spirit": 1798270758,
-  "flash:Clean cadantine": 1798271936
+  "flash:Clean cadantine": 1798271936,
+  "flash:Clay": 1798272120,
+  "flash:Ful arrow": 1798272120
 }
