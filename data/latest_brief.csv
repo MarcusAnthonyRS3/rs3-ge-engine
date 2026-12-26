@@ -1,25 +1,27 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2026-12-26 07:31 UTC,SUMMARY,v3.8.1 | 07:31 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,157962611,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 54 | Roster: 119 items
-2026-12-26 07:31 UTC,PROOF_GATE,Phase 1 Calibration (9/20 | WR 100%),RealLog=LINKED,,,9,,12046693,100.00%,Real Net GP: 12.05M
-2026-12-26 07:31 UTC,FAST_1,Bond,4h | CAUTION (Dumping) | 4x,126138693,135248152,15,1892080395,136641885,7.22%,"49.19M/hr | Vol:2,506/d | Flow:0.46x | EstFill:2.8h"
-2026-12-26 07:31 UTC,FAST_2,Marmaros ore,4h | CAUTION (Dumping) | 6x,8682,10522,4168,36186576,6793840,18.77%,1.70M/hr | Vol:24.1k/d | Flow:0.52x | EstFill:4.0h
-2026-12-26 07:31 UTC,FAST_3,Promethium ore,4h | CAUTION (Dumping) | 11x,11147,12011,7539,84037233,4704336,5.60%,1.18M/hr | Vol:20.5k/d | Flow:0.73x | EstFill:4.0h
-2026-12-26 07:31 UTC,FAST_4,Blood rune,4h | CAUTION (Dumping) | 6x,179,245,25000,4475000,1550000,34.64%,1.01M/hr | Vol:4.36M/d | Flow:0.24x | EstFill:1.5h
-2026-12-26 07:31 UTC,FAST_5,Soft porcelain clay,4h | CAUTION (Dumping) | 11x,10438,12769,1650,17222700,3425400,19.89%,856k/hr | Vol:64.3k/d | Flow:0.72x | EstFill:4.0h
-2026-12-26 07:31 UTC,FAST_6,Gold bar,4h | CAUTION (Dumping) | 4x,2088,2274,10000,20880000,1410000,6.75%,608k/hr | Vol:758.9k/d | Flow:0.46x | EstFill:2.3h
-2026-12-26 07:31 UTC,FAST_7,Fragments of Pernix's quiver,4h | CAUTION (Dumping) | 4x,611613,840273,8,4892904,1694840,34.64%,"445k/hr | Vol:2,941/d | Flow:0.00x | EstFill:3.8h"
-2026-12-26 07:31 UTC,FAST_8,Large bladed adamant salvage,4h | CAUTION (Dumping) | 4x,3966,5286,1434,5687244,1742310,30.64%,436k/hr | Vol:32.5k/d | Flow:0.40x | EstFill:4.0h
-2026-12-26 07:31 UTC,SWING_1,Bond,12h | WAIT (Dumping) | 4x,126138693,135248152,15,1892080395,136641885,7.22%,"49.19M/hr | Vol:2,506/d | Flow:0.46x | EstFill:2.8h"
-2026-12-26 07:31 UTC,SWING_2,Marmaros ore,12h | WAIT (Dumping) | 6x,8682,10522,10422,90483804,16987860,18.77%,1.70M/hr | Vol:24.1k/d | Flow:0.52x | EstFill:10.0h
-2026-12-26 07:31 UTC,SWING_3,Promethium ore,12h | BUY NOW (Overnight) | 11x,11147,12011,18849,210109803,11761776,5.60%,1.18M/hr | Vol:20.5k/d | Flow:0.73x | EstFill:10.0h
-2026-12-26 07:31 UTC,SWING_4,Soft porcelain clay,12h | BUY NOW (Overnight) | 11x,10438,12769,4125,43056750,8563500,19.89%,856k/hr | Vol:64.3k/d | Flow:0.72x | EstFill:10.0h
-2026-12-26 07:31 UTC,SWING_5,Blood rune,12h | WAIT (Dumping) | 6x,179,245,75000,13425000,4650000,34.64%,1.01M/hr | Vol:4.36M/d | Flow:0.24x | EstFill:4.6h
-2026-12-26 07:31 UTC,SWING_6,Fragments of Pernix's quiver,12h | WAIT (Dumping) | 4x,611613,840273,21,12843873,4448955,34.64%,"445k/hr | Vol:2,941/d | Flow:0.00x | EstFill:10.0h"
-2026-12-26 07:31 UTC,SWING_7,Large bladed adamant salvage,12h | WAIT (Dumping) | 4x,3966,5286,3585,14218110,4355775,30.64%,436k/hr | Vol:32.5k/d | Flow:0.40x | EstFill:10.0h
-2026-12-26 07:31 UTC,SWING_8,Gold bar,12h | WAIT (Dumping) | 4x,2088,2274,30000,62640000,4230000,6.75%,608k/hr | Vol:758.9k/d | Flow:0.46x | EstFill:7.0h
-2026-12-26 07:31 UTC,HIGH_TICKET,Dracolich vambraces,🔥 BUY DIP NOW [WKND],15023008,24186501,100,1502300800,867976300,57.78%,11/d
-2026-12-26 07:31 UTC,HIGH_TICKET,Dracolich boots,🔥 BUY DIP NOW [WKND],15969471,23868234,100,1596947100,742139900,46.47%,17/d
-2026-12-26 07:31 UTC,HIGH_TICKET,Cryptbloom boots,🔥 BUY DIP NOW [WKND],24231619,30723137,82,1986992758,481918592,24.25%,33/d
-2026-12-26 07:31 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],304971667,330660990,6,1829830002,114456624,6.26%,4/d
-2026-12-26 07:31 UTC,MACHINE_ARB,Uncut onyx,1x Alchemiser mk. II (15/hr),1070000,,,2696400000,23725800,,Net/Item: 9415 | Daily: +3.39M | Weekly: +23.73M
-2026-12-26 07:31 UTC,MACHINE_ARB,Large blunt orikalkum salvage,1x Alchemiser mk. II (15/hr),92511,,,233127720,17398080,,Net/Item: 6904 | Daily: +2.49M | Weekly: +17.40M
+2026-12-26 07:39 UTC,SUMMARY,v3.8.2 | 07:39 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,101782281,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 54 | Roster: 119 items
+2026-12-26 07:39 UTC,PROOF_GATE,Phase 1 Calibration (9/20 | WR 100%),RealLog=LINKED,,,9,,12046693,100.00%,Real Net GP: 12.05M
+2026-12-26 07:39 UTC,FAST_1,Bond,4h | CAUTION (Dumping) | 5x,130351915,135716288,15,1955278725,80465595,4.12%,"28.97M/hr | Vol:2,506/d | Flow:0.46x | EstFill:2.8h"
+2026-12-26 07:39 UTC,FAST_2,Marmaros ore,4h | CAUTION (Dumping) | 7x,8682,10522,4168,36186576,6793840,18.77%,1.70M/hr | Vol:24.1k/d | Flow:0.52x | EstFill:4.0h
+2026-12-26 07:39 UTC,FAST_3,Promethium ore,4h | CAUTION (Dumping) | 12x,11147,12011,7539,84037233,4704336,5.60%,1.18M/hr | Vol:20.5k/d | Flow:0.73x | EstFill:4.0h
+2026-12-26 07:39 UTC,FAST_4,Blood rune,4h | CAUTION (Dumping) | 7x,179,245,25000,4475000,1550000,34.64%,1.01M/hr | Vol:4.36M/d | Flow:0.24x | EstFill:1.5h
+2026-12-26 07:39 UTC,FAST_5,Soft porcelain clay,4h | CAUTION (Dumping) | 12x,10438,12769,1650,17222700,3425400,19.89%,856k/hr | Vol:64.3k/d | Flow:0.72x | EstFill:4.0h
+2026-12-26 07:39 UTC,FAST_6,Gold bar,4h | CAUTION (Dumping) | 5x,2088,2272,10000,20880000,1390000,6.66%,600k/hr | Vol:758.9k/d | Flow:0.46x | EstFill:2.3h
+2026-12-26 07:39 UTC,FAST_7,Large bladed adamant salvage,4h | CAUTION (Dumping) | 5x,3966,5286,1434,5687244,1742310,30.64%,436k/hr | Vol:32.5k/d | Flow:0.40x | EstFill:4.0h
+2026-12-26 07:39 UTC,FAST_8,Vorkath's spike,4h | BUY NOW | 12x,2033181,2137021,28,56929068,1710800,3.01%,"431k/hr | Vol:1,765/d | Flow:1.00x | EstFill:4.0h"
+2026-12-26 07:39 UTC,SWING_1,Bond,12h | WAIT (Dumping) | 5x,130351915,135716288,15,1955278725,80465595,4.12%,"28.97M/hr | Vol:2,506/d | Flow:0.46x | EstFill:2.8h"
+2026-12-26 07:39 UTC,SWING_2,Marmaros ore,12h | WAIT (Dumping) | 7x,8682,10522,10422,90483804,16987860,18.77%,1.70M/hr | Vol:24.1k/d | Flow:0.52x | EstFill:10.0h
+2026-12-26 07:39 UTC,SWING_3,Promethium ore,12h | BUY NOW (Overnight) | 12x,11147,12011,18849,210109803,11761776,5.60%,1.18M/hr | Vol:20.5k/d | Flow:0.73x | EstFill:10.0h
+2026-12-26 07:39 UTC,SWING_4,Soft porcelain clay,12h | BUY NOW (Overnight) | 12x,10438,12769,4125,43056750,8563500,19.89%,856k/hr | Vol:64.3k/d | Flow:0.72x | EstFill:10.0h
+2026-12-26 07:39 UTC,SWING_5,Blood rune,12h | WAIT (Dumping) | 7x,179,245,75000,13425000,4650000,34.64%,1.01M/hr | Vol:4.36M/d | Flow:0.24x | EstFill:4.6h
+2026-12-26 07:39 UTC,SWING_6,Large bladed adamant salvage,12h | WAIT (Dumping) | 5x,3966,5286,3585,14218110,4355775,30.64%,436k/hr | Vol:32.5k/d | Flow:0.40x | EstFill:10.0h
+2026-12-26 07:39 UTC,SWING_7,Gold bar,12h | WAIT (Dumping) | 5x,2088,2272,30000,62640000,4170000,6.66%,600k/hr | Vol:758.9k/d | Flow:0.46x | EstFill:7.0h
+2026-12-26 07:39 UTC,SWING_8,Super prayer (3),12h | BUY NOW (Overnight) | 11x,14909,20323,805,12001745,4031440,33.59%,403k/hr | Vol:46.5k/d | Flow:0.97x | EstFill:10.0h
+2026-12-26 07:39 UTC,HIGH_TICKET,Dracolich vambraces,🔥 BUY DIP NOW [WKND],15023008,24186501,100,1502300800,867976300,57.78%,Vol:11/d | Live 15.01M/22.00M | p10 16.44M | WkndDisc -11.9% | Reb 100% (8h) | 30d +0.0% | Vol 11/d
+2026-12-26 07:39 UTC,HIGH_TICKET,Dracolich boots,🔥 BUY DIP NOW [WKND],15969471,23868234,100,1596947100,742139900,46.47%,Vol:17/d | Live 15.95M/22.00M | p10 18.64M | WkndDisc -8.1% | Reb 75% (9h) | 30d +0.0% | Vol 17/d
+2026-12-26 07:39 UTC,HIGH_TICKET,Cryptbloom boots,🔥 BUY DIP NOW [WKND],24231619,30723137,82,1986992758,481918592,24.25%,Vol:33/d | Live 24.21M/29.50M | p10 25.47M | WkndDisc -7.8% | Reb 82% (39h) | 30d +0.0% | Vol 33/d
+2026-12-26 07:39 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],304971667,330660990,6,1829830002,114456624,6.26%,Vol:4/d | Live 304.67M/305.00M | p10 305.53M | WkndDisc +0.0% | Reb 100% (56h) | 30d +0.0% | Vol 4/d
+2026-12-26 07:39 UTC,HIGH_TICKET,Eldritch crossbow,⚡ INSTANT ARB,842084139,903870000,2,1684168278,87416922,5.19%,"Vol:10/d | Comps IB: 1x Eldritch crossbow limb@280.00M + 1x Eldritch crossbow mechanism@285.00M + 1x Eldritch crossbow stock@277.08M (Tot 842.08M) | Finished Spread: IS 884,000,000 / IB 913,000,000 | Instabuy Net: 87.42M (+5.2%) | Vol 10/d"
+2026-12-26 07:39 UTC,HIGH_TICKET,Pernix chaps (120 Shards),⚡ INSTANT ARB,9600000,50985000,2,19200000,80730600,420.47%,"Vol:46/d | Comps IB: 120x Pernix chaps shard@80,000 (Tot 9.60M) | Finished Spread: IS 52,700,000 / IB 51,500,000 | Instabuy Net: 80.73M (+420.5%) | Vol 46/d"
+2026-12-26 07:39 UTC,MACHINE_ARB,Uncut onyx,1x Alchemiser mk. II (15/hr),1070051,,,2696528520,23597280,,Net/Item: 9364 | Daily: +3.37M | Weekly: +23.60M
+2026-12-26 07:39 UTC,MACHINE_ARB,Large blunt orikalkum salvage,1x Alchemiser mk. II (15/hr),92511,,,233127720,17398080,,Net/Item: 6904 | Daily: +2.49M | Weekly: +17.40M
