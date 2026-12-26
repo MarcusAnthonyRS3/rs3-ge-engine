@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798257432,2026-12-26 03:57 UTC,OFFER_CANCEL_BUY,Dragon arrowheads,P2P,[Main 8] Spread collapsed (-12.8% net ROI after 2% tax) | Live 383→340
+1798257432,2026-12-26 03:57 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (13.1h >= 8h) — free slot for fresher call
+1798257432,2026-12-26 03:57 UTC,OFFER_STOP_LOSS,Crimson skillchompa,P2P,"[Main 6] Down -10.8% vs cost 2,241 (Live IS 2,000) — cut or review"
+1798257432,2026-12-26 03:57 UTC,OFFER_REPRICE_SELL,Red chinchompa,P2P,"[Main 3] Undercut 2x (Offer 474 > Live IB 463); relist 462 (PROFIT, 1.18M)"
+1798257432,2026-12-26 03:57 UTC,OFFER_STOP_LOSS,Black dragonhide shield,P2P,"[Main 2] Down -23.4% vs cost 7,798 (Live IS 5,976) — cut or review"
 1798254842,2026-12-26 03:14 UTC,FLASH_DUMP,Vibrant energy,P2P,"Dropped -53.0% vs 1h avg | IB 227 | Low 55 (1h avg 117) | Lim 25,000"
 1798254834,2026-12-26 03:13 UTC,OFFER_CANCEL_BUY,Dragon arrowheads,P2P,[Main 8] Spread collapsed (-12.8% net ROI after 2% tax) | Live 383→340
 1798254834,2026-12-26 03:13 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (12.4h >= 8h) — free slot for fresher call
@@ -44,8 +49,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (8.9h >= 8h) — free slot for fresher call
 1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Dragon helm,P2P,"[Main 6] Spread collapsed (-4.0% net ROI after 2% tax) | Live 55,131→54,003"
 1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (14.9h >= 8h) — free slot for fresher call
-1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (14.9h >= 8h) — free slot for fresher call
-1798242458,2026-12-25 23:47 UTC,OFFER_CANCEL_BUY,Spring,F2P,"[Main 1] Spread collapsed (-1.6% net ROI after 2% tax) | Live 1,160→1,167"
-1798240637,2026-12-25 23:17 UTC,FLASH_DUMP,Grimy fellstalk,P2P,"Dropped -32.6% vs 1h avg | IB 1,544 | Low 1,348 (1h avg 2,000) | Lim 10,000"
-1798240637,2026-12-25 23:17 UTC,ALCH_MK2,Moonstone,P2P,"IB 13,932 vs Alch 24,000 = +9,491/alch | Daily(360): +3.42M"
-1798240629,2026-12-25 23:17 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (14.4h >= 8h) — free slot for fresher call

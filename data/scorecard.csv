@@ -4,7 +4,6 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 33505,Puzzle box skipping ticket,SWING_MID,4,4,0,4,100.0%,0.0%,1019296,6.87%,2.5h,DEMOTED
 1631,Uncut dragonstone,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,839016,2.48%,2.5h,DEMOTED
 440,Iron ore,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,164520,14.68%,2.5h,DEMOTED
-45991,Glorious bar,ARCH_INV_SKILLING,4,4,1,3,100.0%,25.0%,138834,-1.30%,8.2h,TESTING
 58255,Eternal magic wood spirit,LIQUID_GENERAL,3,3,0,3,100.0%,0.0%,37128,0.52%,2.5h,DEMOTED
 63176,Furniture plans: Vault door,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 6737,Berserker ring,SWING_MID,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
@@ -15,7 +14,7 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 51098,Divert ability codex,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 52931,Abyssal scourge,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 25664,Virtus book,EXPENSIVE_GEAR,1,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
-9194,Onyx bolt tips,FLOOR_BACKED,9,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
+9194,Onyx bolt tips,FLOOR_BACKED,12,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 55601,Powerful necroplasm,LIQUID_GENERAL,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 1395,Water battlestaff,FLOOR_BACKED,3,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
 6764,Zamorak mjolnir,SWING_MID,7,0,0,0,0.0%,0.0%,0,0.00%,2.5h,TESTING
@@ -109,6 +108,8 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 1513,Magic logs,ARCH_INV_SKILLING,1,1,0,1,100.0%,0.0%,-152856,-2.45%,2.5h,TESTING
 48022,Dinosaur hide,SWING_MID,3,3,0,3,100.0%,0.0%,-160091,-1.72%,2.5h,DEMOTED
 33507,Costume skipping ticket,LIQUID_GENERAL,3,3,0,3,100.0%,0.0%,-234867,-2.44%,2.5h,DEMOTED
+45991,Glorious bar,ARCH_INV_SKILLING,6,6,1,5,100.0%,16.7%,-294642,-1.30%,8.2h,TESTING
+41811,Tower skipping ticket,SWING_MID,3,3,0,3,100.0%,0.0%,-296472,-2.88%,2.5h,DEMOTED
 9245,Onyx bolts (e),FLOOR_BACKED,1,1,0,1,100.0%,0.0%,-2434831,-2.86%,2.5h,TESTING
 43357,Torn grimoire page,SWING_MID,6,3,0,3,50.0%,0.0%,-2821029,-11.29%,2.5h,DEMOTED
 6920,Item 6920,PVM_GEAR,1,1,0,1,100.0%,0.0%,-2960000,-3.32%,2.5h,TESTING
