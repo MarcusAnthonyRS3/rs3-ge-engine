@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.7"
+VERSION = "3.8.8"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1728,7 +1728,7 @@ def scan_fast_and_swing(
             drop_pct = (lo - avg_lo) / float(avg_lo)
             max_by_bank = (bankroll // lo) if lo > 0 else 0
             lim_20 = max(1, int(limit_4h * 0.20))
-            vol_50 = max(1, int(v1h * 0.50))
+            vol_50 = max(1, int(vol_1h * 0.50))
             qty_dump = min(limit_4h, max_by_bank, lim_20, vol_50)
             est_upside = rs3_net_per_item(lo, hi, iid) * qty_dump
             if qty_dump >= 1 and est_upside >= int(cfg["flash_dump_min_net_gp"]):
