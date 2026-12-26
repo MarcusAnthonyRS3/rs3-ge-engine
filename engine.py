@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine — v3.9.4 (Fix Pipe Split on Multi-Line ARB Components)
+RS3 GE Self-Learning Engine — v3.9.5 (Quick/Slow Sell Profits + Always-On IS & Slow-Buy Savings + Max Guild)
 =======================================================================
 Automated RuneScape 3 Grand Exchange scanner, high-ticket semi-lowball
 fishing engine, multi-piece assembly arbitrage detector, active-offer
@@ -38,8 +38,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.9.4"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "3.9.5"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.5 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -1295,14 +1295,12 @@ def evaluate_all_conversions(
     def _fmt_comp_entry(label: str, hi: int, lo: int, qty: int = 1, vol_s: str = "", exact_gp: bool = False) -> str:
         hi_s = f"{hi:,}" if exact_gp else fmt_gp(hi)
         vol_bit = f" (Vol `{vol_s}`)" if vol_s else ""
-        if lo > 0 and lo < hi:
+        if lo > 0:
             lo_s = f"{lo:,}" if exact_gp else fmt_gp(lo)
-            save_tot = (hi - lo) * max(1, qty)
-            save_pct = (hi - lo) / float(hi) if hi > 0 else 0.0
-            if save_tot >= 100_000 or save_pct >= 0.025:
-                return f"{label}@IB `{hi_s}` / IS `{lo_s}` *(save {fmt_gp(save_tot)} slow)*{vol_bit}"
-            return f"{label}@IB `{hi_s}` / IS `{lo_s}`{vol_bit}"
-        return f"{label}@IB `{hi_s}`{vol_bit}"
+            save_tot = max(0, (hi - lo) * max(1, qty))
+            save_s = fmt_gp(save_tot) if save_tot > 0 else "0"
+            return f"{label}@IB `{hi_s}` / IS `{lo_s}` *(save {save_s} slow)*{vol_bit}"
+        return f"{label}@IB `{hi_s}` / IS `N/A`{vol_bit}"
 
     def _add_play(
         alert_key: str,
@@ -1376,11 +1374,34 @@ def evaluate_all_conversions(
         is_floor_after_tax = (f_lo - rs3_ge_tax(f_lo, sell_out_id)) if (f_lo > 0 and piece_sells is None) else int(f_lo * 0.98)
         is_floor_safe = (f_lo > 0 and inst_cost_u > 0 and (is_floor_after_tax - inst_cost_u) > 0)
 
-        comp_tot_tag = f"Comps IB: {part_ib_desc} (Tot {fmt_gp(inst_cost_u)})" if inst_cost_u > 0 else f"Comps IB: {part_ib_desc}"
+        ib_after_tax = (f_hi - rs3_ge_tax(f_hi, sell_out_id)) if (f_hi > 0 and piece_sells is None) else int(f_hi * 0.98)
+        base_cost_u = inst_cost_u if inst_cost_u > 0 else slow_cost_u
+        if f_lo > 0 and base_cost_u > 0:
+            q_net_tot = (is_floor_after_tax - base_cost_u) * qty
+            q_roi = (is_floor_after_tax - base_cost_u) / float(base_cost_u)
+            q_sign = "+" if q_net_tot >= 0 else ""
+            quick_tag = f"QuickSell: Dump @ IS `{fmt_gp(f_lo)}`: **{q_sign}{fmt_gp(q_net_tot)}** ({q_roi*100:+.2f}%)"
+        else:
+            quick_tag = "QuickSell: Dump @ IS `N/A`"
+        if f_hi > 0 and base_cost_u > 0:
+            s_net_tot = (ib_after_tax - base_cost_u) * qty
+            s_roi = (ib_after_tax - base_cost_u) / float(base_cost_u)
+            s_sign = "+" if s_net_tot >= 0 else ""
+            slow_tag = f"SlowSell: @ IB `{fmt_gp(f_hi)}`: **{s_sign}{fmt_gp(s_net_tot)}** ({s_roi*100:+.2f}%)"
+        else:
+            slow_tag = "SlowSell: @ IB `N/A`"
+        save_per_set = max(0, inst_cost_u - slow_cost_u) if (inst_cost_u > 0 and slow_cost_u > 0) else 0
+        if inst_cost_u > 0 and slow_cost_u > 0:
+            tot_summary = f"Tot {fmt_gp(inst_cost_u)}, Slow-Buy Tot {fmt_gp(slow_cost_u)} — save {fmt_gp(save_per_set)}/set"
+            comp_tot_tag = f"Comps IB: {part_ib_desc} ({tot_summary})"
+        elif inst_cost_u > 0:
+            comp_tot_tag = f"Comps IB: {part_ib_desc} (Tot {fmt_gp(inst_cost_u)})"
+        else:
+            comp_tot_tag = f"Comps IB: {part_ib_desc}"
         spread_tag = f"Finished Spread: {finished_spread}" + (" [THIN]" if thin_spread else "")
         inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u * qty)} ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
         vol_tag = f"Vol {fmt_daily_vol(out_dvol)}"
-        notes = " | ".join(x for x in [comp_tot_tag, spread_tag, inst_tag, vol_tag] if x)
+        notes = " | ".join(x for x in [comp_tot_tag, spread_tag, quick_tag, slow_tag, inst_tag, vol_tag] if x)
         plays.append({
             "daily_vol": out_dvol,
             "thin_spread": thin_spread,
@@ -1433,7 +1454,8 @@ def evaluate_all_conversions(
                 ok = False
                 break
             prow = latest.get(str(pid), {})
-            plo = int(prow.get("low") or prow.get("high") or 0)
+            raw_lo = int(prow.get("low") or 0)
+            plo = raw_lo or int(prow.get("high") or 0)
             phi = int(prow.get("high") or prow.get("low") or 0)
             if plo <= 0 or phi <= 0 or not _comp_ok(pid, pqty, prow):
                 ok = False
@@ -1444,7 +1466,7 @@ def evaluate_all_conversions(
             slow_cost += plo * pqty
             inst_cost += phi * pqty
             pvol = fmt_daily_vol(resolve_daily_vol(pid, volumes, None, h1))
-            desc_parts_ib.append(_fmt_comp_entry(f"{pqty}x {pname}", phi, plo, pqty, pvol))
+            desc_parts_ib.append(_fmt_comp_entry(f"{pqty}x {pname}", phi, raw_lo, pqty, pvol))
         if not ok:
             continue
         sig_map = {
@@ -1481,7 +1503,8 @@ def evaluate_all_conversions(
         ok = True
         for pn, pid in zip(pieces, piece_ids):
             prow = latest.get(str(pid), {})
-            plo = int(prow.get("low") or prow.get("high") or 0)
+            raw_lo = int(prow.get("low") or 0)
+            plo = raw_lo or int(prow.get("high") or 0)
             phi = int(prow.get("high") or prow.get("low") or 0)
             if plo <= 0 or phi <= 0 or not _comp_ok(int(pid), 1, prow):
                 ok = False
@@ -1489,7 +1512,7 @@ def evaluate_all_conversions(
             p_slow_sum += plo
             p_inst_sum += phi
             pvol = fmt_daily_vol(resolve_daily_vol(int(pid), volumes, None, h1))
-            p_ib_parts.append(_fmt_comp_entry(f"1x {pn}", phi, plo, 1, pvol))
+            p_ib_parts.append(_fmt_comp_entry(f"1x {pn}", phi, raw_lo, 1, pvol))
             p_sell_list.append((int(pid), int(phi * 0.99)))
         if not ok:
             continue
@@ -2004,22 +2027,43 @@ def scan_decant_arb(
         out_vol_s = fmt_daily_vol(out_dvol)
         pf_vol_s = fmt_daily_vol(resolve_daily_vol(pf_entry[0], volumes, None, h1)) if pf_entry else "N/A"
         buy_mode = "Instabuy" if is_instant else "Slow-Buy"
-        in_spread_s = f"IB `{buy_in_ib:,}` / IS `{buy_in_slow:,}`" if buy_in_slow > 0 else f"IB `{buy_in_ib:,}`"
-        in_save = (buy_in_ib - buy_in_slow) * qty_in if (buy_in_slow > 0 and buy_in_ib > buy_in_slow) else 0
-        in_save_s = f" *(save {fmt_gp(in_save)} slow)*" if (is_instant and in_save >= 100_000) else ""
+        dq_net = (sets * out_per_set * is_after_tax) - use_cap if is_after_tax > 0 else None
+        dq_roi = (dq_net / float(use_cap)) if (dq_net is not None and use_cap > 0) else 0.0
+        ds_net = (sets * out_per_set * sell_after_tax) - use_cap
+        ds_roi = (ds_net / float(use_cap)) if use_cap > 0 else 0.0
+        if dq_net is not None:
+            dq_sign = "+" if dq_net >= 0 else ""
+            q_line = f"  · Quick Sell (Dump @ IS `{sell_out_lo:,}`): **{dq_sign}{fmt_gp(dq_net)}** ({dq_roi*100:+.2f}%)\n"
+        else:
+            q_line = "  · Quick Sell (Dump @ IS `N/A`)\n"
+        ds_sign = "+" if ds_net >= 0 else ""
+        s_line = f"  · Slow Sell (@ IB `{sell_out_hi:,}`): **{ds_sign}{fmt_gp(ds_net)}** ({ds_roi*100:+.2f}%)\n"
+
+        if buy_in_slow > 0:
+            in_save = max(0, (buy_in_ib - buy_in_slow) * qty_in)
+            in_save_s = f" *(save {fmt_gp(in_save) if in_save > 0 else '0'} slow)*"
+            in_spread_s = f"IB `{buy_in_ib:,}` / IS `{buy_in_slow:,}`{in_save_s}"
+        else:
+            in_spread_s = f"IB `{buy_in_ib:,}` / IS `N/A`"
+
         if extra_ib_per_out > 0:
-            pf_spread_s = f"IB `{pf_cost_ib:,}` / IS `{pf_cost_slow:,}`" if pf_cost_slow > 0 else f"IB `{pf_cost_ib:,}`"
-            pf_save = (pf_cost_ib - pf_cost_slow) * qty_out if (pf_cost_slow > 0 and pf_cost_ib > pf_cost_slow) else 0
-            pf_save_s = f" *(save {fmt_gp(pf_save)} slow)*" if (is_instant and pf_save >= 100_000) else ""
+            if pf_cost_slow > 0:
+                pf_save = max(0, (pf_cost_ib - pf_cost_slow) * qty_out)
+                pf_save_s = f" *(save {fmt_gp(pf_save) if pf_save > 0 else '0'} slow)*"
+                pf_spread_s = f"IB `{pf_cost_ib:,}` / IS `{pf_cost_slow:,}`{pf_save_s}"
+            else:
+                pf_spread_s = f"IB `{pf_cost_ib:,}` / IS `N/A`"
             step_desc = (
-                f"  · Buy `{qty_in:,}×` **{nm_in}** ({buy_mode}: {in_spread_s}{in_save_s} | Vol `{in_vol_s}`)\n"
-                f"  · Buy `{qty_out:,}×` **Potion flask** ({buy_mode}: {pf_spread_s}{pf_save_s} | Vol `{pf_vol_s}`)\n"
-                f"  · Decant (War's Retreat / Bob Barter) → `{qty_out:,}×` **{nm_out}** | Sell @ `{fin_spread}` (Vol `{out_vol_s}`)"
+                q_line + s_line
+                + f"  · Buy `{qty_in:,}×` **{nm_in}** ({buy_mode}: {in_spread_s} | Vol `{in_vol_s}`)\n"
+                + f"  · Buy `{qty_out:,}×` **Potion flask** ({buy_mode}: {pf_spread_s} | Vol `{pf_vol_s}`)\n"
+                + f"  · Decant (Max Guild) → `{qty_out:,}×` **{nm_out}** | Spread `{fin_spread}` (Vol `{out_vol_s}`)"
             )
         else:
             step_desc = (
-                f"  · Buy `{qty_in:,}×` **{nm_in}** ({buy_mode}: {in_spread_s}{in_save_s} | Vol `{in_vol_s}`)\n"
-                f"  · Decant → `{qty_out:,}×` **{nm_out}** | Sell @ `{fin_spread}` (Vol `{out_vol_s}`)"
+                q_line + s_line
+                + f"  · Buy `{qty_in:,}×` **{nm_in}** ({buy_mode}: {in_spread_s} | Vol `{in_vol_s}`)\n"
+                + f"  · Decant (Max Guild) → `{qty_out:,}×` **{nm_out}** | Spread `{fin_spread}` (Vol `{out_vol_s}`)"
             )
         if is_instant and floor_safe:
             dec_win = 94 if min(in_dvol, out_dvol) >= 500 else 90
@@ -2788,6 +2832,8 @@ def main() -> None:
                 note_parts = [p.strip() for p in str(r[16]).split("|")]
                 comp_ib_part = next((p for p in note_parts if p.startswith("Comps IB:")), "")
                 spread_part = next((p.replace("Finished Spread:", "").strip() for p in note_parts if p.startswith("Finished Spread:")), f"IS N/A / IB {r[6]:,}")
+                quick_part = next((p.replace("QuickSell:", "").strip() for p in note_parts if p.startswith("QuickSell:")), "")
+                slow_part = next((p.replace("SlowSell:", "").strip() for p in note_parts if p.startswith("SlowSell:")), "")
                 is_thin = "[THIN]" in spread_part or "THIN" in str(r[1])
                 is_inst = "INSTANT" in str(r[1])
                 # Check if finished IS after 2% tax beats component IB cost
@@ -2805,9 +2851,12 @@ def main() -> None:
                     win_pct = 78 if dvol_n >= 20 else 70
                 else:
                     win_pct = 64 if dvol_n >= 20 else 56
-                line = (
-                    f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**): Comps IB `{r[4]:,}` → Finished Spread `{spread_part}` | ×{r[7]} | **+{fmt_gp(net_v)}** ({r[10]}) | Vol `{r[15]}`"
-                )
+                line = f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win** | ×{r[7]} | Vol `{r[15]}`)"
+                if quick_part:
+                    line += f"\n  · Quick Sell ({quick_part})"
+                if slow_part:
+                    line += f"\n  · Slow Sell ({slow_part})"
+                line += f"\n  · Finished Spread: `{spread_part}`"
                 if comp_ib_part:
                     line += "\n" + format_components_multiline(comp_ib_part)
                 arb_items.append((win_pct, net_v, str(r[3]), line))
