@@ -45,6 +45,8 @@ jobs:
 
       - name: Run RS3 GE Engine v3.6
         env:
+          # ...keep your existing secrets/env vars here...
+          CHECK_ITEM: ${{ github.event.inputs.item }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python engine.py ${{ github.event.inputs.mode || 'auto' }}
 
