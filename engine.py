@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.7.3"
+VERSION = "3.7.4"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1429,7 +1429,7 @@ def run_single_item_check(
     ts_stats: Dict[str, Any] = {}
     tpl = _probe_timeseries_template(iid)
     if tpl:
-        ts_raw = http_get_json(tpl.format(id=iid), timeout=15)
+        ts_raw = http_get_json(tpl.format(iid=iid), timeout=15)
         ts_pts = ts_raw.get("data", []) if isinstance(ts_raw, dict) else []
         if isinstance(ts_pts, list) and ts_pts:
             ts_stats = analyze_timeseries_points(ts_pts)
