@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.7.5"
+VERSION = "3.7.6"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -477,12 +477,13 @@ def load_config() -> Dict[str, Any]:
                 v = row[1].strip()
                 if not k or k not in cfg:
                     continue
-                if isinstance(cfg[k], bool):
+                def_val = DEFAULT_CONFIG.get(k, cfg[k])
+                if isinstance(def_val, bool):
                     cfg[k] = v.lower() in ("true", "1", "yes", "on")
-                elif isinstance(cfg[k], int):
+                elif isinstance(def_val, float):
+                    cfg[k] = parse_num(v, float(cfg[k]))
+                elif isinstance(def_val, int):
                     cfg[k] = int(round(parse_num(v, cfg[k])))
-                elif isinstance(cfg[k], float):
-                    cfg[k] = parse_num(v, cfg[k])
                 else:
                     cfg[k] = v
     return cfg
@@ -1347,12 +1348,12 @@ def _lookup_price_at_age(
 def _fetch_weird_gloop_single_history(item_id: int) -> Dict[str, Any]:
     """Fetch full multi-year daily history (up to 5y+) for a single item from Weird Gloop."""
     out: Dict[str, Any] = {"all_series": []}
-    url_all = f"{WEIRD_GLOOP_BASE}/history/rs/all?id={item_id}"
+    url_all = f"{WEIRD_GLOOP_BASE}/all?id={item_id}"
     data_all = http_get_json(url_all, timeout=20)
     pts_all = data_all.get(str(item_id), []) if isinstance(data_all, dict) else []
 
     if not isinstance(pts_all, list) or not pts_all:
-        url90 = f"{WEIRD_GLOOP_BASE}/history/rs/last90d?id={item_id}"
+        url90 = f"{WEIRD_GLOOP_BASE}/last90d?id={item_id}"
         data90 = http_get_json(url90, timeout=15)
         pts_all = data90.get(str(item_id), []) if isinstance(data90, dict) else []
 
@@ -1360,11 +1361,33 @@ def _fetch_weird_gloop_single_history(item_id: int) -> Dict[str, Any]:
     if isinstance(pts_all, list):
         for pt in pts_all:
             pr = parse_num(pt.get("price"), 0)
-            ts = int(parse_num(pt.get("timestamp"), 0))
+            raw_ts = pt.get("timestamp")
+            ts = 0
+            if isinstance(raw_ts, (int, float)):
+                ts = int(raw_ts)
+            elif isinstance(raw_ts, str):
+                s_ts = raw_ts.strip()
+                if s_ts.isdigit():
+                    ts = int(s_ts)
+                else:
+                    try:
+                        ts = int(dt.datetime.fromisoformat(s_ts.replace("Z", "+00:00")).timestamp())
+                    except Exception:
+                        ts = int(parse_num(s_ts, 0))
             if ts > 1e12:
                 ts //= 1000
             if pr > 0 and ts > 0:
                 series.append((ts, pr))
+    if not series:
+        g = http_get_json(f"{JAGEX_GRAPH_BASE}/{item_id}.json", timeout=15)
+        if isinstance(g, dict) and isinstance(g.get("daily"), dict):
+            for k_ts, v_pr in g["daily"].items():
+                ts = int(parse_num(k_ts, 0))
+                if ts > 1e12:
+                    ts //= 1000
+                pr = parse_num(v_pr, 0)
+                if pr > 0 and ts > 0:
+                    series.append((ts, pr))
     series.sort(key=lambda x: x[0])
     out["all_series"] = series
 
