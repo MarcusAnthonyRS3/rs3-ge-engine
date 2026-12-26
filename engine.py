@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine — v3.9.1 (Step-by-Step Decant + Est. Success %)
+RS3 GE Self-Learning Engine — v3.9.3 (Explicit IB + Slow-Buy IS Component Margins)
 =======================================================================
 Automated RuneScape 3 Grand Exchange scanner, high-ticket semi-lowball
 fishing engine, multi-piece assembly arbitrage detector, active-offer
 watchdog, and 14-day decayed self-learning paper trader.
 
-Key v3.9.1 Upgrades (Step-by-Step Decant Instructions, Est. Success % & Best-Odds Pick per Section):
+Key v3.9.3 Upgrades (Explicit IB + Slow-Buy IS & Savings per Component, Bond 10% Fee):
 - 4-Layer Multi-Source Data Stack:
   1. RS3 Wiki Prices API v2 (/mapping, /latest, /5m, /1h, AND /timeseries 6h/24h)
   2. Weird Gloop 90-Day History (/last90d + /annotations)
@@ -38,8 +38,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.9.1"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.1 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "3.9.3"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.3 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -415,23 +415,61 @@ def rs3_ge_tax(sell_price: int, item_id: int = 0) -> int:
     return int(math.floor(sell_price * 0.02))
 
 
+def rs3_bond_convert_fee(buy_price: int, item_id: int = 0) -> int:
+    """GE-bought Bonds become untradeable; converting back to tradeable to resell costs 10% of GE price."""
+    if item_id == BOND_ITEM_ID and buy_price > 0:
+        return int(math.floor(buy_price * 0.10))
+    return 0
+
+
 def rs3_net_per_item(buy_price: int, sell_price: int, item_id: int = 0) -> int:
-    return sell_price - rs3_ge_tax(sell_price, item_id) - buy_price
+    return sell_price - rs3_ge_tax(sell_price, item_id) - buy_price - rs3_bond_convert_fee(buy_price, item_id)
 
 
 def rs3_net_roi(buy_price: int, sell_price: int, item_id: int = 0) -> float:
-    if buy_price <= 0:
+    eff_cost = buy_price + rs3_bond_convert_fee(buy_price, item_id)
+    if eff_cost <= 0:
         return 0.0
-    return rs3_net_per_item(buy_price, sell_price, item_id) / float(buy_price)
+    return rs3_net_per_item(buy_price, sell_price, item_id) / float(eff_cost)
 
 
 def rs3_breakeven_sell(buy_price: int, item_id: int = 0) -> int:
-    if item_id == BOND_ITEM_ID or buy_price < 50:
+    if item_id == BOND_ITEM_ID:
+        return buy_price + rs3_bond_convert_fee(buy_price, item_id)
+    if buy_price < 50:
         return buy_price
     est = int(math.ceil(buy_price / 0.98))
     while est - rs3_ge_tax(est, item_id) < buy_price:
         est += 1
     return est
+
+
+def format_components_multiline(comp_str: str, indent: str = "  ") -> str:
+    """Format a 'Comps IB: ... (Tot X)' string with one component per line showing explicit IB, IS, slow-buy savings, and Vol."""
+    raw = str(comp_str or "").strip()
+    if not raw:
+        return ""
+    if raw.startswith("Comps IB:"):
+        raw = raw[len("Comps IB:"):].strip()
+    tot_part = ""
+    if " (Tot " in raw and raw.endswith(")"):
+        idx = raw.rfind(" (Tot ")
+        tot_part = raw[idx + 2:-1].strip()
+        raw = raw[:idx].strip()
+    parts = [x.strip() for x in raw.split(" + ") if x.strip()]
+    header = f"{indent}↳ **Components (IB {tot_part}):**" if tot_part else f"{indent}↳ **Components (IB):**"
+    lines = [header]
+    for pt in parts:
+        if "@" in pt:
+            nm_p, rest = pt.split("@", 1)
+            rest = rest.strip()
+            # Ensure explicit IB label even if legacy format lacks it
+            if not rest.startswith("IB "):
+                rest = f"IB {rest}"
+            lines.append(f"{indent}  · `{nm_p.strip()}` — {rest}")
+        else:
+            lines.append(f"{indent}  · `{pt}`")
+    return "\n".join(lines)
 
 
 # =============================================================================
@@ -1254,6 +1292,18 @@ def evaluate_all_conversions(
 
     plays: List[Dict[str, Any]] = []
 
+    def _fmt_comp_entry(label: str, hi: int, lo: int, qty: int = 1, vol_s: str = "", exact_gp: bool = False) -> str:
+        hi_s = f"{hi:,}" if exact_gp else fmt_gp(hi)
+        vol_bit = f" | Vol `{vol_s}`" if vol_s else ""
+        if lo > 0 and lo < hi:
+            lo_s = f"{lo:,}" if exact_gp else fmt_gp(lo)
+            save_tot = (hi - lo) * max(1, qty)
+            save_pct = (hi - lo) / float(hi) if hi > 0 else 0.0
+            if save_tot >= 100_000 or save_pct >= 0.025:
+                return f"{label}@IB `{hi_s}` / IS `{lo_s}` *(save {fmt_gp(save_tot)} slow)*{vol_bit}"
+            return f"{label}@IB `{hi_s}` / IS `{lo_s}`{vol_bit}"
+        return f"{label}@IB `{hi_s}`{vol_bit}"
+
     def _add_play(
         alert_key: str,
         signal: str,
@@ -1394,7 +1444,7 @@ def evaluate_all_conversions(
             slow_cost += plo * pqty
             inst_cost += phi * pqty
             pvol = fmt_daily_vol(resolve_daily_vol(pid, volumes, None, h1))
-            desc_parts_ib.append(f"{pqty}x {pname}@{fmt_gp(phi)} (Vol {pvol})")
+            desc_parts_ib.append(_fmt_comp_entry(f"{pqty}x {pname}", phi, plo, pqty, pvol))
         if not ok:
             continue
         sig_map = {
@@ -1439,7 +1489,7 @@ def evaluate_all_conversions(
             p_slow_sum += plo
             p_inst_sum += phi
             pvol = fmt_daily_vol(resolve_daily_vol(int(pid), volumes, None, h1))
-            p_ib_parts.append(f"{pn}@{fmt_gp(phi)} (Vol {pvol})")
+            p_ib_parts.append(_fmt_comp_entry(f"1x {pn}", phi, plo, 1, pvol))
             p_sell_list.append((int(pid), int(phi * 0.99)))
         if not ok:
             continue
@@ -1456,7 +1506,7 @@ def evaluate_all_conversions(
         _add_play(
             f"setunpack:{sid}", "📂 UNPACK SET", "SET_UNPACK", f"{set_name} (Unpack)", inv_names,
             s_lo_eff, s_hi, unpack_gross, unpack_gross, None, 2,
-            f"1x {set_name}@{fmt_gp(s_hi)} (Vol {fmt_daily_vol(resolve_daily_vol(sid, volumes, None, h1))})",
+            _fmt_comp_entry(f"1x {set_name}", s_hi, s_lo, 1, fmt_daily_vol(resolve_daily_vol(sid, volumes, None, h1))),
             finished_low_u=p_slow_sum, finished_high_u=p_inst_sum,
             piece_sells=p_sell_list,
         )
@@ -1487,7 +1537,7 @@ def evaluate_all_conversions(
             f"shard:{full_id}", "🔷 120-SHARD COMBINE", "SHARD_COMBINE", f"{fu_name} (120 Shards)",
             [fu_name, sh_name],
             sh_lo * 120, sh_hi * 120, int(fu_hi * 0.99), fu_hi, full_id, max_sets,
-            f"120x {sh_name}@{sh_hi:,} (Vol {fmt_daily_vol(resolve_daily_vol(sh_id, volumes, None, h1))})",
+            _fmt_comp_entry(f"120x {sh_name}", sh_hi, sh_lo, 120, fmt_daily_vol(resolve_daily_vol(sh_id, volumes, None, h1)), exact_gp=True),
             finished_low_u=fu_lo, finished_high_u=fu_hi,
         )
 
@@ -1512,7 +1562,7 @@ def evaluate_all_conversions(
                     o_lo + 50 * f_lo + refined_overhead,
                     o_hi + 50 * f_hi + refined_overhead,
                     int(ao_hi * 0.99), ao_hi, alch_onyx_id, 5,
-                    f"1x Onyx@{fmt_gp(o_hi)} (Vol {fmt_daily_vol(resolve_daily_vol(onyx_id, volumes, None, h1))}) + 50x Fort ({f_nm}@{fmt_gp(f_hi)})",
+                    _fmt_comp_entry("1x Onyx", o_hi, o_lo, 1, fmt_daily_vol(resolve_daily_vol(onyx_id, volumes, None, h1))) + " + " + _fmt_comp_entry(f"50x Fort ({f_nm})", f_hi, f_lo, 50),
                     finished_low_u=ao_lo, finished_high_u=ao_hi,
                 )
         hydrix_id = name_to_id.get("hydrix")
@@ -1534,7 +1584,7 @@ def evaluate_all_conversions(
                     h_lo + 50 * f_lo + rumb_2_lo + refined_overhead,
                     h_hi + 50 * f_hi + rumb_2_hi + refined_overhead,
                     int(ah_hi * 0.99), ah_hi, alch_hydrix_id, 4,
-                    f"1x Hydrix@{fmt_gp(h_hi)} (Vol {fmt_daily_vol(resolve_daily_vol(hydrix_id, volumes, None, h1))}) + 50x Fort ({f_nm}@{fmt_gp(f_hi)}) + 2 Rumb ({r_nm}@{fmt_gp(r_hi)})",
+                    _fmt_comp_entry("1x Hydrix", h_hi, h_lo, 1, fmt_daily_vol(resolve_daily_vol(hydrix_id, volumes, None, h1))) + " + " + _fmt_comp_entry(f"50x Fort ({f_nm})", f_hi, f_lo, 50) + " + " + _fmt_comp_entry(f"2 Rumb ({r_nm})", r_hi, r_lo, 1),
                     finished_low_u=ah_lo, finished_high_u=ah_hi,
                 )
 
@@ -1562,7 +1612,7 @@ def evaluate_all_conversions(
                     ["Divine charge", e_name],
                     elo * e_qty + simple_est, ehi * e_qty + simple_est,
                     int(dc_hi * 0.99), dc_hi, dc_id, max_dc,
-                    f"{e_qty}x {e_name}@{ehi:,} (Vol {fmt_daily_vol(resolve_daily_vol(eid, volumes, None, h1))}) + 20 Simple",
+                    _fmt_comp_entry(f"{e_qty}x {e_name}", ehi, elo, e_qty, fmt_daily_vol(resolve_daily_vol(eid, volumes, None, h1)), exact_gp=True) + " + 20 Simple",
                     finished_low_u=dc_lo, finished_high_u=dc_hi,
                 )
 
@@ -1594,7 +1644,7 @@ def evaluate_all_conversions(
                 [unf_nm, src_nm],
                 hlo + vial_lo, hhi + vial_hi,
                 int(u_hi * 0.99), u_hi, uid, hlim,
-                f"{src_nm}@{hhi:,} (Vol {fmt_daily_vol(resolve_daily_vol(hid, volumes, None, h1))}) + Vial@{vial_hi:,}",
+                _fmt_comp_entry(f"1x {src_nm}", hhi, hlo, 1, fmt_daily_vol(resolve_daily_vol(hid, volumes, None, h1)), exact_gp=True) + " + " + _fmt_comp_entry("1x Vial of water", vial_hi, vial_lo, 1, exact_gp=True),
                 finished_low_u=u_lo, finished_high_u=u_hi,
             )
 
@@ -1950,15 +2000,26 @@ def scan_decant_arb(
         qty_out = sets * out_per_set
         pf_use = pf_cost_ib if is_instant else pf_cost_slow
         flask_note = f"+{qty_out:,}× Potion flask @ {pf_use:,}" if extra_ib_per_out > 0 else ""
+        in_vol_s = fmt_daily_vol(in_dvol)
+        out_vol_s = fmt_daily_vol(out_dvol)
+        pf_vol_s = fmt_daily_vol(resolve_daily_vol(pf_entry[0], volumes, None, h1)) if pf_entry else "N/A"
+        buy_mode = "Instabuy" if is_instant else "Slow-Buy"
+        in_spread_s = f"IB `{buy_in_ib:,}` / IS `{buy_in_slow:,}`" if buy_in_slow > 0 else f"IB `{buy_in_ib:,}`"
+        in_save = (buy_in_ib - buy_in_slow) * qty_in if (buy_in_slow > 0 and buy_in_ib > buy_in_slow) else 0
+        in_save_s = f" *(save {fmt_gp(in_save)} slow)*" if (is_instant and in_save >= 100_000) else ""
         if extra_ib_per_out > 0:
+            pf_spread_s = f"IB `{pf_cost_ib:,}` / IS `{pf_cost_slow:,}`" if pf_cost_slow > 0 else f"IB `{pf_cost_ib:,}`"
+            pf_save = (pf_cost_ib - pf_cost_slow) * qty_out if (pf_cost_slow > 0 and pf_cost_ib > pf_cost_slow) else 0
+            pf_save_s = f" *(save {fmt_gp(pf_save)} slow)*" if (is_instant and pf_save >= 100_000) else ""
             step_desc = (
-                f"Buy `{qty_in:,}×` {nm_in} @ `{use_buy:,}` + `{qty_out:,}×` Potion flask @ `{pf_use:,}` "
-                f"→ Decant (War's Retreat/Bob Barter) into `{qty_out:,}×` {nm_out} → Sell @ `{fin_spread}`"
+                f"  · Buy `{qty_in:,}×` **{nm_in}** ({buy_mode}: {in_spread_s}{in_save_s} | Vol `{in_vol_s}`)\n"
+                f"  · Buy `{qty_out:,}×` **Potion flask** ({buy_mode}: {pf_spread_s}{pf_save_s} | Vol `{pf_vol_s}`)\n"
+                f"  · Decant (War's Retreat / Bob Barter) → `{qty_out:,}×` **{nm_out}** | Sell @ `{fin_spread}` (Vol `{out_vol_s}`)"
             )
         else:
             step_desc = (
-                f"Buy `{qty_in:,}×` {nm_in} @ `{use_buy:,}` "
-                f"→ Decant into `{qty_out:,}×` {nm_out} → Sell @ `{fin_spread}`"
+                f"  · Buy `{qty_in:,}×` **{nm_in}** ({buy_mode}: {in_spread_s}{in_save_s} | Vol `{in_vol_s}`)\n"
+                f"  · Decant → `{qty_out:,}×` **{nm_out}** | Sell @ `{fin_spread}` (Vol `{out_vol_s}`)"
             )
         if is_instant and floor_safe:
             dec_win = 94 if min(in_dvol, out_dvol) >= 500 else 90
@@ -2260,7 +2321,7 @@ def run_single_item_check(
     limit = int(meta.get("limit") or 0)
     highalch = int(meta.get("highalch") or 0)
     is_f2p = "F2P" if meta.get("members") is False else "P2P"
-    tax_note = "0% Tax (Exempt)" if iid == BOND_ITEM_ID else "2% RS3 GE Tax"
+    tax_note = "0% GE Tax (+10% Bond convert fee if GE-bought to flip)" if iid == BOND_ITEM_ID else "2% RS3 GE Tax"
 
     l_row = latest.get(str(iid), {}) if isinstance(latest, dict) else {}
     live_ib = int(l_row.get("high") or 0)
@@ -2470,7 +2531,7 @@ def run_single_item_check(
         comp_ib_tot = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
         inst_part = f" | Instabuy Net: `{fmt_gp(cp['inst_net_unit'])}` ({cp['inst_roi']*100:+.1f}%)" if cp["inst_cost_unit"] > 0 else ""
         arb_lines.append(
-            f"• {cp['signal']} **{cp['title']}**: Comps IB `{comp_ib_tot:,}` ({cp['comp_ib_desc']}) → Finished Spread `{cp['finished_spread']}` (Vol `{fmt_daily_vol(cp.get('daily_vol', 0))}`){inst_part}"
+            f"• {cp['signal']} **{cp['title']}**: Comps IB `{comp_ib_tot:,}` → Finished Spread `{cp['finished_spread']}` (Vol `{fmt_daily_vol(cp.get('daily_vol', 0))}`){inst_part}\n" + format_components_multiline(cp["comp_ib_desc"])
         )
     for dr in dec_hits[:2]:
         fin_sp = dr[10] if len(dr) > 10 else f"IB {dr[3]:,}"
@@ -2667,7 +2728,7 @@ def main() -> None:
                 fresh_dips.append(
                     f"• **{d['name']}** ({d['bucket']}): Comps IB `{d['bid']:,}` → Finished Spread `{d.get('finished_spread', 'N/A')}` "
                     f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}`)\n"
-                    f"  ↳ Comps IB: `{d.get('comp_ib_desc', '')}`"
+                    + format_components_multiline(d.get("comp_ib_desc", ""))
                 )
             else:
                 fresh_dips.append(
@@ -2748,7 +2809,7 @@ def main() -> None:
                     f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**): Comps IB `{r[4]:,}` → Finished Spread `{spread_part}` | ×{r[7]} | **+{fmt_gp(net_v)}** ({r[10]}) | Vol `{r[15]}`"
                 )
                 if comp_ib_part:
-                    line += f"\n  ↳ `{comp_ib_part}`"
+                    line += "\n" + format_components_multiline(comp_ib_part)
                 arb_items.append((win_pct, net_v, str(r[3]), line))
             else:
                 reb_s = str(r[13] or "").replace("%", "").strip()
@@ -2820,8 +2881,8 @@ def main() -> None:
                 step_desc = dr[13] if len(dr) > 13 and dr[13] else f"Buy `{int(parse_num(dr[2])):,}` ×{int(parse_num(dr[4], 0)):,} → `{dr[10]}`"
                 win_pct = int(parse_num(dr[14], 75)) if len(dr) > 14 else 75
                 line = (
-                    f"• **{dr[1]}** (**~{win_pct}% Win** | Est Net **+{fmt_gp(d_net)}**, {dr[8]} | Vol `{d_vol}`)\n"
-                    f"  ↳ {step_desc}"
+                    f"• **{dr[1]}** (**~{win_pct}% Win** | Est Net **+{fmt_gp(d_net)}**, {dr[8]})\n"
+                    f"{step_desc}"
                 )
                 dec_items.append((win_pct, d_net, str(dr[1]), line))
 
