@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.3"
+VERSION = "3.8.4"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1082,8 +1082,9 @@ def build_high_ticket_radar(
     conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, volumes=volumes)
     for cp in conv_plays:
         if cp["slow_net_total"] >= min_net_gp and cp["slow_roi"] >= 0.025:
-            is_inst = cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
-            sig = "⚡ INSTANT ARB" if is_inst else cp["signal"]
+            is_thin = bool(cp.get("thin_spread", False))
+            is_inst = (not is_thin) and cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
+            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else cp["signal"])
             comp_ib_unit = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
             row = [
                 now_str,
@@ -1124,7 +1125,7 @@ def build_high_ticket_radar(
                     "reb_rate": 1.0,
                     "daily_vol": cp.get("daily_vol", 0),
                 })
-            elif cp["slow_net_total"] >= 10_000_000 and cp["bucket"] in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT"):
+            elif (not is_thin) and cp["slow_net_total"] >= 10_000_000 and cp["bucket"] in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT"):
                 urgent_dips.append({
                     "id": cp["alert_key"],
                     "name": f"{cp['title']} ({sig})",
@@ -1184,9 +1185,31 @@ def evaluate_all_conversions(
     h1: Dict[str, Any],
     filter_item_lower: Optional[str] = None,
     volumes: Optional[Dict[str, int]] = None,
+    now_ts: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
-    volumes = volumes or {}
     """Evaluate Assembly, GE Set Pack/Unpack, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine Charges, Herb (unf)."""
+    volumes = volumes or {}
+    cur_ts = int(now_ts) if now_ts is not None else int(time.time())
+    max_age_sec = 86400  # 24h freshness cutoff for automated ARB radar (blocks dead/ghost prices)
+
+    def _is_fresh(item_row: Dict[str, Any], max_sec: int = max_age_sec) -> bool:
+        ht = item_row.get("highTime")
+        lt = item_row.get("lowTime")
+        # Prefer highTime since we buy components at IB (high) and sell finished at IB (high)
+        ts = int(ht or lt or 0)
+        if ts <= 0:
+            return False
+        return (cur_ts - ts) <= max_sec
+
+    def _comp_ok(cid: int, cqty: int, crow: Dict[str, Any]) -> bool:
+        if filter_item_lower:
+            return True
+        if not _is_fresh(crow, max_age_sec):
+            return False
+        cvol = resolve_daily_vol(cid, volumes, None, h1)
+        min_vol = max(2, cqty // 2)  # e.g. 120 shards needs >=60/d; 1 boss piece needs >=2/d
+        return cvol >= min_vol
+
     bankroll = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000) * (1.0 - parse_num(cfg.get("cash_reserve_pct"), 0.0)))
     name_to_id: Dict[str, int] = {}
     for iid, info in mapping.items():
@@ -1248,6 +1271,9 @@ def evaluate_all_conversions(
             pvols = [pv for pv in pvols if pv > 0]
             out_dvol = min(pvols) if pvols else 0
 
+        if not filter_item_lower and out_dvol < 2:
+            return
+
         f_lo = finished_low_u if finished_low_u > 0 else 0
         f_hi = finished_high_u if finished_high_u > 0 else sell_greedy_u
         if f_lo > 0 and f_hi > 0:
@@ -1257,13 +1283,17 @@ def evaluate_all_conversions(
         else:
             finished_spread = "N/A"
 
+        # Flag thin-market spike if finished IB is >60% above finished IS (or IS is missing on high-ticket)
+        thin_spread = (f_lo <= 0 and f_hi >= 5_000_000) or (f_lo > 0 and f_hi > int(f_lo * 1.60))
+
         comp_tot_tag = f"Comps IB: {part_ib_desc} (Tot {fmt_gp(inst_cost_u)})" if inst_cost_u > 0 else f"Comps IB: {part_ib_desc}"
-        spread_tag = f"Finished Spread: {finished_spread}"
+        spread_tag = f"Finished Spread: {finished_spread}" + (" [THIN]" if thin_spread else "")
         inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u * qty)} ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
         vol_tag = f"Vol {fmt_daily_vol(out_dvol)}"
         notes = " | ".join(x for x in [comp_tot_tag, spread_tag, inst_tag, vol_tag] if x)
         plays.append({
             "daily_vol": out_dvol,
+            "thin_spread": thin_spread,
             "alert_key": alert_key,
             "signal": signal,
             "bucket": bucket,
@@ -1297,7 +1327,7 @@ def evaluate_all_conversions(
         out_row = latest.get(str(out_id), {})
         out_low = int(out_row.get("low") or 0)
         out_high = int(out_row.get("high") or 0)
-        if out_high <= 0:
+        if out_high <= 0 or (not filter_item_lower and not _is_fresh(out_row)):
             continue
         slow_cost = 0
         inst_cost = 0
@@ -1314,7 +1344,7 @@ def evaluate_all_conversions(
             prow = latest.get(str(pid), {})
             plo = int(prow.get("low") or prow.get("high") or 0)
             phi = int(prow.get("high") or prow.get("low") or 0)
-            if plo <= 0 or phi <= 0:
+            if plo <= 0 or phi <= 0 or not _comp_ok(pid, pqty, prow):
                 ok = False
                 break
             plim = int(mapping[pid].get("limit") or 10)
@@ -1346,7 +1376,7 @@ def evaluate_all_conversions(
         srow = latest.get(str(sid), {})
         s_lo = int(srow.get("low") or 0)
         s_hi = int(srow.get("high") or 0)
-        if s_hi <= 0:
+        if s_hi <= 0 or (not filter_item_lower and not _is_fresh(srow)):
             continue
         s_lo_eff = s_lo if s_lo > 0 else s_hi
         piece_ids = [name_to_id.get(pn.lower()) for pn in pieces]
@@ -1361,7 +1391,7 @@ def evaluate_all_conversions(
             prow = latest.get(str(pid), {})
             plo = int(prow.get("low") or prow.get("high") or 0)
             phi = int(prow.get("high") or prow.get("low") or 0)
-            if plo <= 0 or phi <= 0:
+            if plo <= 0 or phi <= 0 or not _comp_ok(int(pid), 1, prow):
                 ok = False
                 break
             p_slow_sum += plo
@@ -1402,7 +1432,9 @@ def evaluate_all_conversions(
         sh_hi = int(sh_row.get("high") or sh_row.get("low") or 0)
         fu_lo = int(fu_row.get("low") or 0)
         fu_hi = int(fu_row.get("high") or 0)
-        if sh_lo <= 0 or fu_hi < 5_000_000:
+        if sh_lo <= 0 or sh_hi <= 0 or fu_hi < 5_000_000:
+            continue
+        if not filter_item_lower and (not _is_fresh(fu_row) or not _comp_ok(sh_id, 120, sh_row)):
             continue
         sh_name = str(mapping[sh_id].get("name", ""))
         fu_name = str(mapping[full_id].get("name", ""))
@@ -1430,7 +1462,7 @@ def evaluate_all_conversions(
             o_hi = int(o_row.get("high") or o_row.get("low") or 0)
             ao_lo = int(ao_row.get("low") or 0)
             ao_hi = int(ao_row.get("high") or 0)
-            if o_lo > 0 and ao_hi > 0:
+            if o_lo > 0 and ao_hi > 0 and (filter_item_lower or (_is_fresh(ao_row) and _comp_ok(onyx_id, 1, o_row))):
                 _add_play(
                     f"alchcraft:{alch_onyx_id}", "⚗️ ALCH ONYX CRAFT", "ALCH_CRAFT", "Alchemical onyx (50 Fort)",
                     ["Alchemical onyx", "Onyx", f_nm],
@@ -1452,7 +1484,7 @@ def evaluate_all_conversions(
             ah_hi = int(ah_row.get("high") or 0)
             rumb_2_lo = int(r_lo * 0.4)  # 2 of 5 Rumbling comps from 1 Drygore
             rumb_2_hi = int(r_hi * 0.4)
-            if h_lo > 0 and ah_hi > 0:
+            if h_lo > 0 and ah_hi > 0 and (filter_item_lower or (_is_fresh(ah_row) and _comp_ok(hydrix_id, 1, h_row))):
                 _add_play(
                     f"alchcraft:{alch_hydrix_id}", "⚗️ ALCH HYDRIX CRAFT", "ALCH_CRAFT", "Alchemical hydrix (50 Fort)",
                     ["Alchemical hydrix", "Hydrix", f_nm, r_nm],
@@ -1477,7 +1509,7 @@ def evaluate_all_conversions(
                 erow = latest.get(str(eid), {})
                 elo = int(erow.get("low") or erow.get("high") or 0)
                 ehi = int(erow.get("high") or erow.get("low") or 0)
-                if elo <= 0:
+                if elo <= 0 or (not filter_item_lower and (not _is_fresh(dc_row) or not _comp_ok(eid, e_qty, erow))):
                     continue
                 elim = int(mapping[eid].get("limit") or 25000)
                 max_dc = max(1, elim // e_qty)
@@ -1511,7 +1543,7 @@ def evaluate_all_conversions(
             hrow = latest.get(str(hid), {})
             hlo = int(hrow.get("low") or hrow.get("high") or 0)
             hhi = int(hrow.get("high") or hrow.get("low") or 0)
-            if hlo <= 0:
+            if hlo <= 0 or (not filter_item_lower and (not _is_fresh(u_row) or not _comp_ok(hid, 100, hrow))):
                 continue
             hlim = int(mapping[hid].get("limit") or 10000)
             _add_play(
