@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.1"
+VERSION = "3.8.2"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1083,18 +1083,19 @@ def build_high_ticket_radar(
         if cp["slow_net_total"] >= min_net_gp and cp["slow_roi"] >= 0.025:
             is_inst = cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
             sig = "⚡ INSTANT ARB" if is_inst else cp["signal"]
+            comp_ib_unit = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
             row = [
                 now_str,
                 sig,
                 cp["bucket"],
                 cp["title"],
-                cp["slow_cost_unit"],
+                comp_ib_unit,
                 cp["sell_fast_unit"],
                 cp["sell_greedy_unit"],
                 cp["qty"],
-                cp["slow_cap_total"],
-                cp["slow_net_total"],
-                f"{cp['slow_roi']*100:.2f}%",
+                comp_ib_unit * cp["qty"],
+                cp["inst_net_total"] if is_inst else cp["slow_net_total"],
+                f"{(cp['inst_roi'] if is_inst else cp['slow_roi'])*100:.2f}%",
                 cp["greedy_net_total"],
                 "N/A",
                 "N/A",
@@ -1102,15 +1103,20 @@ def build_high_ticket_radar(
                 fmt_daily_vol(cp.get("daily_vol", 0)),
                 cp["notes"],
             ]
-            rows.append((0 if is_inst else 1, -cp["slow_net_total"], row))
+            rows.append((0 if is_inst else 1, -(cp["inst_net_total"] if is_inst else cp["slow_net_total"]), row))
             if is_inst and cp["inst_net_total"] >= 5_000_000:
                 urgent_dips.append({
                     "id": cp["alert_key"],
                     "name": f"{cp['title']} ({sig})",
                     "bucket": cp["bucket"],
-                    "bid": cp["inst_cost_unit"],
+                    "is_arb": True,
+                    "bid": comp_ib_unit,
                     "fast_sell": cp["sell_fast_unit"],
                     "greedy_sell": cp["sell_greedy_unit"],
+                    "finished_low": cp["finished_low"],
+                    "finished_high": cp["finished_high"],
+                    "finished_spread": cp["finished_spread"],
+                    "comp_ib_desc": cp["comp_ib_desc"],
                     "qty": cp["qty"],
                     "net_fast": cp["inst_net_total"],
                     "roi_fast": cp["inst_roi"],
@@ -1122,9 +1128,14 @@ def build_high_ticket_radar(
                     "id": cp["alert_key"],
                     "name": f"{cp['title']} ({sig})",
                     "bucket": cp["bucket"],
-                    "bid": cp["slow_cost_unit"],
+                    "is_arb": True,
+                    "bid": comp_ib_unit,
                     "fast_sell": cp["sell_fast_unit"],
                     "greedy_sell": cp["sell_greedy_unit"],
+                    "finished_low": cp["finished_low"],
+                    "finished_high": cp["finished_high"],
+                    "finished_spread": cp["finished_spread"],
+                    "comp_ib_desc": cp["comp_ib_desc"],
                     "qty": cp["qty"],
                     "net_fast": cp["slow_net_total"],
                     "roi_fast": cp["slow_roi"],
@@ -1196,7 +1207,9 @@ def evaluate_all_conversions(
         sell_greedy_u: int,
         sell_out_id: Optional[int],
         max_qty_lim: int,
-        part_desc: str,
+        part_ib_desc: str,
+        finished_low_u: int = 0,
+        finished_high_u: int = 0,
         piece_sells: Optional[List[Tuple[int, int]]] = None,
     ) -> None:
         if filter_item_lower:
@@ -1233,9 +1246,21 @@ def evaluate_all_conversions(
             pvols = [resolve_daily_vol(pid, volumes, None, h1) for pid, _ in piece_sells]
             pvols = [pv for pv in pvols if pv > 0]
             out_dvol = min(pvols) if pvols else 0
+
+        f_lo = finished_low_u if finished_low_u > 0 else 0
+        f_hi = finished_high_u if finished_high_u > 0 else sell_greedy_u
+        if f_lo > 0 and f_hi > 0:
+            finished_spread = f"IS {f_lo:,} / IB {f_hi:,}"
+        elif f_hi > 0:
+            finished_spread = f"IS N/A / IB {f_hi:,}"
+        else:
+            finished_spread = "N/A"
+
+        comp_tot_tag = f"Comps IB: {part_ib_desc} (Tot {fmt_gp(inst_cost_u)})" if inst_cost_u > 0 else f"Comps IB: {part_ib_desc}"
+        spread_tag = f"Finished Spread: {finished_spread}"
         inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u * qty)} ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
         vol_tag = f"Vol {fmt_daily_vol(out_dvol)}"
-        notes = " | ".join(x for x in [part_desc, inst_tag, vol_tag] if x)
+        notes = " | ".join(x for x in [comp_tot_tag, spread_tag, inst_tag, vol_tag] if x)
         plays.append({
             "daily_vol": out_dvol,
             "alert_key": alert_key,
@@ -1247,6 +1272,10 @@ def evaluate_all_conversions(
             "inst_cost_unit": inst_cost_u,
             "sell_fast_unit": sell_fast_u,
             "sell_greedy_unit": sell_greedy_u,
+            "finished_low": f_lo,
+            "finished_high": f_hi,
+            "finished_spread": finished_spread,
+            "comp_ib_desc": part_ib_desc,
             "qty": qty,
             "slow_cap_total": slow_cost_u * qty,
             "slow_net_total": slow_net_u * qty,
@@ -1265,6 +1294,7 @@ def evaluate_all_conversions(
         if not out_id:
             continue
         out_row = latest.get(str(out_id), {})
+        out_low = int(out_row.get("low") or 0)
         out_high = int(out_row.get("high") or 0)
         if out_high <= 0:
             continue
@@ -1272,7 +1302,7 @@ def evaluate_all_conversions(
         inst_cost = 0
         lim_sets = 10
         ok = True
-        desc_parts = []
+        desc_parts_ib = []
         inv_names = [out_name]
         for pname, pqty in parts:
             inv_names.append(pname)
@@ -1283,7 +1313,7 @@ def evaluate_all_conversions(
             prow = latest.get(str(pid), {})
             plo = int(prow.get("low") or prow.get("high") or 0)
             phi = int(prow.get("high") or prow.get("low") or 0)
-            if plo <= 0:
+            if plo <= 0 or phi <= 0:
                 ok = False
                 break
             plim = int(mapping[pid].get("limit") or 10)
@@ -1291,7 +1321,7 @@ def evaluate_all_conversions(
                 lim_sets = min(lim_sets, max(1, plim // max(1, pqty)))
             slow_cost += plo * pqty
             inst_cost += phi * pqty
-            desc_parts.append(f"{pqty}x {pname}@{fmt_gp(plo)}")
+            desc_parts_ib.append(f"{pqty}x {pname}@{fmt_gp(phi)}")
         if not ok:
             continue
         sig_map = {
@@ -1303,7 +1333,8 @@ def evaluate_all_conversions(
         _add_play(
             f"asm:{out_id}", sig_map.get(bkt, "🧩 ASSEMBLE ARB"), bkt, out_name, inv_names,
             slow_cost, inst_cost, int(out_high * 0.99), out_high, out_id, lim_sets,
-            " + ".join(desc_parts),
+            " + ".join(desc_parts_ib),
+            finished_low_u=out_low, finished_high_u=out_high,
         )
 
     # 2. GE Armour Set Packing & Unpacking (1-click at GE Clerk, both directions)
@@ -1312,18 +1343,20 @@ def evaluate_all_conversions(
         if not sid:
             continue
         srow = latest.get(str(sid), {})
-        s_lo = int(srow.get("low") or srow.get("high") or 0)
-        s_hi = int(srow.get("high") or srow.get("low") or 0)
-        if s_lo <= 0 or s_hi <= 0:
+        s_lo = int(srow.get("low") or 0)
+        s_hi = int(srow.get("high") or 0)
+        if s_hi <= 0:
             continue
+        s_lo_eff = s_lo if s_lo > 0 else s_hi
         piece_ids = [name_to_id.get(pn.lower()) for pn in pieces]
         if any(pid is None for pid in piece_ids):
             continue
         p_slow_sum = 0
         p_inst_sum = 0
+        p_ib_parts = []
         p_sell_list: List[Tuple[int, int]] = []
         ok = True
-        for pid in piece_ids:
+        for pn, pid in zip(pieces, piece_ids):
             prow = latest.get(str(pid), {})
             plo = int(prow.get("low") or prow.get("high") or 0)
             phi = int(prow.get("high") or prow.get("low") or 0)
@@ -1332,6 +1365,7 @@ def evaluate_all_conversions(
                 break
             p_slow_sum += plo
             p_inst_sum += phi
+            p_ib_parts.append(f"{pn}@{fmt_gp(phi)}")
             p_sell_list.append((int(pid), int(phi * 0.99)))
         if not ok:
             continue
@@ -1340,14 +1374,16 @@ def evaluate_all_conversions(
         _add_play(
             f"setpack:{sid}", "📦 PACK SET", "SET_PACK", f"{set_name} (Pack)", inv_names,
             p_slow_sum, p_inst_sum, int(s_hi * 0.99), s_hi, sid, 2,
-            f"Buy {len(pieces)} pieces ({fmt_gp(p_slow_sum)}) → Pack & sell Set@{fmt_gp(int(s_hi*0.99))}",
+            " + ".join(p_ib_parts),
+            finished_low_u=s_lo, finished_high_u=s_hi,
         )
         # UNPACK: buy Set -> unbox into pieces -> sell pieces
         unpack_gross = sum(p for _, p in p_sell_list)
         _add_play(
             f"setunpack:{sid}", "📂 UNPACK SET", "SET_UNPACK", f"{set_name} (Unpack)", inv_names,
-            s_lo, s_hi, unpack_gross, unpack_gross, None, 2,
-            f"Buy Set@{fmt_gp(s_lo)} → Unpack & sell {len(pieces)} pieces ({fmt_gp(unpack_gross)})",
+            s_lo_eff, s_hi, unpack_gross, unpack_gross, None, 2,
+            f"1x {set_name}@{fmt_gp(s_hi)}",
+            finished_low_u=p_slow_sum, finished_high_u=p_inst_sum,
             piece_sells=p_sell_list,
         )
 
@@ -1363,6 +1399,7 @@ def evaluate_all_conversions(
         fu_row = latest.get(str(full_id), {})
         sh_lo = int(sh_row.get("low") or sh_row.get("high") or 0)
         sh_hi = int(sh_row.get("high") or sh_row.get("low") or 0)
+        fu_lo = int(fu_row.get("low") or 0)
         fu_hi = int(fu_row.get("high") or 0)
         if sh_lo <= 0 or fu_hi < 5_000_000:
             continue
@@ -1374,7 +1411,8 @@ def evaluate_all_conversions(
             f"shard:{full_id}", "🔷 120-SHARD COMBINE", "SHARD_COMBINE", f"{fu_name} (120 Shards)",
             [fu_name, sh_name],
             sh_lo * 120, sh_hi * 120, int(fu_hi * 0.99), fu_hi, full_id, max_sets,
-            f"120x {sh_name}@{sh_lo:,} → Combine into {fu_name}",
+            f"120x {sh_name}@{sh_hi:,}",
+            finished_low_u=fu_lo, finished_high_u=fu_hi,
         )
 
     # 4. Alchemical Onyx & Alchemical Hydrix Crafting (live 50 Fortunate + Rumbling pricing)
@@ -1389,6 +1427,7 @@ def evaluate_all_conversions(
             ao_row = latest.get(str(alch_onyx_id), {})
             o_lo = int(o_row.get("low") or o_row.get("high") or 0)
             o_hi = int(o_row.get("high") or o_row.get("low") or 0)
+            ao_lo = int(ao_row.get("low") or 0)
             ao_hi = int(ao_row.get("high") or 0)
             if o_lo > 0 and ao_hi > 0:
                 _add_play(
@@ -1397,7 +1436,8 @@ def evaluate_all_conversions(
                     o_lo + 50 * f_lo + refined_overhead,
                     o_hi + 50 * f_hi + refined_overhead,
                     int(ao_hi * 0.99), ao_hi, alch_onyx_id, 5,
-                    f"1x Onyx@{fmt_gp(o_lo)} + 50x Fort ({f_nm}@{fmt_gp(f_lo)})",
+                    f"1x Onyx@{fmt_gp(o_hi)} + 50x Fort ({f_nm}@{fmt_gp(f_hi)})",
+                    finished_low_u=ao_lo, finished_high_u=ao_hi,
                 )
         hydrix_id = name_to_id.get("hydrix")
         alch_hydrix_id = name_to_id.get("alchemical hydrix")
@@ -1407,6 +1447,7 @@ def evaluate_all_conversions(
             ah_row = latest.get(str(alch_hydrix_id), {})
             h_lo = int(h_row.get("low") or h_row.get("high") or 0)
             h_hi = int(h_row.get("high") or h_row.get("low") or 0)
+            ah_lo = int(ah_row.get("low") or 0)
             ah_hi = int(ah_row.get("high") or 0)
             rumb_2_lo = int(r_lo * 0.4)  # 2 of 5 Rumbling comps from 1 Drygore
             rumb_2_hi = int(r_hi * 0.4)
@@ -1417,13 +1458,16 @@ def evaluate_all_conversions(
                     h_lo + 50 * f_lo + rumb_2_lo + refined_overhead,
                     h_hi + 50 * f_hi + rumb_2_hi + refined_overhead,
                     int(ah_hi * 0.99), ah_hi, alch_hydrix_id, 4,
-                    f"1x Hydrix@{fmt_gp(h_lo)} + 50x Fort ({f_nm}@{fmt_gp(f_lo)}) + 2 Rumb ({r_nm})",
+                    f"1x Hydrix@{fmt_gp(h_hi)} + 50x Fort ({f_nm}@{fmt_gp(f_hi)}) + 2 Rumb ({r_nm}@{fmt_gp(r_hi)})",
+                    finished_low_u=ah_lo, finished_high_u=ah_hi,
                 )
 
     # 5. Divine Charge Weaving (exact Wiki energy counts per charge)
     dc_id = name_to_id.get("divine charge")
     if dc_id:
-        dc_hi = int(latest.get(str(dc_id), {}).get("high") or 0)
+        dc_row = latest.get(str(dc_id), {})
+        dc_lo = int(dc_row.get("low") or 0)
+        dc_hi = int(dc_row.get("high") or 0)
         if dc_hi > 0:
             for e_name, e_qty in DIVINE_CHARGE_ENERGIES:
                 eid = name_to_id.get(e_name.lower())
@@ -1442,7 +1486,8 @@ def evaluate_all_conversions(
                     ["Divine charge", e_name],
                     elo * e_qty + simple_est, ehi * e_qty + simple_est,
                     int(dc_hi * 0.99), dc_hi, dc_id, max_dc,
-                    f"{e_qty}x {e_name}@{elo:,} + 20 Simple parts → Divine charge",
+                    f"{e_qty}x {e_name}@{ehi:,} + 20 Simple",
+                    finished_low_u=dc_lo, finished_high_u=dc_hi,
                 )
 
     # 6. Herblore 99 Cape 1-Tick Unfinished (unf) Potions
@@ -1453,7 +1498,9 @@ def evaluate_all_conversions(
         uid = name_to_id.get(unf_nm.lower())
         if not uid:
             continue
-        u_hi = int(latest.get(str(uid), {}).get("high") or 0)
+        u_row = latest.get(str(uid), {})
+        u_lo = int(u_row.get("low") or 0)
+        u_hi = int(u_row.get("high") or 0)
         if u_hi <= 0:
             continue
         for src_nm in (clean_nm, grimy_nm):
@@ -1471,7 +1518,8 @@ def evaluate_all_conversions(
                 [unf_nm, src_nm],
                 hlo + vial_lo, hhi + vial_hi,
                 int(u_hi * 0.99), u_hi, uid, hlim,
-                f"{src_nm}@{hlo:,} + Vial → {unf_nm} (99 Herb cape)",
+                f"{src_nm}@{hhi:,} + Vial@{vial_hi:,}",
+                finished_low_u=u_lo, finished_high_u=u_hi,
             )
 
     plays.sort(key=lambda x: -x["slow_net_total"])
@@ -1720,8 +1768,12 @@ def scan_decant_arb(
         nm_out = str(info_out.get("name", ""))
         if filter_item_lower and filter_item_lower not in (nm_in.lower(), nm_out.lower()):
             return
-        buy_in = int(latest.get(str(id_in), {}).get("low") or 0)
-        sell_out = int(latest.get(str(id_out), {}).get("high") or 0)
+        in_row = latest.get(str(id_in), {})
+        out_row = latest.get(str(id_out), {})
+        buy_in = int(in_row.get("low") or 0)
+        buy_in_ib = int(in_row.get("high") or in_row.get("low") or 0)
+        sell_out_lo = int(out_row.get("low") or 0)
+        sell_out = int(out_row.get("high") or 0)
         if buy_in <= 0 or sell_out <= 0:
             return
         lim = int(info_in.get("limit") or 2500)
@@ -1732,11 +1784,12 @@ def scan_decant_arb(
         roi = net / float(cap) if cap > 0 else 0.0
         v_in = int((h1.get(str(id_in), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_in), {}).get("highPriceVolume") or 0))
         v_out = int((h1.get(str(id_out), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_out), {}).get("highPriceVolume") or 0))
+        fin_spread = f"IS {sell_out_lo:,} / IB {sell_out:,}" if sell_out_lo > 0 else f"IS N/A / IB {sell_out:,}"
         if filter_item_lower:
             if net > 0:
-                out.append((net, [now_str, label, buy_in, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out)]))
+                out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread]))
         elif net > 500_000 and roi >= 0.03 and (max(v_in, v_out) >= 10):
-            out.append((net, [now_str, label, buy_in, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out)]))
+            out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread]))
 
     for base in DECANT_POTIONS:
         bl = base.lower()
@@ -2206,13 +2259,15 @@ def run_single_item_check(
     dec_hits = scan_decant_arb(now_str, mapping, latest, h1, filter_item_lower=name.lower())
     arb_lines: List[str] = []
     for cp in conv_hits[:3]:
-        inst_part = f" | Instabuy: `{fmt_gp(cp['inst_net_unit'])}`" if cp["inst_cost_unit"] > 0 else ""
+        comp_ib_tot = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
+        inst_part = f" | Instabuy Net: `{fmt_gp(cp['inst_net_unit'])}` ({cp['inst_roi']*100:+.1f}%)" if cp["inst_cost_unit"] > 0 else ""
         arb_lines.append(
-            f"• {cp['signal']} **{cp['title']}**: Slow `{fmt_gp(cp['slow_net_unit'])}` ({cp['slow_roi']*100:+.1f}%){inst_part} | {cp['notes'].split(' | ')[0]}"
+            f"• {cp['signal']} **{cp['title']}**: Comps IB `{comp_ib_tot:,}` ({cp['comp_ib_desc']}) → Finished Spread `{cp['finished_spread']}`{inst_part}"
         )
     for dr in dec_hits[:2]:
+        fin_sp = dr[10] if len(dr) > 10 else f"IB {dr[3]:,}"
         arb_lines.append(
-            f"• 🧪 **{dr[1]}**: Buy `{dr[2]:,}` → Sell `{dr[3]:,}` | 4h Net **`+{fmt_gp(dr[7])}`** ({dr[8]})"
+            f"• 🧪 **{dr[1]}**: Comp IB `{dr[2]:,}` → Finished Spread `{fin_sp}` | 4h Net **`+{fmt_gp(dr[7])}`** ({dr[8]})"
         )
     if arb_lines:
         lines.extend(["", "**Craft / Convert Arbitrage**"])
@@ -2298,8 +2353,8 @@ def main() -> None:
         "Buy_Limit_4h", "Full_Limit_Cap", "Full_Limit_Net_GP", "Net_ROI", "Vol_1h", "Persistence"
     ], cat_rows)
     write_csv(DECANT_ARB_CSV, [
-        "Updated_UTC", "Potion_Base", "Buy_3Dose", "Sell_4Dose", "Limit_4h",
-        "Sets_Per_Limit", "Capital_GP", "Net_GP_Limit", "Net_ROI", "Vol_1h_Min"
+        "Updated_UTC", "Potion_Base", "Comp_IB", "Finished_IB", "Limit_4h",
+        "Sets_Per_Limit", "Capital_GP", "Net_GP_Limit", "Net_ROI", "Vol_1h_Min", "Finished_Spread"
     ], decant_rows)
     write_csv(MACHINE_ARB_CSV, [
         "Updated_UTC", "Machine", "Input_Item", "Output_Path", "Buy_Price",
@@ -2334,8 +2389,8 @@ def main() -> None:
 
     brief_all = [summary_row, proof_row] + offer_brief_rows + fast_rows + swing_rows
     for r in radar_rows[:6]:
-        if r[1].startswith(("🔥", "🎯", "🧩")):
-            brief_all.append([now_str, "HIGH_TICKET", r[3], r[1], r[4], r[5], r[7], r[8], r[9], r[10], r[15]])
+        if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️")):
+            brief_all.append([now_str, "HIGH_TICKET", r[3], r[1], r[4], r[5], r[7], r[8], r[9], r[10], f"Vol:{r[15]} | {r[16]}"])
     for m in machine_rows[:2]:
         brief_all.append([now_str, "MACHINE_ARB", m[2], m[1], m[4], "", "", m[8], m[7], "", f"Net/Item: {m[5]} | Daily: +{fmt_gp(m[6])} | Weekly: +{fmt_gp(m[7])}"])
 
@@ -2346,8 +2401,8 @@ def main() -> None:
 
     dash_rows = [[now_str, "WINDOW", "SIGNAL", verdict, "", "", "", "", "", "", "", summary_row[10]]]
     for r in radar_rows[:8]:
-        if r[1].startswith(("🔥", "🎯", "🧩")):
-            dash_rows.append([now_str, "HT_RADAR", r[1], r[3], r[2], r[4], r[5], r[7], r[8], r[9], r[10], r[15]])
+        if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️")):
+            dash_rows.append([now_str, "HT_RADAR", r[1], r[3], r[2], r[4], r[5], r[7], r[8], r[9], r[10], f"Vol:{r[15]} | {r[16]}"])
     for r in fast_rows[:4]:
         dash_rows.append([now_str, r[1], r[3], r[2], "FAST", r[4], r[5], r[6], r[7], r[8], r[9], r[10]])
     for r in swing_rows[:4]:
@@ -2365,11 +2420,21 @@ def main() -> None:
             next(rdr, None)
             existing_alerts = list(rdr)
 
-    dip_alerts = [
-        [now_ts, now_str, "HIGH_TICKET_DIP", d["name"], "P2P",
-         f"Bid {d['bid']:,} -> Fast {d['fast_sell']:,} / Greedy {d['greedy_sell']:,} | Qty {d['qty']} | Net +{fmt_gp(d['net_fast'])} ({d['roi_fast']*100:.1f}%) | Reb {d['reb_rate']*100:.0f}%"]
-        for d in urgent_dips
-    ]
+    dip_alerts = []
+    for d in urgent_dips:
+        if d.get("is_arb"):
+            detail_s = (
+                f"Comps IB {d['bid']:,} ({d.get('comp_ib_desc', '')}) -> Finished Spread {d.get('finished_spread', 'N/A')} | "
+                f"Qty {d['qty']} | Net +{fmt_gp(d['net_fast'])} ({d['roi_fast']*100:.1f}%) | Vol {fmt_daily_vol(d.get('daily_vol', 0))}"
+            )
+            dip_alerts.append([now_ts, now_str, "ARB_ALERT", d["name"], "P2P", detail_s])
+        else:
+            detail_s = (
+                f"Bid {d['bid']:,} -> Fast {d['fast_sell']:,} / Greedy {d['greedy_sell']:,} | "
+                f"Qty {d['qty']} | Net +{fmt_gp(d['net_fast'])} ({d['roi_fast']*100:.1f}%) | Reb {d['reb_rate']*100:.0f}%"
+            )
+            dip_alerts.append([now_ts, now_str, "HIGH_TICKET_DIP", d["name"], "P2P", detail_s])
+
     new_alerts = dip_alerts + flash_alerts + offer_alerts
     merged_alerts = (new_alerts + existing_alerts)[:100]
     write_csv(ALERTS_LOG_CSV, ["TS", "Time_UTC", "Alert_Type", "Item_Name", "F2P", "Details"], merged_alerts)
@@ -2388,13 +2453,20 @@ def main() -> None:
     for d in urgent_dips[:5]:
         key = f"dip:{d['id']}"
         if now_ts - int(alert_state.get(key, 0)) >= 5400:
-            fresh_dips.append(
-                f"• **{d['name']}** ({d['bucket']}): Bid `{d['bid']:,}` → Fast `{d['fast_sell']:,}` / Greedy `{d['greedy_sell']:,}` "
-                f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}` | Reb {d['reb_rate']*100:.0f}%)"
-            )
+            if d.get("is_arb"):
+                fresh_dips.append(
+                    f"• **{d['name']}** ({d['bucket']}): Comps IB `{d['bid']:,}` → Finished Spread `{d.get('finished_spread', 'N/A')}` "
+                    f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}`)\n"
+                    f"  ↳ Comps IB: `{d.get('comp_ib_desc', '')}`"
+                )
+            else:
+                fresh_dips.append(
+                    f"• **{d['name']}** ({d['bucket']}): Bid `{d['bid']:,}` → Fast `{d['fast_sell']:,}` / Greedy `{d['greedy_sell']:,}` "
+                    f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}` | Reb {d['reb_rate']*100:.0f}%)"
+                )
             alert_state[key] = now_ts
     if fresh_dips:
-        discord_chunks.append("🔥 **RS3 High-Ticket Dip Sniper (p10 Floor Hit)**\n" + "\n".join(fresh_dips))
+        discord_chunks.append("🔥 **RS3 High-Ticket Dip & Arb Sniper**\n" + "\n".join(fresh_dips))
 
     for fa in flash_alerts[:3]:
         key = f"flash:{fa[3]}"
@@ -2406,11 +2478,29 @@ def main() -> None:
     interval_sec = max(600, int(float(cfg.get("report_interval_hours", 0.25)) * 3600) - 120)
     last_brief_ts = int(alert_state.get("last_periodic_brief_ts", 0))
     if not cfg.get("mute_4h_discord_brief", False) and (now_ts - last_brief_ts) >= interval_sec:
+        arb_buckets = {
+            "ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE",
+            "ALCH_CRAFT", "HYDRIX_CRAFT", "ALCH_JEWELRY", "T90_CRAFT",
+            "DIVINE_CHARGE", "HERB_UNF",
+        }
         top_ht = [r for r in radar_rows if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️"))][:6]
-        ht_lines = [
-            f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Vol `{r[15]}` | Reb {r[13]}"
-            for r in top_ht
-        ] or ["• No qualifying 3M+ high-ticket dips right now — hold cash."]
+        ht_lines = []
+        for r in top_ht:
+            if r[2] in arb_buckets or r[1] == "⚡ INSTANT ARB":
+                note_parts = [p.strip() for p in str(r[16]).split("|")]
+                comp_ib_part = next((p for p in note_parts if p.startswith("Comps IB:")), "")
+                spread_part = next((p.replace("Finished Spread:", "").strip() for p in note_parts if p.startswith("Finished Spread:")), f"IS N/A / IB {r[6]:,}")
+                line = (
+                    f"• **{r[3]}** (`{r[1]}`): Comps IB `{r[4]:,}` → Finished Spread `{spread_part}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Vol `{r[15]}`"
+                )
+                if comp_ib_part:
+                    line += f"\n  ↳ `{comp_ib_part}`"
+                ht_lines.append(line)
+            else:
+                ht_lines.append(
+                    f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Vol `{r[15]}` | Reb {r[13]}"
+                )
+        ht_lines = ht_lines or ["• No qualifying 3M+ high-ticket dips right now — hold cash."]
         brief_msg = (
             f"📊 **RS3 GE Brief ({now_str})**\n"
             f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})\n"
