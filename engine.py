@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine — v3.8.9 (High-Ticket Dip & ARB Radar)
+RS3 GE Self-Learning Engine — v3.9.0 (Clean Decant + Dip & ARB Radar)
 =======================================================================
 Automated RuneScape 3 Grand Exchange scanner, high-ticket semi-lowball
 fishing engine, multi-piece assembly arbitrage detector, active-offer
 watchdog, and 14-day decayed self-learning paper trader.
 
-Key v3.8.9 Upgrades (25% Vol Cap, Expected-GP Ranking, Top-5 Brief):
+Key v3.9.0 Upgrades (Real Liquid Decant ARBs, 25% Vol Cap, Top-5 Brief):
 - 4-Layer Multi-Source Data Stack:
   1. RS3 Wiki Prices API v2 (/mapping, /latest, /5m, /1h, AND /timeseries 6h/24h)
   2. Weird Gloop 90-Day History (/last90d + /annotations)
@@ -38,8 +38,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.9"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/3.8.9 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "3.9.0"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -1838,15 +1838,32 @@ def scan_decant_arb(
     filter_item_lower: Optional[str] = None,
     volumes: Optional[Dict[str, int]] = None,
 ) -> List[List[Any]]:
-    volumes = volumes or {}
     """All-dose decant arbitrage: (1)/(2)/(3)->(4) vials, (1)-(5)->(6) flasks, and (1)-(4) vials + Potion flask -> (6) flasks."""
+    volumes = volumes or {}
+    cur_ts = int(time.time())
+    max_age_sec = 86400  # 24h freshness gate
+
+    def _fresh(row: Dict[str, Any]) -> bool:
+        ts = max(int(row.get("highTime") or 0), int(row.get("lowTime") or 0))
+        return ts > 0 and (cur_ts - ts) <= max_age_sec
+
     by_name = {info["name"].strip().lower(): (iid, info) for iid, info in mapping.items() if info.get("name")}
     pf_entry = by_name.get("potion flask")
-    pf_cost = int(latest.get(str(pf_entry[0]), {}).get("low") or latest.get(str(pf_entry[0]), {}).get("high") or 0) if pf_entry else 0
-    out: List[Tuple[float, List[Any]]] = []
+    pf_row = latest.get(str(pf_entry[0]), {}) if pf_entry else {}
+    pf_cost_slow = int(pf_row.get("low") or pf_row.get("high") or 0) if pf_entry else 0
+    pf_cost_ib = int(pf_row.get("high") or pf_row.get("low") or 0) if pf_entry else 0
+    best_by_output: Dict[int, Tuple[float, List[Any]]] = {}
+    all_filtered: List[Tuple[float, List[Any]]] = []
 
-    def _eval_ratio(label: str, in_entry: Tuple[int, Dict[str, Any]], out_entry: Tuple[int, Dict[str, Any]],
-                    in_per_set: int, out_per_set: int, extra_cost_per_out: int = 0) -> None:
+    def _eval_ratio(
+        label: str,
+        in_entry: Tuple[int, Dict[str, Any]],
+        out_entry: Tuple[int, Dict[str, Any]],
+        in_per_set: int,
+        out_per_set: int,
+        extra_slow_per_out: int = 0,
+        extra_ib_per_out: int = 0,
+    ) -> None:
         id_in, info_in = in_entry
         id_out, info_out = out_entry
         nm_in = str(info_in.get("name", ""))
@@ -1855,27 +1872,104 @@ def scan_decant_arb(
             return
         in_row = latest.get(str(id_in), {})
         out_row = latest.get(str(id_out), {})
-        buy_in = int(in_row.get("low") or 0)
+        if not filter_item_lower and (not _fresh(in_row) or not _fresh(out_row)):
+            return
+
+        buy_in_slow = int(in_row.get("low") or 0)
         buy_in_ib = int(in_row.get("high") or in_row.get("low") or 0)
         sell_out_lo = int(out_row.get("low") or 0)
-        sell_out = int(out_row.get("high") or 0)
-        if buy_in <= 0 or sell_out <= 0:
+        sell_out_hi = int(out_row.get("high") or 0)
+        if buy_in_ib <= 0 or sell_out_hi <= 0:
             return
+
+        # Anti-ghost thin-spread guard: reject 1-off spiked IB (>1.6x IS or missing IS)
+        if not filter_item_lower:
+            if sell_out_lo <= 0 or sell_out_hi > int(sell_out_lo * 1.60):
+                return
+            if buy_in_slow > 0 and buy_in_ib > int(buy_in_slow * 2.00):
+                return
+
+        in_dvol = resolve_daily_vol(id_in, volumes, None, h1)
+        out_dvol = resolve_daily_vol(id_out, volumes, None, h1)
+        if not filter_item_lower and (in_dvol < 20 or out_dvol < 50):
+            return
+
+        # Realistic quantity: bounded by 4h buy limit AND 25% of BOTH input & output daily volume
         lim = int(info_in.get("limit") or 2500)
-        sets = max(1, lim // max(1, in_per_set))
-        cap = sets * (in_per_set * buy_in + out_per_set * extra_cost_per_out)
-        gross = sets * out_per_set * (sell_out - rs3_ge_tax(sell_out, id_out))
-        net = gross - cap
-        roi = net / float(cap) if cap > 0 else 0.0
+        in_qty_cap = min(lim, max(in_per_set, int(in_dvol * 0.25))) if in_dvol > 0 else lim
+        out_qty_cap = max(out_per_set, int(out_dvol * 0.25)) if out_dvol > 0 else lim
+        sets = min(in_qty_cap // max(1, in_per_set), out_qty_cap // max(1, out_per_set))
+        if sets <= 0:
+            return
+
+        sell_after_tax = sell_out_hi - rs3_ge_tax(sell_out_hi, id_out)
+        is_after_tax = (sell_out_lo - rs3_ge_tax(sell_out_lo, id_out)) if sell_out_lo > 0 else 0
+
+        # Evaluate INSTANT decant (instabuy input + flask -> sell finished) first
+        inst_cap = sets * (in_per_set * buy_in_ib + out_per_set * extra_ib_per_out)
+        gross_hi = sets * out_per_set * sell_after_tax
+        inst_net = gross_hi - inst_cap
+        inst_roi = inst_net / float(inst_cap) if inst_cap > 0 else -1.0
+        floor_safe = (is_after_tax > 0) and (sets * out_per_set * is_after_tax > inst_cap)
+
+        # Fallback to SLOW BID decant (bid IS on input -> sell finished)
+        slow_cap = sets * (in_per_set * buy_in_slow + out_per_set * extra_slow_per_out) if buy_in_slow > 0 else 0
+        slow_net = (gross_hi - slow_cap) if slow_cap > 0 else -1
+        slow_roi = (slow_net / float(slow_cap)) if slow_cap > 0 else -1.0
+
+        is_instant = (inst_net >= 250_000 and inst_roi >= 0.025)
+        if is_instant:
+            mode_tag = "⚡ INSTANT" + (" [IS-SAFE]" if floor_safe else "")
+            use_buy = buy_in_ib
+            use_cap = inst_cap
+            use_net = inst_net
+            use_roi = inst_roi
+            rank_score = inst_net * (1.25 if floor_safe else 1.0)
+        elif slow_net >= 500_000 and slow_roi >= 0.04:
+            mode_tag = "🐢 SLOW BID"
+            use_buy = buy_in_slow
+            use_cap = slow_cap
+            use_net = slow_net
+            use_roi = slow_roi
+            rank_score = slow_net * 0.55
+        elif filter_item_lower and max(inst_net, slow_net) > 0:
+            mode_tag = "⚡ INSTANT" if inst_net > 0 else "🐢 SLOW BID"
+            use_buy = buy_in_ib if inst_net > 0 else buy_in_slow
+            use_cap = inst_cap if inst_net > 0 else slow_cap
+            use_net = inst_net if inst_net > 0 else slow_net
+            use_roi = inst_roi if inst_net > 0 else slow_roi
+            rank_score = use_net
+        else:
+            return
+
         v_in = int((h1.get(str(id_in), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_in), {}).get("highPriceVolume") or 0))
         v_out = int((h1.get(str(id_out), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_out), {}).get("highPriceVolume") or 0))
-        fin_spread = f"IS {sell_out_lo:,} / IB {sell_out:,}" if sell_out_lo > 0 else f"IS N/A / IB {sell_out:,}"
-        out_vol_s = fmt_daily_vol(resolve_daily_vol(id_out, volumes, None, h1))
+        fin_spread = f"IS {sell_out_lo:,} / IB {sell_out_hi:,}" if sell_out_lo > 0 else f"IS N/A / IB {sell_out_hi:,}"
+        vol_pair = f"In {fmt_daily_vol(in_dvol)} / Out {fmt_daily_vol(out_dvol)}"
+        qty_in = sets * in_per_set
+        qty_out = sets * out_per_set
+        flask_note = f"+Flask@{pf_cost_ib:,}" if extra_ib_per_out > 0 else ""
+        row = [
+            now_str,
+            f"{mode_tag} | {label}",
+            use_buy,
+            sell_out_hi,
+            qty_in,
+            qty_out,
+            use_cap,
+            use_net,
+            f"{use_roi*100:.2f}%",
+            min(v_in, v_out),
+            fin_spread,
+            vol_pair,
+            flask_note,
+        ]
         if filter_item_lower:
-            if net > 0:
-                out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread, out_vol_s]))
-        elif net > 500_000 and roi >= 0.03 and (max(v_in, v_out) >= 10):
-            out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread, out_vol_s]))
+            all_filtered.append((rank_score, row))
+        else:
+            prev = best_by_output.get(id_out)
+            if prev is None or rank_score > prev[0]:
+                best_by_output[id_out] = (rank_score, row)
 
     for base in DECANT_POTIONS:
         bl = base.lower()
@@ -1897,12 +1991,21 @@ def scan_decant_arb(
                 if fin:
                     _eval_ratio(f"{base} flask ({d_in})→(6)", fin, f6, in_q, out_q)
             # 3. Vials (1)-(4) + empty Potion flask -> (6) flask
-            if pf_cost > 0:
+            if pf_cost_ib > 0:
                 for d_in, in_q, out_q in [(1, 6, 1), (2, 3, 1), (3, 2, 1), (4, 3, 2)]:
                     pin = by_name.get(f"{bl} ({d_in})")
                     if pin:
-                        _eval_ratio(f"{base} ({d_in})+Flask→(6)", pin, f6, in_q, out_q, extra_cost_per_out=pf_cost)
+                        _eval_ratio(
+                            f"{base} ({d_in})+Flask→(6)",
+                            pin,
+                            f6,
+                            in_q,
+                            out_q,
+                            extra_slow_per_out=pf_cost_slow,
+                            extra_ib_per_out=pf_cost_ib,
+                        )
 
+    out = all_filtered if filter_item_lower else list(best_by_output.values())
     out.sort(key=lambda x: -x[0])
     return [r[1] for r in out]
 
@@ -2607,11 +2710,13 @@ def main() -> None:
         dec_brief_lines: List[str] = []
         for dr in decant_rows:
             d_net = int(parse_num(dr[7], 0))
-            if d_net >= 2_000_000:
+            if d_net >= 500_000:
                 fin_sp = dr[10] if len(dr) > 10 else f"IB {int(parse_num(dr[3])):,}"
                 d_vol = dr[11] if len(dr) > 11 else "N/A"
+                flask_s = f" {dr[12]}" if len(dr) > 12 and dr[12] else ""
+                qty_in = int(parse_num(dr[4], 0))
                 dec_brief_lines.append(
-                    f"• **{dr[1]}**: Comp IB `{int(parse_num(dr[2])):,}` → Finished Spread `{fin_sp}` | 4h Net **+{fmt_gp(d_net)}** ({dr[8]}) | Vol `{d_vol}`"
+                    f"• **{dr[1]}**: Buy `{int(parse_num(dr[2])):,}` ×{qty_in:,}{flask_s} → `{fin_sp}` | Est Net **+{fmt_gp(d_net)}** ({dr[8]}) | Vol `{d_vol}`"
                 )
 
         sections = [
@@ -2628,8 +2733,8 @@ def main() -> None:
             top_f = flip_lines[:5]
             sections.append(f"**📈 Fast 4h & Swing Flips (Top {len(top_f)} of {len(flip_lines)} ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(top_f))
         if dec_brief_lines:
-            top_dec = dec_brief_lines[:3]
-            sections.append(f"**🧪 All-Dose Decant ARBs (Top {len(top_dec)} of {len(dec_brief_lines)} ≥ 2M):**\n" + "\n".join(top_dec))
+            top_dec = dec_brief_lines[:5]
+            sections.append(f"**🧪 All-Dose Decant ARBs (Top {len(top_dec)} of {len(dec_brief_lines)} ≥ 500k | 25% Vol Cap):**\n" + "\n".join(top_dec))
         if not (dip_lines or arb_brief_lines or flip_lines or dec_brief_lines):
             sections.append("• No qualifying 3M+ plays right now — hold cash.")
 
