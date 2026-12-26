@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.0"
+VERSION = "3.8.1"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -539,6 +539,55 @@ def percentile(values: List[float], p: float) -> float:
     return float(sv[f] * (c - k) + sv[c] * (k - f))
 
 
+def fetch_daily_volumes() -> Dict[str, int]:
+    """Fetch official RS3 typical daily trade volumes for all items from Wiki /volumes."""
+    raw = http_get_json(f"{WIKI_BASE}/volumes", timeout=15)
+    data = raw.get("data", raw) if isinstance(raw, dict) else {}
+    out: Dict[str, int] = {}
+    if isinstance(data, dict):
+        for k, v in data.items():
+            iv = int(parse_num(v, 0))
+            if iv > 0:
+                out[str(k)] = iv
+    return out
+
+
+def resolve_daily_vol(
+    iid: int,
+    volumes: Dict[str, int],
+    macro_items: Optional[Dict[str, Any]] = None,
+    h1: Optional[Dict[str, Any]] = None,
+    wg_avg_vol: float = 0.0,
+) -> int:
+    """Resolve best available typical daily trade volume for an item."""
+    sk = str(iid)
+    v = int(volumes.get(sk, 0) or 0)
+    if v > 0:
+        return v
+    if wg_avg_vol and wg_avg_vol > 0:
+        return int(round(wg_avg_vol))
+    if macro_items:
+        mv = float(macro_items.get(sk, {}).get("avg_daily_vol_30d") or 0.0)
+        if mv > 0:
+            return int(round(mv))
+    if h1:
+        hr = h1.get(sk, {})
+        v1h = int((hr.get("highPriceVolume") or 0) + (hr.get("lowPriceVolume") or 0))
+        if v1h > 0:
+            return v1h * 24
+    return 0
+
+
+def fmt_daily_vol(vol: int) -> str:
+    if vol <= 0:
+        return "N/A"
+    if vol >= 1_000_000:
+        return f"{vol / 1_000_000:.2f}M/d"
+    if vol >= 10_000:
+        return f"{vol / 1_000:.1f}k/d"
+    return f"{vol:,}/d"
+
+
 def is_weekend_pvm_window(ts_utc: dt.datetime) -> bool:
     """Friday 18:00 UTC through Monday 04:00 UTC (peak PvM split-dump window)."""
     wd = ts_utc.weekday()  # Mon=0 .. Sun=6
@@ -895,7 +944,9 @@ def build_high_ticket_radar(
     h1: Dict[str, Any],
     ts_cache: Dict[str, Any],
     macro_cache: Dict[str, Any],
+    volumes: Optional[Dict[str, int]] = None,
 ) -> Tuple[List[List[Any]], List[Dict[str, Any]]]:
+    volumes = volumes or {}
     """Score every roster item + assembly recipe. Zero per-slot GP cap."""
     bankroll = int(cfg["bankroll_gp"] * (1.0 - cfg["cash_reserve_pct"]))
     min_net_gp = int(cfg["high_ticket_min_net_gp"])
@@ -932,7 +983,7 @@ def build_high_ticket_radar(
 
         slope_30d = float(mc_st.get("slope_30d") or 0.0)
         slope_90d = float(mc_st.get("slope_90d") or 0.0)
-        avg_vol = float(mc_st.get("avg_daily_vol_30d") or 0.0)
+        avg_vol = float(resolve_daily_vol(iid, volumes, macro_items, h1))
         wknd_disc = float(ts_st.get("weekend_discount_pct") or 0.0)
         reb_rate = float(ts_st.get("rebound_rate") or 0.0)
         avg_reb_h = float(ts_st.get("avg_rebound_h") or 0.0)
@@ -987,6 +1038,7 @@ def build_high_ticket_radar(
                 "roi_fast": net_roi_fast,
                 "reb_rate": reb_rate,
                 "wknd_disc": wknd_disc,
+                "daily_vol": int(round(avg_vol)),
             })
         elif (wknd_active or near_dip) and net_gp_fast >= min_net_gp and net_roi_fast >= min_net_roi:
             signal = "🎯 FISH BID" + (" [WKND]" if wknd_active else "")
@@ -998,10 +1050,11 @@ def build_high_ticket_radar(
             signal = "SKIP (THIN)"
             rank_tier = 3
 
+        dvol_int = int(round(avg_vol))
         notes = (
             f"Live {fmt_gp(live_low)}/{fmt_gp(live_high)} | p10 {fmt_gp(p10_low)} | "
             f"WkndDisc {wknd_disc*100:+.1f}% | Reb {reb_rate*100:.0f}% ({avg_reb_h:.0f}h) | "
-            f"30d {slope_30d*100:+.1f}% | Vol {avg_vol:.0f}/d"
+            f"30d {slope_30d*100:+.1f}% | Vol {fmt_daily_vol(dvol_int)}"
         )
         row = [
             now_str,
@@ -1019,12 +1072,13 @@ def build_high_ticket_radar(
             f"{wknd_disc*100:+.1f}%",
             f"{reb_rate*100:.0f}%",
             f"{slope_30d*100:+.1f}%",
+            fmt_daily_vol(dvol_int),
             notes,
         ]
         rows.append((rank_tier, -net_gp_fast, row))
 
     # Comprehensive Conversion & Arbitrage Engine (Assembly, Sets, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine, Unf)
-    conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1)
+    conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, volumes=volumes)
     for cp in conv_plays:
         if cp["slow_net_total"] >= min_net_gp and cp["slow_roi"] >= 0.025:
             is_inst = cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
@@ -1045,6 +1099,7 @@ def build_high_ticket_radar(
                 "N/A",
                 "N/A",
                 "N/A",
+                fmt_daily_vol(cp.get("daily_vol", 0)),
                 cp["notes"],
             ]
             rows.append((0 if is_inst else 1, -cp["slow_net_total"], row))
@@ -1060,6 +1115,7 @@ def build_high_ticket_radar(
                     "net_fast": cp["inst_net_total"],
                     "roi_fast": cp["inst_roi"],
                     "reb_rate": 1.0,
+                    "daily_vol": cp.get("daily_vol", 0),
                 })
             elif cp["slow_net_total"] >= 10_000_000 and cp["bucket"] in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT"):
                 urgent_dips.append({
@@ -1073,6 +1129,7 @@ def build_high_ticket_radar(
                     "net_fast": cp["slow_net_total"],
                     "roi_fast": cp["slow_roi"],
                     "reb_rate": 1.0,
+                    "daily_vol": cp.get("daily_vol", 0),
                 })
 
     rows.sort(key=lambda x: (x[0], x[1]))
@@ -1114,7 +1171,9 @@ def evaluate_all_conversions(
     latest: Dict[str, Any],
     h1: Dict[str, Any],
     filter_item_lower: Optional[str] = None,
+    volumes: Optional[Dict[str, int]] = None,
 ) -> List[Dict[str, Any]]:
+    volumes = volumes or {}
     """Evaluate Assembly, GE Set Pack/Unpack, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine Charges, Herb (unf)."""
     bankroll = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000) * (1.0 - parse_num(cfg.get("cash_reserve_pct"), 0.0)))
     name_to_id: Dict[str, int] = {}
@@ -1167,9 +1226,18 @@ def evaluate_all_conversions(
 
         slow_roi = slow_net_u / float(slow_cost_u)
         inst_roi = (inst_net_u / float(inst_cost_u)) if inst_cost_u > 0 else -1.0
+        out_dvol = 0
+        if sell_out_id:
+            out_dvol = resolve_daily_vol(sell_out_id, volumes, None, h1)
+        elif piece_sells:
+            pvols = [resolve_daily_vol(pid, volumes, None, h1) for pid, _ in piece_sells]
+            pvols = [pv for pv in pvols if pv > 0]
+            out_dvol = min(pvols) if pvols else 0
         inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u * qty)} ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
-        notes = f"{part_desc} | {inst_tag}" if inst_tag else part_desc
+        vol_tag = f"Vol {fmt_daily_vol(out_dvol)}"
+        notes = " | ".join(x for x in [part_desc, inst_tag, vol_tag] if x)
         plays.append({
+            "daily_vol": out_dvol,
             "alert_key": alert_key,
             "signal": signal,
             "bucket": bucket,
@@ -1500,7 +1568,9 @@ def scan_fast_and_swing(
     mapping: Dict[int, Dict[str, Any]],
     latest: Dict[str, Any],
     h1: Dict[str, Any],
+    volumes: Optional[Dict[str, int]] = None,
 ) -> Tuple[List[List[Any]], List[List[Any]], List[List[Any]], List[List[Any]]]:
+    volumes = volumes or {}
     """Scan liquid/swing market with NO per-slot GP cap and raised net GP floors."""
     bankroll = int(cfg["bankroll_gp"] * (1.0 - cfg["cash_reserve_pct"]))
     vol_cap = float(cfg["vol_cap_pct"])
@@ -1579,7 +1649,7 @@ def scan_fast_and_swing(
                 tag = f"4h | {'BUY NOW' if flow >= 0.75 else 'CAUTION (Dumping)'} | {p_count}x"
                 fast_cands.append((gp_hr, [
                     now_str, "", name, tag, buy_t, sell_t, qty_fast, qty_fast * buy_t,
-                    net_fast, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/hr | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
+                    net_fast, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/hr | Vol:{fmt_daily_vol(resolve_daily_vol(iid, volumes, None, h1))} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
 
         # Swing 8-12h sizing (uncapped slot GP)
@@ -1593,7 +1663,7 @@ def scan_fast_and_swing(
                 tag = f"12h | {'BUY NOW (Overnight)' if flow >= 0.70 else 'WAIT (Dumping)'} | {p_count}x"
                 swing_cands.append((net_swing, [
                     now_str, "", name, tag, buy_t, sell_t, qty_swing, qty_swing * buy_t,
-                    net_swing, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/hr | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
+                    net_swing, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/hr | Vol:{fmt_daily_vol(resolve_daily_vol(iid, volumes, None, h1))} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
 
         full_net = limit_4h * net_item
@@ -1837,9 +1907,13 @@ def _fetch_weird_gloop_single_history(item_id: int) -> Dict[str, Any]:
         pts_all = data90.get(str(item_id), []) if isinstance(data90, dict) else []
 
     series: List[Tuple[int, float]] = []
+    vol_series: List[float] = []
     if isinstance(pts_all, list):
         for pt in pts_all:
             pr = parse_num(pt.get("price"), 0)
+            vl = parse_num(pt.get("volume"), 0)
+            if vl > 0:
+                vol_series.append(vl)
             raw_ts = pt.get("timestamp")
             ts = 0
             if isinstance(raw_ts, (int, float)):
@@ -1893,6 +1967,8 @@ def _fetch_weird_gloop_single_history(item_id: int) -> Dict[str, Any]:
             out["avg_1y"] = round(statistics.mean(vals_1y))
             out["low_1y"] = round(min(vals_1y))
             out["high_1y"] = round(max(vals_1y))
+    if vol_series:
+        out["avg_vol_30d"] = round(statistics.mean(vol_series[-30:]))
     return out
 
 
@@ -1905,7 +1981,9 @@ def run_single_item_check(
     mapping: Dict[int, Dict[str, Any]],
     latest: Dict[str, Any],
     h1: Dict[str, Any],
+    volumes: Optional[Dict[str, int]] = None,
 ) -> None:
+    volumes = volumes or {}
     """Deep-dive single-item check for CHECK_ITEM shortcut; posts ONLY this item to Discord."""
     now_ts = int(now_utc.timestamp())
     iid, alts = resolve_single_item(query, mapping)
@@ -2053,6 +2131,8 @@ def run_single_item_check(
         f"• Instabuy (High): `{live_ib:,}` ({ib_age}) | Instasell (Low): `{live_is:,}` ({is_age})",
         f"• 5m Avg: `{m5_low:,}`–`{m5_high:,}` (Vol `{m5_lvol:,}` sell / `{m5_hvol:,}` buy)",
         f"• 1h Avg: `{h1_low:,}`–`{h1_high:,}` (Vol `{h1_vol:,}` | {flow_lbl})",
+        f"• Typical Daily Vol: `{fmt_daily_vol(resolve_daily_vol(iid, volumes, None, h1, float(wg.get('avg_vol_30d') or 0)))}`"
+        + (f" (30d avg `{int(wg['avg_vol_30d']):,}/d`)" if wg.get("avg_vol_30d") else ""),
     ]
     if highalch > 0:
         lines.append(f"• High Alch: `{highalch:,}` gp")
@@ -2122,7 +2202,7 @@ def run_single_item_check(
         f"• Bid: `{semi_bid:,}` → Fast Sell: `{fast_sell:,}` (`{fast_net_1:+,}` / `{fast_roi*100:+.1f}%`) | Greedy: `{greedy_sell:,}` (`{greedy_net_1:+,}` / `{greedy_roi*100:+.1f}%`)",
     ])
     # Craft / Convert / Set / Shard / All-Dose Decant Breakdown for this item
-    conv_hits = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, filter_item_lower=name.lower())
+    conv_hits = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, filter_item_lower=name.lower(), volumes=volumes)
     dec_hits = scan_decant_arb(now_str, mapping, latest, h1, filter_item_lower=name.lower())
     arb_lines: List[str] = []
     for cp in conv_hits[:3]:
@@ -2172,11 +2252,13 @@ def main() -> None:
     mapping = {int(x["id"]): x for x in mapping_raw if "id" in x}
     latest = latest_raw.get("data", {}) if isinstance(latest_raw, dict) else {}
     h1 = h1_raw.get("data", {}) if isinstance(h1_raw, dict) else {}
+    volumes = fetch_daily_volumes()
+    print(f"[INFO] Loaded daily trade volumes for {len(volumes):,} RS3 items.")
 
     # Fast path: Single-item GE Check Shortcut (CHECK_ITEM) -> ONLY post this item & exit!
     check_item = os.environ.get("CHECK_ITEM", "").strip()
     if check_item:
-        run_single_item_check(check_item, now_utc, now_str, cfg, webhook, mapping, latest, h1)
+        run_single_item_check(check_item, now_utc, now_str, cfg, webhook, mapping, latest, h1, volumes=volumes)
         return
 
     # 2. Resolve High-Ticket Roster + Sync Multi-Source History
@@ -2191,9 +2273,9 @@ def main() -> None:
     # 3. Run Active Offer Watchdog (15-min cadence)
     offer_brief_rows, offer_alerts, offer_discord = run_active_offer_watchdog(now_utc, now_str, cfg, mapping, latest)
 
-    # 4. Run High-Ticket Dip Radar + Assembly Arbitrage
+    # 4. Run High-Ticket Dip Radar + Assembly/Conversion Arbitrage
     radar_rows, urgent_dips = build_high_ticket_radar(
-        now_str, now_utc, cfg, mapping, roster, latest, h1, ts_cache, macro_cache
+        now_str, now_utc, cfg, mapping, roster, latest, h1, ts_cache, macro_cache, volumes=volumes
     )
     write_csv(
         HIGH_TICKET_RADAR_CSV,
@@ -2201,13 +2283,13 @@ def main() -> None:
             "Updated_UTC", "Signal", "Bucket", "Item_Name", "Semi_Lowball_Bid",
             "Fast_Exit_Sell", "Greedy_Exit_Sell", "Qty", "Capital_GP",
             "Est_Net_GP_Fast", "Est_Net_ROI_Fast", "Est_Net_GP_Greedy",
-            "Weekend_Disc_Pct", "Rebound_Rate_Pct", "Slope_30d_Pct", "Notes"
+            "Weekend_Disc_Pct", "Rebound_Rate_Pct", "Slope_30d_Pct", "Daily_Vol", "Notes"
         ],
         radar_rows,
     )
 
     # 5. Run Fast/Swing/Flash/Decant/Machine Scanners
-    fast_rows, swing_rows, flash_alerts, cat_rows = scan_fast_and_swing(now_str, cfg, mapping, latest, h1)
+    fast_rows, swing_rows, flash_alerts, cat_rows = scan_fast_and_swing(now_str, cfg, mapping, latest, h1, volumes=volumes)
     decant_rows = scan_decant_arb(now_str, mapping, latest, h1)
     machine_rows = scan_machine_arb(now_str, mapping, latest, h1)
 
@@ -2308,7 +2390,7 @@ def main() -> None:
         if now_ts - int(alert_state.get(key, 0)) >= 5400:
             fresh_dips.append(
                 f"• **{d['name']}** ({d['bucket']}): Bid `{d['bid']:,}` → Fast `{d['fast_sell']:,}` / Greedy `{d['greedy_sell']:,}` "
-                f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Reb {d['reb_rate']*100:.0f}%)"
+                f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}` | Reb {d['reb_rate']*100:.0f}%)"
             )
             alert_state[key] = now_ts
     if fresh_dips:
@@ -2326,7 +2408,7 @@ def main() -> None:
     if not cfg.get("mute_4h_discord_brief", False) and (now_ts - last_brief_ts) >= interval_sec:
         top_ht = [r for r in radar_rows if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️"))][:6]
         ht_lines = [
-            f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Reb {r[13]}"
+            f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Vol `{r[15]}` | Reb {r[13]}"
             for r in top_ht
         ] or ["• No qualifying 3M+ high-ticket dips right now — hold cash."]
         brief_msg = (
