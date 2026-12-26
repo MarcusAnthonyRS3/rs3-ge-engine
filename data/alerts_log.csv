@@ -1,4 +1,10 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798250453,2026-12-26 02:00 UTC,FLASH_DUMP,White berries,P2P,"Dropped -45.3% vs 1h avg | IB 7,695 | Low 2,500 (1h avg 4,569) | Lim 10,000"
+1798250444,2026-12-26 02:00 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (11.1h >= 8h) — free slot for fresher call
+1798250444,2026-12-26 02:00 UTC,OFFER_STOP_LOSS,Crimson skillchompa,P2P,"[Main 6] Down -9.2% vs cost 2,241 (Live IS 2,035) — cut or review"
+1798250444,2026-12-26 02:00 UTC,OFFER_STOP_LOSS,Black dragonhide shield,P2P,"[Main 5] Down -23.4% vs cost 7,799 (Live IS 5,975) — cut or review"
+1798250444,2026-12-26 02:00 UTC,OFFER_CANCEL_BUY,Wine of Saradomin,P2P,"[Main 4] Spread collapsed (1.0% net ROI after 2% tax) | Live 49,957→51,926"
+1798250442,2026-12-26 02:00 UTC,STOP_LOSS,Luminite,P2P,"12h | Entry 1,803 -> Live Low 1,572 (-12.8%, held 0.3h)"
 1798249412,2026-12-26 01:43 UTC,FLASH_DUMP,Dragon arrowheads,P2P,"Dropped -38.4% vs 1h avg | IB 260 | Low 236 (1h avg 383) | Lim 100,000"
 1798249404,2026-12-26 01:43 UTC,OFFER_CANCEL_BUY,Powder of penance,P2P,"[Main 8] Spread collapsed (0.3% net ROI after 2% tax) | Live 844,421→870,566"
 1798249404,2026-12-26 01:43 UTC,OFFER_CANCEL_BUY,Red chinchompa,P2P,[Main 7] Zero-fill timeout (10.9h >= 8h) — free slot for fresher call
@@ -43,9 +49,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798240629,2026-12-25 23:17 UTC,OFFER_MODIFY_BUY,Magic potion (3),F2P,"[Main 2] Outbid (990 < Live IS 1,171); reprice to 1,227 for 34.1% net ROI"
 1798240629,2026-12-25 23:17 UTC,OFFER_CANCEL_BUY,Spring,F2P,"[Main 1] Spread collapsed (-19.4% net ROI after 2% tax) | Live 1,420→1,167"
 1798238062,2026-12-25 22:34 UTC,FLASH_DUMP,Primal fruit pulp,P2P,"Dropped -28.6% vs 1h avg | IB 1,027 | Low 1,000 (1h avg 1,400) | Lim 5,000"
-1798238062,2026-12-25 22:34 UTC,ALCH_MK2,Mystic earth staff,P2P,"IB 14,106 vs Alch 25,500 = +10,814/alch | Daily(360): +3.89M"
-1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Super defence (3),P2P,[Main 8] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
-1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Dragon helm,P2P,"[Main 6] Spread collapsed (-1.0% net ROI after 2% tax) | Live 53,275→54,003"
-1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Nature rune,F2P,[Main 5] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
-1798238055,2026-12-25 22:34 UTC,OFFER_CANCEL_BUY,Iron arrowheads,F2P,[Main 4] Zero-fill timeout (13.7h >= 8h) — free slot for fresher call
-1798235613,2026-12-25 21:53 UTC,FLASH_DUMP,Uncut moonstone,P2P,"Dropped -33.2% vs 1h avg | IB 36,799 | Low 33,056 (1h avg 49,483) | Lim 100"
