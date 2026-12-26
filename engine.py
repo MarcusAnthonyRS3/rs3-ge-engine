@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.7.1"
+VERSION = "3.7.2"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -96,7 +96,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "stop_loss_pct": 0.04,
     "mute_stop_loss_alerts": False,
     "mute_4h_discord_brief": False,
-    "report_interval_hours": 1.0,
+    "report_interval_hours": 0.25,
     "overnight_limit_multiplier_max": 3.0,
     "flash_dump_min_drop_pct": 0.25,
     "flash_dump_min_net_gp": 3_000_000,
@@ -1025,27 +1025,27 @@ def run_active_offer_watchdog(
             if bought_at > 0 and live_low > 0:
                 drawdown = (live_low - bought_at) / float(bought_at)
                 if drawdown <= -stop_loss_pct and (live_high == 0 or live_high < offer_price * 0.96):
-                    action = "STOP LOSS"
-                    detail = f"Down {drawdown*100:.1f}% vs cost {bought_at:,} (Live IS {live_low:,} / IB {live_high:,})"
-                    alert_rows.append([now_ts, now_str, "OFFER_STOP_LOSS", item_name, is_f2p, f"[{slot}] {detail}"])
-                    discord_lines.append(f"• **{slot} — STOP LOSS** | {item_name} (×{qty:,}): {detail}")
+                    action = "PRICE DROPPING"
+                    detail = f"Price dropping ({drawdown*100:.1f}% below your {bought_at:,} cost | Live IS {live_low:,} / IB {live_high:,}) — hold or cut losses?"
+                    alert_rows.append([now_ts, now_str, "OFFER_PRICE_DROPPING", item_name, is_f2p, f"[{slot}] {detail}"])
+                    discord_lines.append(f"• **{slot} — PRICE DROPPING** | {item_name} (×{qty:,}): {detail}")
         elif status == "OPEN_BUY":
             if age_h >= 24.0:
                 action = "CANCEL BUY"
-                detail = f"Stale buy timeout ({age_h:.1f}h >= 24h) — rotate capital"
+                detail = f"Stale buy — not buying ({age_h:.1f}h >= 24h); cancel to free slot"
                 alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                 discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
             elif live_low > 0 and live_high > 0:
                 live_roi = rs3_net_roi(live_low, live_high, iid)
                 if live_roi < 0.015 and offer_price < live_low * 0.85:
                     action = "CANCEL BUY"
-                    detail = f"Spread collapsed ({live_roi*100:.1f}% net ROI after 2% tax) | Live {live_low:,}→{live_high:,}"
+                    detail = f"Margin gone ({live_roi*100:.1f}% net after 2% tax | Live {live_low:,}→{live_high:,})"
                     alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                     discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
 
         brief_rows.append([
             now_str, "ACTIVE_OFFER", item_name, f"{slot} | {action}",
-            offer_price, live_low if action == "STOP LOSS" else offer_price,
+            offer_price, live_low if action == "PRICE DROPPING" else offer_price,
             qty, "", "", "", detail
         ])
 
@@ -1430,8 +1430,8 @@ def main() -> None:
             discord_chunks.append(f"⚡ **RS3 Flash Dump Sniper (3M+)**\n• **{fa[3]}**: {fa[5]}")
             alert_state[key] = now_ts
 
-    # Periodic Action Brief (default hourly: report_interval_hours = 1.0)
-    interval_sec = max(1800, int(float(cfg.get("report_interval_hours", 1.0)) * 3600) - 120)
+    # Periodic Action Brief (default 15m: report_interval_hours = 0.25)
+    interval_sec = max(600, int(float(cfg.get("report_interval_hours", 0.25)) * 3600) - 120)
     last_brief_ts = int(alert_state.get("last_periodic_brief_ts", 0))
     if not cfg.get("mute_4h_discord_brief", False) and (now_ts - last_brief_ts) >= interval_sec:
         top_ht = [r for r in radar_rows if r[1].startswith(("🔥", "🎯", "🧩"))][:5]
@@ -1440,7 +1440,7 @@ def main() -> None:
             for r in top_ht
         ] or ["• No qualifying 3M+ high-ticket dips right now — hold cash."]
         brief_msg = (
-            f"📊 **RS3 GE Hourly Brief ({now_str})**\n"
+            f"📊 **RS3 GE Brief ({now_str})**\n"
             f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})\n"
             f"**Top High-Ticket Radar (Uncapped):**\n" + "\n".join(ht_lines)
         )
