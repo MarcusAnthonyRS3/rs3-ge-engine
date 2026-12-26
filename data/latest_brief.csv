@@ -1,30 +1,27 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2026-12-26 04:40 UTC,SUMMARY,04:00-08:00 UTC,MondayGuard=OFF | DXP=CLEAR | Persist=ON,,,,750000000,1231139,,8-12h Window: 🟡 SELECTIVE (Mixed spreads — stick to high-persistence setups) | Fast8: 1/8 (15.58M -> +1.23M) | Swing8: 1/8 (20.63M -> +1.63M) | Alch Overhead: 580
-2026-12-26 04:40 UTC,PROOF_GATE,Phase 1 Calibration (5/20 | WR 100%),RealLog=LINKED,,,5,,5601166,100.0%,Bot Calls: 0 | Real GP/Slot-Hr: 142k/hr
-2026-12-26 04:40 UTC,ACTIVE_OFFER,Vibrant energy,Main 1 | HOLD,56,56,100000,,,,Live IS 55 / IB 240 | Age 1.0h
-2026-12-26 04:40 UTC,ACTIVE_OFFER,Dragon arrowheads,Main 2 | HOLD,7121,7121,5797,,,,Live IS 383 / IB 340 | Age 0.6h
-2026-12-26 04:40 UTC,ACTIVE_OFFER,Red chinchompa,Main 3 | REPRICE SELL,474,462,38008,,,,"Undercut 2x (Offer 474 > Live IB 463); relist 462 (PROFIT, 1.18M)"
-2026-12-26 04:40 UTC,ACTIVE_OFFER,White berries,Main 4 | HOLD,2891,2891,20000,,,,"Live IS 3,030 / IB 7,694 | Age 2.5h"
-2026-12-26 04:40 UTC,ACTIVE_OFFER,White berries,Main 5 | HOLD,7694,7694,6092,,,,"Live IS 3,030 / IB 7,694 | Age 0.6h"
-2026-12-26 04:40 UTC,ACTIVE_OFFER,Invoke Lord of Bones incantation codex,Main 6 | STOP LOSS,36000000,24520418,2,,,,"Down -9.6% vs cost 27,127,038 (Live IS 24,520,418) — cut or review"
-2026-12-26 04:40 UTC,ACTIVE_OFFER,Red chinchompa,Main 7 | CANCEL BUY,429,0,60000,,,,Zero-fill timeout (13.8h >= 8h) — free slot for fresher call
-2026-12-26 04:40 UTC,ACTIVE_OFFER,Dragon arrowheads,Main 8 | CANCEL BUY,237,0,200000,,,,Spread collapsed (-12.8% net ROI after 2% tax) | Live 383→340
-2026-12-26 04:40 UTC,FAST_1,Gold bar,4h | CAUTION (Dumping) | 11x | NEW | F2P,2063,2271,7553,15581839,1231139,7.90%,821k/hr | 1Lim 1.63M | Flow:0.39x | EstFill:1.5h
-2026-12-26 04:40 UTC,FAST_2,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,SWING_1,Gold bar,12h | WAIT (Dumping) | 11x | NEW | F2P,2063,2271,10000,20630000,1630000,7.90%,326k/hr | 1Lim 1.63M | Flow:0.39x | EstFill:5.0h
-2026-12-26 04:40 UTC,SWING_2,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,SWING_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,SWING_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,SWING_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,SWING_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,SWING_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-26 04:40 UTC,MACHINE_ARB,Large blunt orikalkum salvage,1x Alchemiser mk. II (15/hr),92511,,,233127720,17410680,,"Net/Item: 6909 gp | Daily: +2.49M | Weekly: +17.41M | 1 Lim (1,297) = +8.96M | 1h Vol 23"
-2026-12-26 04:40 UTC,MACHINE_ARB,White marble,2x Auto Disassembler mk. II,2208,,,57408000,14921207,,Net/Item: 740.1 gp | Daily: +2.13M | Weekly: +14.92M | High Simple + Historic/Classic triple-dip
-2026-12-26 04:40 UTC,CHECK_MARGIN,Nightblood ring,EXPENSIVE_GEAR,102026300,109023144,1,102026300,4816382,4.72%,Manual 1-item IB/IS check
+2026-12-26 05:12 UTC,SUMMARY,v3.7.1 | 05:12 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,750000000,26231280,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 8 | Roster: 119 items
+2026-12-26 05:12 UTC,PROOF_GATE,Phase 1 Calibration (5/20 | WR 100%),RealLog=LINKED,,,5,,5601166,100.00%,Real Net GP: 5.60M
+2026-12-26 05:12 UTC,FAST_1,Zamorak mjolnir,4h | BUY NOW | 2x,463753,557785,100,46375300,8287700,17.87%,2.55M/hr | Flow:2.46x | EstFill:3.3h
+2026-12-26 05:12 UTC,FAST_2,Powder of penance,4h | BUY NOW | 2x,851578,908840,100,85157800,3908600,4.59%,1.22M/hr | Flow:1.00x | EstFill:3.2h
+2026-12-26 05:12 UTC,FAST_3,Torn grimoire page,4h | BUY NOW | 2x,2648083,3032747,10,26480830,3240100,12.24%,1.17M/hr | Flow:2.08x | EstFill:2.8h
+2026-12-26 05:12 UTC,FAST_4,Super Guthix brew flask (6),4h | BUY NOW | 2x,38760,48750,461,17868360,4155915,23.26%,1.04M/hr | Flow:2.02x | EstFill:4.0h
+2026-12-26 05:12 UTC,FAST_5,Puzzle box skipping ticket,4h | BUY NOW | 2x,1034399,1181600,13,13447187,1606397,11.95%,426k/hr | Flow:0.96x | EstFill:3.8h
+2026-12-26 05:12 UTC,FAST_6,Masterwork sinew,4h | BUY NOW | 2x,68329,77369,225,15374025,1685925,10.97%,421k/hr | Flow:1.00x | EstFill:4.0h
+2026-12-26 05:12 UTC,FAST_7,Banite stone spirit,4h | BUY NOW | 2x,339,460,15000,5085000,1680000,33.04%,420k/hr | Flow:0.98x | EstFill:4.0h
+2026-12-26 05:12 UTC,FAST_8,Wings of War,4h | BUY NOW | 2x,4400,5645,1471,6472400,1666643,25.75%,417k/hr | Flow:1.00x | EstFill:4.0h
+2026-12-26 05:12 UTC,SWING_1,Zamorak mjolnir,12h | BUY NOW (Overnight) | 2x,463753,557785,300,139125900,24863100,17.87%,2.55M/hr | Flow:2.46x | EstFill:9.8h
+2026-12-26 05:12 UTC,SWING_2,Powder of penance,12h | BUY NOW (Overnight) | 2x,851578,908840,300,255473400,11725800,4.59%,1.22M/hr | Flow:1.00x | EstFill:9.6h
+2026-12-26 05:12 UTC,SWING_3,Super Guthix brew flask (6),12h | BUY NOW (Overnight) | 2x,38760,48750,1153,44690280,10394295,23.26%,1.04M/hr | Flow:2.02x | EstFill:10.0h
+2026-12-26 05:12 UTC,SWING_4,Torn grimoire page,12h | BUY NOW (Overnight) | 2x,2648083,3032747,30,79442490,9720300,12.24%,1.17M/hr | Flow:2.08x | EstFill:8.3h
+2026-12-26 05:12 UTC,SWING_5,Masterwork sinew,12h | BUY NOW (Overnight) | 2x,68329,77369,562,38400898,4211066,10.97%,421k/hr | Flow:1.00x | EstFill:10.0h
+2026-12-26 05:12 UTC,SWING_6,Puzzle box skipping ticket,12h | BUY NOW (Overnight) | 2x,1034399,1181600,34,35169566,4201346,11.95%,426k/hr | Flow:0.96x | EstFill:9.9h
+2026-12-26 05:12 UTC,SWING_7,Banite stone spirit,12h | BUY NOW (Overnight) | 2x,339,460,37500,12712500,4200000,33.04%,420k/hr | Flow:0.98x | EstFill:10.0h
+2026-12-26 05:12 UTC,SWING_8,Wings of War,12h | BUY NOW (Overnight) | 2x,4400,5645,3678,16183200,4167174,25.75%,417k/hr | Flow:1.00x | EstFill:10.0h
+2026-12-26 05:12 UTC,HIGH_TICKET,Dracolich vambraces,🔥 BUY DIP NOW [WKND],15023008,24186501,49,736127392,425308387,57.78%,Live 15.01M/22.00M | p10 16.44M | WkndDisc -11.9% | Reb 100% (8h) | 30d +0.0% | Vol 0/d
+2026-12-26 05:12 UTC,HIGH_TICKET,Dracolich boots,🔥 BUY DIP NOW [WKND],15969471,23868234,46,734595666,341384354,46.47%,Live 15.95M/22.00M | p10 18.64M | WkndDisc -8.1% | Reb 75% (9h) | 30d +0.0% | Vol 0/d
+2026-12-26 05:12 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],303333030,330660990,2,606666060,41429482,6.83%,Live 303.03M/328.89M | p10 305.53M | WkndDisc +0.0% | Reb 100% (56h) | 30d +0.0% | Vol 0/d
+2026-12-26 05:12 UTC,HIGH_TICKET,Alchemical hydrix,🔥 BUY DIP NOW [WKND],76485409,82532107,9,688368681,39564504,5.75%,Live 76.41M/77.00M | p10 79.63M | WkndDisc -1.0% | Reb 70% (27h) | 30d +0.0% | Vol 0/d
+2026-12-26 05:12 UTC,HIGH_TICKET,Greater Ricochet ability codex,🔥 BUY DIP NOW [WKND],304043192,324247431,2,608086384,27438582,4.51%,Live 305.38M/310.00M | p10 302.53M | WkndDisc -3.6% | Reb 70% (22h) | 30d +0.0% | Vol 0/d
+2026-12-26 05:12 UTC,HIGH_TICKET,Fractured stabilisation gem,🔥 BUY DIP NOW [WKND],307616309,325157332,2,615232618,22075754,3.59%,Live 307.31M/310.00M | p10 309.27M | WkndDisc +1.2% | Reb 64% (81h) | 30d +0.0% | Vol 0/d
+2026-12-26 05:12 UTC,MACHINE_ARB,Uncut onyx,1x Alchemiser mk. II (15/hr),1070051,,,2696528520,23597280,,Net/Item: 9364 | Daily: +3.37M | Weekly: +23.60M
+2026-12-26 05:12 UTC,MACHINE_ARB,Splitbark legs,1x Alchemiser mk. II (15/hr),16025,,,40383000,18622800,,Net/Item: 7390 | Daily: +2.66M | Weekly: +18.62M
