@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.7.4"
+VERSION = "3.7.5"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1322,44 +1322,71 @@ def resolve_single_item(
     return None, []
 
 
+def _lookup_price_at_age(
+    series: List[Tuple[int, float]],
+    now_ts: int,
+    age_sec: int,
+    max_tol_sec: int,
+) -> Optional[float]:
+    """Return price from (ts, price) sorted list closest to now_ts - age_sec within tolerance."""
+    if not series:
+        return None
+    target = now_ts - age_sec
+    best_diff = None
+    best_price = None
+    for ts, pr in series:
+        diff = abs(ts - target)
+        if best_diff is None or diff < best_diff:
+            best_diff = diff
+            best_price = pr
+    if best_diff is not None and best_diff <= max_tol_sec:
+        return best_price
+    return None
+
+
 def _fetch_weird_gloop_single_history(item_id: int) -> Dict[str, Any]:
-    """Fetch 90d + 1y history for a single item from Weird Gloop."""
-    out: Dict[str, Any] = {}
-    url90 = f"{WEIRD_GLOOP_BASE}/history/rs/last90d?id={item_id}"
-    data90 = http_get_json(url90, timeout=15)
-    pts90 = data90.get(str(item_id), []) if isinstance(data90, dict) else []
-    prices90 = []
-    if isinstance(pts90, list):
-        for pt in pts90:
+    """Fetch full multi-year daily history (up to 5y+) for a single item from Weird Gloop."""
+    out: Dict[str, Any] = {"all_series": []}
+    url_all = f"{WEIRD_GLOOP_BASE}/history/rs/all?id={item_id}"
+    data_all = http_get_json(url_all, timeout=20)
+    pts_all = data_all.get(str(item_id), []) if isinstance(data_all, dict) else []
+
+    if not isinstance(pts_all, list) or not pts_all:
+        url90 = f"{WEIRD_GLOOP_BASE}/history/rs/last90d?id={item_id}"
+        data90 = http_get_json(url90, timeout=15)
+        pts_all = data90.get(str(item_id), []) if isinstance(data90, dict) else []
+
+    series: List[Tuple[int, float]] = []
+    if isinstance(pts_all, list):
+        for pt in pts_all:
             pr = parse_num(pt.get("price"), 0)
             ts = int(parse_num(pt.get("timestamp"), 0))
             if ts > 1e12:
                 ts //= 1000
-            if pr > 0:
-                prices90.append((ts, pr))
-    prices90.sort(key=lambda x: x[0])
-    if prices90:
-        vals90 = [x[1] for x in prices90]
-        out["guide"] = round(vals90[-1])
-        out["avg_7d"] = round(statistics.mean(vals90[-7:])) if len(vals90) >= 2 else round(vals90[-1])
-        out["avg_30d"] = round(statistics.mean(vals90[-30:])) if len(vals90) >= 2 else round(vals90[-1])
+            if pr > 0 and ts > 0:
+                series.append((ts, pr))
+    series.sort(key=lambda x: x[0])
+    out["all_series"] = series
+
+    if series:
+        vals_all = [x[1] for x in series]
+        vals90 = vals_all[-90:]
+        vals30 = vals_all[-30:]
+        out["guide"] = round(vals_all[-1])
+        out["avg_7d"] = round(statistics.mean(vals_all[-7:])) if len(vals_all) >= 2 else round(vals_all[-1])
+        out["avg_30d"] = round(statistics.mean(vals30)) if len(vals30) >= 2 else round(vals_all[-1])
         out["avg_90d"] = round(statistics.mean(vals90))
-        out["low_30d"] = round(min(vals90[-30:]))
-        out["high_30d"] = round(max(vals90[-30:]))
+        out["low_30d"] = round(min(vals30))
+        out["high_30d"] = round(max(vals30))
         out["low_90d"] = round(min(vals90))
         out["high_90d"] = round(max(vals90))
-        if len(vals90) >= 30 and vals90[-30] > 0:
-            out["slope_30d"] = (vals90[-1] - vals90[-30]) / float(vals90[-30])
-        elif len(vals90) >= 7 and vals90[0] > 0:
-            out["slope_30d"] = (vals90[-1] - vals90[0]) / float(vals90[0])
+        if len(vals30) >= 20 and vals30[0] > 0:
+            out["slope_30d"] = (vals30[-1] - vals30[0]) / float(vals30[0])
+        elif len(vals_all) >= 7 and vals_all[-7] > 0:
+            out["slope_30d"] = (vals_all[-1] - vals_all[-7]) / float(vals_all[-7])
         else:
             out["slope_30d"] = 0.0
-
-    url_all = f"{WEIRD_GLOOP_BASE}/history/rs/all?id={item_id}"
-    data_all = http_get_json(url_all, timeout=15)
-    pts_all = data_all.get(str(item_id), []) if isinstance(data_all, dict) else []
-    if isinstance(pts_all, list) and pts_all:
-        vals_1y = [parse_num(pt.get("price"), 0) for pt in pts_all[-365:] if parse_num(pt.get("price"), 0) > 0]
+        vals_1y = vals_all[-365:]
         if vals_1y:
             out["avg_1y"] = round(statistics.mean(vals_1y))
             out["low_1y"] = round(min(vals_1y))
@@ -1427,12 +1454,21 @@ def run_single_item_check(
         flow_lbl = "Low/no 1h volume"
 
     ts_stats: Dict[str, Any] = {}
+    ts_series: List[Tuple[int, float]] = []
     tpl = _probe_timeseries_template(iid)
     if tpl:
         ts_raw = http_get_json(tpl.format(iid=iid), timeout=15)
         ts_pts = ts_raw.get("data", []) if isinstance(ts_raw, dict) else []
         if isinstance(ts_pts, list) and ts_pts:
             ts_stats = analyze_timeseries_points(ts_pts)
+            for pt in ts_pts:
+                t_val = int(parse_num(pt.get("timestamp"), 0))
+                hi = parse_num(pt.get("avgHighPrice"), 0)
+                lo = parse_num(pt.get("avgLowPrice"), 0)
+                mid = (hi + lo) / 2.0 if (hi > 0 and lo > 0) else (hi or lo)
+                if t_val > 0 and mid > 0:
+                    ts_series.append((t_val, mid))
+            ts_series.sort(key=lambda x: x[0])
 
     wg = _fetch_weird_gloop_single_history(iid)
 
@@ -1528,24 +1564,48 @@ def run_single_item_check(
     if max_qty > 0:
         lines.append(f"• Max Play (×{max_qty:,}, Cap `{fmt_gp(max_cap)}`): **`{fmt_gp(max_net)}`** net")
 
+    # Multi-horizon price & trend table (24h, 72h, 1w, 1m, 6m, 1y, 2y, 3y, 4y, 5y)
+    cur_mid = (
+        round((live_ib + live_is) / 2.0)
+        if (live_ib > 0 and live_is > 0)
+        else (ref_buy or ref_sell or wg.get("guide", 0))
+    )
+    wg_series = wg.get("all_series", []) if isinstance(wg, dict) else []
+    horizons = [
+        ("24h", 1 * 86400, 18 * 3600, True),
+        ("72h", 3 * 86400, 36 * 3600, True),
+        ("1w",  7 * 86400, 3 * 86400, False),
+        ("1m",  30 * 86400, 5 * 86400, False),
+        ("6m",  180 * 86400, 14 * 86400, False),
+        ("1y",  365 * 86400, 21 * 86400, False),
+        ("2y",  730 * 86400, 30 * 86400, False),
+        ("3y",  1095 * 86400, 30 * 86400, False),
+        ("4y",  1460 * 86400, 30 * 86400, False),
+        ("5y",  1825 * 86400, 30 * 86400, False),
+    ]
+    horizon_entries: List[str] = []
+    if cur_mid > 0:
+        for lbl, age_sec, tol_sec, prefer_ts in horizons:
+            hist_p = None
+            if prefer_ts and ts_series:
+                hist_p = _lookup_price_at_age(ts_series, now_ts, age_sec, tol_sec)
+            if hist_p is None and wg_series:
+                hist_p = _lookup_price_at_age(wg_series, now_ts, age_sec, max(tol_sec, 36 * 3600))
+            if hist_p and hist_p > 0:
+                chg = (cur_mid - hist_p) / float(hist_p) * 100.0
+                arrow = "📈" if chg >= 1.0 else ("📉" if chg <= -1.0 else "➡️")
+                horizon_entries.append(f"`{lbl}`: {fmt_gp(hist_p)} ({arrow} {chg:+.1f}%)")
+
+    if horizon_entries:
+        lines.extend(["", "**Price & Trend History**"])
+        for i in range(0, len(horizon_entries), 2):
+            lines.append("• " + " | ".join(horizon_entries[i:i + 2]))
+
     if wg or ts_stats:
         lines.extend(["", "**Historical & Dip Stats**"])
     if wg:
-        avg_parts = []
-        if wg.get("guide"):
-            avg_parts.append(f"Guide `{wg['guide']:,}`")
-        if wg.get("avg_7d"):
-            avg_parts.append(f"7d `{wg['avg_7d']:,}`")
-        if wg.get("avg_30d"):
-            avg_parts.append(f"30d `{wg['avg_30d']:,}`")
-        if wg.get("avg_90d"):
-            avg_parts.append(f"90d `{wg['avg_90d']:,}`")
-        if wg.get("avg_1y"):
-            avg_parts.append(f"1y `{wg['avg_1y']:,}`")
-        if avg_parts:
-            lines.append("• Averages: " + " | ".join(avg_parts))
         if low_30 > 0 and high_30 > 0:
-            lines.append(f"• 30d Range: `{low_30:,}` – `{high_30:,}`{pos_30_str} | 30d Trend: `{slope_30d*100:+.1f}%`")
+            lines.append(f"• 30d Range: `{low_30:,}` – `{high_30:,}`{pos_30_str} | Guide: `{wg.get('guide', 0):,}`")
     if ts_stats:
         lines.append(
             f"• Floors/Targets: p10 Dip `{p10:,}` | Median `{med:,}` | p80 High `{p80:,}`"
