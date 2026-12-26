@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine — v3.7 (High-Ticket Multi-Source Dip Radar)
+RS3 GE Self-Learning Engine — v3.8.9 (High-Ticket Dip & ARB Radar)
 =======================================================================
 Automated RuneScape 3 Grand Exchange scanner, high-ticket semi-lowball
 fishing engine, multi-piece assembly arbitrage detector, active-offer
 watchdog, and 14-day decayed self-learning paper trader.
 
-Key v3.7 Upgrades:
+Key v3.8.9 Upgrades (25% Vol Cap, Expected-GP Ranking, Top-5 Brief):
 - 4-Layer Multi-Source Data Stack:
   1. RS3 Wiki Prices API v2 (/mapping, /latest, /5m, /1h, AND /timeseries 6h/24h)
   2. Weird Gloop 90-Day History (/last90d + /annotations)
@@ -38,8 +38,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.8"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "3.8.9"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/3.8.9 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -1029,9 +1029,10 @@ def build_high_ticket_radar(
         fast_sell = int(med * 0.99)
         greedy_sell = int((p80_high if p80_high > med else med * 1.05) * 0.99)
 
-        # Uncapped per-slot GP — bounded ONLY by bankroll & 4h buy limit
+        # Realistic fill qty — bounded by bankroll, 4h buy limit, AND 25% of daily trade volume
         max_afford = bankroll // semi_bid if semi_bid > 0 else 0
-        qty = min(limit_4h, max_afford)
+        vol_qty_cap = max(1, int(avg_vol * float(cfg.get("vol_cap_pct", 0.25)))) if avg_vol > 0 else limit_4h
+        qty = min(limit_4h, max_afford, vol_qty_cap)
         if qty <= 0:
             continue
 
@@ -1105,7 +1106,10 @@ def build_high_ticket_radar(
             fmt_daily_vol(dvol_int),
             notes,
         ]
-        rows.append((rank_tier, -net_gp_fast, row))
+        speed_mult = 1.0 if (avg_reb_h <= 0 or avg_reb_h <= 24.0) else (0.90 if avg_reb_h <= 48.0 else 0.80)
+        eff_reb = reb_rate if ts_st.get("dip_events", 0) > 0 else 0.70
+        exp_score = net_gp_fast * max(0.25, eff_reb) * speed_mult
+        rows.append((rank_tier, -exp_score, row))
 
     # Comprehensive Conversion & Arbitrage Engine (Assembly, Sets, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine, Unf)
     conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, volumes=volumes)
@@ -1134,7 +1138,9 @@ def build_high_ticket_radar(
                 fmt_daily_vol(cp.get("daily_vol", 0)),
                 cp["notes"],
             ]
-            rows.append((0 if is_inst else 1, -(cp["inst_net_total"] if is_inst else cp["slow_net_total"]), row))
+            base_arb_net = cp["inst_net_total"] if is_inst else cp["slow_net_total"]
+            arb_conf = 1.0 if (is_inst and cp.get("is_floor_safe", False)) else (0.80 if is_inst else 0.60)
+            rows.append((0 if is_inst else 1, -(base_arb_net * arb_conf), row))
             if is_inst and cp["inst_net_total"] >= 5_000_000:
                 urgent_dips.append({
                     "id": cp["alert_key"],
@@ -1284,14 +1290,6 @@ def evaluate_all_conversions(
         if slow_net_u <= 0 and not filter_item_lower:
             return
 
-        qty_cap = bankroll // slow_cost_u if slow_cost_u > 0 else 0
-        qty = max(1, min(max_qty_lim, qty_cap)) if qty_cap >= 1 else 0
-        if qty <= 0 and not filter_item_lower:
-            return
-        qty = max(1, qty)
-
-        slow_roi = slow_net_u / float(slow_cost_u)
-        inst_roi = (inst_net_u / float(inst_cost_u)) if inst_cost_u > 0 else -1.0
         out_dvol = 0
         if sell_out_id:
             out_dvol = resolve_daily_vol(sell_out_id, volumes, None, h1)
@@ -1302,6 +1300,17 @@ def evaluate_all_conversions(
 
         if not filter_item_lower and out_dvol < 2:
             return
+
+        eff_cost = inst_cost_u if inst_cost_u > 0 else slow_cost_u
+        qty_cap = bankroll // eff_cost if eff_cost > 0 else 0
+        vol_qty_cap = max(1, int(out_dvol * float(cfg.get("vol_cap_pct", 0.25)))) if out_dvol > 0 else max_qty_lim
+        qty = max(1, min(max_qty_lim, qty_cap, vol_qty_cap)) if qty_cap >= 1 else 0
+        if qty <= 0 and not filter_item_lower:
+            return
+        qty = max(1, qty)
+
+        slow_roi = slow_net_u / float(slow_cost_u)
+        inst_roi = (inst_net_u / float(inst_cost_u)) if inst_cost_u > 0 else -1.0
 
         f_lo = finished_low_u if finished_low_u > 0 else 0
         f_hi = finished_high_u if finished_high_u > 0 else sell_greedy_u
@@ -1314,6 +1323,8 @@ def evaluate_all_conversions(
 
         # Flag thin-market spike if finished IB is >60% above finished IS (or IS is missing on high-ticket)
         thin_spread = (f_lo <= 0 and f_hi >= 5_000_000) or (f_lo > 0 and f_hi > int(f_lo * 1.60))
+        is_floor_after_tax = (f_lo - rs3_ge_tax(f_lo, sell_out_id)) if (f_lo > 0 and piece_sells is None) else int(f_lo * 0.98)
+        is_floor_safe = (f_lo > 0 and inst_cost_u > 0 and (is_floor_after_tax - inst_cost_u) > 0)
 
         comp_tot_tag = f"Comps IB: {part_ib_desc} (Tot {fmt_gp(inst_cost_u)})" if inst_cost_u > 0 else f"Comps IB: {part_ib_desc}"
         spread_tag = f"Finished Spread: {finished_spread}" + (" [THIN]" if thin_spread else "")
@@ -1323,6 +1334,7 @@ def evaluate_all_conversions(
         plays.append({
             "daily_vol": out_dvol,
             "thin_spread": thin_spread,
+            "is_floor_safe": is_floor_safe,
             "alert_key": alert_key,
             "signal": signal,
             "bucket": bucket,
@@ -2595,7 +2607,7 @@ def main() -> None:
         dec_brief_lines: List[str] = []
         for dr in decant_rows:
             d_net = int(parse_num(dr[7], 0))
-            if d_net >= 1_500_000:
+            if d_net >= 2_000_000:
                 fin_sp = dr[10] if len(dr) > 10 else f"IB {int(parse_num(dr[3])):,}"
                 d_vol = dr[11] if len(dr) > 11 else "N/A"
                 dec_brief_lines.append(
@@ -2607,13 +2619,17 @@ def main() -> None:
             f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})",
         ]
         if dip_lines:
-            sections.append(f"**🔥 High-Ticket Dips ({len(dip_lines)} qualifying ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(dip_lines))
+            top_d = dip_lines[:5]
+            sections.append(f"**🔥 High-Ticket Dips (Top {len(top_d)} of {len(dip_lines)} | Ranked by Realistic Expected GP):**\n" + "\n".join(top_d))
         if arb_brief_lines:
-            sections.append(f"**⚡ Craft / Assembly / Set / Shard ARBs ({len(arb_brief_lines)} qualifying ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(arb_brief_lines))
+            top_a = arb_brief_lines[:5]
+            sections.append(f"**⚡ Craft / Assembly / Set / Shard ARBs (Top {len(top_a)} of {len(arb_brief_lines)}):**\n" + "\n".join(top_a))
         if flip_lines:
-            sections.append(f"**📈 Fast 4h & Swing Flips ({len(flip_lines)} qualifying ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(flip_lines))
+            top_f = flip_lines[:5]
+            sections.append(f"**📈 Fast 4h & Swing Flips (Top {len(top_f)} of {len(flip_lines)} ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(top_f))
         if dec_brief_lines:
-            sections.append(f"**🧪 All-Dose Decant ARBs ({len(dec_brief_lines)} qualifying ≥ 1.5M):**\n" + "\n".join(dec_brief_lines))
+            top_dec = dec_brief_lines[:3]
+            sections.append(f"**🧪 All-Dose Decant ARBs (Top {len(top_dec)} of {len(dec_brief_lines)} ≥ 2M):**\n" + "\n".join(top_dec))
         if not (dip_lines or arb_brief_lines or flip_lines or dec_brief_lines):
             sections.append("• No qualifying 3M+ plays right now — hold cash.")
 
