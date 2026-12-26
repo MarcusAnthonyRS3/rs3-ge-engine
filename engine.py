@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.4"
+VERSION = "3.8.6"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1352,7 +1352,8 @@ def evaluate_all_conversions(
                 lim_sets = min(lim_sets, max(1, plim // max(1, pqty)))
             slow_cost += plo * pqty
             inst_cost += phi * pqty
-            desc_parts_ib.append(f"{pqty}x {pname}@{fmt_gp(phi)}")
+            pvol = fmt_daily_vol(resolve_daily_vol(pid, volumes, None, h1))
+            desc_parts_ib.append(f"{pqty}x {pname}@{fmt_gp(phi)} (Vol {pvol})")
         if not ok:
             continue
         sig_map = {
@@ -1396,7 +1397,8 @@ def evaluate_all_conversions(
                 break
             p_slow_sum += plo
             p_inst_sum += phi
-            p_ib_parts.append(f"{pn}@{fmt_gp(phi)}")
+            pvol = fmt_daily_vol(resolve_daily_vol(int(pid), volumes, None, h1))
+            p_ib_parts.append(f"{pn}@{fmt_gp(phi)} (Vol {pvol})")
             p_sell_list.append((int(pid), int(phi * 0.99)))
         if not ok:
             continue
@@ -1413,7 +1415,7 @@ def evaluate_all_conversions(
         _add_play(
             f"setunpack:{sid}", "📂 UNPACK SET", "SET_UNPACK", f"{set_name} (Unpack)", inv_names,
             s_lo_eff, s_hi, unpack_gross, unpack_gross, None, 2,
-            f"1x {set_name}@{fmt_gp(s_hi)}",
+            f"1x {set_name}@{fmt_gp(s_hi)} (Vol {fmt_daily_vol(resolve_daily_vol(sid, volumes, None, h1))})",
             finished_low_u=p_slow_sum, finished_high_u=p_inst_sum,
             piece_sells=p_sell_list,
         )
@@ -1444,7 +1446,7 @@ def evaluate_all_conversions(
             f"shard:{full_id}", "🔷 120-SHARD COMBINE", "SHARD_COMBINE", f"{fu_name} (120 Shards)",
             [fu_name, sh_name],
             sh_lo * 120, sh_hi * 120, int(fu_hi * 0.99), fu_hi, full_id, max_sets,
-            f"120x {sh_name}@{sh_hi:,}",
+            f"120x {sh_name}@{sh_hi:,} (Vol {fmt_daily_vol(resolve_daily_vol(sh_id, volumes, None, h1))})",
             finished_low_u=fu_lo, finished_high_u=fu_hi,
         )
 
@@ -1469,7 +1471,7 @@ def evaluate_all_conversions(
                     o_lo + 50 * f_lo + refined_overhead,
                     o_hi + 50 * f_hi + refined_overhead,
                     int(ao_hi * 0.99), ao_hi, alch_onyx_id, 5,
-                    f"1x Onyx@{fmt_gp(o_hi)} + 50x Fort ({f_nm}@{fmt_gp(f_hi)})",
+                    f"1x Onyx@{fmt_gp(o_hi)} (Vol {fmt_daily_vol(resolve_daily_vol(onyx_id, volumes, None, h1))}) + 50x Fort ({f_nm}@{fmt_gp(f_hi)})",
                     finished_low_u=ao_lo, finished_high_u=ao_hi,
                 )
         hydrix_id = name_to_id.get("hydrix")
@@ -1491,7 +1493,7 @@ def evaluate_all_conversions(
                     h_lo + 50 * f_lo + rumb_2_lo + refined_overhead,
                     h_hi + 50 * f_hi + rumb_2_hi + refined_overhead,
                     int(ah_hi * 0.99), ah_hi, alch_hydrix_id, 4,
-                    f"1x Hydrix@{fmt_gp(h_hi)} + 50x Fort ({f_nm}@{fmt_gp(f_hi)}) + 2 Rumb ({r_nm}@{fmt_gp(r_hi)})",
+                    f"1x Hydrix@{fmt_gp(h_hi)} (Vol {fmt_daily_vol(resolve_daily_vol(hydrix_id, volumes, None, h1))}) + 50x Fort ({f_nm}@{fmt_gp(f_hi)}) + 2 Rumb ({r_nm}@{fmt_gp(r_hi)})",
                     finished_low_u=ah_lo, finished_high_u=ah_hi,
                 )
 
@@ -1519,7 +1521,7 @@ def evaluate_all_conversions(
                     ["Divine charge", e_name],
                     elo * e_qty + simple_est, ehi * e_qty + simple_est,
                     int(dc_hi * 0.99), dc_hi, dc_id, max_dc,
-                    f"{e_qty}x {e_name}@{ehi:,} + 20 Simple",
+                    f"{e_qty}x {e_name}@{ehi:,} (Vol {fmt_daily_vol(resolve_daily_vol(eid, volumes, None, h1))}) + 20 Simple",
                     finished_low_u=dc_lo, finished_high_u=dc_hi,
                 )
 
@@ -1551,7 +1553,7 @@ def evaluate_all_conversions(
                 [unf_nm, src_nm],
                 hlo + vial_lo, hhi + vial_hi,
                 int(u_hi * 0.99), u_hi, uid, hlim,
-                f"{src_nm}@{hhi:,} + Vial@{vial_hi:,}",
+                f"{src_nm}@{hhi:,} (Vol {fmt_daily_vol(resolve_daily_vol(hid, volumes, None, h1))}) + Vial@{vial_hi:,}",
                 finished_low_u=u_lo, finished_high_u=u_hi,
             )
 
@@ -1568,7 +1570,9 @@ def run_active_offer_watchdog(
     cfg: Dict[str, Any],
     mapping: Dict[int, Dict[str, Any]],
     latest: Dict[str, Any],
+    volumes: Optional[Dict[str, int]] = None,
 ) -> Tuple[List[List[Any]], List[List[Any]], List[str]]:
+    volumes = volumes or {}
     offers = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
     name_to_id = {info["name"].strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
     stop_loss_pct = float(cfg.get("stop_loss_pct", 0.04))
@@ -1605,8 +1609,9 @@ def run_active_offer_watchdog(
         live_high = int(l_row.get("high") or 0)
         is_f2p = "F2P" if mapping.get(iid, {}).get("members") is False else "P2P"
 
+        dvol_str = fmt_daily_vol(resolve_daily_vol(iid, volumes, None, None)) if iid else "N/A"
         action = "HOLD"
-        detail = f"Live IS {live_low:,} / IB {live_high:,} | Age {age_h:.1f}h"
+        detail = f"Live IS {live_low:,} / IB {live_high:,} | Vol {dvol_str} | Age {age_h:.1f}h"
 
         if status == "OPEN_SELL":
             # Only trigger STOP LOSS when real Bought_At cost basis is entered!
@@ -1614,20 +1619,20 @@ def run_active_offer_watchdog(
                 drawdown = (live_low - bought_at) / float(bought_at)
                 if drawdown <= -stop_loss_pct and (live_high == 0 or live_high < offer_price * 0.96):
                     action = "PRICE DROPPING"
-                    detail = f"Price dropping ({drawdown*100:.1f}% below your {bought_at:,} cost | Live IS {live_low:,} / IB {live_high:,}) — hold or cut losses?"
+                    detail = f"Price dropping ({drawdown*100:.1f}% below your {bought_at:,} cost | Live IS {live_low:,} / IB {live_high:,} | Vol {dvol_str}) — hold or cut losses?"
                     alert_rows.append([now_ts, now_str, "OFFER_PRICE_DROPPING", item_name, is_f2p, f"[{slot}] {detail}"])
                     discord_lines.append(f"• **{slot} — PRICE DROPPING** | {item_name} (×{qty:,}): {detail}")
         elif status == "OPEN_BUY":
             if age_h >= 24.0:
                 action = "CANCEL BUY"
-                detail = f"Stale buy — not buying ({age_h:.1f}h >= 24h); cancel to free slot"
+                detail = f"Stale buy — not buying ({age_h:.1f}h >= 24h | Vol {dvol_str}); cancel to free slot"
                 alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                 discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
             elif live_low > 0 and live_high > 0:
                 live_roi = rs3_net_roi(live_low, live_high, iid)
                 if live_roi < 0.015 and offer_price < live_low * 0.85:
                     action = "CANCEL BUY"
-                    detail = f"Margin gone ({live_roi*100:.1f}% net after 2% tax | Live {live_low:,}→{live_high:,})"
+                    detail = f"Margin gone ({live_roi*100:.1f}% net after 2% tax | Live {live_low:,}→{live_high:,} | Vol {dvol_str})"
                     alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                     discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
 
@@ -1695,9 +1700,10 @@ def scan_fast_and_swing(
             qty_dump = min(limit_4h, bankroll // lo) if lo > 0 else 0
             est_upside = rs3_net_per_item(lo, hi, iid) * qty_dump
             if est_upside >= int(cfg["flash_dump_min_net_gp"]):
+                dvol_f = resolve_daily_vol(iid, volumes, None, h1)
                 flash_alerts.append([
                     now_ts, now_str, "FLASH_DUMP", name, is_f2p,
-                    f"Dropped {drop_pct*100:.1f}% vs 1h avg | IB {hi:,} | Low {lo:,} (1h avg {avg_lo:,}) | Lim {limit_4h:,} | Est +{fmt_gp(est_upside)}"
+                    f"Dropped {drop_pct*100:.1f}% vs 1h avg | IB {hi:,} | Low {lo:,} (1h avg {avg_lo:,}) | Lim {limit_4h:,} | Est +{fmt_gp(est_upside)} | Vol {fmt_daily_vol(dvol_f)}"
                 ])
 
         spread = hi - lo
@@ -2295,7 +2301,7 @@ def run_single_item_check(
         comp_ib_tot = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
         inst_part = f" | Instabuy Net: `{fmt_gp(cp['inst_net_unit'])}` ({cp['inst_roi']*100:+.1f}%)" if cp["inst_cost_unit"] > 0 else ""
         arb_lines.append(
-            f"• {cp['signal']} **{cp['title']}**: Comps IB `{comp_ib_tot:,}` ({cp['comp_ib_desc']}) → Finished Spread `{cp['finished_spread']}`{inst_part}"
+            f"• {cp['signal']} **{cp['title']}**: Comps IB `{comp_ib_tot:,}` ({cp['comp_ib_desc']}) → Finished Spread `{cp['finished_spread']}` (Vol `{fmt_daily_vol(cp.get('daily_vol', 0))}`){inst_part}"
         )
     for dr in dec_hits[:2]:
         fin_sp = dr[10] if len(dr) > 10 else f"IB {dr[3]:,}"
@@ -2361,7 +2367,7 @@ def main() -> None:
     ts_cache = sync_wiki_timeseries(roster_ids, now_ts)
 
     # 3. Run Active Offer Watchdog (15-min cadence)
-    offer_brief_rows, offer_alerts, offer_discord = run_active_offer_watchdog(now_utc, now_str, cfg, mapping, latest)
+    offer_brief_rows, offer_alerts, offer_discord = run_active_offer_watchdog(now_utc, now_str, cfg, mapping, latest, volumes=volumes)
 
     # 4. Run High-Ticket Dip Radar + Assembly/Conversion Arbitrage
     radar_rows, urgent_dips = build_high_ticket_radar(
@@ -2466,7 +2472,7 @@ def main() -> None:
         else:
             detail_s = (
                 f"Bid {d['bid']:,} -> Fast {d['fast_sell']:,} / Greedy {d['greedy_sell']:,} | "
-                f"Qty {d['qty']} | Net +{fmt_gp(d['net_fast'])} ({d['roi_fast']*100:.1f}%) | Reb {d['reb_rate']*100:.0f}%"
+                f"Qty {d['qty']} | Net +{fmt_gp(d['net_fast'])} ({d['roi_fast']*100:.1f}%) | Vol {fmt_daily_vol(d.get('daily_vol', 0))} | Reb {d['reb_rate']*100:.0f}%"
             )
             dip_alerts.append([now_ts, now_str, "HIGH_TICKET_DIP", d["name"], "P2P", detail_s])
 
@@ -2509,10 +2515,9 @@ def main() -> None:
             discord_chunks.append(f"⚡ **RS3 Flash Dump Sniper (3M+)**\n• **{fa[3]}**: {fa[5]}")
             alert_state[key] = now_ts
 
-    # Periodic Action Brief (default 15m: report_interval_hours = 0.25)
-    interval_sec = max(600, int(float(cfg.get("report_interval_hours", 0.25)) * 3600) - 120)
-    last_brief_ts = int(alert_state.get("last_periodic_brief_ts", 0))
-    if not cfg.get("mute_4h_discord_brief", False) and (now_ts - last_brief_ts) >= interval_sec:
+    # Full RS3 GE Brief posts silently on every run (15-min trigger cadence + manual runs);
+    # 90-min deduplication cooldown applies only to urgent dip/arb & flash-dump pings above.
+    if not cfg.get("mute_4h_discord_brief", False):
         arb_buckets = {
             "ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE",
             "ALCH_CRAFT", "HYDRIX_CRAFT", "ALCH_JEWELRY", "T90_CRAFT",
