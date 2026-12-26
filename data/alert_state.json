@@ -1,13 +1,13 @@
 {
   "dip:51094": 1798261033,
-  "dip:50457": 1798302934,
+  "dip:50457": 1798308762,
   "dip:40600": 1798297192,
   "dip:56100": 1798305250,
-  "dip:56096": 1798302934,
+  "dip:56096": 1798308762,
   "flash:Adrenaline crystal": 1798261033,
   "flash:Aggression potion (4)": 1798261033,
   "flash:Banite stone spirit": 1798261033,
-  "last_periodic_brief_ts": 1798307033,
+  "last_periodic_brief_ts": 1798308762,
   "flash:Acadia frame": 1798261962,
   "flash:Adamant dart tip": 1798261962,
   "dip:20139": 1798262523,
@@ -29,5 +29,6 @@
   "dip:51843": 1798305250,
   "flash:Mystic cloth": 1798299008,
   "flash:Shadow nihil pouch": 1798300892,
-  "flash:Dinosaur 'propellant'": 1798307033
+  "flash:Dinosaur 'propellant'": 1798307033,
+  "flash:Aetherium alloy": 1798308762
 }
