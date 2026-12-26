@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.2"
+VERSION = "3.8.3"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -97,6 +97,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "mute_stop_loss_alerts": False,
     "mute_4h_discord_brief": False,
     "report_interval_hours": 0.25,
+    "discord_ping_user_id": "324655294321786881",
     "overnight_limit_multiplier_max": 3.0,
     "flash_dump_min_drop_pct": 0.25,
     "flash_dump_min_net_gp": 3_000_000,
@@ -2278,10 +2279,12 @@ def run_single_item_check(
     if alts:
         lines.append(f"_Other close matches: {', '.join(alts)}_")
 
+    ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
     msg = "\n".join(lines)
     print(msg)
     if webhook:
-        post_discord(webhook, msg)
+        out_msg = f"<@{ping_uid}>\n{msg}" if ping_uid else msg
+        post_discord(webhook, out_msg)
 
 
 # =============================================================================
@@ -2506,11 +2509,17 @@ def main() -> None:
             f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})\n"
             f"**Top High-Ticket Radar (Uncapped):**\n" + "\n".join(ht_lines)
         )
-        discord_chunks.insert(0, brief_msg)
+        if webhook:
+            # Silent post (no @mention) so 15-min briefs don't buzz phone when channel is set to Only @mentions
+            post_discord(webhook, brief_msg)
         alert_state["last_periodic_brief_ts"] = now_ts
 
     if webhook and discord_chunks:
-        post_discord(webhook, "\n\n".join(discord_chunks))
+        ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
+        urgent_body = "\n\n".join(discord_chunks)
+        if ping_uid:
+            urgent_body = f"<@{ping_uid}>\n{urgent_body}"
+        post_discord(webhook, urgent_body)
 
     save_json(ALERT_STATE_PATH, alert_state)
     save_json(LAST_RUN_STATE_PATH, {"version": VERSION, "last_run_utc": now_str, "roster_count": len(roster_ids), "urgent_dips": dip_count})
