@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.8.6"
+VERSION = "3.8.7"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -457,22 +457,51 @@ def http_get_text(url: str, timeout: int = 20) -> Optional[str]:
         return None
 
 
+def _split_discord_chunks(content: str, limit: int = 1900) -> List[str]:
+    if len(content) <= limit:
+        return [content]
+    chunks: List[str] = []
+    cur: List[str] = []
+    cur_len = 0
+    for line in content.splitlines():
+        if len(line) > limit:
+            line = line[: limit - 3] + "..."
+        add_len = len(line) + (1 if cur else 0)
+        if cur and cur_len + add_len > limit:
+            chunks.append("\n".join(cur))
+            cur = [line]
+            cur_len = len(line)
+        else:
+            cur.append(line)
+            cur_len += add_len
+    if cur:
+        chunks.append("\n".join(cur))
+    return chunks
+
+
 def post_discord(webhook_url: str, content: str) -> bool:
     if not webhook_url or not content.strip():
         return False
-    payload = json.dumps({"content": content[:1980]}).encode("utf-8")
-    req = urllib.request.Request(
-        webhook_url,
-        data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return 200 <= resp.status < 300
-    except Exception as exc:
-        print(f"[WARN] Discord post failed: {exc}")
-        return False
+    chunks = _split_discord_chunks(content.strip(), limit=1900)
+    ok_all = True
+    for idx, ch in enumerate(chunks):
+        payload = json.dumps({"content": ch}).encode("utf-8")
+        req = urllib.request.Request(
+            webhook_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                if not (200 <= resp.status < 300):
+                    ok_all = False
+        except Exception as exc:
+            print(f"[WARN] Discord post failed (chunk {idx+1}/{len(chunks)}): {exc}")
+            ok_all = False
+        if idx + 1 < len(chunks):
+            time.sleep(0.35)
+    return ok_all
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -1694,16 +1723,19 @@ def scan_fast_and_swing(
         if lo <= 0 or hi <= lo or vol_1h < 20:
             continue
 
-        # Flash Dump Sniper (filtered to >= flash_dump_min_net_gp upside!)
+        # Flash Dump Sniper (realistic fill cap: max 20% of 4h limit AND 50% of 1h volume)
         if avg_lo > 0 and lo < avg_lo * (1.0 - float(cfg["flash_dump_min_drop_pct"])):
             drop_pct = (lo - avg_lo) / float(avg_lo)
-            qty_dump = min(limit_4h, bankroll // lo) if lo > 0 else 0
+            max_by_bank = (bankroll // lo) if lo > 0 else 0
+            lim_20 = max(1, int(limit_4h * 0.20))
+            vol_50 = max(1, int(v1h * 0.50))
+            qty_dump = min(limit_4h, max_by_bank, lim_20, vol_50)
             est_upside = rs3_net_per_item(lo, hi, iid) * qty_dump
-            if est_upside >= int(cfg["flash_dump_min_net_gp"]):
+            if qty_dump >= 1 and est_upside >= int(cfg["flash_dump_min_net_gp"]):
                 dvol_f = resolve_daily_vol(iid, volumes, None, h1)
                 flash_alerts.append([
                     now_ts, now_str, "FLASH_DUMP", name, is_f2p,
-                    f"Dropped {drop_pct*100:.1f}% vs 1h avg | IB {hi:,} | Low {lo:,} (1h avg {avg_lo:,}) | Lim {limit_4h:,} | Est +{fmt_gp(est_upside)} | Vol {fmt_daily_vol(dvol_f)}"
+                    f"Dropped {drop_pct*100:.1f}% vs 1h avg | IB {hi:,} | Low {lo:,} (1h avg {avg_lo:,}) | Est +{fmt_gp(est_upside)} (~{qty_dump:,} fill of {limit_4h:,} lim) | Vol {fmt_daily_vol(dvol_f)}"
                 ])
 
         spread = hi - lo
@@ -1792,7 +1824,9 @@ def scan_decant_arb(
     latest: Dict[str, Any],
     h1: Dict[str, Any],
     filter_item_lower: Optional[str] = None,
+    volumes: Optional[Dict[str, int]] = None,
 ) -> List[List[Any]]:
+    volumes = volumes or {}
     """All-dose decant arbitrage: (1)/(2)/(3)->(4) vials, (1)-(5)->(6) flasks, and (1)-(4) vials + Potion flask -> (6) flasks."""
     by_name = {info["name"].strip().lower(): (iid, info) for iid, info in mapping.items() if info.get("name")}
     pf_entry = by_name.get("potion flask")
@@ -1824,11 +1858,12 @@ def scan_decant_arb(
         v_in = int((h1.get(str(id_in), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_in), {}).get("highPriceVolume") or 0))
         v_out = int((h1.get(str(id_out), {}).get("lowPriceVolume") or 0) + (h1.get(str(id_out), {}).get("highPriceVolume") or 0))
         fin_spread = f"IS {sell_out_lo:,} / IB {sell_out:,}" if sell_out_lo > 0 else f"IS N/A / IB {sell_out:,}"
+        out_vol_s = fmt_daily_vol(resolve_daily_vol(id_out, volumes, None, h1))
         if filter_item_lower:
             if net > 0:
-                out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread]))
+                out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread, out_vol_s]))
         elif net > 500_000 and roi >= 0.03 and (max(v_in, v_out) >= 10):
-            out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread]))
+            out.append((net, [now_str, label, buy_in_ib, sell_out, lim, sets, cap, net, f"{roi*100:.2f}%", min(v_in, v_out), fin_spread, out_vol_s]))
 
     for base in DECANT_POTIONS:
         bl = base.lower()
@@ -2295,7 +2330,7 @@ def run_single_item_check(
     ])
     # Craft / Convert / Set / Shard / All-Dose Decant Breakdown for this item
     conv_hits = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, filter_item_lower=name.lower(), volumes=volumes)
-    dec_hits = scan_decant_arb(now_str, mapping, latest, h1, filter_item_lower=name.lower())
+    dec_hits = scan_decant_arb(now_str, mapping, latest, h1, filter_item_lower=name.lower(), volumes=volumes)
     arb_lines: List[str] = []
     for cp in conv_hits[:3]:
         comp_ib_tot = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
@@ -2386,7 +2421,7 @@ def main() -> None:
 
     # 5. Run Fast/Swing/Flash/Decant/Machine Scanners
     fast_rows, swing_rows, flash_alerts, cat_rows = scan_fast_and_swing(now_str, cfg, mapping, latest, h1, volumes=volumes)
-    decant_rows = scan_decant_arb(now_str, mapping, latest, h1)
+    decant_rows = scan_decant_arb(now_str, mapping, latest, h1, volumes=volumes)
     machine_rows = scan_machine_arb(now_str, mapping, latest, h1)
 
     write_csv(CATEGORY_SCANNER_CSV, [
@@ -2395,7 +2430,7 @@ def main() -> None:
     ], cat_rows)
     write_csv(DECANT_ARB_CSV, [
         "Updated_UTC", "Potion_Base", "Comp_IB", "Finished_IB", "Limit_4h",
-        "Sets_Per_Limit", "Capital_GP", "Net_GP_Limit", "Net_ROI", "Vol_1h_Min", "Finished_Spread"
+        "Sets_Per_Limit", "Capital_GP", "Net_GP_Limit", "Net_ROI", "Vol_1h_Min", "Finished_Spread", "Daily_Vol"
     ], decant_rows)
     write_csv(MACHINE_ARB_CSV, [
         "Updated_UTC", "Machine", "Input_Item", "Output_Path", "Buy_Price",
@@ -2515,7 +2550,7 @@ def main() -> None:
             discord_chunks.append(f"⚡ **RS3 Flash Dump Sniper (3M+)**\n• **{fa[3]}**: {fa[5]}")
             alert_state[key] = now_ts
 
-    # Full RS3 GE Brief posts silently on every run (15-min trigger cadence + manual runs);
+    # Full RS3 GE Brief posts silently on every run (auto-chunked, ALL qualifying plays — no [:6] cap);
     # 90-min deduplication cooldown applies only to urgent dip/arb & flash-dump pings above.
     if not cfg.get("mute_4h_discord_brief", False):
         arb_buckets = {
@@ -2523,9 +2558,15 @@ def main() -> None:
             "ALCH_CRAFT", "HYDRIX_CRAFT", "ALCH_JEWELRY", "T90_CRAFT",
             "DIVINE_CHARGE", "HERB_UNF",
         }
-        top_ht = [r for r in radar_rows if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️"))][:6]
-        ht_lines = []
-        for r in top_ht:
+        min_brief_gp = int(cfg.get("high_ticket_min_net_gp", 3_000_000))
+        all_qual = [
+            r for r in radar_rows
+            if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️"))
+            and int(parse_num(r[9], 0)) >= min_brief_gp
+        ]
+        dip_lines: List[str] = []
+        arb_brief_lines: List[str] = []
+        for r in all_qual:
             if r[2] in arb_buckets or r[1] == "⚡ INSTANT ARB":
                 note_parts = [p.strip() for p in str(r[16]).split("|")]
                 comp_ib_part = next((p for p in note_parts if p.startswith("Comps IB:")), "")
@@ -2535,19 +2576,50 @@ def main() -> None:
                 )
                 if comp_ib_part:
                     line += f"\n  ↳ `{comp_ib_part}`"
-                ht_lines.append(line)
+                arb_brief_lines.append(line)
             else:
-                ht_lines.append(
+                dip_lines.append(
                     f"• **{r[3]}** (`{r[1]}`): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(r[9])}** ({r[10]}) | Vol `{r[15]}` | Reb {r[13]}"
                 )
-        ht_lines = ht_lines or ["• No qualifying 3M+ high-ticket dips right now — hold cash."]
-        brief_msg = (
-            f"📊 **RS3 GE Brief ({now_str})**\n"
-            f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})\n"
-            f"**Top High-Ticket Radar (Uncapped):**\n" + "\n".join(ht_lines)
-        )
+
+        flip_lines: List[str] = []
+        for fr in fast_rows + swing_rows:
+            if fr[3] == "HOLD":
+                continue
+            f_net = int(parse_num(fr[8], 0))
+            if f_net >= min_brief_gp:
+                flip_lines.append(
+                    f"• **{fr[2]}** (`{fr[1]}` | {fr[3]}): Buy `{int(parse_num(fr[4])):,}` → Sell `{int(parse_num(fr[5])):,}` | ×{int(parse_num(fr[6])):,} | **+{fmt_gp(f_net)}** ({fr[9]}) | {fr[10]}"
+                )
+
+        dec_brief_lines: List[str] = []
+        for dr in decant_rows:
+            d_net = int(parse_num(dr[7], 0))
+            if d_net >= 1_500_000:
+                fin_sp = dr[10] if len(dr) > 10 else f"IB {int(parse_num(dr[3])):,}"
+                d_vol = dr[11] if len(dr) > 11 else "N/A"
+                dec_brief_lines.append(
+                    f"• **{dr[1]}**: Comp IB `{int(parse_num(dr[2])):,}` → Finished Spread `{fin_sp}` | 4h Net **+{fmt_gp(d_net)}** ({dr[8]}) | Vol `{d_vol}`"
+                )
+
+        sections = [
+            f"📊 **RS3 GE Brief ({now_str})**",
+            f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})",
+        ]
+        if dip_lines:
+            sections.append(f"**🔥 High-Ticket Dips ({len(dip_lines)} qualifying ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(dip_lines))
+        if arb_brief_lines:
+            sections.append(f"**⚡ Craft / Assembly / Set / Shard ARBs ({len(arb_brief_lines)} qualifying ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(arb_brief_lines))
+        if flip_lines:
+            sections.append(f"**📈 Fast 4h & Swing Flips ({len(flip_lines)} qualifying ≥ {fmt_gp(min_brief_gp)}):**\n" + "\n".join(flip_lines))
+        if dec_brief_lines:
+            sections.append(f"**🧪 All-Dose Decant ARBs ({len(dec_brief_lines)} qualifying ≥ 1.5M):**\n" + "\n".join(dec_brief_lines))
+        if not (dip_lines or arb_brief_lines or flip_lines or dec_brief_lines):
+            sections.append("• No qualifying 3M+ plays right now — hold cash.")
+
+        brief_msg = "\n\n".join(sections)
         if webhook:
-            # Silent post (no @mention) so 15-min briefs don't buzz phone when channel is set to Only @mentions
+            # Silent post (no @mention), auto-chunked cleanly if >1900 chars
             post_discord(webhook, brief_msg)
         alert_state["last_periodic_brief_ts"] = now_ts
 
