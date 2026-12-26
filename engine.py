@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.7.2"
+VERSION = "3.7.3"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/3.7 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1266,6 +1266,311 @@ def scan_machine_arb(now_str: str, mapping: Dict[int, Dict[str, Any]], latest: D
 
 
 # =============================================================================
+# SINGLE-ITEM DEEP DIVE (CHECK_ITEM SHORTCUT MODE — EXITS IMMEDIATELY)
+# =============================================================================
+def _fmt_age(ts: Optional[int], now_ts: int) -> str:
+    if not ts or ts <= 0:
+        return "n/a"
+    diff = max(0, now_ts - int(ts))
+    if diff < 60:
+        return f"{diff}s ago"
+    if diff < 3600:
+        return f"{diff // 60}m ago"
+    if diff < 86400:
+        return f"{diff / 3600.0:.1f}h ago"
+    return f"{diff / 86400.0:.1f}d ago"
+
+
+def resolve_single_item(
+    query: str,
+    mapping: Dict[int, Dict[str, Any]],
+) -> Tuple[Optional[int], List[str]]:
+    """Resolve user query (item name or numeric ID) to a single item ID + suggestions."""
+    q = query.strip()
+    if not q:
+        return None, []
+    if q.isdigit():
+        iid = int(q)
+        if iid in mapping:
+            return iid, []
+
+    ql = q.lower()
+    for iid, meta in mapping.items():
+        if str(meta.get("name", "")).strip().lower() == ql:
+            return iid, []
+
+    starts = [
+        (len(str(m.get("name", ""))), iid, str(m.get("name", "")))
+        for iid, m in mapping.items()
+        if str(m.get("name", "")).lower().startswith(ql)
+    ]
+    if starts:
+        starts.sort()
+        return starts[0][1], [x[2] for x in starts[1:4]]
+
+    tokens = [t for t in ql.split() if t]
+    matches = []
+    for iid, m in mapping.items():
+        nm = str(m.get("name", ""))
+        nml = nm.lower()
+        if ql in nml or (tokens and all(t in nml for t in tokens)):
+            matches.append((len(nm), iid, nm))
+    if matches:
+        matches.sort()
+        return matches[0][1], [x[2] for x in matches[1:4]]
+
+    return None, []
+
+
+def _fetch_weird_gloop_single_history(item_id: int) -> Dict[str, Any]:
+    """Fetch 90d + 1y history for a single item from Weird Gloop."""
+    out: Dict[str, Any] = {}
+    url90 = f"{WEIRD_GLOOP_BASE}/history/rs/last90d?id={item_id}"
+    data90 = http_get_json(url90, timeout=15)
+    pts90 = data90.get(str(item_id), []) if isinstance(data90, dict) else []
+    prices90 = []
+    if isinstance(pts90, list):
+        for pt in pts90:
+            pr = parse_num(pt.get("price"), 0)
+            ts = int(parse_num(pt.get("timestamp"), 0))
+            if ts > 1e12:
+                ts //= 1000
+            if pr > 0:
+                prices90.append((ts, pr))
+    prices90.sort(key=lambda x: x[0])
+    if prices90:
+        vals90 = [x[1] for x in prices90]
+        out["guide"] = round(vals90[-1])
+        out["avg_7d"] = round(statistics.mean(vals90[-7:])) if len(vals90) >= 2 else round(vals90[-1])
+        out["avg_30d"] = round(statistics.mean(vals90[-30:])) if len(vals90) >= 2 else round(vals90[-1])
+        out["avg_90d"] = round(statistics.mean(vals90))
+        out["low_30d"] = round(min(vals90[-30:]))
+        out["high_30d"] = round(max(vals90[-30:]))
+        out["low_90d"] = round(min(vals90))
+        out["high_90d"] = round(max(vals90))
+        if len(vals90) >= 30 and vals90[-30] > 0:
+            out["slope_30d"] = (vals90[-1] - vals90[-30]) / float(vals90[-30])
+        elif len(vals90) >= 7 and vals90[0] > 0:
+            out["slope_30d"] = (vals90[-1] - vals90[0]) / float(vals90[0])
+        else:
+            out["slope_30d"] = 0.0
+
+    url_all = f"{WEIRD_GLOOP_BASE}/history/rs/all?id={item_id}"
+    data_all = http_get_json(url_all, timeout=15)
+    pts_all = data_all.get(str(item_id), []) if isinstance(data_all, dict) else []
+    if isinstance(pts_all, list) and pts_all:
+        vals_1y = [parse_num(pt.get("price"), 0) for pt in pts_all[-365:] if parse_num(pt.get("price"), 0) > 0]
+        if vals_1y:
+            out["avg_1y"] = round(statistics.mean(vals_1y))
+            out["low_1y"] = round(min(vals_1y))
+            out["high_1y"] = round(max(vals_1y))
+    return out
+
+
+def run_single_item_check(
+    query: str,
+    now_utc: dt.datetime,
+    now_str: str,
+    cfg: Dict[str, Any],
+    webhook: str,
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+) -> None:
+    """Deep-dive single-item check for CHECK_ITEM shortcut; posts ONLY this item to Discord."""
+    now_ts = int(now_utc.timestamp())
+    iid, alts = resolve_single_item(query, mapping)
+    if iid is None:
+        msg = f"❌ **GE Check — Item not found:** `{query}`\nTry the exact RS3 item name or numeric item ID."
+        print(msg)
+        if webhook:
+            post_discord(webhook, msg)
+        return
+
+    meta = mapping[iid]
+    name = str(meta.get("name", f"Item {iid}"))
+    limit = int(meta.get("limit") or 0)
+    highalch = int(meta.get("highalch") or 0)
+    is_f2p = "F2P" if meta.get("members") is False else "P2P"
+    tax_note = "0% Tax (Exempt)" if iid == BOND_ITEM_ID else "2% RS3 GE Tax"
+
+    l_row = latest.get(str(iid), {}) if isinstance(latest, dict) else {}
+    live_ib = int(l_row.get("high") or 0)
+    live_is = int(l_row.get("low") or 0)
+    ib_age = _fmt_age(l_row.get("highTime"), now_ts)
+    is_age = _fmt_age(l_row.get("lowTime"), now_ts)
+
+    m5_raw = http_get_json(f"{WIKI_BASE}/5m", timeout=15)
+    m5_data = m5_raw.get("data", {}) if isinstance(m5_raw, dict) else {}
+    m5 = m5_data.get(str(iid), {}) if isinstance(m5_data, dict) else {}
+    m5_high = int(m5.get("avgHighPrice") or 0)
+    m5_low = int(m5.get("avgLowPrice") or 0)
+    m5_hvol = int(m5.get("highPriceVolume") or 0)
+    m5_lvol = int(m5.get("lowPriceVolume") or 0)
+
+    h1_row = h1.get(str(iid), {}) if isinstance(h1, dict) else {}
+    h1_high = int(h1_row.get("avgHighPrice") or 0)
+    h1_low = int(h1_row.get("avgLowPrice") or 0)
+    h1_hvol = int(h1_row.get("highPriceVolume") or 0)
+    h1_lvol = int(h1_row.get("lowPriceVolume") or 0)
+    h1_vol = h1_hvol + h1_lvol
+
+    if h1_vol > 0:
+        flow_ratio = h1_hvol / float(max(1, h1_lvol))
+        if flow_ratio >= 1.35:
+            flow_lbl = f"Buying pressure ({flow_ratio:.2f}x)"
+        elif flow_ratio <= 0.72:
+            flow_lbl = f"Dumping pressure ({flow_ratio:.2f}x)"
+        else:
+            flow_lbl = f"Balanced ({flow_ratio:.2f}x)"
+    else:
+        flow_lbl = "Low/no 1h volume"
+
+    ts_stats: Dict[str, Any] = {}
+    tpl = _probe_timeseries_template(iid)
+    if tpl:
+        ts_raw = http_get_json(tpl.format(id=iid), timeout=15)
+        ts_pts = ts_raw.get("data", []) if isinstance(ts_raw, dict) else []
+        if isinstance(ts_pts, list) and ts_pts:
+            ts_stats = analyze_timeseries_points(ts_pts)
+
+    wg = _fetch_weird_gloop_single_history(iid)
+
+    ref_buy = live_is or h1_low or wg.get("guide", 0)
+    ref_sell = live_ib or h1_high or wg.get("guide", 0)
+    bankroll = int(parse_num(cfg.get("bankroll_gp"), 750_000_000))
+    tax_1 = rs3_ge_tax(ref_sell, iid) if ref_sell > 0 else 0
+    be_sell = rs3_breakeven_sell(ref_buy, iid) if ref_buy > 0 else 0
+    net_1 = rs3_net_per_item(ref_buy, ref_sell, iid) if (ref_buy > 0 and ref_sell > 0) else 0
+    roi_1 = rs3_net_roi(ref_buy, ref_sell, iid) if (ref_buy > 0 and ref_sell > 0) else 0.0
+    gross_spread = (ref_sell - ref_buy) if (ref_buy > 0 and ref_sell > 0) else 0
+
+    max_afford = (bankroll // ref_buy) if ref_buy > 0 else 0
+    max_qty = min(limit, max_afford) if limit > 0 else max_afford
+    max_qty = max(1, max_qty) if ref_buy > 0 and ref_buy <= bankroll else 0
+    max_cap = max_qty * ref_buy
+    max_net = max_qty * net_1
+
+    p10 = int(ts_stats.get("p10_low") or 0)
+    med = int(ts_stats.get("median") or 0)
+    p80 = int(ts_stats.get("p80_high") or 0)
+    wknd_disc = float(ts_stats.get("weekend_discount_pct") or 0.0)
+    reb_rate = float(ts_stats.get("rebound_rate") or 0.0)
+    reb_h = float(ts_stats.get("avg_rebound_h") or 0.0)
+    dip_cnt = int(ts_stats.get("dip_events") or 0)
+    slope_30d = float(wg.get("slope_30d") or 0.0)
+
+    semi_bid = min(ref_buy, p10) if (ref_buy > 0 and p10 > 0) else ref_buy
+    if semi_bid > 0 and ref_buy > 0 and semi_bid < ref_buy * 0.90:
+        semi_bid = round(ref_buy * 0.97)
+    fast_sell = max(ref_sell, med) if (ref_sell > 0 and med > 0) else ref_sell
+    greedy_sell = max(fast_sell, p80) if p80 > 0 else fast_sell
+
+    fast_net_1 = rs3_net_per_item(semi_bid, fast_sell, iid) if (semi_bid > 0 and fast_sell > 0) else 0
+    fast_roi = rs3_net_roi(semi_bid, fast_sell, iid) if (semi_bid > 0 and fast_sell > 0) else 0.0
+    greedy_net_1 = rs3_net_per_item(semi_bid, greedy_sell, iid) if (semi_bid > 0 and greedy_sell > 0) else 0
+    greedy_roi = rs3_net_roi(semi_bid, greedy_sell, iid) if (semi_bid > 0 and greedy_sell > 0) else 0.0
+
+    low_30 = wg.get("low_30d", 0)
+    high_30 = wg.get("high_30d", 0)
+    pos_30_str = ""
+    if low_30 > 0 and high_30 > low_30 and ref_buy > 0:
+        pct_pos = max(0.0, min(100.0, (ref_buy - low_30) / float(high_30 - low_30) * 100.0))
+        pos_30_str = f" ({pct_pos:.0f}% of 30d range)"
+
+    if ref_buy <= 0 or ref_sell <= 0:
+        verdict = "🟡 THIN DATA — CHECK IN-GAME"
+    elif slope_30d <= -0.15:
+        verdict = "🔴 AVOID — FALLING KNIFE (30d downtrend)"
+    elif p10 > 0 and ref_buy <= p10 * 1.02 and (fast_roi >= 0.03 or fast_net_1 * max(1, max_qty) >= 5_000_000):
+        verdict = "🔥 STRONG DIP BUY (Near p10 floor)"
+    elif (roi_1 >= 0.03 and max_net >= 1_000_000) or (roi_1 >= 0.015 and max_net >= 2_500_000):
+        verdict = "✅ SOLID FLIP (Live margin profitable)"
+    elif fast_roi >= 0.03 or (net_1 > 0 and max_net >= 500_000):
+        verdict = "🟡 SEMI-LOWBALL FISH (Thin live spread — wait for dip)"
+    else:
+        verdict = "🔴 AVOID — MARGIN GONE AFTER TAX"
+
+    exposure_lines = []
+    offers = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
+    for o in offers:
+        if str(o.get("Item_Name", "")).strip().lower() == name.lower():
+            st = str(o.get("Status", "")).upper()
+            if st in ("OPEN_BUY", "OPEN_SELL"):
+                exposure_lines.append(
+                    f"Active {o.get('Slot')}: {st} ×{int(parse_num(o.get('Qty'))):,} @ {int(parse_num(o.get('Offer_Price'))):,}"
+                )
+    bank = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
+    for b in bank:
+        if str(b.get("Item_Name", "")).strip().lower() == name.lower():
+            bqty = int(parse_num(b.get("Qty")))
+            if bqty > 0:
+                exposure_lines.append(f"Bank ({b.get('Tab', '?')}): ×{bqty:,} ({b.get('Status', 'BANKED')})")
+
+    lines = [
+        f"🔎 **GE Deep Dive: {name}** (`ID {iid}` | {is_f2p} | 4h Limit: `{limit:,}` | {tax_note})",
+        f"**Verdict:** {verdict}",
+        "",
+        "**Live Market**",
+        f"• Instabuy (High): `{live_ib:,}` ({ib_age}) | Instasell (Low): `{live_is:,}` ({is_age})",
+        f"• 5m Avg: `{m5_low:,}`–`{m5_high:,}` (Vol `{m5_lvol:,}` sell / `{m5_hvol:,}` buy)",
+        f"• 1h Avg: `{h1_low:,}`–`{h1_high:,}` (Vol `{h1_vol:,}` | {flow_lbl})",
+    ]
+    if highalch > 0:
+        lines.append(f"• High Alch: `{highalch:,}` gp")
+
+    lines.extend([
+        "",
+        "**Flip & Tax Math (Live IS → Live IB)**",
+        f"• Gross Spread: `{gross_spread:,}` | Tax: `{tax_1:,}` | Break-even Sell: `{be_sell:,}`",
+        f"• Net / Item: `{net_1:+,}` gp (`{roi_1*100:+.2f}%` ROI)",
+    ])
+    if max_qty > 0:
+        lines.append(f"• Max Play (×{max_qty:,}, Cap `{fmt_gp(max_cap)}`): **`{fmt_gp(max_net)}`** net")
+
+    if wg or ts_stats:
+        lines.extend(["", "**Historical & Dip Stats**"])
+    if wg:
+        avg_parts = []
+        if wg.get("guide"):
+            avg_parts.append(f"Guide `{wg['guide']:,}`")
+        if wg.get("avg_7d"):
+            avg_parts.append(f"7d `{wg['avg_7d']:,}`")
+        if wg.get("avg_30d"):
+            avg_parts.append(f"30d `{wg['avg_30d']:,}`")
+        if wg.get("avg_90d"):
+            avg_parts.append(f"90d `{wg['avg_90d']:,}`")
+        if wg.get("avg_1y"):
+            avg_parts.append(f"1y `{wg['avg_1y']:,}`")
+        if avg_parts:
+            lines.append("• Averages: " + " | ".join(avg_parts))
+        if low_30 > 0 and high_30 > 0:
+            lines.append(f"• 30d Range: `{low_30:,}` – `{high_30:,}`{pos_30_str} | 30d Trend: `{slope_30d*100:+.1f}%`")
+    if ts_stats:
+        lines.append(
+            f"• Floors/Targets: p10 Dip `{p10:,}` | Median `{med:,}` | p80 High `{p80:,}`"
+        )
+        lines.append(
+            f"• Weekend PvM Disc: `{wknd_disc*100:+.1f}%` | Dip Rebound: `{reb_rate*100:.0f}%` ({dip_cnt} dips, avg `{reb_h:.0f}h`)"
+        )
+
+    lines.extend([
+        "",
+        "**Suggested Plan**",
+        f"• Bid: `{semi_bid:,}` → Fast Sell: `{fast_sell:,}` (`{fast_net_1:+,}` / `{fast_roi*100:+.1f}%`) | Greedy: `{greedy_sell:,}` (`{greedy_net_1:+,}` / `{greedy_roi*100:+.1f}%`)",
+    ])
+    if exposure_lines:
+        lines.append("• **Your Exposure:** " + " ; ".join(exposure_lines))
+    if alts:
+        lines.append(f"_Other close matches: {', '.join(alts)}_")
+
+    msg = "\n".join(lines)
+    print(msg)
+    if webhook:
+        post_discord(webhook, msg)
+
+
+# =============================================================================
 # MAIN EXECUTION LOOP
 # =============================================================================
 def main() -> None:
@@ -1288,6 +1593,12 @@ def main() -> None:
     mapping = {int(x["id"]): x for x in mapping_raw if "id" in x}
     latest = latest_raw.get("data", {}) if isinstance(latest_raw, dict) else {}
     h1 = h1_raw.get("data", {}) if isinstance(h1_raw, dict) else {}
+
+    # Fast path: Single-item GE Check Shortcut (CHECK_ITEM) -> ONLY post this item & exit!
+    check_item = os.environ.get("CHECK_ITEM", "").strip()
+    if check_item:
+        run_single_item_check(check_item, now_utc, now_str, cfg, webhook, mapping, latest, h1)
+        return
 
     # 2. Resolve High-Ticket Roster + Sync Multi-Source History
     roster = resolve_roster_ids(mapping)
