@@ -1,27 +1,27 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2026-12-26 08:38 UTC,SUMMARY,v3.8.6 | 08:38 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,36019365,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 29 | Roster: 119 items
-2026-12-26 08:38 UTC,PROOF_GATE,Phase 1 Calibration (9/20 | WR 100%),RealLog=LINKED,,,9,,12046693,100.00%,Real Net GP: 12.05M
-2026-12-26 08:38 UTC,FAST_1,Bond,4h | BUY NOW | 4x,125595224,130357022,5,627976120,23808990,3.79%,"6.43M/hr | Vol:2,506/d | Flow:5.22x | EstFill:3.7h"
-2026-12-26 08:38 UTC,FAST_2,White Santa hat,4h | BUY NOW | 3x,41749999,43750000,2,83499998,2250002,2.69%,2.36M/hr | Vol:780/d | Flow:1.57x | EstFill:1.0h
-2026-12-26 08:38 UTC,FAST_3,Soul rune,4h | CAUTION (Dumping) | 3x,980,1060,25000,24500000,1475000,6.02%,795k/hr | Vol:3.04M/d | Flow:0.73x | EstFill:1.9h
-2026-12-26 08:38 UTC,FAST_4,Large crate (timeworn components),4h | BUY NOW | 3x,1497009,1731668,11,16467099,2200286,13.36%,570k/hr | Vol:550/d | Flow:1.00x | EstFill:3.9h
-2026-12-26 08:38 UTC,FAST_5,Super prayer (3),4h | BUY NOW | 16x,14909,20323,439,6545051,2198512,33.59%,550k/hr | Vol:46.5k/d | Flow:4.91x | EstFill:4.0h
-2026-12-26 08:38 UTC,FAST_6,Super Guthix brew flask (6),4h | BUY NOW | 10x,38760,48749,225,8721000,2028375,23.26%,507k/hr | Vol:10.1k/d | Flow:1.00x | EstFill:4.0h
-2026-12-26 08:38 UTC,FAST_7,Greater ghostly ink,4h | BUY NOW | 11x,7366,8332,1564,11520424,1251200,10.86%,313k/hr | Vol:137.0k/d | Flow:1.10x | EstFill:4.0h
-2026-12-26 08:38 UTC,FAST_8,Vulnerability bomb,4h | BUY NOW | 6x,18156,19350,1000,18156000,807000,4.44%,308k/hr | Vol:376.8k/d | Flow:5.13x | EstFill:2.6h
-2026-12-26 08:38 UTC,SWING_1,Large crate (timeworn components),12h | BUY NOW (Overnight) | 3x,1497009,1731668,28,41916252,5600728,13.36%,570k/hr | Vol:550/d | Flow:1.00x | EstFill:9.8h
-2026-12-26 08:38 UTC,SWING_2,Super prayer (3),12h | BUY NOW (Overnight) | 16x,14909,20323,1098,16370082,5498784,33.59%,550k/hr | Vol:46.5k/d | Flow:4.91x | EstFill:10.0h
-2026-12-26 08:38 UTC,SWING_3,Super Guthix brew flask (6),12h | BUY NOW (Overnight) | 10x,38760,48749,562,21783120,5066430,23.26%,507k/hr | Vol:10.1k/d | Flow:1.00x | EstFill:10.0h
-2026-12-26 08:38 UTC,SWING_4,Soul rune,12h | BUY NOW (Overnight) | 3x,980,1060,75000,73500000,4425000,6.02%,795k/hr | Vol:3.04M/d | Flow:0.73x | EstFill:5.6h
-2026-12-26 08:38 UTC,SWING_5,Greater ghostly ink,12h | BUY NOW (Overnight) | 11x,7366,8332,3912,28815792,3129600,10.86%,313k/hr | Vol:137.0k/d | Flow:1.10x | EstFill:10.0h
-2026-12-26 08:38 UTC,SWING_6,Exquisite cooking urn (no rune),12h | BUY NOW (Overnight) | 3x,19708,25301,600,11824800,3052200,25.81%,305k/hr | Vol:10.4k/d | Flow:1.00x | EstFill:10.0h
-2026-12-26 08:38 UTC,SWING_7,Masterwork sinew,12h | BUY NOW (Overnight) | 17x,68329,77369,375,25623375,2809875,10.97%,281k/hr | Vol:20.1k/d | Flow:1.00x | EstFill:10.0h
-2026-12-26 08:38 UTC,SWING_8,Rocktail soup,12h | BUY NOW (Overnight) | 11x,19173,23429,693,13286889,2625084,19.76%,"263k/hr | Vol:4,916/d | Flow:1.36x | EstFill:10.0h"
-2026-12-26 08:38 UTC,HIGH_TICKET,Dracolich vambraces,🔥 BUY DIP NOW [WKND],15023008,24186501,100,1502300800,867976300,57.78%,Vol:11/d | Live 15.01M/22.00M | p10 16.44M | WkndDisc -11.9% | Reb 100% (8h) | 30d +0.0% | Vol 11/d
-2026-12-26 08:38 UTC,HIGH_TICKET,Dracolich boots,🔥 BUY DIP NOW [WKND],15969471,23868234,100,1596947100,742139900,46.47%,Vol:17/d | Live 15.95M/22.00M | p10 18.64M | WkndDisc -8.1% | Reb 75% (9h) | 30d +0.0% | Vol 17/d
-2026-12-26 08:38 UTC,HIGH_TICKET,Cryptbloom boots,🔥 BUY DIP NOW [WKND],24231619,30723137,82,1986992758,481918592,24.25%,Vol:33/d | Live 24.21M/29.50M | p10 25.47M | WkndDisc -7.8% | Reb 82% (39h) | 30d +0.0% | Vol 33/d
-2026-12-26 08:38 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],304971667,330660990,6,1829830002,114456624,6.26%,Vol:4/d | Live 304.67M/305.00M | p10 305.53M | WkndDisc +0.0% | Reb 100% (56h) | 30d +0.0% | Vol 4/d
-2026-12-26 08:38 UTC,HIGH_TICKET,Eldritch crossbow,⚡ INSTANT ARB,842084139,903870000,2,1684168278,87416922,5.19%,"Vol:10/d | Comps IB: 1x Eldritch crossbow limb@280.00M (Vol 4/d) + 1x Eldritch crossbow mechanism@285.00M (Vol 2/d) + 1x Eldritch crossbow stock@277.08M (Vol 6/d) (Tot 842.08M) | Finished Spread: IS 884,000,000 / IB 913,000,000 | Instabuy Net: 87.42M (+5.2%) | Vol 10/d"
-2026-12-26 08:38 UTC,HIGH_TICKET,Fractured Staff of Armadyl,⚡ INSTANT ARB,920000000,974160000,2,1840000000,69353600,3.77%,"Vol:36/d | Comps IB: 1x Fractured Armadyl symbol@307.00M (Vol 9/d) + 1x Fractured stabilisation gem@308.00M (Vol 5/d) + 1x Staff of Armadyl's fractured shaft@305.00M (Vol 4/d) (Tot 920.00M) | Finished Spread: IS 960,000,000 / IB 984,000,000 | Instabuy Net: 69.35M (+3.8%) | Vol 36/d"
-2026-12-26 08:38 UTC,MACHINE_ARB,Primal platebody + 5,1x Alchemiser mk. II (15/hr),3190232,,,8039384640,23141160,,Net/Item: 9183 | Daily: +3.31M | Weekly: +23.14M
-2026-12-26 08:38 UTC,MACHINE_ARB,Large blunt orikalkum salvage,1x Alchemiser mk. II (15/hr),92511,,,233127720,17398080,,Net/Item: 6904 | Daily: +2.49M | Weekly: +17.40M
+2026-12-26 08:43 UTC,SUMMARY,v3.8.6 | 08:43 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,46506581,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 28 | Roster: 119 items
+2026-12-26 08:43 UTC,PROOF_GATE,Phase 1 Calibration (9/20 | WR 100%),RealLog=LINKED,,,9,,12046693,100.00%,Real Net GP: 12.05M
+2026-12-26 08:43 UTC,FAST_1,Bond,4h | BUY NOW | 5x,125818310,132364792,5,629091550,32732410,5.20%,"8.84M/hr | Vol:2,506/d | Flow:5.22x | EstFill:3.7h"
+2026-12-26 08:43 UTC,FAST_2,White Santa hat,4h | BUY NOW | 4x,41300002,43700001,2,82600004,3051998,3.69%,3.20M/hr | Vol:780/d | Flow:1.57x | EstFill:1.0h
+2026-12-26 08:43 UTC,FAST_3,Soul rune,4h | CAUTION (Dumping) | 4x,980,1060,25000,24500000,1475000,6.02%,795k/hr | Vol:3.04M/d | Flow:0.73x | EstFill:1.9h
+2026-12-26 08:43 UTC,FAST_4,Uncut dragonstone,4h | BUY NOW | 2x,5266,5554,10000,52660000,1770000,3.36%,571k/hr | Vol:1.45M/d | Flow:0.89x | EstFill:3.1h
+2026-12-26 08:43 UTC,FAST_5,Large crate (timeworn components),4h | BUY NOW | 4x,1497009,1731668,11,16467099,2200286,13.36%,570k/hr | Vol:550/d | Flow:1.00x | EstFill:3.9h
+2026-12-26 08:43 UTC,FAST_6,Super prayer (3),4h | BUY NOW | 17x,14909,20323,439,6545051,2198512,33.59%,550k/hr | Vol:46.5k/d | Flow:4.91x | EstFill:4.0h
+2026-12-26 08:43 UTC,FAST_7,Onyx bolt tips,4h | CAUTION (Dumping) | 2x,4029,4218,10000,40290000,1050000,2.61%,511k/hr | Vol:1.87M/d | Flow:0.00x | EstFill:2.1h
+2026-12-26 08:43 UTC,FAST_8,Super Guthix brew flask (6),4h | BUY NOW | 11x,38760,48749,225,8721000,2028375,23.26%,507k/hr | Vol:10.1k/d | Flow:1.00x | EstFill:4.0h
+2026-12-26 08:43 UTC,SWING_1,Bond,12h | BUY NOW (Overnight) | 5x,125818310,132364792,13,1635638030,85104266,5.20%,"8.84M/hr | Vol:2,506/d | Flow:5.22x | EstFill:9.6h"
+2026-12-26 08:43 UTC,SWING_2,Large crate (timeworn components),12h | BUY NOW (Overnight) | 4x,1497009,1731668,28,41916252,5600728,13.36%,570k/hr | Vol:550/d | Flow:1.00x | EstFill:9.8h
+2026-12-26 08:43 UTC,SWING_3,Super prayer (3),12h | BUY NOW (Overnight) | 17x,14909,20323,1098,16370082,5498784,33.59%,550k/hr | Vol:46.5k/d | Flow:4.91x | EstFill:10.0h
+2026-12-26 08:43 UTC,SWING_4,Super Guthix brew flask (6),12h | BUY NOW (Overnight) | 11x,38760,48749,562,21783120,5066430,23.26%,507k/hr | Vol:10.1k/d | Flow:1.00x | EstFill:10.0h
+2026-12-26 08:43 UTC,SWING_5,Soul rune,12h | BUY NOW (Overnight) | 4x,980,1060,75000,73500000,4425000,6.02%,795k/hr | Vol:3.04M/d | Flow:0.73x | EstFill:5.6h
+2026-12-26 08:43 UTC,SWING_6,Greater ghostly ink,12h | BUY NOW (Overnight) | 12x,7366,8332,3912,28815792,3129600,10.86%,313k/hr | Vol:137.0k/d | Flow:1.10x | EstFill:10.0h
+2026-12-26 08:43 UTC,SWING_7,Exquisite cooking urn (no rune),12h | BUY NOW (Overnight) | 4x,19708,25301,600,11824800,3052200,25.81%,305k/hr | Vol:10.4k/d | Flow:1.00x | EstFill:10.0h
+2026-12-26 08:43 UTC,SWING_8,Masterwork sinew,12h | BUY NOW (Overnight) | 18x,68329,77369,375,25623375,2809875,10.97%,281k/hr | Vol:20.1k/d | Flow:1.00x | EstFill:10.0h
+2026-12-26 08:43 UTC,HIGH_TICKET,Dracolich vambraces,🔥 BUY DIP NOW [WKND],15023008,24186501,100,1502300800,867976300,57.78%,Vol:11/d | Live 15.01M/22.00M | p10 16.44M | WkndDisc -11.9% | Reb 100% (8h) | 30d +0.0% | Vol 11/d
+2026-12-26 08:43 UTC,HIGH_TICKET,Dracolich boots,🔥 BUY DIP NOW [WKND],15969471,23868234,100,1596947100,742139900,46.47%,Vol:17/d | Live 15.95M/22.00M | p10 18.64M | WkndDisc -8.1% | Reb 75% (9h) | 30d +0.0% | Vol 17/d
+2026-12-26 08:43 UTC,HIGH_TICKET,Cryptbloom boots,🔥 BUY DIP NOW [WKND],24231619,30723137,82,1986992758,481918592,24.25%,Vol:33/d | Live 24.21M/29.50M | p10 25.47M | WkndDisc -7.8% | Reb 82% (39h) | 30d +0.0% | Vol 33/d
+2026-12-26 08:43 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],304971667,330660990,6,1829830002,114456624,6.26%,Vol:4/d | Live 304.67M/305.00M | p10 305.53M | WkndDisc +0.0% | Reb 100% (56h) | 30d +0.0% | Vol 4/d
+2026-12-26 08:43 UTC,HIGH_TICKET,Eldritch crossbow,⚡ INSTANT ARB,842084139,903870000,2,1684168278,87416922,5.19%,"Vol:10/d | Comps IB: 1x Eldritch crossbow limb@280.00M (Vol 4/d) + 1x Eldritch crossbow mechanism@285.00M (Vol 2/d) + 1x Eldritch crossbow stock@277.08M (Vol 6/d) (Tot 842.08M) | Finished Spread: IS 884,000,000 / IB 913,000,000 | Instabuy Net: 87.42M (+5.2%) | Vol 10/d"
+2026-12-26 08:43 UTC,HIGH_TICKET,Fractured Staff of Armadyl,⚡ INSTANT ARB,920000000,974160000,2,1840000000,69353600,3.77%,"Vol:36/d | Comps IB: 1x Fractured Armadyl symbol@307.00M (Vol 9/d) + 1x Fractured stabilisation gem@308.00M (Vol 5/d) + 1x Staff of Armadyl's fractured shaft@305.00M (Vol 4/d) (Tot 920.00M) | Finished Spread: IS 960,000,000 / IB 984,000,000 | Instabuy Net: 69.35M (+3.8%) | Vol 36/d"
+2026-12-26 08:43 UTC,MACHINE_ARB,Primal platebody + 5,1x Alchemiser mk. II (15/hr),3190232,,,8039384640,23141160,,Net/Item: 9183 | Daily: +3.31M | Weekly: +23.14M
+2026-12-26 08:43 UTC,MACHINE_ARB,Large blunt orikalkum salvage,1x Alchemiser mk. II (15/hr),92511,,,233127720,17398080,,Net/Item: 6904 | Daily: +2.49M | Weekly: +17.40M
