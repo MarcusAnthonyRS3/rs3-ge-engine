@@ -1,4 +1,6 @@
 Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_Net_GP,Avg_Net_ROI,Avg_Fill_H,Status
+6733,Archers' ring,SWING_MID,4,4,4,0,100.0%,100.0%,2816666,8.50%,4.0h,TESTING
+1615,Dragonstone,ARCH_INV_SKILLING,6,6,3,3,100.0%,50.0%,2496397,1.51%,5.5h,TESTING
 1631,Uncut dragonstone,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,839016,2.48%,2.5h,DEMOTED
 33505,Puzzle box skipping ticket,SWING_MID,3,3,0,3,100.0%,0.0%,335932,5.46%,2.5h,DEMOTED
 440,Iron ore,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,164520,14.68%,2.5h,DEMOTED
@@ -103,6 +105,5 @@ Item_ID,Item_Name,Bucket,Total_Calls,Filled,Wins,Misses,Fill_Rate,Win_Rate,Cum_N
 28227,Super Saradomin brew flask (6),POTIONS_HERBLORE,3,3,0,3,100.0%,0.0%,-143565,-2.63%,2.5h,DEMOTED
 1513,Magic logs,ARCH_INV_SKILLING,1,1,0,1,100.0%,0.0%,-152856,-2.45%,2.5h,TESTING
 48022,Dinosaur hide,SWING_MID,3,3,0,3,100.0%,0.0%,-160091,-1.72%,2.5h,DEMOTED
-1615,Dragonstone,ARCH_INV_SKILLING,3,3,0,3,100.0%,0.0%,-1072699,-4.87%,2.5h,DEMOTED
 9245,Onyx bolts (e),FLOOR_BACKED,1,1,0,1,100.0%,0.0%,-2434831,-2.86%,2.5h,TESTING
 6920,Item 6920,PVM_GEAR,1,1,0,1,100.0%,0.0%,-2960000,-3.32%,2.5h,TESTING
