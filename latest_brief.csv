@@ -1,37 +1,37 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2026-12-27 10:09 UTC,SUMMARY,v4.1.8 | 10:09 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,18435688,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 23 | Roster: 239 items
-2026-12-27 10:09 UTC,PROOF_GATE,Phase 1 Calibration (12/20 | WR 100%),RealLog=LINKED,,,12,,25443038,100.00%,Real Net GP: 25.44M
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Zamorak godsword,Main 1 | HOLD,1799994,1799994,8,,,,"Live IS 861,011 / IB 1,799,994 | Vol 199/d | ⏱️ 1.1h | Offer Age 1.6h"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Staff of Armadyl's fractured shaft,Main 2 | HOLD,308609001,308609001,1,,,,"Live IS 309,609,000 / IB 305,000,000 | Vol 6/d | ⏱️ 21m | Offer Age 1.6h"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Greater Barge ability codex,Main 3 | HOLD,109081014,109081014,4,,,,"Live IS 108,972,041 / IB 124,999,999 | Vol 18/d | ⏱️ 31m | Offer Age 0.4h"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,White Santa hat,Main 4 | ⬇️ UNDERCUT (HOLD — BELOW BREAK-EVEN),40899999,40899999,1,,,,"Undercut at IB `40,098,002` (yours `40,899,999` | ⏱️ 2m). ⚠️ Chasing to `40,098,001` drops below break-even `40,102,040` (-0.0%) — **HOLD** or re-evaluate."
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Anima Core helm of Zaros,Main 5 | HOLD,8700000,8700000,1,,,,"Live IS 8,781,738 / IB 8,750,000 | Vol 69/d | ⏱️ 43m | Offer Age 0.4h"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Alchemical hydrix,Main 6 | ⬇️ UNDERCUT,82499999,82499999,15,,,,"Undercut at IB `78,000,000` (yours `82,499,999` | ⏱️ 28m). Edit Sell → `77,999,999` | New Net **10.43M** (+0.9%)"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Prayer potion (4),Main 7 | HOLD,2646,2646,4998,,,,"Live IS 2,645 / IB 2,861 | Vol 46.9k/d | ⏱️ 22m | Offer Age 0.4h"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Reaper necklace,Main 8 | HOLD,27669999,27669999,8,,,,"Live IS 27,653,560 / IB 33,419,969 | Vol 24/d | ⏱️ 41m | Offer Age 1.6h"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Green Santa hat,F2P 1 | HOLD,224999999,224999999,1,,,,"Live IS 216,100,070 / IB 224,999,998 | Vol 51/d | ⏱️ 40m | Offer Age 0.0h"
-2026-12-27 10:09 UTC,ACTIVE_OFFER,Golden partyhat,F2P 2 | HOLD,124999999,124999999,1,,,,"Live IS 116,210,727 / IB 118,980,000 | Vol 69/d | ⏱️ 54m | Offer Age 0.0h"
-2026-12-27 10:09 UTC,FAST_1,Dragon dart tip,⚡ ACTIVE | BUY NOW | 5x,2494,2944,29800,74321200,11681600,15.72%,2.92M/slot-hr | Vol `1.30M/d` | Lim `100k` | `13.0x lim/d` | ⏱️ 4m | Flow:2.20x | EstFill:4.0h
-2026-12-27 10:09 UTC,FAST_2,Powder of penance,⚡ ACTIVE | CAUTION (Dumping) | 3x,822999,918112,88,72423912,6754088,9.33%,"1.69M/slot-hr | Vol `9,655/d` | Lim `100` | `96.5x lim/d` | ⏱️ 2m | Flow:0.36x | EstFill:4.0h"
-2026-12-27 10:09 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-27 10:09 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-27 10:09 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-27 10:09 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-27 10:09 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-27 10:09 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-27 10:09 UTC,SWING_1,Dragon dart tip,🌙 OVERNIGHT | BUY NOW (Overnight) | 5x,2494,2944,74502,185807988,29204784,15.72%,2.92M/slot-hr | Vol `1.30M/d` | Lim `100k` | `13.0x lim/d` | ⏱️ 4m | Flow:2.20x | EstFill:10.0h
-2026-12-27 10:09 UTC,SWING_2,Powder of penance,🌙 OVERNIGHT | WAIT (Dumping) | 3x,822999,918112,220,181059780,16885220,9.33%,"1.69M/slot-hr | Vol `9,655/d` | Lim `100` | `96.5x lim/d` | ⏱️ 2m | Flow:0.36x | EstFill:10.0h"
-2026-12-27 10:09 UTC,SWING_3,Flesh rune,🌙 OVERNIGHT | BUY NOW (Overnight) | 16x,458,512,42000,19236000,1848000,9.61%,185k/slot-hr | Vol `3.71M/d` | Lim `25k` | `148x lim/d` | ⏱️ 2m | Flow:2.13x | EstFill:10.0h
-2026-12-27 10:09 UTC,SWING_4,Fellstalk incense sticks,🌙 OVERNIGHT | BUY NOW (Overnight) | 37x,15890,18257,505,8024450,1011010,12.60%,101k/slot-hr | Vol `12.8k/d` | Lim `1k` | `12.8x lim/d` | ⏱️ 46m | Flow:1.00x | EstFill:10.0h
-2026-12-27 10:09 UTC,SWING_5,Miasma rune,🌙 OVERNIGHT | WAIT (Dumping) | 5x,461,540,23137,10666157,1596453,14.97%,160k/slot-hr | Vol `1.82M/d` | Lim `25k` | `72.7x lim/d` | ⏱️ 2m | Flow:0.33x | EstFill:10.0h
-2026-12-27 10:09 UTC,SWING_6,Onyx dust,🌙 OVERNIGHT | WAIT (Dumping) | 13x,9896,10749,1759,17407064,1124001,6.46%,112k/slot-hr | Vol `340.9k/d` | Lim `1k` | `341x lim/d` | ⏱️ 3m | Flow:0.00x | EstFill:10.0h
-2026-12-27 10:09 UTC,SWING_7,Powder of burials,🌙 OVERNIGHT | WAIT (Dumping) | 12x,632799,679199,31,19616769,1017327,5.19%,"103k/slot-hr | Vol `1,140/d` | Lim `100` | `11.4x lim/d` | ⏱️ 5m | Flow:0.54x | EstFill:9.8h"
-2026-12-27 10:09 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2026-12-27 10:09 UTC,HIGH_TICKET,Elite Dracolich hauberk,🔥 BUY DIP NOW [WKND],282090061,301167920,5,1410450305,65272505,4.63%,Vol:34/d | 🌙 OVERNIGHT | 4.50M/slot-hr | Score 69 | Dep 64% | 30dPos 2% | ⏱️ 57m | Vol `34/d` | Lim `100` | `0.3x lim/d` | Live 281.81M/303.00M | p10 283.46M | Reb 100% (14h) | 30d -7.7%
-2026-12-27 10:09 UTC,HIGH_TICKET,Greater Barge ability codex,🔥 BUY DIP NOW [WKND],109081013,124174434,2,218162026,25219866,11.56%,Vol:18/d | 🌙 OVERNIGHT | 1.65M/slot-hr | Score 55 | Dep 36% | 30dPos 12% | ⏱️ 31m | Vol `18/d` | Lim `2` | `9.0x lim/d` | Live 108.97M/125.00M | p10 117.00M | Reb 100% (15h) | 30d -6.6%
-2026-12-27 10:09 UTC,HIGH_TICKET,Heart of the Warrior,🔥 BUY DIP NOW [WKND],11122111,15347508,4,44488444,15673788,35.23%,Vol:29/d | 🌙 OVERNIGHT | 1.84M/slot-hr | Score 45 | Dep 40% | 30dPos 22% | ⏱️ 1.3h | Vol `29/d` | Lim `10` | `2.9x lim/d` | Live 11.11M/17.82M | p10 11.97M | Reb 100% (8h) | 30d +159.3%
-2026-12-27 10:09 UTC,HIGH_TICKET,Large bladed rune salvage,🔥 BUY DIP NOW [WKND],22910,26977,4059,92991690,14320152,15.40%,Vol:27.1k/d | 🌙 OVERNIGHT | 1.39M/slot-hr | Score 78 | Dep 69% | 30dPos 0% | ⏱️ 3m | Vol `27.1k/d` | Lim `25k` | `1.1x lim/d` | Live 23k/27k | p10 26k | Reb 100% (10h) | 30d -0.8%
-2026-12-27 10:09 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],305803158,330660495,1,305803158,18244128,5.97%,Vol:6/d | 🌙 OVERNIGHT | 332k/slot-hr | Score 49 | Dep 25% | 30dPos 17% | ⏱️ 21m | Vol `6/d` | Lim `10` | `0.6x lim/d` | Live 309.61M/305.00M | p10 304.28M | Reb 75% (55h) | 30d -8.3%
-2026-12-27 10:09 UTC,HIGH_TICKET,Torva platebody,🔥 BUY DIP NOW [WKND],53166226,60018416,2,106332452,11303644,10.63%,Vol:24/d | 🌙 OVERNIGHT | 349k/slot-hr | Score 54 | Dep 42% | 30dPos 17% | ⏱️ 1.7h | Vol `24/d` | Lim `2` | `12.0x lim/d` | Live 53.11M/56.89M | p10 56.20M | Reb 91% (32h) | 30d -5.2%
-2026-12-27 10:09 UTC,MACHINE_ARB,Dragon longsword,1x Alchemiser mk. II (15/hr),49835,,,125584200,24141600,,Net/Item: 9580 | Daily: +3.45M | Weekly: +24.14M
-2026-12-27 10:09 UTC,MACHINE_ARB,Dormant anima core helm,1x Alchemiser mk. II (15/hr),111012,,,279750240,21175560,,Net/Item: 8403 | Daily: +3.03M | Weekly: +21.18M
+2026-12-27 10:19 UTC,SUMMARY,v4.1.8 | 10:19 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,2000000000,20908318,,Window: 🟢 ACTIVE DIPS | High-Ticket Dips: 23 | Roster: 239 items
+2026-12-27 10:19 UTC,PROOF_GATE,Phase 1 Calibration (12/20 | WR 100%),RealLog=LINKED,,,12,,25443038,100.00%,Real Net GP: 25.44M
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Zamorak godsword,Main 1 | HOLD,1799994,1799994,8,,,,"Live IS 861,011 / IB 1,799,994 | Vol 199/d | ⏱️ 1.3h | Offer Age 1.8h"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Staff of Armadyl's fractured shaft,Main 2 | HOLD,308609001,308609001,1,,,,"Live IS 309,609,000 / IB 305,000,000 | Vol 6/d | ⏱️ 30m | Offer Age 1.8h"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Greater Barge ability codex,Main 3 | HOLD,109081014,109081014,4,,,,"Live IS 108,972,041 / IB 124,999,999 | Vol 18/d | ⏱️ 41m | Offer Age 0.6h"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,White Santa hat,Main 4 | ⬇️ UNDERCUT (HOLD — BELOW BREAK-EVEN),40899999,40899999,1,,,,"Undercut at IB `40,098,002` (yours `40,899,999` | ⏱️ 9m). ⚠️ Chasing to `40,098,001` drops below break-even `40,102,040` (-0.0%) — **HOLD** or re-evaluate."
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Anima Core helm of Zaros,Main 5 | HOLD,8700000,8700000,1,,,,"Live IS 8,781,738 / IB 8,750,000 | Vol 69/d | ⏱️ 52m | Offer Age 0.6h"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Alchemical hydrix,Main 6 | ⬇️ UNDERCUT,82499999,82499999,15,,,,"Undercut at IB `78,000,000` (yours `82,499,999` | ⏱️ 37m). Edit Sell → `77,999,999` | New Net **10.43M** (+0.9%)"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Prayer potion (4),Main 7 | HOLD,2646,2646,4998,,,,"Live IS 2,646 / IB 2,861 | Vol 46.9k/d | ⏱️ 7m | Offer Age 0.6h"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Reaper necklace,Main 8 | HOLD,27669999,27669999,8,,,,"Live IS 27,653,560 / IB 33,419,969 | Vol 24/d | ⏱️ 51m | Offer Age 1.8h"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Green Santa hat,F2P 1 | HOLD,224999997,224999997,1,,,,"Live IS 216,100,070 / IB 224,999,998 | Vol 51/d | ⏱️ 50m | Offer Age 0.1h"
+2026-12-27 10:19 UTC,ACTIVE_OFFER,Golden partyhat,F2P 2 | HOLD,118979999,118979999,1,,,,"Live IS 116,210,727 / IB 118,980,000 | Vol 69/d | ⏱️ 1.1h | Offer Age 0.1h"
+2026-12-27 10:19 UTC,FAST_1,Dragon dart tip,⚡ ACTIVE | BUY NOW | 6x,2494,2944,29800,74321200,11681600,15.72%,2.92M/slot-hr | Vol `1.30M/d` | Lim `100k` | `13.0x lim/d` | ⏱️ 9m | Flow:2.20x | EstFill:4.0h
+2026-12-27 10:19 UTC,FAST_2,Powder of penance,⚡ ACTIVE | CAUTION (Dumping) | 4x,822999,918112,88,72423912,6754088,9.33%,"1.69M/slot-hr | Vol `9,655/d` | Lim `100` | `96.5x lim/d` | ⏱️ 5m | Flow:0.36x | EstFill:4.0h"
+2026-12-27 10:19 UTC,FAST_3,Super runecrafting (3),⚡ ACTIVE | BUY NOW | 2x,61780,77976,74,4571720,1083138,23.69%,"272k/slot-hr | Vol `2,665/d` | Lim `2.5k` | `1.1x lim/d` | ⏱️ 2m | Flow:1.00x | EstFill:4.0h"
+2026-12-27 10:19 UTC,FAST_4,Manuscript of Bik,⚡ ACTIVE | CAUTION (Dumping) | 2x,6452964,6939119,4,25811856,1389492,5.38%,"365k/slot-hr | Vol `1,125/d` | Lim `10` | `112x lim/d` | ⏱️ 9m | Flow:0.00x | EstFill:3.8h"
+2026-12-27 10:19 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-27 10:19 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-27 10:19 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-27 10:19 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2026-12-27 10:19 UTC,SWING_1,Dragon dart tip,🌙 OVERNIGHT | BUY NOW (Overnight) | 6x,2494,2944,74502,185807988,29204784,15.72%,2.92M/slot-hr | Vol `1.30M/d` | Lim `100k` | `13.0x lim/d` | ⏱️ 9m | Flow:2.20x | EstFill:10.0h
+2026-12-27 10:19 UTC,SWING_2,Powder of penance,🌙 OVERNIGHT | WAIT (Dumping) | 4x,822999,918112,220,181059780,16885220,9.33%,"1.69M/slot-hr | Vol `9,655/d` | Lim `100` | `96.5x lim/d` | ⏱️ 5m | Flow:0.36x | EstFill:10.0h"
+2026-12-27 10:19 UTC,SWING_3,Super runecrafting (3),🌙 OVERNIGHT | BUY NOW (Overnight) | 2x,61780,77976,186,11491080,2722482,23.69%,"272k/slot-hr | Vol `2,665/d` | Lim `2.5k` | `1.1x lim/d` | ⏱️ 2m | Flow:1.00x | EstFill:10.0h"
+2026-12-27 10:19 UTC,SWING_4,Bottled dinosaur roar,🌙 OVERNIGHT | BUY NOW (Overnight) | 2x,5898,6752,2994,17658612,2152686,12.19%,299k/slot-hr | Vol `293.9k/d` | Lim `1k` | `294x lim/d` | ⏱️ 1m | Flow:3.43x | EstFill:7.2h
+2026-12-27 10:19 UTC,SWING_5,Flesh rune,🌙 OVERNIGHT | BUY NOW (Overnight) | 17x,458,512,42000,19236000,1848000,9.61%,185k/slot-hr | Vol `3.71M/d` | Lim `25k` | `148x lim/d` | ⏱️ 4m | Flow:2.13x | EstFill:10.0h
+2026-12-27 10:19 UTC,SWING_6,Water battlestaff,🌙 OVERNIGHT | BUY NOW (Overnight) | 2x,4805,5373,3513,16879965,1619493,9.59%,162k/slot-hr | Vol `188.8k/d` | Lim `5k` | `37.8x lim/d` | ⏱️ 2m | Flow:1.07x | EstFill:10.0h
+2026-12-27 10:19 UTC,SWING_7,Manuscript of Bik,🌙 OVERNIGHT | WAIT (Dumping) | 2x,6452964,6939119,10,64529640,3473730,5.38%,"365k/slot-hr | Vol `1,125/d` | Lim `10` | `112x lim/d` | ⏱️ 9m | Flow:0.00x | EstFill:9.5h"
+2026-12-27 10:19 UTC,SWING_8,Extreme antisanguine (4),🌙 OVERNIGHT | BUY NOW (Overnight) | 2x,26008,33997,187,4863496,1366970,28.11%,"137k/slot-hr | Vol `3,991/d` | Lim `1k` | `4.0x lim/d` | ⏱️ 40m | Flow:1.00x | EstFill:10.0h"
+2026-12-27 10:19 UTC,HIGH_TICKET,Elite Dracolich hauberk,🔥 BUY DIP NOW [WKND],282090061,301167920,5,1410450305,65272505,4.63%,Vol:34/d | 🌙 OVERNIGHT | 4.50M/slot-hr | Score 69 | Dep 64% | 30dPos 2% | ⏱️ 1.1h | Vol `34/d` | Lim `100` | `0.3x lim/d` | Live 281.81M/303.00M | p10 283.46M | Reb 100% (14h) | 30d -7.7%
+2026-12-27 10:19 UTC,HIGH_TICKET,Greater Barge ability codex,🔥 BUY DIP NOW [WKND],109081013,124174434,2,218162026,25219866,11.56%,Vol:18/d | 🌙 OVERNIGHT | 1.65M/slot-hr | Score 55 | Dep 36% | 30dPos 12% | ⏱️ 41m | Vol `18/d` | Lim `2` | `9.0x lim/d` | Live 108.97M/125.00M | p10 117.00M | Reb 100% (15h) | 30d -6.6%
+2026-12-27 10:19 UTC,HIGH_TICKET,Heart of the Warrior,🔥 BUY DIP NOW [WKND],11122111,15347508,4,44488444,15673788,35.23%,Vol:29/d | 🌙 OVERNIGHT | 1.84M/slot-hr | Score 45 | Dep 40% | 30dPos 22% | ⏱️ 1.4h | Vol `29/d` | Lim `10` | `2.9x lim/d` | Live 11.11M/17.82M | p10 11.97M | Reb 100% (8h) | 30d +159.3%
+2026-12-27 10:19 UTC,HIGH_TICKET,Large bladed rune salvage,🔥 BUY DIP NOW [WKND],23073,26977,4059,93653307,13658535,14.58%,Vol:27.1k/d | 🌙 OVERNIGHT | 1.33M/slot-hr | Score 78 | Dep 69% | 30dPos 0% | ⏱️ 2m | Vol `27.1k/d` | Lim `25k` | `1.1x lim/d` | Live 23k/27k | p10 26k | Reb 100% (10h) | 30d -0.8%
+2026-12-27 10:19 UTC,HIGH_TICKET,Staff of Armadyl's fractured shaft,🔥 BUY DIP NOW [WKND],305803158,330660495,1,305803158,18244128,5.97%,Vol:6/d | 🌙 OVERNIGHT | 332k/slot-hr | Score 49 | Dep 25% | 30dPos 17% | ⏱️ 30m | Vol `6/d` | Lim `10` | `0.6x lim/d` | Live 309.61M/305.00M | p10 304.28M | Reb 75% (55h) | 30d -8.3%
+2026-12-27 10:19 UTC,HIGH_TICKET,Torva platebody,🔥 BUY DIP NOW [WKND],53166226,60018416,2,106332452,11303644,10.63%,Vol:24/d | 🌙 OVERNIGHT | 349k/slot-hr | Score 54 | Dep 42% | 30dPos 17% | ⏱️ 1.9h | Vol `24/d` | Lim `2` | `12.0x lim/d` | Live 53.11M/56.89M | p10 56.20M | Reb 91% (32h) | 30d -5.2%
+2026-12-27 10:19 UTC,MACHINE_ARB,Dragon longsword,1x Alchemiser mk. II (15/hr),49835,,,125584200,24141600,,Net/Item: 9580 | Daily: +3.45M | Weekly: +24.14M
+2026-12-27 10:19 UTC,MACHINE_ARB,Dormant anima core helm,1x Alchemiser mk. II (15/hr),111012,,,279750240,21175560,,Net/Item: 8403 | Daily: +3.03M | Weekly: +21.18M
