@@ -1,36 +1,36 @@
 {
-  "version": "4.1.7",
-  "last_run_utc": "2026-12-27 09:39 UTC",
+  "version": "4.1.8",
+  "last_run_utc": "2026-12-27 10:09 UTC",
   "roster_count": 239,
-  "urgent_dips": 24,
-  "live_board_message_id": "1586680008347357215",
+  "urgent_dips": 23,
+  "live_board_message_id": "1586687561949257838",
   "live_board_message_ids": [
-    "1586680008347357215",
-    "1586680010952024219",
-    "1586680013363617793",
-    "1586680015825928224",
-    "1586680018296242269"
+    "1586687561949257838",
+    "1586687564545392802",
+    "1586687567477342229",
+    "1586687569662320746",
+    "1586687572518641665"
   ],
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
-      "sig": "282090061:301605462",
-      "since": 1798348878
+      "sig": "282090061:301167920",
+      "since": 1798366183
     },
     "Greater Barge ability codex": {
-      "sig": "109081013:124302138",
-      "since": 1798364385
-    },
-    "Dracolich vambraces": {
-      "sig": "15023008:23752080",
-      "since": 1798351696
+      "sig": "109081013:124174434",
+      "since": 1798366183
     },
     "Heart of the Warrior": {
-      "sig": "11122111:15216003",
-      "since": 1798353818
+      "sig": "11122111:15347508",
+      "since": 1798366183
     },
-    "Alchemical hydrix": {
-      "sig": "76645989:82483659",
-      "since": 1798356126
+    "Large bladed rune salvage": {
+      "sig": "22910:26977",
+      "since": 1798366183
+    },
+    "Staff of Armadyl's fractured shaft": {
+      "sig": "305803158:330660495",
+      "since": 1798366183
     }
   }
 }
