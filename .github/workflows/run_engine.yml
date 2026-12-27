@@ -1,116 +1,54 @@
 name: RS3 GE Self-Learning Engine
-
-
-
 on:
-
-  schedule:
-
-    - cron: '*/15 * * * *'
-
-  workflow_dispatch:
-
-    inputs:
-
-      mode:
-
-        description: 'Run mode (report_now, auto, check_item)'
-
-        required: false
-
-        default: 'report_now'
-
-      item:
-
-        description: 'Item name for check_item mode'
-
-        required: false
-
-        default: ''
-
-
-
+schedule:
+- cron: '*/15 * * * *'
+workflow_dispatch:
+inputs:
+mode:
+description: 'Run mode (report_now, auto, check_item)'
+required: false
+default: 'report_now'
+item:
+description: 'Item name for check_item mode'
+required: false
+default: ''
 permissions:
-
-  contents: write
-
-
-
+contents: write
 concurrency:
-
-  group: rs3-ge-engine
-
-  cancel-in-progress: false
-
-
-
+group: rs3-ge-engine
+cancel-in-progress: false
 jobs:
-
-  run-engine:
-
-    runs-on: ubuntu-latest
-
-    steps:
-
-      - uses: actions/checkout@v4
-
-        with:
-
-          fetch-depth: 0
-
-
-
-      - uses: actions/setup-python@v5
-
-        with:
-
-          python-version: '3.11'
-
-
-
-      - name: Install dependencies
-
-        run: pip install --quiet requests
-
-
-
-      - name: Run RS3 GE Engine
-
-        env:
-
-          ACTIVE_OFFERS_CSV_URL: ${{ secrets.ACTIVE_OFFERS_CSV_URL }}
-
-          BANK_INVENTORY_CSV_URL: ${{ secrets.BANK_INVENTORY_CSV_URL }}
-
-          CHECK_ITEM: ${{ github.event.inputs.item }}
-
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-
-        run: python engine.py ${{ github.event.inputs.mode || 'auto' }}
-
-
-
-      - name: Commit & Push Data Safely
-
-        run: |
-
-          mkdir -p data
-
-          cp -f *.csv data/ 2>/dev/null || true
-
-          git config user.name "rs3-ge-bot"
-
-          git config user.email "rs3-ge-bot@users.noreply.github.com"
-
-          git add data/ *.csv
-
-          if ! git diff --staged --quiet; then
-
-            git commit -m "chore: engine data update [skip ci]"
-
-            git pull --rebase --autostash origin main || true
-
-            git push
-
-          fi
-
+run-engine:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+with:
+fetch-depth: 0
+- uses: actions/setup-python@v5
+with:
+python-version: '3.11'
+- name: Install dependencies
+run: |
+pip install --quiet requests
+if [ "${{ github.event.inputs.mode }}" = "check_item" ]; then
+pip install --quiet matplotlib
+fi
+- name: Run RS3 GE Engine
+env:
+ACTIVE_OFFERS_CSV_URL: ${{ secrets.ACTIVE_OFFERS_CSV_URL }}
+BANK_INVENTORY_CSV_URL: ${{ secrets.BANK_INVENTORY_CSV_URL }}
+CHECK_ITEM: ${{ github.event.inputs.item }}
+DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+run: python engine.py ${{ github.event.inputs.mode || 'auto' }}
+- name: Commit & Push Data Safely
+run: |
+mkdir -p data
+cp -f *.csv data/ 2>/dev/null || true
+git config user.name "rs3-ge-bot"
+git config user.email "rs3-ge-bot@users.noreply.github.com"
+git add data/ *.csv
+if ! git diff --staged --quiet; then
+git commit -m "chore: engine data update [skip ci]"
+git pull --rebase --autostash origin main || true
+git push
+fi
