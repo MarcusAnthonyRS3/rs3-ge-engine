@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798351696,
+  "last_snap_ts": 1798359913,
   "pending": [
     {
       "id": "1393",
@@ -286,7 +286,7 @@
       "buy": 4727,
       "sell": 5348,
       "ts": 1798351696,
-      "min_low": 4606,
+      "min_low": 4604,
       "max_high": 5458
     },
     {
@@ -296,7 +296,7 @@
       "sell": 13819,
       "ts": 1798351696,
       "min_low": 12000,
-      "max_high": 13220
+      "max_high": 13362
     },
     {
       "id": "52802",
@@ -358,7 +358,7 @@
       "buy": 4727,
       "sell": 5348,
       "ts": 1798351696,
-      "min_low": 4606,
+      "min_low": 4604,
       "max_high": 5458
     },
     {
@@ -368,7 +368,7 @@
       "sell": 13819,
       "ts": 1798351696,
       "min_low": 12000,
-      "max_high": 13220
+      "max_high": 13362
     },
     {
       "id": "52802",
@@ -502,7 +502,7 @@
       "buy": 5628806,
       "sell": 7425000,
       "ts": 1798351696,
-      "min_low": 6692890,
+      "min_low": 6044000,
       "max_high": 6999999
     },
     {
@@ -513,6 +513,267 @@
       "ts": 1798351696,
       "min_low": 8781738,
       "max_high": 8781738
+    },
+    {
+      "id": "50163",
+      "name": "Large crate (historic components)",
+      "buy": 8858900,
+      "sell": 9514100,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 460,
+      "sell": 535,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52796",
+      "name": "Gliding whirligig shell",
+      "buy": 24959,
+      "sell": 28338,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 68857,
+      "sell": 73920,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48499",
+      "name": "Corbicula rex (unchecked)",
+      "buy": 1593367,
+      "sell": 1860308,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43357",
+      "name": "Torn grimoire page",
+      "buy": 2959549,
+      "sell": 3162958,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "823",
+      "name": "Adamant dart tip",
+      "buy": 240,
+      "sell": 311,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47713",
+      "name": "Lantadyme incense sticks",
+      "buy": 13844,
+      "sell": 15758,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50163",
+      "name": "Large crate (historic components)",
+      "buy": 8858900,
+      "sell": 9514100,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 460,
+      "sell": 535,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52796",
+      "name": "Gliding whirligig shell",
+      "buy": 24959,
+      "sell": 28338,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 68857,
+      "sell": 73920,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48499",
+      "name": "Corbicula rex (unchecked)",
+      "buy": 1593367,
+      "sell": 1860308,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "823",
+      "name": "Adamant dart tip",
+      "buy": 240,
+      "sell": 311,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47713",
+      "name": "Lantadyme incense sticks",
+      "buy": 13844,
+      "sell": 15758,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47716",
+      "name": "Fellstalk incense sticks",
+      "buy": 15910,
+      "sell": 18438,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56114",
+      "name": "Elite Dracolich hauberk",
+      "buy": 282090061,
+      "sell": 301605462,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56100",
+      "name": "Dracolich vambraces",
+      "buy": 15023008,
+      "sell": 23752080,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 11122111,
+      "sell": 15216003,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50457",
+      "name": "Alchemical hydrix",
+      "buy": 76645989,
+      "sell": 82483659,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51782",
+      "name": "Staff of Armadyl's fractured shaft",
+      "buy": 305803158,
+      "sell": 330660990,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 53053000,
+      "sell": 60052164,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56096",
+      "name": "Dracolich boots",
+      "buy": 16179054,
+      "sell": 23721632,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7401013,
+      "sell": 8392230,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5326189,
+      "sell": 6929999,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37034",
+      "name": "Anima Core helm of Zaros",
+      "buy": 7370016,
+      "sell": 8259224,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37049",
+      "name": "Anima Core legs of Zamorak",
+      "buy": 5345827,
+      "sell": 6633000,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52032",
+      "name": "Enhanced nightmare gauntlets",
+      "buy": 29229374,
+      "sell": 41461947,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11698",
+      "name": "Saradomin godsword",
+      "buy": 1344528,
+      "sell": 1937139,
+      "ts": 1798359913,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {}
