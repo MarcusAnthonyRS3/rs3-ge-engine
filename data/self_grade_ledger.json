@@ -2,267 +2,6 @@
   "last_snap_ts": 1798369919,
   "pending": [
     {
-      "id": "43164",
-      "name": "Ancient scale",
-      "buy": 894168,
-      "sell": 963077,
-      "ts": 1798351696,
-      "min_low": 885555,
-      "max_high": 970982
-    },
-    {
-      "id": "40324",
-      "name": "Vital spark",
-      "buy": 70402,
-      "sell": 87823,
-      "ts": 1798351696,
-      "min_low": 68082,
-      "max_high": 76684
-    },
-    {
-      "id": "30209",
-      "name": "Airut bones",
-      "buy": 6955,
-      "sell": 7927,
-      "ts": 1798351696,
-      "min_low": 6834,
-      "max_high": 8048
-    },
-    {
-      "id": "1395",
-      "name": "Water battlestaff",
-      "buy": 4727,
-      "sell": 5348,
-      "ts": 1798351696,
-      "min_low": 4604,
-      "max_high": 5500
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 12855,
-      "sell": 13819,
-      "ts": 1798351696,
-      "min_low": 12000,
-      "max_high": 13940
-    },
-    {
-      "id": "52802",
-      "name": "Powder of protection",
-      "buy": 409836,
-      "sell": 448524,
-      "ts": 1798351696,
-      "min_low": 453360,
-      "max_high": 457000
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 457,
-      "sell": 509,
-      "ts": 1798351696,
-      "min_low": 451,
-      "max_high": 545
-    },
-    {
-      "id": "55193",
-      "name": "Overload ingredient set",
-      "buy": 48286,
-      "sell": 51766,
-      "ts": 1798351696,
-      "min_low": 47854,
-      "max_high": 52199
-    },
-    {
-      "id": "43164",
-      "name": "Ancient scale",
-      "buy": 894168,
-      "sell": 963077,
-      "ts": 1798351696,
-      "min_low": 885555,
-      "max_high": 970982
-    },
-    {
-      "id": "40324",
-      "name": "Vital spark",
-      "buy": 70402,
-      "sell": 87823,
-      "ts": 1798351696,
-      "min_low": 68082,
-      "max_high": 76684
-    },
-    {
-      "id": "30209",
-      "name": "Airut bones",
-      "buy": 6955,
-      "sell": 7927,
-      "ts": 1798351696,
-      "min_low": 6834,
-      "max_high": 8048
-    },
-    {
-      "id": "1395",
-      "name": "Water battlestaff",
-      "buy": 4727,
-      "sell": 5348,
-      "ts": 1798351696,
-      "min_low": 4604,
-      "max_high": 5500
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 12855,
-      "sell": 13819,
-      "ts": 1798351696,
-      "min_low": 12000,
-      "max_high": 13940
-    },
-    {
-      "id": "52802",
-      "name": "Powder of protection",
-      "buy": 409836,
-      "sell": 448524,
-      "ts": 1798351696,
-      "min_low": 453360,
-      "max_high": 457000
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 457,
-      "sell": 509,
-      "ts": 1798351696,
-      "min_low": 451,
-      "max_high": 545
-    },
-    {
-      "id": "55193",
-      "name": "Overload ingredient set",
-      "buy": 48286,
-      "sell": 51766,
-      "ts": 1798351696,
-      "min_low": 47854,
-      "max_high": 52199
-    },
-    {
-      "id": "56114",
-      "name": "Elite Dracolich hauberk",
-      "buy": 282090061,
-      "sell": 301605462,
-      "ts": 1798351696,
-      "min_low": 281808253,
-      "max_high": 303000000
-    },
-    {
-      "id": "51772",
-      "name": "Fractured Staff of Armadyl",
-      "buy": 933000000,
-      "sell": 982078020,
-      "ts": 1798351696,
-      "min_low": 960131000,
-      "max_high": 991998000
-    },
-    {
-      "id": "56132",
-      "name": "Elite Dracolich chaps",
-      "buy": 263464366,
-      "sell": 279048143,
-      "ts": 1798351696,
-      "min_low": 265656000,
-      "max_high": 284400000
-    },
-    {
-      "id": "56100",
-      "name": "Dracolich vambraces",
-      "buy": 15023008,
-      "sell": 23752080,
-      "ts": 1798351696,
-      "min_low": 15008000,
-      "max_high": 22000000
-    },
-    {
-      "id": "50457",
-      "name": "Alchemical hydrix",
-      "buy": 76645989,
-      "sell": 82483659,
-      "ts": 1798351696,
-      "min_low": 76569420,
-      "max_high": 79000000
-    },
-    {
-      "id": "51782",
-      "name": "Staff of Armadyl's fractured shaft",
-      "buy": 305803158,
-      "sell": 330660990,
-      "ts": 1798351696,
-      "min_low": 308609000,
-      "max_high": 305000000
-    },
-    {
-      "id": "20139",
-      "name": "Torva platebody",
-      "buy": 53053000,
-      "sell": 60052164,
-      "ts": 1798351696,
-      "min_low": 53000000,
-      "max_high": 56893077
-    },
-    {
-      "id": "11700",
-      "name": "Zamorak godsword",
-      "buy": 1001961,
-      "sell": 2054249,
-      "ts": 1798351696,
-      "min_low": 861011,
-      "max_high": 2074999
-    },
-    {
-      "id": "56096",
-      "name": "Dracolich boots",
-      "buy": 16179054,
-      "sell": 23721632,
-      "ts": 1798351696,
-      "min_low": 16162892,
-      "max_high": 22000000
-    },
-    {
-      "id": "43393",
-      "name": "Greater Barge ability codex",
-      "buy": 117559788,
-      "sell": 124302138,
-      "ts": 1798351696,
-      "min_low": 108972041,
-      "max_high": 124999999
-    },
-    {
-      "id": "33505",
-      "name": "Puzzle box skipping ticket",
-      "buy": 1013803,
-      "sell": 1078151,
-      "ts": 1798351696,
-      "min_low": 1013782,
-      "max_high": 1089931
-    },
-    {
-      "id": "37046",
-      "name": "Anima Core body of Zamorak",
-      "buy": 5628806,
-      "sell": 7425000,
-      "ts": 1798351696,
-      "min_low": 6044000,
-      "max_high": 6999999
-    },
-    {
-      "id": "37034",
-      "name": "Anima Core helm of Zaros",
-      "buy": 7367802,
-      "sell": 8259224,
-      "ts": 1798351696,
-      "min_low": 8000000,
-      "max_high": 9239996
-    },
-    {
       "id": "50163",
       "name": "Large crate (historic components)",
       "buy": 8858900,
@@ -530,7 +269,7 @@
       "sell": 936112,
       "ts": 1798369919,
       "min_low": 831849,
-      "max_high": 943000
+      "max_high": 946646
     },
     {
       "id": "18832",
@@ -548,7 +287,7 @@
       "sell": 8031,
       "ts": 1798369919,
       "min_low": 7193,
-      "max_high": 8101
+      "max_high": 8171
     },
     {
       "id": "40324",
@@ -556,7 +295,7 @@
       "buy": 68773,
       "sell": 74308,
       "ts": 1798369919,
-      "min_low": 68200,
+      "min_low": 68194,
       "max_high": 74999
     },
     {
@@ -566,7 +305,7 @@
       "sell": 936112,
       "ts": 1798369919,
       "min_low": 831849,
-      "max_high": 943000
+      "max_high": 946646
     },
     {
       "id": "18832",
@@ -584,7 +323,7 @@
       "sell": 8031,
       "ts": 1798369919,
       "min_low": 7193,
-      "max_high": 8101
+      "max_high": 8171
     },
     {
       "id": "15329",
@@ -602,7 +341,7 @@
       "sell": 593,
       "ts": 1798369919,
       "min_low": 500,
-      "max_high": 600
+      "max_high": 602
     },
     {
       "id": "44838",
@@ -619,7 +358,7 @@
       "buy": 68773,
       "sell": 74308,
       "ts": 1798369919,
-      "min_low": 68200,
+      "min_low": 68194,
       "max_high": 74999
     },
     {
@@ -777,6 +516,8 @@
     ],
     "1395": [
       1,
+      1,
+      1,
       1
     ],
     "47282": [
@@ -784,7 +525,9 @@
     ],
     "52802": [
       1,
-      1
+      1,
+      0,
+      0
     ],
     "47715": [
       1,
@@ -794,12 +537,14 @@
       1
     ],
     "51772": [
+      0,
       0
     ],
     "50462": [
       0
     ],
     "50457": [
+      0,
       0
     ],
     "52268": [
@@ -809,24 +554,69 @@
       0
     ],
     "56100": [
+      0,
       0
     ],
     "51782": [
+      0,
       0
     ],
     "20139": [
+      0,
       0
     ],
     "11700": [
+      1,
       1
     ],
     "43393": [
-      0
+      0,
+      1
     ],
     "56096": [
+      0,
       0
     ],
     "28611": [
+      0
+    ],
+    "43164": [
+      1,
+      1
+    ],
+    "40324": [
+      0,
+      0
+    ],
+    "30209": [
+      1,
+      1
+    ],
+    "48075": [
+      1,
+      1
+    ],
+    "55339": [
+      1,
+      1
+    ],
+    "55193": [
+      1,
+      1
+    ],
+    "56114": [
+      1
+    ],
+    "56132": [
+      0
+    ],
+    "33505": [
+      1
+    ],
+    "37046": [
+      0
+    ],
+    "37034": [
       0
     ]
   }
