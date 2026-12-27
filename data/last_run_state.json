@@ -1,8 +1,8 @@
 {
   "version": "4.0.0",
-  "last_run_utc": "2026-12-27 03:23 UTC",
+  "last_run_utc": "2026-12-27 03:33 UTC",
   "roster_count": 239,
-  "urgent_dips": 25,
+  "urgent_dips": 24,
   "live_board_message_id": "1586585514436202633",
   "top_price_sigs": {
     "Fractured Staff of Armadyl": {
@@ -22,8 +22,8 @@
       "since": 1798341822
     },
     "Cryptbloom boots": {
-      "sig": "24539515:29965357",
-      "since": 1798341822
+      "sig": "24544520:29965357",
+      "since": 1798342428
     }
   }
 }
