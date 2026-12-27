@@ -1,21 +1,13 @@
 {
-  "version": "4.0.3",
-  "last_run_utc": "2026-12-27 06:43 UTC",
+  "version": "4.0.4",
+  "last_run_utc": "2026-12-27 07:22 UTC",
   "roster_count": 239,
-  "urgent_dips": 27,
-  "live_board_message_id": "1586635665867546776",
+  "urgent_dips": 22,
+  "live_board_message_id": "1586645346585677967",
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
       "sig": "282090061:301605462",
       "since": 1798348878
-    },
-    "Fractured Staff of Armadyl": {
-      "sig": "933000000:982078020",
-      "since": 1798351696
-    },
-    "Elite Dracolich chaps": {
-      "sig": "263464366:279048143",
-      "since": 1798343557
     },
     "Dracolich vambraces": {
       "sig": "15023008:23752080",
@@ -24,6 +16,14 @@
     "Heart of the Warrior": {
       "sig": "11122111:15216003",
       "since": 1798353818
+    },
+    "Alchemical hydrix": {
+      "sig": "76645989:82483659",
+      "since": 1798356126
+    },
+    "Armadyl armour set (Pack)": {
+      "sig": "12347197:18989898",
+      "since": 1798356126
     }
   }
 }

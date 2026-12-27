@@ -7,7 +7,7 @@
   "flash:Adrenaline crystal": 1798261033,
   "flash:Aggression potion (4)": 1798261033,
   "flash:Banite stone spirit": 1798261033,
-  "last_periodic_brief_ts": 1798353818,
+  "last_periodic_brief_ts": 1798356126,
   "flash:Acadia frame": 1798261962,
   "flash:Adamant dart tip": 1798261962,
   "dip:20139": 1798351696,
@@ -31,7 +31,7 @@
   "flash:Shadow nihil pouch": 1798300892,
   "flash:Dinosaur 'propellant'": 1798313432,
   "flash:Aetherium alloy": 1798308762,
-  "dip:51782": 1798311323,
+  "dip:51782": 1798356126,
   "flash:Huge plated rune salvage": 1798311323,
   "dip:54725": 1798315215,
   "dip:56108": 1798315215,
@@ -44,7 +44,7 @@
   "flash:Fragments of Pernix's quiver": 1798325198,
   "flash:White berries": 1798326856,
   "dip:50462": 1798345978,
-  "flash:Yu'biusk clay": 1798328650,
+  "flash:Yu'biusk clay": 1798356126,
   "flash:Monkfish": 1798330314,
   "flash:Varrock teleport (item)": 1798334094,
   "flash:White marble": 1798340309,
@@ -52,5 +52,9 @@
   "flash:Venomous dinosaur (unchecked)": 1798337241,
   "flash:Black chinchompa": 1798343557,
   "flash:Vodka": 1798348878,
-  "flash:Bunyip pouch": 1798351696
+  "flash:Bunyip pouch": 1798351696,
+  "dip:56114": 1798356126,
+  "dip:50164": 1798356126,
+  "dip:52032": 1798356126,
+  "dip:alchcraft:39822": 1798356126
 }
