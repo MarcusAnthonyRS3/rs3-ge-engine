@@ -1,14 +1,14 @@
 {
-  "version": "4.1.4",
-  "last_run_utc": "2026-12-27 08:35 UTC",
+  "version": "4.1.5",
+  "last_run_utc": "2026-12-27 08:51 UTC",
   "roster_count": 239,
-  "urgent_dips": 20,
-  "live_board_message_id": "1586663733562843238",
+  "urgent_dips": 21,
+  "live_board_message_id": "1586667775605088267",
   "live_board_message_ids": [
-    "1586663733562843238",
-    "1586663736025030688",
-    "1586663738541608961",
-    "1586663742739841108"
+    "1586667775605088267",
+    "1586667778176458894",
+    "1586667780755693610",
+    "1586667783679385784"
   ],
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
@@ -19,10 +19,6 @@
       "sig": "15023008:23752080",
       "since": 1798351696
     },
-    "Anima Core helm of Zaros": {
-      "sig": "7370016:9147596",
-      "since": 1798360505
-    },
     "Heart of the Warrior": {
       "sig": "11122111:15216003",
       "since": 1798353818
@@ -30,6 +26,10 @@
     "Alchemical hydrix": {
       "sig": "76645989:82483659",
       "since": 1798356126
+    },
+    "Staff of Armadyl's fractured shaft": {
+      "sig": "305803158:330660990",
+      "since": 1798361466
     }
   }
 }
