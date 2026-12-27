@@ -3815,6 +3815,7 @@ def main() -> None:
 
 def cli() -> None:
     parser = argparse.ArgumentParser(description=f"RS3 GE Self-Learning Engine v{VERSION}")
+    parser.add_argument("mode", nargs="?", default="auto", help="Optional run mode from run_engine.yml (auto, report_now, learn_now)")
     parser.add_argument("--watchdog-loop", action="store_true", help="Run 60-second Outbid/Undercut Watchdog loop")
     parser.add_argument("--duration", type=int, default=240, help="Watchdog loop total duration in seconds (default 240)")
     parser.add_argument("--interval", type=int, default=60, help="Watchdog poll interval in seconds (default 60)")
