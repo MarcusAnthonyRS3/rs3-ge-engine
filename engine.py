@@ -62,7 +62,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.4"
+VERSION = "4.1.5"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -86,6 +86,7 @@ HT_TICKS_PATH = DATA_DIR / "high_ticket_ticks.jsonl"
 ALERT_STATE_PATH = DATA_DIR / "alert_state.json"
 LEARNED_WEIGHTS_PATH = DATA_DIR / "learned_weights.json"
 LAST_RUN_STATE_PATH = DATA_DIR / "last_run_state.json"
+WATCHDOG_STATE_PATH = DATA_DIR / "watchdog_state.json"
 VOL_HISTORY_PATH = DATA_DIR / "vol_history.json"
 SELF_GRADE_PATH = DATA_DIR / "self_grade_ledger.json"
 THIN_BOOK_STATE_PATH = DATA_DIR / "thin_book_state.json"
@@ -899,6 +900,71 @@ def upsert_live_board_embed(
     except Exception as exc:
         print(f"[WARN] Discord POST live board failed: {exc}")
     return existing_msg_id
+
+
+def upsert_watchdog_sticky_embed(
+    webhook_url: str,
+    title: str,
+    description: str,
+    fields: List[Dict[str, Any]],
+    footer_text: str,
+    color: int = 0x2ECC71,
+    existing_msg_id: Optional[str] = None,
+) -> Optional[str]:
+    """Edit the sticky Watchdog Discord embed in place via PATCH (silent, zero spam).
+    Creates a new silent embed (flags=4096) only if no message exists yet or the old one was deleted (404).
+    """
+    if not webhook_url:
+        return existing_msg_id
+    base_url = webhook_url.split("?")[0].rstrip("/")
+    embed_obj: Dict[str, Any] = {
+        "title": str(title)[:256],
+        "description": str(description)[:4096],
+        "color": int(color),
+        "fields": [
+            {"name": str(f.get("name", ""))[:256], "value": str(f.get("value", ""))[:1024], "inline": False}
+            for f in (fields or [])[:25]
+        ],
+    }
+    if footer_text:
+        embed_obj["footer"] = {"text": str(footer_text)[:2048]}
+
+    if existing_msg_id:
+        patch_payload = json.dumps({"embeds": [embed_obj]}).encode("utf-8")
+        patch_req = urllib.request.Request(
+            f"{base_url}/messages/{existing_msg_id}",
+            data=patch_payload,
+            headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+            method="PATCH",
+        )
+        try:
+            with urllib.request.urlopen(patch_req, timeout=15) as resp:
+                resp.read()
+            return existing_msg_id
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                print(f"[WARN] Watchdog PATCH {existing_msg_id} failed ({exc.code}): {exc}")
+                return existing_msg_id
+            print(f"[INFO] Watchdog sticky message {existing_msg_id} not found (404); posting fresh card.")
+        except Exception as exc:
+            print(f"[WARN] Watchdog PATCH {existing_msg_id} error: {exc}")
+            return existing_msg_id
+
+    post_payload = json.dumps({"embeds": [embed_obj], "flags": 4096}).encode("utf-8")
+    post_req = urllib.request.Request(
+        f"{base_url}?wait=true",
+        data=post_payload,
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(post_req, timeout=15) as resp:
+            body = json.loads(resp.read().decode("utf-8", errors="replace"))
+            mid = str(body.get("id", "")).strip()
+            return mid or existing_msg_id
+    except Exception as exc:
+        print(f"[WARN] Watchdog POST sticky card failed: {exc}")
+        return existing_msg_id
 
 
 def upsert_live_board_messages(
@@ -3589,11 +3655,32 @@ def build_all_slots_action_lines(
     return out
 
 
+def _watchdog_action_signature(slot_lines: List[str]) -> Tuple[str, bool]:
+    """Build a stable fingerprint of slot actions (ignoring price-age timers) and whether any real action is needed."""
+    sig_parts: List[str] = []
+    needs_action = False
+    for ln in slot_lines:
+        # Strip '(⏱️ ...)' age token so ticking minutes don't look like a status change
+        cleaned = re.sub(r"\(⏱️[^)]*\)", "", ln)
+        # Keep slot + arrow action portion
+        if "→" in cleaned:
+            head, tail = cleaned.split("→", 1)
+            slot_tok = head.split("|")[0].strip()
+            act_tok = tail.strip()
+            sig_parts.append(f"{slot_tok}=>{act_tok}")
+            if any(k in act_tok for k in ("LOWER SELL", "RAISE BID", "STOP-LOSS", "PULL / HOLD", "CANCEL BUY")):
+                needs_action = True
+        else:
+            sig_parts.append(cleaned.strip())
+    return "|".join(sig_parts), needs_action
+
+
 def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
     """
-    60-Second Outbid / Undercut Watchdog Loop (designed for 5-min GitHub Actions cron).
-    Polls Wiki /latest every `interval_sec` seconds for `duration_sec` seconds against My_Active_Offers.
-    Deduplicates alerts per offer+price so Discord pings ONLY when an offer is newly outbid/undercut.
+    60-Second Outbid / Undercut Watchdog Loop (v4.1.5):
+    - Maintains 1 self-updating sticky Watchdog Discord card (PATCHed silently in place every 60s)
+      showing live CST timestamp + 'No new action needed since <time>' heartbeat and ALL evaluated slots.
+    - Fires a separate buzzing @user ping ONLY when a real action (LOWER SELL / RAISE BID / STOP-LOSS / PULL) triggers.
     """
     cfg = load_config()
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
@@ -3606,6 +3693,7 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
     mapping = {int(x["id"]): x for x in mapping_raw if "id" in x}
     volumes = fetch_daily_volumes()
     alert_state = load_json(ALERT_STATE_PATH, {})
+    wd_state = load_json(WATCHDOG_STATE_PATH, {})
 
     start_ts = time.time()
     cycle = 0
@@ -3614,28 +3702,91 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
         now_utc = dt.datetime.now(tz=dt.timezone.utc)
         now_ts = int(now_utc.timestamp())
         now_str = now_utc.strftime("%Y-%m-%d %H:%M:%S UTC")
+        now_cst_sec = fmt_texas_time(now_utc, include_seconds=True)
+        now_cst_short = fmt_texas_time(now_utc)
 
         latest_raw = http_get_json(f"{WIKI_BASE}/latest")
         if latest_raw and isinstance(latest_raw, dict):
             latest = latest_raw.get("data", {})
             _, _, offer_discord = run_active_offer_watchdog(now_utc, now_str, cfg, mapping, latest, volumes=volumes)
+            wd_offers = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
+            all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts)
+
+            cur_sig, needs_action = _watchdog_action_signature(all_wd_lines)
+            prev_sig = str(wd_state.get("last_action_sig", ""))
+            state_dirty = False
+            if cur_sig != prev_sig or not wd_state.get("last_change_cst"):
+                wd_state["last_action_sig"] = cur_sig
+                wd_state["last_change_ts"] = now_ts
+                wd_state["last_change_cst"] = now_cst_short
+                state_dirty = True
+
+            last_chg_cst = str(wd_state.get("last_change_cst", now_cst_short))
+            if needs_action:
+                hb_line = f"🟡 **Checked:** `{now_cst_sec}` | **Status:** ⚡ Action Needed (changed `{last_chg_cst}`)"
+                card_color = 0xE67E22
+            else:
+                hb_line = f"🟢 **Checked:** `{now_cst_sec}` | **Status:** No new action needed since `{last_chg_cst}`"
+                card_color = 0x2ECC71
+
+            # Pack all evaluated slots into <= 990-char Discord embed fields
+            wd_fields: List[Dict[str, Any]] = []
+            cur_f: List[str] = []
+            blk = 1
+            for sl in all_wd_lines:
+                if cur_f and len("\n".join(cur_f + [sl])) > 990:
+                    wd_fields.append({
+                        "name": "📊 ALL GE SLOTS — Live 60s Check" if blk == 1 else f"📊 ALL GE SLOTS ({blk})",
+                        "value": "\n".join(cur_f),
+                        "inline": False,
+                    })
+                    cur_f = [sl]
+                    blk += 1
+                else:
+                    cur_f.append(sl)
+            if cur_f:
+                wd_fields.append({
+                    "name": "📊 ALL GE SLOTS — Live 60s Check" if blk == 1 else f"📊 ALL GE SLOTS ({blk})",
+                    "value": "\n".join(cur_f),
+                    "inline": False,
+                })
+
+            if webhook:
+                old_wd_mid = str(wd_state.get("watchdog_message_id", "") or "").strip() or None
+                new_wd_mid = upsert_watchdog_sticky_embed(
+                    webhook,
+                    title=f"🛡️ LIVE GE SLOTS WATCHDOG — RS3 GE Engine v{VERSION}",
+                    description=hb_line,
+                    fields=wd_fields,
+                    footer_text="Sticky live Watchdog (silent 60s in-place edit) | Buzzes separately ONLY when a real action triggers",
+                    color=card_color,
+                    existing_msg_id=old_wd_mid,
+                )
+                if new_wd_mid and new_wd_mid != old_wd_mid:
+                    wd_state["watchdog_message_id"] = new_wd_mid
+                    state_dirty = True
+
+            # Smart buzzing: ONLY buzz @user on real actionable moves (ignore pure HOLD / HOLD-below-BE)
+            actionable_alerts = [
+                ln for ln in offer_discord
+                if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln
+            ]
             new_pings: List[str] = []
-            for line in offer_discord:
-                # Key by slot + item + exact alert text (re-pings if undercut price moves again!)
+            for line in actionable_alerts:
                 wkey = f"wd:{hash(line)}"
                 if now_ts - int(alert_state.get(wkey, 0)) >= 1800:
                     new_pings.append(line)
                     alert_state[wkey] = now_ts
             if new_pings and webhook and not cfg.get("mute_stop_loss_alerts", False):
-                wd_offers = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
-                all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts)
-                hdr = f"🚨 **60s Outbid / Undercut Watchdog — All Slots Evaluated ({fmt_texas_time(now_utc)})**"
+                hdr = f"🚨 **60s Watchdog Action Required — All Slots Evaluated ({now_cst_short})**"
                 body = f"{hdr}\n" + "\n".join(all_wd_lines if all_wd_lines else new_pings)
                 if ping_uid:
                     body = f"<@{ping_uid}>\n{body}"
                 post_discord(webhook, body)
                 save_json(ALERT_STATE_PATH, alert_state)
-            print(f"[Watchdog cycle {cycle}] {now_str} | alerts={len(offer_discord)} | new_pings={len(new_pings)}")
+            if state_dirty:
+                save_json(WATCHDOG_STATE_PATH, wd_state)
+            print(f"[Watchdog cycle {cycle}] {now_str} | needs_action={needs_action} | new_pings={len(new_pings)} | sticky_id={wd_state.get('watchdog_message_id')}")
         else:
             print(f"[Watchdog cycle {cycle}] {now_str} | /latest fetch failed")
 
@@ -3812,10 +3963,14 @@ def main() -> None:
     alert_state = load_json(ALERT_STATE_PATH, {})
     discord_chunks: List[str] = []
 
-    if offer_discord and not cfg.get("mute_stop_loss_alerts", False):
-        key = "offers:" + "|".join(sorted(offer_discord))
+    actionable_offer_discord = [
+        ln for ln in offer_discord
+        if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln
+    ]
+    if actionable_offer_discord and not cfg.get("mute_stop_loss_alerts", False):
+        key = "offers:" + "|".join(sorted(actionable_offer_discord))
         if now_ts - int(alert_state.get(key, 0)) >= 2700:
-            discord_chunks.append("🔔 **RS3 Active Offer Action Required (Full Slot Check)**\n" + "\n".join(offer_discord))
+            discord_chunks.append("🔔 **RS3 Active Offer Action Required (Full Slot Check)**\n" + "\n".join(actionable_offer_discord))
             alert_state[key] = now_ts
 
     # v4.0.4 / v4.1.3: Load active GE offers once for both Board/Sniper filtering and My GE Slots Action Plan
