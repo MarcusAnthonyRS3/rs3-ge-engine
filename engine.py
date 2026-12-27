@@ -62,7 +62,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.3"
+VERSION = "4.1.4"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -2543,7 +2543,7 @@ def run_active_offer_watchdog(
                 detail = f"Stale buy — not buying ({age_h:.1f}h >= 24h | Vol {dvol_str}); cancel to free slot"
                 alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                 discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
-            elif offer_price > 0 and live_low > offer_price and (placed_ts == 0 or low_time > placed_ts):
+            elif offer_price > 0 and live_low > offer_price and (placed_ts == 0 or low_time > placed_ts) and not (live_high > 0 and live_low > live_high):
                 new_buy = live_low + 1
                 if live_high > new_buy:
                     new_net = rs3_net_per_item(new_buy, live_high, iid) * max(1, qty)
@@ -3487,6 +3487,108 @@ def run_single_item_check(
 # MAIN EXECUTION LOOP
 # =============================================================================
 
+def build_all_slots_action_lines(
+    active_offer_rows: List[Dict[str, str]],
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    now_ts: int,
+    main_recs: Optional[List[str]] = None,
+    f2p_recs: Optional[List[str]] = None,
+) -> List[str]:
+    """Build unified, reasoned action lines for EVERY real GE slot (Main 1-8 + F2P 1-2).
+
+    Shared across Board 4/4 ('MY GE SLOTS'), 15-min 'Active Offer Action Required',
+    and 60-second Outbid/Undercut Watchdog urgent pings so all three never contradict.
+    """
+    if not active_offer_rows:
+        return [
+            "ℹ️ Set GitHub Secret `ACTIVE_OFFERS_CSV_URL` to enable live slot-by-slot GE action advice & active-offer filtering."
+        ]
+    n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+    m_recs = list(main_recs or [])
+    f_recs = list(f2p_recs or [])
+    m_idx = 0
+    f_idx = 0
+    out: List[str] = []
+
+    for ao in active_offer_rows:
+        slot = str(ao.get("Slot", "")).strip()
+        if not slot or not re.match(r"^(Main|F2P|Slot)\s+\d+$", slot, flags=re.IGNORECASE):
+            continue
+        is_f2p_slot = slot.lower().startswith("f2p")
+        st = str(ao.get("Status", "")).strip().upper()
+        nm = str(ao.get("Item_Name", "")).strip()
+        qty = int(parse_num(ao.get("Qty"), 0))
+        op = int(parse_num(ao.get("Offer_Price"), 0))
+        ba = int(parse_num(ao.get("Bought_At"), 0))
+        if st == "EMPTY" or not nm:
+            if is_f2p_slot:
+                if f_idx < len(f_recs):
+                    rec_txt = f" → Buy/Flip {f_recs[f_idx]}"
+                    f_idx += 1
+                else:
+                    rec_txt = " → Hold cash (no qualifying F2P-only play right now)"
+            else:
+                if m_idx < len(m_recs):
+                    rec_txt = f" → Fill with {m_recs[m_idx]}"
+                    m_idx += 1
+                else:
+                    rec_txt = " → Empty slot (check Boards 1–4 for top open play)"
+            out.append(f"• **{slot}** (`EMPTY`){rec_txt}")
+            continue
+        if st not in ("OPEN_BUY", "OPEN_SELL"):
+            continue
+        sid = n2id.get(nm.lower(), 0)
+        lr = latest.get(str(sid), {}) if sid else {}
+        l_ib = int(lr.get("high") or 0)
+        l_is = int(lr.get("low") or 0)
+        age_s = fmt_price_age(lr, now_ts) if lr else "⏱️ N/A"
+        if st == "OPEN_BUY":
+            if l_is > 0 and l_ib > 0:
+                if l_is > l_ib:
+                    act = f"✅ **HOLD** — inverted spread (IS `{l_is:,}` > IB `{l_ib:,}`); don't overpay above IB"
+                elif l_is > op:
+                    new_bid = l_is + 1
+                    tax_b = rs3_ge_tax(l_ib, sid) if sid else int(l_ib * 0.02)
+                    net_new = (l_ib - tax_b - new_bid) * max(1, qty)
+                    roi_new = (l_ib - tax_b - new_bid) / float(max(1, new_bid))
+                    if roi_new >= 0.015 and net_new > 0:
+                        act = f"⬆️ **RAISE BID → `{new_bid:,}`** — outbid at IS `{l_is:,}`; raising still leaves +{fmt_gp(net_new)} ({roi_new*100:.1f}% vs IB)"
+                    else:
+                        act = f"🛑 **PULL / HOLD** — outbid at IS `{l_is:,}`, chasing leaves only {roi_new*100:+.1f}% net vs IB"
+                else:
+                    act = f"✅ **HOLD** — top of book (your bid `{op:,}` >= live IS `{l_is:,}`)"
+                out.append(f"• **{slot} BUY** `{qty:,}×` **{nm}** @ `{op:,}` | Live IS `{l_is:,}` / IB `{l_ib:,}` ({age_s}) → {act}")
+            else:
+                out.append(f"• **{slot} BUY** `{qty:,}×` **{nm}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
+        else:  # OPEN_SELL
+            tax_op = rs3_ge_tax(op, sid) if sid else int(op * 0.02)
+            be = rs3_breakeven_sell(ba, sid) if ba > 0 else 0
+            net_op = (op - tax_op - ba) * max(1, qty) if ba > 0 else 0
+            if l_ib > 0:
+                if l_ib < op:
+                    new_sell = max(1, l_ib - 1)
+                    tax_ns = rs3_ge_tax(new_sell, sid) if sid else int(new_sell * 0.02)
+                    if ba > 0:
+                        net_ns = (new_sell - tax_ns - ba) * max(1, qty)
+                        roi_ns = (new_sell - tax_ns - ba) / float(ba)
+                        if new_sell >= be and roi_ns >= 0.015 and net_ns > 0:
+                            act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut at IB `{l_ib:,}`; still locks +{fmt_gp(net_ns)} ({roi_ns*100:.1f}%)"
+                        elif l_ib < int(ba * 0.94):
+                            act = f"🛑 **REVIEW / STOP-LOSS** — IB `{l_ib:,}` is >6% under cost (BE `{be:,}`)"
+                        else:
+                            act = f"⚠️ **HOLD** — undercut at IB `{l_ib:,}`, but chasing drops below BE `{be:,}` (don't sell at a loss)"
+                    else:
+                        act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut at live IB `{l_ib:,}`"
+                else:
+                    profit_s = f" (est +{fmt_gp(net_op)})" if (ba > 0 and net_op > 0) else ""
+                    act = f"✅ **HOLD** — competitive at/below live IB `{l_ib:,}`, likely filling soon{profit_s}"
+                out.append(f"• **{slot} SELL** `{qty:,}×` **{nm}** @ `{op:,}` | Live IB `{l_ib:,}` ({age_s}) → {act}")
+            else:
+                out.append(f"• **{slot} SELL** `{qty:,}×` **{nm}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
+    return out
+
+
 def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
     """
     60-Second Outbid / Undercut Watchdog Loop (designed for 5-min GitHub Actions cron).
@@ -3525,8 +3627,10 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     new_pings.append(line)
                     alert_state[wkey] = now_ts
             if new_pings and webhook and not cfg.get("mute_stop_loss_alerts", False):
-                hdr = f"🚨 **60s Outbid / Undercut Watchdog ({fmt_texas_time(now_utc)})**"
-                body = f"{hdr}\n" + "\n".join(new_pings)
+                wd_offers = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
+                all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts)
+                hdr = f"🚨 **60s Outbid / Undercut Watchdog — All Slots Evaluated ({fmt_texas_time(now_utc)})**"
+                body = f"{hdr}\n" + "\n".join(all_wd_lines if all_wd_lines else new_pings)
                 if ping_uid:
                     body = f"<@{ping_uid}>\n{body}"
                 post_discord(webhook, body)
@@ -3711,7 +3815,7 @@ def main() -> None:
     if offer_discord and not cfg.get("mute_stop_loss_alerts", False):
         key = "offers:" + "|".join(sorted(offer_discord))
         if now_ts - int(alert_state.get(key, 0)) >= 2700:
-            discord_chunks.append("🔔 **RS3 Active Offer Action Required**\n" + "\n".join(offer_discord))
+            discord_chunks.append("🔔 **RS3 Active Offer Action Required (Full Slot Check)**\n" + "\n".join(offer_discord))
             alert_state[key] = now_ts
 
     # v4.0.4 / v4.1.3: Load active GE offers once for both Board/Sniper filtering and My GE Slots Action Plan
@@ -3849,7 +3953,8 @@ def main() -> None:
                         _ib_tok = spread_part.split(" / IB ")[1].split()[0].strip()
                         _fin_ib_u = int(parse_num(_ib_tok, 0))
                     if is_inst and is_floor_ok and fin_is_val > 0 and _comp_cost_u > 0:
-                        _q_net = (fin_is_val - int(fin_is_val * 0.02) - _comp_cost_u) * _qty_u
+                        _eff_is_u = min(fin_is_val, _fin_ib_u) if _fin_ib_u > 0 else fin_is_val
+                        _q_net = (_eff_is_u - int(_eff_is_u * 0.02) - _comp_cost_u) * _qty_u
                         if _q_net > 0:
                             disp_net_v = _q_net
                     elif _fin_ib_u > 0 and _comp_cost_u > 0:
@@ -4196,86 +4301,25 @@ def main() -> None:
                 "color": 0x9B59B6,
             })
 
-        # v4.1.3: Build '📊 MY GE SLOTS — Live Action Plan' from My_Active_Offers CSV
-        slot_action_lines: List[str] = []
-        if active_offer_rows:
-            _n2id_slots = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
-            # Pick best open play to suggest for EMPTY slots
-            _best_empty_rec = ""
-            for _cand_pool, _cand_lbl in ((arb_items, "ARB"), (dec_items, "Decant"), (dip_items, "Dip"), (flip_items, "Flip")):
-                if _cand_pool:
-                    _w_c, _n_c, _nm_c, _ = max(_cand_pool[:5], key=lambda x: (x[0], x[1]))
-                    _best_empty_rec = f"**{_nm_c}** ({_cand_lbl} · ~{_w_c}% Win · +{fmt_gp(_n_c)})"
-                    break
-            for _ao in active_offer_rows:
-                _slot = str(_ao.get("Slot", "")).strip()
-                if not _slot or _slot.lower().startswith("total"):
+        # v4.1.4: Unified, reasoned evaluator for EVERY GE slot (shared with Watchdog + F2P-aware empty recs)
+        _n2id_slots = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+        _main_recs: List[str] = []
+        _f2p_recs: List[str] = []
+        _seen_rec_nms: set = set()
+        for _cand_pool, _cand_lbl in ((arb_items, "ARB"), (dec_items, "Decant"), (dip_items, "Dip"), (flip_items, "Flip")):
+            for _w_c, _n_c, _nm_c, _ in sorted(_cand_pool[:5], key=lambda x: (x[0], x[1]), reverse=True):
+                _nm_clean = str(_nm_c).strip()
+                if _nm_clean.lower() in _seen_rec_nms or _nm_clean.lower() in active_offer_names:
                     continue
-                _st = str(_ao.get("Status", "")).strip().upper()
-                _nm = str(_ao.get("Item_Name", "")).strip()
-                _qty = int(parse_num(_ao.get("Qty"), 0))
-                _op = int(parse_num(_ao.get("Offer_Price"), 0))
-                _ba = int(parse_num(_ao.get("Bought_At"), 0))
-                if _st == "EMPTY" or not _nm:
-                    _rec_txt = f" → Fill with {_best_empty_rec}" if _best_empty_rec else " → Ready for next play"
-                    slot_action_lines.append(f"• **{_slot}** (`EMPTY`){_rec_txt}")
-                    continue
-                if _st not in ("OPEN_BUY", "OPEN_SELL"):
-                    continue
-                _sid = _n2id_slots.get(_nm.lower(), 0)
-                _lr = latest.get(str(_sid), {}) if _sid else {}
-                _l_ib = int(_lr.get("high") or 0)
-                _l_is = int(_lr.get("low") or 0)
-                _age_s = fmt_price_age(_lr, now_ts) if _lr else "⏱️ N/A"
-                if _st == "OPEN_BUY":
-                    if _l_is > 0 and _l_ib > 0:
-                        _tax_b = rs3_ge_tax(_l_ib, _sid) if _sid else int(_l_ib * 0.02)
-                        _new_bid = _l_is + 1
-                        _net_new = (_l_ib - _tax_b - _new_bid) * max(1, _qty)
-                        _roi_new = (_l_ib - _tax_b - _new_bid) / float(max(1, _new_bid))
-                        if _l_is > int(_op * 1.01):
-                            if _roi_new >= 0.025 and _net_new > 0:
-                                _act = f"⬆️ **RAISE BID → `{_new_bid:,}`** (est +{fmt_gp(_net_new)} / {_roi_new*100:.1f}%)"
-                            else:
-                                _act = f"🛑 **PULL BUY** (spread narrowed to {_roi_new*100:+.1f}% net)"
-                        else:
-                            _act = "✅ **HOLD** (top of book)"
-                        slot_action_lines.append(
-                            f"• **{_slot} BUY** `{_qty:,}×` **{_nm}** @ `{_op:,}` | Live IS `{_l_is:,}` / IB `{_l_ib:,}` ({_age_s}) → {_act}"
-                        )
-                    else:
-                        slot_action_lines.append(f"• **{_slot} BUY** `{_qty:,}×` **{_nm}** @ `{_op:,}` → ✅ **HOLD** (awaiting fresh tick)")
-                else:  # OPEN_SELL
-                    _tax_op = rs3_ge_tax(_op, _sid) if _sid else int(_op * 0.02)
-                    _be = int(math.ceil(_ba / 0.98)) if (_ba > 0 and _sid != BOND_ITEM_ID) else _ba
-                    _net_op = (_op - _tax_op - _ba) * max(1, _qty) if _ba > 0 else 0
-                    if _l_ib > 0:
-                        if _op > int(_l_ib * 1.015):
-                            _new_sell = _l_ib - 1
-                            _tax_ns = rs3_ge_tax(_new_sell, _sid) if _sid else int(_new_sell * 0.02)
-                            if _ba > 0:
-                                _net_ns = (_new_sell - _tax_ns - _ba) * max(1, _qty)
-                                _roi_ns = (_new_sell - _tax_ns - _ba) / float(_ba)
-                                if _roi_ns >= 0.02 and _net_ns > 0:
-                                    _act = f"⬇️ **LOWER SELL → `{_new_sell:,}`** (+{fmt_gp(_net_ns)} / {_roi_ns*100:.1f}%)"
-                                elif _l_ib < int(_ba * 0.94):
-                                    _act = f"🛑 **REVIEW / STOP-LOSS** (IB below BE `{_be:,}`)"
-                                else:
-                                    _act = f"⚠️ **HOLD** (undercut; BE `{_be:,}`, don't dump at loss)"
-                            else:
-                                _act = f"⬇️ **UNDERCUT** (live IB `{_l_ib:,}` — consider `{_new_sell:,}`)"
-                        else:
-                            _profit_s = f" (est +{fmt_gp(_net_op)})" if (_ba > 0 and _net_op > 0) else ""
-                            _act = f"✅ **HOLD**{_profit_s}"
-                        slot_action_lines.append(
-                            f"• **{_slot} SELL** `{_qty:,}×` **{_nm}** @ `{_op:,}` | Live IB `{_l_ib:,}` ({_age_s}) → {_act}"
-                        )
-                    else:
-                        slot_action_lines.append(f"• **{_slot} SELL** `{_qty:,}×` **{_nm}** @ `{_op:,}` → ✅ **HOLD** (awaiting fresh tick)")
-        else:
-            slot_action_lines.append(
-                "ℹ️ Set GitHub Secret `ACTIVE_OFFERS_CSV_URL` to enable live slot-by-slot GE action advice & active-offer filtering."
-            )
+                _seen_rec_nms.add(_nm_clean.lower())
+                _rec_str = f"**{_nm_clean}** ({_cand_lbl} · ~{_w_c}% Win · +{fmt_gp(_n_c)})"
+                _main_recs.append(_rec_str)
+                _cid = _n2id_slots.get(_nm_clean.lower(), 0)
+                if _cid and mapping.get(_cid, {}).get("members") is False:
+                    _f2p_recs.append(_rec_str)
+        slot_action_lines = build_all_slots_action_lines(
+            active_offer_rows, mapping, latest, now_ts, main_recs=_main_recs, f2p_recs=_f2p_recs
+        )
 
         # Board 4: Decants (Top 5 | Max Guild) + My GE Slots Action Plan + Quick Key Legend
         b4_fields: List[Dict[str, Any]] = []
@@ -4332,6 +4376,11 @@ def main() -> None:
             live_board_ids = upsert_live_board_messages(webhook, boards_to_post, existing_msg_ids=old_board_ids)
         live_board_id = live_board_ids[0] if live_board_ids else None
         alert_state["last_periodic_brief_ts"] = now_ts
+        # v4.1.4: Upgrade any pending 'Active Offer Action Required' ping to include ALL slots + empty recs
+        if slot_action_lines:
+            for _ci, _ch in enumerate(discord_chunks):
+                if _ch.startswith("🔔 **RS3 Active Offer Action Required"):
+                    discord_chunks[_ci] = "🔔 **RS3 Active Offer Action Required — All Slots Evaluated**\n" + "\n".join(slot_action_lines)
     else:
         prev_state = load_json(LAST_RUN_STATE_PATH, {})
         live_board_id = prev_state.get("live_board_message_id")
