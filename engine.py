@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import io
 import json
 import math
@@ -62,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.6"
+VERSION = "4.1.7"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -3864,7 +3865,9 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
             ]
             new_pings: List[str] = []
             for line in actionable_alerts:
-                wkey = f"wd:{hash(line)}"
+                # Strip ticking '⏱️ Xm' age and use deterministic MD5 so Watchdog never re-posts every minute
+                _clean_wd_line = re.sub(r"⏱️[^)|]*", "", line).strip()
+                wkey = "wd:" + hashlib.md5(_clean_wd_line.encode("utf-8")).hexdigest()[:12]
                 if now_ts - int(alert_state.get(wkey, 0)) >= 1800:
                     new_pings.append(line)
                     alert_state[wkey] = now_ts
@@ -4059,7 +4062,8 @@ def main() -> None:
         if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln
     ]
     if actionable_offer_discord and not cfg.get("mute_stop_loss_alerts", False):
-        key = "offers:" + "|".join(sorted(actionable_offer_discord))
+        _clean_off = [re.sub(r"⏱️[^)|]*", "", ln).strip() for ln in actionable_offer_discord]
+        key = "offers:" + hashlib.md5("|".join(sorted(_clean_off)).encode("utf-8")).hexdigest()[:12]
         if now_ts - int(alert_state.get(key, 0)) >= 2700:
             discord_chunks.append("🔔 **RS3 Active Offer Action Required (Full Slot Check)**\n" + "\n".join(actionable_offer_discord))
             alert_state[key] = now_ts
