@@ -1,13 +1,13 @@
 {
   "version": "4.0.3",
-  "last_run_utc": "2026-12-27 04:53 UTC",
+  "last_run_utc": "2026-12-27 05:21 UTC",
   "roster_count": 239,
-  "urgent_dips": 30,
-  "live_board_message_id": "1586607966788911288",
+  "urgent_dips": 31,
+  "live_board_message_id": "1586614943019565127",
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
-      "sig": "281088808:301605462",
-      "since": 1798343557
+      "sig": "282090061:301605462",
+      "since": 1798348878
     },
     "Elite Dracolich chaps": {
       "sig": "263464366:279048143",
@@ -17,13 +17,13 @@
       "sig": "107270054:149086411",
       "since": 1798343557
     },
-    "Large crate (vintage components)": {
-      "sig": "3451810:3883074",
-      "since": 1798343557
-    },
     "Brooch of the Gods": {
       "sig": "70047484:84001495",
       "since": 1798341822
+    },
+    "Immaculate alloy bar": {
+      "sig": "3071513:3516195",
+      "since": 1798348878
     }
   }
 }
