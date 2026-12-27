@@ -2,267 +2,6 @@
   "last_snap_ts": 1798377547,
   "pending": [
     {
-      "id": "50163",
-      "name": "Large crate (historic components)",
-      "buy": 8858900,
-      "sell": 9514100,
-      "ts": 1798359913,
-      "min_low": 8777000,
-      "max_high": 9999997
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 460,
-      "sell": 535,
-      "ts": 1798359913,
-      "min_low": 451,
-      "max_high": 545
-    },
-    {
-      "id": "52796",
-      "name": "Gliding whirligig shell",
-      "buy": 24959,
-      "sell": 28338,
-      "ts": 1798359913,
-      "min_low": 24536,
-      "max_high": 28760
-    },
-    {
-      "id": "40324",
-      "name": "Vital spark",
-      "buy": 68857,
-      "sell": 73920,
-      "ts": 1798359913,
-      "min_low": 68082,
-      "max_high": 74999
-    },
-    {
-      "id": "48499",
-      "name": "Corbicula rex (unchecked)",
-      "buy": 1593367,
-      "sell": 1860308,
-      "ts": 1798359913,
-      "min_low": 1560000,
-      "max_high": 2137106
-    },
-    {
-      "id": "43357",
-      "name": "Torn grimoire page",
-      "buy": 2959549,
-      "sell": 3162958,
-      "ts": 1798359913,
-      "min_low": 2712000,
-      "max_high": 3188383
-    },
-    {
-      "id": "823",
-      "name": "Adamant dart tip",
-      "buy": 240,
-      "sell": 311,
-      "ts": 1798359913,
-      "min_low": 232,
-      "max_high": 319
-    },
-    {
-      "id": "47713",
-      "name": "Lantadyme incense sticks",
-      "buy": 13844,
-      "sell": 15758,
-      "ts": 1798359913,
-      "min_low": 13600,
-      "max_high": 15999
-    },
-    {
-      "id": "50163",
-      "name": "Large crate (historic components)",
-      "buy": 8858900,
-      "sell": 9514100,
-      "ts": 1798359913,
-      "min_low": 8777000,
-      "max_high": 9999997
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 460,
-      "sell": 535,
-      "ts": 1798359913,
-      "min_low": 451,
-      "max_high": 545
-    },
-    {
-      "id": "52796",
-      "name": "Gliding whirligig shell",
-      "buy": 24959,
-      "sell": 28338,
-      "ts": 1798359913,
-      "min_low": 24536,
-      "max_high": 28760
-    },
-    {
-      "id": "40324",
-      "name": "Vital spark",
-      "buy": 68857,
-      "sell": 73920,
-      "ts": 1798359913,
-      "min_low": 68082,
-      "max_high": 74999
-    },
-    {
-      "id": "48499",
-      "name": "Corbicula rex (unchecked)",
-      "buy": 1593367,
-      "sell": 1860308,
-      "ts": 1798359913,
-      "min_low": 1560000,
-      "max_high": 2137106
-    },
-    {
-      "id": "823",
-      "name": "Adamant dart tip",
-      "buy": 240,
-      "sell": 311,
-      "ts": 1798359913,
-      "min_low": 232,
-      "max_high": 319
-    },
-    {
-      "id": "47713",
-      "name": "Lantadyme incense sticks",
-      "buy": 13844,
-      "sell": 15758,
-      "ts": 1798359913,
-      "min_low": 13600,
-      "max_high": 15999
-    },
-    {
-      "id": "47716",
-      "name": "Fellstalk incense sticks",
-      "buy": 15910,
-      "sell": 18438,
-      "ts": 1798359913,
-      "min_low": 13010,
-      "max_high": 18753
-    },
-    {
-      "id": "56114",
-      "name": "Elite Dracolich hauberk",
-      "buy": 282090061,
-      "sell": 301605462,
-      "ts": 1798359913,
-      "min_low": 281808253,
-      "max_high": 303000000
-    },
-    {
-      "id": "56100",
-      "name": "Dracolich vambraces",
-      "buy": 15023008,
-      "sell": 23752080,
-      "ts": 1798359913,
-      "min_low": 15008000,
-      "max_high": 22000000
-    },
-    {
-      "id": "51461",
-      "name": "Heart of the Warrior",
-      "buy": 11122111,
-      "sell": 15216003,
-      "ts": 1798359913,
-      "min_low": 11111000,
-      "max_high": 18959000
-    },
-    {
-      "id": "50457",
-      "name": "Alchemical hydrix",
-      "buy": 76645989,
-      "sell": 82483659,
-      "ts": 1798359913,
-      "min_low": 76569420,
-      "max_high": 79000000
-    },
-    {
-      "id": "51782",
-      "name": "Staff of Armadyl's fractured shaft",
-      "buy": 305803158,
-      "sell": 330660990,
-      "ts": 1798359913,
-      "min_low": 308609000,
-      "max_high": 305000000
-    },
-    {
-      "id": "20139",
-      "name": "Torva platebody",
-      "buy": 53053000,
-      "sell": 60052164,
-      "ts": 1798359913,
-      "min_low": 53113113,
-      "max_high": 56893077
-    },
-    {
-      "id": "56096",
-      "name": "Dracolich boots",
-      "buy": 16179054,
-      "sell": 23721632,
-      "ts": 1798359913,
-      "min_low": 16162892,
-      "max_high": 21900000
-    },
-    {
-      "id": "37040",
-      "name": "Anima Core legs of Zaros",
-      "buy": 7401013,
-      "sell": 8392230,
-      "ts": 1798359913,
-      "min_low": 8275000,
-      "max_high": 8699061
-    },
-    {
-      "id": "37046",
-      "name": "Anima Core body of Zamorak",
-      "buy": 5326189,
-      "sell": 6929999,
-      "ts": 1798359913,
-      "min_low": 6044000,
-      "max_high": 6999999
-    },
-    {
-      "id": "37034",
-      "name": "Anima Core helm of Zaros",
-      "buy": 7370016,
-      "sell": 8259224,
-      "ts": 1798359913,
-      "min_low": 8000000,
-      "max_high": 9239996
-    },
-    {
-      "id": "37049",
-      "name": "Anima Core legs of Zamorak",
-      "buy": 5345827,
-      "sell": 6633000,
-      "ts": 1798359913,
-      "min_low": 6044000,
-      "max_high": 6700000
-    },
-    {
-      "id": "52032",
-      "name": "Enhanced nightmare gauntlets",
-      "buy": 29229374,
-      "sell": 41461947,
-      "ts": 1798359913,
-      "min_low": 29050147,
-      "max_high": 38105661
-    },
-    {
-      "id": "11698",
-      "name": "Saradomin godsword",
-      "buy": 1344528,
-      "sell": 1937139,
-      "ts": 1798359913,
-      "min_low": 1600000,
-      "max_high": 1956707
-    },
-    {
       "id": "52806",
       "name": "Powder of penance",
       "buy": 824999,
@@ -341,7 +80,7 @@
       "sell": 593,
       "ts": 1798369919,
       "min_low": 500,
-      "max_high": 635
+      "max_high": 657
     },
     {
       "id": "44838",
@@ -484,7 +223,7 @@
       "buy": 1344528,
       "sell": 1937139,
       "ts": 1798369919,
-      "min_low": 1868048,
+      "min_low": 1600000,
       "max_high": 1956707
     },
     {
@@ -530,7 +269,7 @@
       "sell": 12203,
       "ts": 1798377547,
       "min_low": 10361,
-      "max_high": 12407
+      "max_high": 12458
     },
     {
       "id": "55601",
@@ -602,7 +341,7 @@
       "sell": 12203,
       "ts": 1798377547,
       "min_low": 10361,
-      "max_high": 12407
+      "max_high": 12458
     },
     {
       "id": "55601",
@@ -638,7 +377,7 @@
       "sell": 613363,
       "ts": 1798377547,
       "min_low": 539000,
-      "max_high": 621625
+      "max_high": 684998
     },
     {
       "id": "56114",
@@ -674,7 +413,7 @@
       "sell": 60018416,
       "ts": 1798377547,
       "min_low": 53113113,
-      "max_high": 56000000
+      "max_high": 56250000
     },
     {
       "id": "30008",
@@ -692,7 +431,7 @@
       "sell": 1078151,
       "ts": 1798377547,
       "min_low": 1014111,
-      "max_high": 1100000
+      "max_high": 1121566
     },
     {
       "id": "28611",
@@ -763,7 +502,7 @@
       "buy": 1386859,
       "sell": 1849367,
       "ts": 1798377547,
-      "min_low": 1868048,
+      "min_low": 1600000,
       "max_high": 1868048
     }
   ],
@@ -815,6 +554,7 @@
     ],
     "50457": [
       0,
+      0,
       0
     ],
     "52268": [
@@ -825,13 +565,16 @@
     ],
     "56100": [
       0,
+      0,
       0
     ],
     "51782": [
       0,
+      0,
       0
     ],
     "20139": [
+      0,
       0,
       0
     ],
@@ -845,6 +588,7 @@
     ],
     "56096": [
       0,
+      0,
       0
     ],
     "28611": [
@@ -856,7 +600,9 @@
     ],
     "40324": [
       0,
-      0
+      0,
+      1,
+      1
     ],
     "30209": [
       1,
@@ -868,6 +614,8 @@
     ],
     "55339": [
       1,
+      1,
+      1,
       1
     ],
     "55193": [
@@ -875,6 +623,7 @@
       1
     ],
     "56114": [
+      1,
       1
     ],
     "56132": [
@@ -884,9 +633,52 @@
       1
     ],
     "37046": [
+      0,
       0
     ],
     "37034": [
+      0,
+      0
+    ],
+    "50163": [
+      1,
+      1
+    ],
+    "52796": [
+      1,
+      1
+    ],
+    "48499": [
+      1,
+      1
+    ],
+    "43357": [
+      1
+    ],
+    "823": [
+      1,
+      1
+    ],
+    "47713": [
+      1,
+      1
+    ],
+    "47716": [
+      1
+    ],
+    "51461": [
+      1
+    ],
+    "37040": [
+      0
+    ],
+    "37049": [
+      0
+    ],
+    "52032": [
+      0
+    ],
+    "11698": [
       0
     ]
   }
