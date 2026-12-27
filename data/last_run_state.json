@@ -1,20 +1,24 @@
 {
   "version": "4.1.7",
-  "last_run_utc": "2026-12-27 09:31 UTC",
+  "last_run_utc": "2026-12-27 09:39 UTC",
   "roster_count": 239,
-  "urgent_dips": 20,
-  "live_board_message_id": "1586677961585852457",
+  "urgent_dips": 24,
+  "live_board_message_id": "1586680008347357215",
   "live_board_message_ids": [
-    "1586677961585852457",
-    "1586677963703718032",
-    "1586677966660964405",
-    "1586677969022230561",
-    "1586677971505381449"
+    "1586680008347357215",
+    "1586680010952024219",
+    "1586680013363617793",
+    "1586680015825928224",
+    "1586680018296242269"
   ],
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
       "sig": "282090061:301605462",
       "since": 1798348878
+    },
+    "Greater Barge ability codex": {
+      "sig": "109081013:124302138",
+      "since": 1798364385
     },
     "Dracolich vambraces": {
       "sig": "15023008:23752080",
@@ -27,10 +31,6 @@
     "Alchemical hydrix": {
       "sig": "76645989:82483659",
       "since": 1798356126
-    },
-    "Staff of Armadyl's fractured shaft": {
-      "sig": "305803158:330660990",
-      "since": 1798361466
     }
   }
 }
