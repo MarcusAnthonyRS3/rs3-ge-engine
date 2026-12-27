@@ -62,7 +62,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.2"
+VERSION = "4.1.3"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -519,11 +519,23 @@ def calc_flip_score(net_gp_4h: float, daily_vol: float, volatility_pct: float, d
     return int(max(1, min(99, round(gp_pts + vol_pts + dep_pts + stab_pts))))
 
 
+def fmt_limit(limit_4h: int) -> str:
+    """Format 4h buy limits cleanly (e.g. 2500 -> '2.5k', 1000 -> '1k', 25000 -> '25k')."""
+    lim = max(1, int(limit_4h or 1))
+    if lim >= 1_000_000:
+        val = lim / 1_000_000.0
+        return f"{val:.1f}M".replace(".0M", "M")
+    if lim >= 1_000:
+        val = lim / 1_000.0
+        return f"{val:.1f}k".replace(".0k", "k")
+    return str(lim)
+
+
 def fmt_vol_lim(daily_vol: int, limit_4h: int) -> str:
-    """Format 'Vol 12.4k/d | Lim 10k | 1.2x lim/d' so user sees all 3 without mental math."""
+    """Format 'Vol 12.4k/d | Lim 2.5k | 1.2x lim/d' so user sees all 3 without mental math."""
     lim = max(1, int(limit_4h or 1))
     vol_s = fmt_daily_vol(daily_vol)
-    lim_s = fmt_gp(lim) if lim >= 1000 else str(lim)
+    lim_s = fmt_limit(lim)
     if daily_vol > 0:
         ratio = daily_vol / float(lim)
         r_s = f"{ratio:.1f}x" if ratio < 100 else f"{ratio:.0f}x"
@@ -536,7 +548,7 @@ def fmt_vol_lim_inline(daily_vol: int, limit_4h: int, age_s: str = "") -> str:
     """Pipe-free inline telemetry for ARB/Decant components so '|' Notes splitting never truncates them."""
     lim = max(1, int(limit_4h or 1))
     vol_s = fmt_daily_vol(daily_vol)
-    lim_s = fmt_gp(lim) if lim >= 1000 else str(lim)
+    lim_s = fmt_limit(lim)
     if daily_vol > 0:
         ratio = daily_vol / float(lim)
         r_s = f"{ratio:.1f}x" if ratio < 100 else f"{ratio:.0f}x"
@@ -1899,8 +1911,13 @@ def _cheapest_fortunate_and_rumbling(
     name_to_id: Dict[str, int],
     latest: Dict[str, Any],
 ) -> Tuple[Optional[Tuple[str, int, int]], Optional[Tuple[str, int, int]]]:
-    """Return cheapest live (name, low, high) Fortunate Clue item and Drygore Rumbling item."""
-    best_fort = None
+    """Return realistic median Fortunate Clue basket (name, low, high) and cheapest Drygore Rumbling item.
+
+    Using the median across FORTUNATE_CLUE_ITEMS prevents a single thin 2-limit clue item
+    fluke trade (e.g., 501k IS on Amulet of glory (t)) from hallucinating fake +60M profit.
+    """
+    fort_his: List[int] = []
+    fort_los: List[int] = []
     for nm in FORTUNATE_CLUE_ITEMS:
         iid = name_to_id.get(nm.lower())
         if not iid:
@@ -1908,8 +1925,16 @@ def _cheapest_fortunate_and_rumbling(
         row = latest.get(str(iid), {})
         lo = int(row.get("low") or row.get("high") or 0)
         hi = int(row.get("high") or row.get("low") or 0)
-        if lo >= 200_000 and (best_fort is None or lo < best_fort[1]):
-            best_fort = (nm, lo, hi)
+        if hi >= 500_000 and lo >= 500_000:
+            fort_his.append(hi)
+            fort_los.append(min(lo, hi))
+    best_fort = None
+    if fort_his:
+        med_hi = int(statistics.median(fort_his))
+        med_lo = int(statistics.median(fort_los))
+        # Clamp slow-buy floor to >= 75% of median IB so thin IS outliers never distort 50x craft math
+        med_lo = max(med_lo, int(med_hi * 0.75))
+        best_fort = ("Median Clue Basket (~2 lim/item)", med_lo, med_hi)
     best_rumb = None
     for nm in RUMBLING_DRYGORE_ITEMS:
         iid = name_to_id.get(nm.lower())
@@ -2800,19 +2825,21 @@ def scan_decant_arb(
         inst_roi = inst_net / float(inst_cap) if inst_cap > 0 else -1.0
         floor_safe = (is_after_tax > 0) and (sets * out_per_set * is_after_tax > inst_cap)
 
-        # Fallback to SLOW BID decant (bid IS on input -> sell finished)
-        slow_cap = sets * (in_per_set * buy_in_slow + out_per_set * extra_slow_per_out) if buy_in_slow > 0 else 0
+        # Clamp inverted-spread slow-buy prices so Slow-Buy Tot never exceeds IB Tot
+        buy_in_slow_eff = min(buy_in_ib, buy_in_slow) if buy_in_slow > 0 else buy_in_ib
+        extra_slow_eff = min(extra_ib_per_out, extra_slow_per_out) if extra_slow_per_out > 0 else extra_ib_per_out
+        slow_cap = sets * (in_per_set * buy_in_slow_eff + out_per_set * extra_slow_eff) if buy_in_slow_eff > 0 else 0
         slow_net = (gross_hi - slow_cap) if slow_cap > 0 else -1
         slow_roi = (slow_net / float(slow_cap)) if slow_cap > 0 else -1.0
 
         is_instant = (inst_net >= 250_000 and inst_roi >= 0.025)
         if is_instant:
-            mode_tag = "⚡ INSTANT" + (" [IS-SAFE]" if floor_safe else "")
+            mode_tag = "⚡ INSTANT [IS-SAFE]" if floor_safe else "🧩 SLOW-SELL"
             use_buy = buy_in_ib
             use_cap = inst_cap
             use_net = inst_net
             use_roi = inst_roi
-            rank_score = inst_net * (1.25 if floor_safe else 1.0)
+            rank_score = inst_net * (1.30 if floor_safe else 0.90)
         elif slow_net >= 500_000 and slow_roi >= 0.04:
             mode_tag = "🐢 SLOW BID"
             use_buy = buy_in_slow
@@ -3687,9 +3714,10 @@ def main() -> None:
             discord_chunks.append("🔔 **RS3 Active Offer Action Required**\n" + "\n".join(offer_discord))
             alert_state[key] = now_ts
 
-    # v4.0.4: Load active GE offer names so Board & Sniper never spam items already in My_Active_Offers
+    # v4.0.4 / v4.1.3: Load active GE offers once for both Board/Sniper filtering and My GE Slots Action Plan
+    active_offer_rows = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
     active_offer_names: set = set()
-    for _ao in fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot"):
+    for _ao in active_offer_rows:
         _st = str(_ao.get("Status", "")).strip().upper()
         _nm = str(_ao.get("Item_Name", "")).strip().lower()
         if _nm and _st in ("OPEN_BUY", "OPEN_SELL"):
@@ -3811,10 +3839,29 @@ def main() -> None:
                 line += f"\n  · Finished Spread: `{spread_part}`"
                 if comp_ib_part:
                     line += "\n" + format_components_multiline(comp_ib_part)
+                # Align Highest-Odds Pick profit 1-to-1 with the Quick Sell (instant) or Slow Sell figure on the card
+                disp_net_v = net_v
+                try:
+                    _comp_cost_u = int(parse_num(r[4], 0))
+                    _qty_u = max(1, int(parse_num(r[7], 1)))
+                    _fin_ib_u = 0
+                    if " / IB " in spread_part:
+                        _ib_tok = spread_part.split(" / IB ")[1].split()[0].strip()
+                        _fin_ib_u = int(parse_num(_ib_tok, 0))
+                    if is_inst and is_floor_ok and fin_is_val > 0 and _comp_cost_u > 0:
+                        _q_net = (fin_is_val - int(fin_is_val * 0.02) - _comp_cost_u) * _qty_u
+                        if _q_net > 0:
+                            disp_net_v = _q_net
+                    elif _fin_ib_u > 0 and _comp_cost_u > 0:
+                        _s_net = (_fin_ib_u - int(_fin_ib_u * 0.02) - _comp_cost_u) * _qty_u
+                        if _s_net > 0:
+                            disp_net_v = _s_net
+                except Exception:
+                    pass
                 if r[2] in recipe_craft_buckets:
-                    recipe_items.append((win_pct, net_v, str(r[3]), line))
+                    recipe_items.append((win_pct, disp_net_v, str(r[3]), line))
                 else:
-                    arb_items.append((win_pct, net_v, str(r[3]), line))
+                    arb_items.append((win_pct, disp_net_v, str(r[3]), line))
             else:
                 reb_s = str(r[13] or "").replace("%", "").strip()
                 base_w = float(parse_num(reb_s, 65.0)) if reb_s and reb_s != "N/A" else 65.0
@@ -4127,11 +4174,13 @@ def main() -> None:
             "color": 0x2ECC71,
         })
 
+        board_ts_desc = f"🟢 **Updated:** `{now_cst}`"
+
         # Board 2: ARBs — Sets & Assembly (Top 5)
         if arb_items:
             boards_to_post.append({
                 "title": f"🧩 LIVE BOARD (2/4) — Top 5 ARBs (Sets & Assembly)",
-                "description": "",
+                "description": board_ts_desc,
                 "fields": _build_section_fields(arb_items, "🧩 BEST ARBs (Sets & Assembly)", top_n=5),
                 "footer_text": sticky_footer,
                 "color": 0x3498DB,
@@ -4141,15 +4190,116 @@ def main() -> None:
         if recipe_items:
             boards_to_post.append({
                 "title": f"⚗️ LIVE BOARD (3/4) — Top 5 Recipes & Crafts",
-                "description": "",
+                "description": board_ts_desc,
                 "fields": _build_section_fields(recipe_items, "⚗️ BEST RECIPES & CRAFTS", top_n=5),
                 "footer_text": sticky_footer,
                 "color": 0x9B59B6,
             })
 
-        # Board 4: Decants (Top 5 | Max Guild) + Quick Key Legend
+        # v4.1.3: Build '📊 MY GE SLOTS — Live Action Plan' from My_Active_Offers CSV
+        slot_action_lines: List[str] = []
+        if active_offer_rows:
+            _n2id_slots = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+            # Pick best open play to suggest for EMPTY slots
+            _best_empty_rec = ""
+            for _cand_pool, _cand_lbl in ((arb_items, "ARB"), (dec_items, "Decant"), (dip_items, "Dip"), (flip_items, "Flip")):
+                if _cand_pool:
+                    _w_c, _n_c, _nm_c, _ = max(_cand_pool[:5], key=lambda x: (x[0], x[1]))
+                    _best_empty_rec = f"**{_nm_c}** ({_cand_lbl} · ~{_w_c}% Win · +{fmt_gp(_n_c)})"
+                    break
+            for _ao in active_offer_rows:
+                _slot = str(_ao.get("Slot", "")).strip()
+                if not _slot or _slot.lower().startswith("total"):
+                    continue
+                _st = str(_ao.get("Status", "")).strip().upper()
+                _nm = str(_ao.get("Item_Name", "")).strip()
+                _qty = int(parse_num(_ao.get("Qty"), 0))
+                _op = int(parse_num(_ao.get("Offer_Price"), 0))
+                _ba = int(parse_num(_ao.get("Bought_At"), 0))
+                if _st == "EMPTY" or not _nm:
+                    _rec_txt = f" → Fill with {_best_empty_rec}" if _best_empty_rec else " → Ready for next play"
+                    slot_action_lines.append(f"• **{_slot}** (`EMPTY`){_rec_txt}")
+                    continue
+                if _st not in ("OPEN_BUY", "OPEN_SELL"):
+                    continue
+                _sid = _n2id_slots.get(_nm.lower(), 0)
+                _lr = latest.get(str(_sid), {}) if _sid else {}
+                _l_ib = int(_lr.get("high") or 0)
+                _l_is = int(_lr.get("low") or 0)
+                _age_s = fmt_price_age(_lr, now_ts) if _lr else "⏱️ N/A"
+                if _st == "OPEN_BUY":
+                    if _l_is > 0 and _l_ib > 0:
+                        _tax_b = rs3_ge_tax(_l_ib, _sid) if _sid else int(_l_ib * 0.02)
+                        _new_bid = _l_is + 1
+                        _net_new = (_l_ib - _tax_b - _new_bid) * max(1, _qty)
+                        _roi_new = (_l_ib - _tax_b - _new_bid) / float(max(1, _new_bid))
+                        if _l_is > int(_op * 1.01):
+                            if _roi_new >= 0.025 and _net_new > 0:
+                                _act = f"⬆️ **RAISE BID → `{_new_bid:,}`** (est +{fmt_gp(_net_new)} / {_roi_new*100:.1f}%)"
+                            else:
+                                _act = f"🛑 **PULL BUY** (spread narrowed to {_roi_new*100:+.1f}% net)"
+                        else:
+                            _act = "✅ **HOLD** (top of book)"
+                        slot_action_lines.append(
+                            f"• **{_slot} BUY** `{_qty:,}×` **{_nm}** @ `{_op:,}` | Live IS `{_l_is:,}` / IB `{_l_ib:,}` ({_age_s}) → {_act}"
+                        )
+                    else:
+                        slot_action_lines.append(f"• **{_slot} BUY** `{_qty:,}×` **{_nm}** @ `{_op:,}` → ✅ **HOLD** (awaiting fresh tick)")
+                else:  # OPEN_SELL
+                    _tax_op = rs3_ge_tax(_op, _sid) if _sid else int(_op * 0.02)
+                    _be = int(math.ceil(_ba / 0.98)) if (_ba > 0 and _sid != BOND_ITEM_ID) else _ba
+                    _net_op = (_op - _tax_op - _ba) * max(1, _qty) if _ba > 0 else 0
+                    if _l_ib > 0:
+                        if _op > int(_l_ib * 1.015):
+                            _new_sell = _l_ib - 1
+                            _tax_ns = rs3_ge_tax(_new_sell, _sid) if _sid else int(_new_sell * 0.02)
+                            if _ba > 0:
+                                _net_ns = (_new_sell - _tax_ns - _ba) * max(1, _qty)
+                                _roi_ns = (_new_sell - _tax_ns - _ba) / float(_ba)
+                                if _roi_ns >= 0.02 and _net_ns > 0:
+                                    _act = f"⬇️ **LOWER SELL → `{_new_sell:,}`** (+{fmt_gp(_net_ns)} / {_roi_ns*100:.1f}%)"
+                                elif _l_ib < int(_ba * 0.94):
+                                    _act = f"🛑 **REVIEW / STOP-LOSS** (IB below BE `{_be:,}`)"
+                                else:
+                                    _act = f"⚠️ **HOLD** (undercut; BE `{_be:,}`, don't dump at loss)"
+                            else:
+                                _act = f"⬇️ **UNDERCUT** (live IB `{_l_ib:,}` — consider `{_new_sell:,}`)"
+                        else:
+                            _profit_s = f" (est +{fmt_gp(_net_op)})" if (_ba > 0 and _net_op > 0) else ""
+                            _act = f"✅ **HOLD**{_profit_s}"
+                        slot_action_lines.append(
+                            f"• **{_slot} SELL** `{_qty:,}×` **{_nm}** @ `{_op:,}` | Live IB `{_l_ib:,}` ({_age_s}) → {_act}"
+                        )
+                    else:
+                        slot_action_lines.append(f"• **{_slot} SELL** `{_qty:,}×` **{_nm}** @ `{_op:,}` → ✅ **HOLD** (awaiting fresh tick)")
+        else:
+            slot_action_lines.append(
+                "ℹ️ Set GitHub Secret `ACTIVE_OFFERS_CSV_URL` to enable live slot-by-slot GE action advice & active-offer filtering."
+            )
+
+        # Board 4: Decants (Top 5 | Max Guild) + My GE Slots Action Plan + Quick Key Legend
         b4_fields: List[Dict[str, Any]] = []
         b4_fields.extend(_build_section_fields(dec_items, "🧪 TOP DECANTS", top_n=5, extra_suffix=" | Max Guild"))
+        # Pack slot_action_lines safely into <= 990-char Discord fields
+        _slot_cur: List[str] = []
+        _slot_blk = 1
+        for _sl in slot_action_lines:
+            if _slot_cur and len("\n".join(_slot_cur + [_sl])) > 990:
+                b4_fields.append({
+                    "name": "📊 MY GE SLOTS — Live Action Plan" if _slot_blk == 1 else f"📊 MY GE SLOTS ({_slot_blk})",
+                    "value": "\n".join(_slot_cur),
+                    "inline": False,
+                })
+                _slot_cur = [_sl]
+                _slot_blk += 1
+            else:
+                _slot_cur.append(_sl)
+        if _slot_cur:
+            b4_fields.append({
+                "name": "📊 MY GE SLOTS — Live Action Plan" if _slot_blk == 1 else f"📊 MY GE SLOTS ({_slot_blk})",
+                "value": "\n".join(_slot_cur),
+                "inline": False,
+            })
         b4_fields.append({
             "name": "📖 How to Read %s & Tags",
             "value": (
@@ -4162,8 +4312,8 @@ def main() -> None:
             "inline": False,
         })
         boards_to_post.append({
-            "title": f"🧪 LIVE BOARD (4/4) — Top 5 Decants (Max Guild) & Legend",
-            "description": "",
+            "title": f"🧪 LIVE BOARD (4/4) — Top 5 Decants, My GE Slots & Legend",
+            "description": board_ts_desc,
             "fields": b4_fields,
             "footer_text": sticky_footer,
             "color": 0x1ABC9C,
