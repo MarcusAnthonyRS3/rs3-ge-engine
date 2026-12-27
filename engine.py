@@ -39,7 +39,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.0"
+VERSION = "4.1.1"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -329,9 +329,9 @@ GE_ARMOUR_SETS: List[Tuple[str, List[str]]] = [
     ("Virtus armour set", ["Virtus mask", "Virtus robe top", "Virtus robe legs", "Virtus gloves", "Virtus boots"]),
     ("Masterwork armour set", ["Masterwork helm", "Masterwork platebody", "Masterwork platelegs", "Masterwork gloves", "Masterwork boots"]),
     ("Trimmed masterwork armour set", ["Trimmed masterwork helm", "Trimmed masterwork platebody", "Trimmed masterwork platelegs", "Trimmed masterwork gloves", "Trimmed masterwork boots"]),
-    ("Bandos armour set", ["Bandos helmet", "Bandos chestplate", "Bandos tassets", "Bandos boots", "Bandos gloves"]),
-    ("Armadyl armour set", ["Armadyl helmet", "Armadyl chestplate", "Armadyl chainskirt", "Armadyl boots", "Armadyl gloves"]),
-    ("Subjugation armour set", ["Hood of subjugation", "Garb of subjugation", "Gown of subjugation", "Boots of subjugation", "Gloves of subjugation"]),
+    ("Bandos armour set", ["Bandos helmet", "Bandos chestplate", "Bandos tassets", "Bandos boots", "Bandos gloves", "Bandos warshield"]),
+    ("Armadyl armour set", ["Armadyl helmet", "Armadyl chestplate", "Armadyl chainskirt", "Armadyl boots", "Armadyl gloves", "Armadyl buckler"]),
+    ("Robes of subjugation set", ["Hood of subjugation", "Garb of subjugation", "Gown of subjugation", "Boots of subjugation", "Gloves of subjugation", "Ward of subjugation"]),
     ("Dharok's armour set", ["Dharok's helm", "Dharok's platebody", "Dharok's platelegs", "Dharok's greataxe"]),
     ("Guthan's armour set", ["Guthan's helm", "Guthan's platebody", "Guthan's chainskirt", "Guthan's warspear"]),
     ("Ahrim's armour set", ["Ahrim's hood", "Ahrim's robe top", "Ahrim's robe skirt", "Ahrim's staff"]),
@@ -2200,10 +2200,12 @@ def evaluate_all_conversions(
         if not ok:
             continue
         inv_names = [set_name] + list(pieces)
-        # PACK: buy pieces -> box into Set -> sell Set
+        # PACK: buy pieces -> box into Set -> sell Set (cap qty by lowest piece 4h buy limit!)
+        pack_lim_qty = min(int(mapping[int(pid)].get("limit") or 2) for pid in piece_ids)
+        pack_lim_qty = max(1, min(pack_lim_qty, 2))
         _add_play(
             f"setpack:{sid}", "📦 PACK SET", "SET_PACK", f"{set_name} (Pack)", inv_names,
-            p_slow_sum, p_inst_sum, int(s_hi * 0.99), s_hi, sid, 2,
+            p_slow_sum, p_inst_sum, int(s_hi * 0.99), s_hi, sid, pack_lim_qty,
             " + ".join(p_ib_parts),
             finished_low_u=s_lo, finished_high_u=s_hi,
         )
