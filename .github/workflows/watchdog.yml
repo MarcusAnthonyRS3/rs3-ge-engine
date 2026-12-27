@@ -29,6 +29,7 @@ jobs:
 
       - name: Run 60-second Outbid / Undercut Watchdog Loop
         env:
+          ACTIVE_OFFERS_CSV_URL: ${{ secrets.ACTIVE_OFFERS_CSV_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           python engine.py --watchdog-loop --duration 240 --interval 60
