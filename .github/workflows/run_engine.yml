@@ -14,11 +14,11 @@ on:
 
       mode:
 
-        description: 'Run mode (auto, report_now, check_item)'
+        description: 'Run mode (report_now, auto, check_item)'
 
         required: false
 
-        default: 'auto'
+        default: 'report_now'
 
       item:
 
