@@ -39,7 +39,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.0.7"
+VERSION = "4.1.0"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -864,6 +864,100 @@ def upsert_live_board_embed(
     except Exception as exc:
         print(f"[WARN] Discord POST live board failed: {exc}")
     return existing_msg_id
+
+
+def upsert_live_board_messages(
+    webhook_url: str,
+    boards: List[Dict[str, Any]],
+    existing_msg_ids: Optional[List[str]] = None,
+) -> List[str]:
+    """Delete previous sticky-bottom board messages and post fresh multi-board silent embeds (flags=4096).
+    Each board dict has: title, description, fields, footer_text, color.
+    Safely splits any single board >5800 chars across multiple messages so ZERO items or component lines are dropped.
+    """
+    if not webhook_url or not boards:
+        return existing_msg_ids or []
+    base_url = webhook_url.split("?")[0].rstrip("/")
+    for old_id in (existing_msg_ids or []):
+        if not old_id:
+            continue
+        del_req = urllib.request.Request(
+            f"{base_url}/messages/{old_id}",
+            headers={"User-Agent": USER_AGENT},
+            method="DELETE",
+        )
+        try:
+            with urllib.request.urlopen(del_req, timeout=10) as _:
+                pass
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                print(f"[WARN] Discord DELETE old board {old_id} failed ({exc.code}): {exc}")
+        except Exception as exc:
+            print(f"[WARN] Discord DELETE old board {old_id} error: {exc}")
+        time.sleep(0.15)
+
+    # Expand any board that exceeds Discord's 5800-char embed budget into overflow embeds automatically
+    expanded: List[Dict[str, Any]] = []
+    for b in boards:
+        title = str(b.get("title", ""))[:256]
+        desc = str(b.get("description", ""))[:4096]
+        ftr = str(b.get("footer_text", ""))[:2048]
+        color = int(b.get("color", 0x2ECC71))
+        raw_flds = b.get("fields", []) or []
+        cur_flds: List[Dict[str, Any]] = []
+        cur_chars = len(title) + len(desc) + len(ftr)
+        part_num = 1
+        for fld in raw_flds:
+            nm = str(fld.get("name", ""))[:256]
+            val = str(fld.get("value", ""))
+            if len(val) > 1020:
+                val = val[:1017] + "..."
+            if not val.strip():
+                val = "—"
+            f_len = len(nm) + len(val)
+            if cur_flds and (cur_chars + f_len > 5750 or len(cur_flds) >= 24):
+                expanded.append({
+                    "title": title if part_num == 1 else f"{title} (cont.)",
+                    "description": desc if part_num == 1 else "",
+                    "color": color,
+                    "fields": cur_flds,
+                    "footer": {"text": ftr},
+                })
+                part_num += 1
+                cur_flds = []
+                cur_chars = len(title) + 10 + len(ftr)
+            cur_flds.append({"name": nm, "value": val, "inline": bool(fld.get("inline", False))})
+            cur_chars += f_len
+        if cur_flds or desc:
+            expanded.append({
+                "title": title if part_num == 1 else f"{title} (cont.)",
+                "description": desc if part_num == 1 else "",
+                "color": color,
+                "fields": cur_flds,
+                "footer": {"text": ftr},
+            })
+
+    new_ids: List[str] = []
+    post_url = f"{base_url}?wait=true"
+    for idx, emb in enumerate(expanded):
+        payload = json.dumps({"content": "", "flags": 4096, "embeds": [emb]}).encode("utf-8")
+        req = urllib.request.Request(
+            post_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                body = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                if isinstance(body, dict) and body.get("id"):
+                    new_ids.append(str(body["id"]))
+        except Exception as exc:
+            print(f"[WARN] Discord POST sticky board #{idx+1} failed: {exc}")
+        if idx < len(expanded) - 1:
+            time.sleep(0.35)
+    return new_ids
+
 
 def format_components_multiline(comp_str: str, indent: str = "  ") -> str:
     """Format a 'Comps IB: ... (Tot X)' string with one component per line showing explicit IB, IS, slow-buy savings, and Vol."""
@@ -3617,11 +3711,12 @@ def main() -> None:
     # Full RS3 GE Brief posts silently on every run (auto-chunked, ALL qualifying plays — no [:6] cap);
     # 90-min deduplication cooldown applies only to urgent dip/arb & flash-dump pings above.
     if not cfg.get("mute_4h_discord_brief", False):
-        arb_buckets = {
-            "ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE",
-            "ALCH_CRAFT", "HYDRIX_CRAFT", "ALCH_JEWELRY", "T90_CRAFT",
-            "DIVINE_CHARGE", "HERB_UNF", "DUST_CONVERT",
+        set_asm_arb_buckets = {"ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK"}
+        recipe_craft_buckets = {
+            "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT", "ALCH_JEWELRY",
+            "T90_CRAFT", "DIVINE_CHARGE", "HERB_UNF", "DUST_CONVERT",
         }
+        arb_buckets = set_asm_arb_buckets | recipe_craft_buckets
         min_brief_gp = int(cfg.get("high_ticket_min_net_gp", 3_000_000))
         all_qual = [
             r for r in radar_rows
@@ -3650,6 +3745,7 @@ def main() -> None:
 
         dip_items: List[Tuple[int, int, str, str]] = []
         arb_items: List[Tuple[int, int, str, str]] = []
+        recipe_items: List[Tuple[int, int, str, str]] = []
         for r in all_qual:
             if str(r[3]).strip().lower() in active_offer_names:
                 continue
@@ -3689,7 +3785,10 @@ def main() -> None:
                 line += f"\n  · Finished Spread: `{spread_part}`"
                 if comp_ib_part:
                     line += "\n" + format_components_multiline(comp_ib_part)
-                arb_items.append((win_pct, net_v, str(r[3]), line))
+                if r[2] in recipe_craft_buckets:
+                    recipe_items.append((win_pct, net_v, str(r[3]), line))
+                else:
+                    arb_items.append((win_pct, net_v, str(r[3]), line))
             else:
                 reb_s = str(r[13] or "").replace("%", "").strip()
                 base_w = float(parse_num(reb_s, 65.0)) if reb_s and reb_s != "N/A" else 65.0
@@ -3912,102 +4011,120 @@ def main() -> None:
                 )
                 alert_state[dkey] = now_ts
 
-        # Build Pinned Auto-Updating Live Board Embed (single #general channel)
+        # v4.1.0: Multi-Board Silent Sticky Suite (Top 5 of EVERY category: HOT, DIPS, ARBs, RECIPES, DECANTS — zero truncation!)
         ao_tag = f" | **Active Filtered:** `{len(active_offer_names)}`" if active_offer_names else ""
         telemetry_desc = (
             f"🟢 **Updated:** `{now_str}` | **Scanned:** `{len(mapping):,}` items (`{fresh_2h_count:,}` fresh <2h){ao_tag}\n"
             f"**Window:** {verdict} | `{wknd_tag}` | **6h Self-Grade:** `{grade_wr_s}` | **Turnover:** `{turnover_count}/5` | **Proof Gate:** `{real_count}/20` ({real_wr*100:.0f}% WR)"
         )
-        def _pack_lines_under(items_list: List[Tuple[int, int, str, str]], max_items: int, max_chars: int = 990) -> Tuple[str, int]:
-            chosen: List[Tuple[int, int, str, str]] = []
-            out_lines: List[str] = []
-            for it in items_list[:max_items]:
-                cand = "\n".join(out_lines + [it[3]])
-                if out_lines and len(cand) > max_chars - 95:
-                    break
-                chosen.append(it)
-                out_lines.append(it[3])
-            body = "\n".join(out_lines)
-            ftr = _best_odds_footer(chosen)
-            if ftr and len(body) + len(ftr) + 1 <= max_chars:
-                body = body + "\n" + ftr
-            return body, len(chosen)
 
-        embed_fields: List[Dict[str, Any]] = []
-        if flip_items:
-            f_val, f_cnt = _pack_lines_under(flip_items, max_items=4, max_chars=990)
-            embed_fields.append({
-                "name": f"⚡ HOT RIGHT NOW — Unique Active & Swing Flips (Top {f_cnt} of {len(flip_items)})",
-                "value": f_val,
-                "inline": False,
-            })
-        if dip_items:
-            d_val, d_cnt = _pack_lines_under(dip_items, max_items=4, max_chars=990)
-            embed_fields.append({
-                "name": f"🔥 FRESH DIPS & OVERNIGHT SWINGS (Top {d_cnt} of {len(dip_items)})",
-                "value": d_val,
-                "inline": False,
-            })
-        if arb_items:
-            # Show Top 2 ARBs with 100% intact multiline component breakdowns (splitting 5-comp sets cleanly at newlines) so DECANTS & Quick Key always fit
-            arb_top = arb_items[:2]
+        def _build_section_fields(
+            items_list: List[Tuple[int, int, str, str]],
+            base_title: str,
+            top_n: int = 5,
+            extra_suffix: str = "",
+        ) -> List[Dict[str, Any]]:
+            if not items_list:
+                return []
+            top_slice = items_list[:top_n]
+            hdr_first = f"{base_title} (Top {len(top_slice)} of {len(items_list)}{extra_suffix})"
+            out_flds: List[Dict[str, Any]] = []
             blk_idx = 1
 
-            def _emit_arb_field(text_val: str, is_cont: bool = False) -> None:
+            def _emit(val_s: str, is_cont: bool = False) -> None:
                 nonlocal blk_idx
                 if blk_idx == 1:
-                    fnm = f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})"
+                    fnm = hdr_first
                 elif is_cont:
-                    fnm = "🧩 BEST ARBs & RECIPES (cont.)"
+                    fnm = f"{base_title} (cont.)"
                 else:
-                    fnm = f"🧩 BEST ARBs & RECIPES ({blk_idx})"
-                embed_fields.append({"name": fnm, "value": text_val, "inline": False})
+                    fnm = f"{base_title} ({blk_idx})"
+                out_flds.append({"name": fnm, "value": val_s, "inline": False})
                 blk_idx += 1
 
-            cur_blk: List[str] = []
-            for _, _, _, a_line in arb_top:
-                if len(a_line) > 1010:
-                    if cur_blk:
-                        _emit_arb_field("\n".join(cur_blk))
-                        cur_blk = []
-                    # Clean newline split for 5+ component sets (zero mid-line '...' clipping)
+            cur_lines: List[str] = []
+            for _, _, _, item_txt in top_slice:
+                if len(item_txt) > 1010:
+                    if cur_lines:
+                        _emit("\n".join(cur_lines))
+                        cur_lines = []
                     sub_lines: List[str] = []
-                    first_part = True
-                    for ln in a_line.split("\n"):
+                    first_p = True
+                    for ln in item_txt.split("\n"):
                         if sub_lines and len("\n".join(sub_lines + [ln])) > 1010:
-                            _emit_arb_field("\n".join(sub_lines), is_cont=(not first_part))
+                            _emit("\n".join(sub_lines), is_cont=(not first_p))
                             sub_lines = [ln]
-                            first_part = False
+                            first_p = False
                         else:
                             sub_lines.append(ln)
                     if sub_lines:
-                        _emit_arb_field("\n".join(sub_lines), is_cont=(not first_part))
+                        _emit("\n".join(sub_lines), is_cont=(not first_p))
                     continue
-                candidate = "\n".join(cur_blk + [a_line])
-                if cur_blk and len(candidate) > 980:
-                    _emit_arb_field("\n".join(cur_blk))
-                    cur_blk = [a_line]
+                cand = "\n".join(cur_lines + [item_txt])
+                if cur_lines and len(cand) > 990:
+                    _emit("\n".join(cur_lines))
+                    cur_lines = [item_txt]
                 else:
-                    cur_blk.append(a_line)
-            if cur_blk:
-                footer_a = "\n" + _best_odds_footer(arb_top)
-                joined_a = "\n".join(cur_blk)
-                val_a = joined_a + (footer_a if len(joined_a) + len(footer_a) <= 1015 else "")
-                _emit_arb_field(val_a)
-            elif embed_fields:
-                footer_a = "\n" + _best_odds_footer(arb_top)
-                if len(embed_fields[-1]["value"]) + len(footer_a) <= 1015:
-                    embed_fields[-1]["value"] += footer_a
-        if dec_items:
-            dec_val, dec_cnt = _pack_lines_under(dec_items, max_items=3, max_chars=1010)
-            embed_fields.append({
-                "name": f"🧪 TOP DECANTS (Top {dec_cnt} of {len(dec_items)} | Max Guild)",
-                "value": dec_val,
-                "inline": False,
+                    cur_lines.append(item_txt)
+            if cur_lines:
+                ftr_s = _best_odds_footer(top_slice)
+                joined = "\n".join(cur_lines)
+                if ftr_s and len(joined) + len(ftr_s) + 1 <= 1015:
+                    _emit(joined + "\n" + ftr_s)
+                else:
+                    _emit(joined)
+                    if ftr_s:
+                        _emit(ftr_s, is_cont=True)
+            elif out_flds:
+                ftr_s = _best_odds_footer(top_slice)
+                if ftr_s:
+                    if len(out_flds[-1]["value"]) + len(ftr_s) + 1 <= 1015:
+                        out_flds[-1]["value"] += "\n" + ftr_s
+                    else:
+                        _emit(ftr_s, is_cont=True)
+            return out_flds
+
+        sticky_footer = "Sticky bottom boards (silent auto-refresh) | Top 5 per category | limit-2 headroom | Bond excluded | Urgent pings buzz separately"
+        boards_to_post: List[Dict[str, Any]] = []
+
+        # Board 1: Market Flips (Top 5) + Fresh Dips & Swings (Top 5)
+        b1_fields: List[Dict[str, Any]] = []
+        b1_fields.extend(_build_section_fields(flip_items, "⚡ HOT RIGHT NOW — Active & Swing Flips", top_n=5))
+        b1_fields.extend(_build_section_fields(dip_items, "🔥 FRESH DIPS & OVERNIGHT SWINGS", top_n=5))
+        if not b1_fields:
+            b1_fields.append({"name": "📋 Status", "value": "No qualifying flips or dips right now — hold cash.", "inline": False})
+        boards_to_post.append({
+            "title": f"📋 LIVE BOARD (1/4) — Flips & Dips — RS3 GE Engine v{VERSION}",
+            "description": telemetry_desc,
+            "fields": b1_fields,
+            "footer_text": sticky_footer,
+            "color": 0x2ECC71,
+        })
+
+        # Board 2: ARBs — Sets & Assembly (Top 5)
+        if arb_items:
+            boards_to_post.append({
+                "title": f"🧩 LIVE BOARD (2/4) — Top 5 ARBs (Sets & Assembly)",
+                "description": "",
+                "fields": _build_section_fields(arb_items, "🧩 BEST ARBs (Sets & Assembly)", top_n=5),
+                "footer_text": sticky_footer,
+                "color": 0x3498DB,
             })
-        if not embed_fields:
-            embed_fields.append({"name": "📋 Status", "value": "No qualifying plays right now — hold cash.", "inline": False})
-        embed_fields.append({
+
+        # Board 3: Recipes & Crafts (Top 5)
+        if recipe_items:
+            boards_to_post.append({
+                "title": f"⚗️ LIVE BOARD (3/4) — Top 5 Recipes & Crafts",
+                "description": "",
+                "fields": _build_section_fields(recipe_items, "⚗️ BEST RECIPES & CRAFTS", top_n=5),
+                "footer_text": sticky_footer,
+                "color": 0x9B59B6,
+            })
+
+        # Board 4: Decants (Top 5 | Max Guild) + Quick Key Legend
+        b4_fields: List[Dict[str, Any]] = []
+        b4_fields.extend(_build_section_fields(dec_items, "🧪 TOP DECANTS", top_n=5, extra_suffix=" | Max Guild"))
+        b4_fields.append({
             "name": "📖 How to Read %s & Tags",
             "value": (
                 "• **~Win%**: Est. odds the flip fills & profits (rebound + vol + trend)\n"
@@ -4018,21 +4135,31 @@ def main() -> None:
             ),
             "inline": False,
         })
+        boards_to_post.append({
+            "title": f"🧪 LIVE BOARD (4/4) — Top 5 Decants (Max Guild) & Legend",
+            "description": "",
+            "fields": b4_fields,
+            "footer_text": sticky_footer,
+            "color": 0x1ABC9C,
+        })
 
-        live_board_id = prev_state.get("live_board_message_id")
+        # Re-number board titles cleanly if any section had 0 qualifying items
+        _tot_b = len(boards_to_post)
+        for _bi, _b in enumerate(boards_to_post, 1):
+            _b["title"] = re.sub(r"\(\d+/4\)", f"({_bi}/{_tot_b})", _b["title"])
+
+        old_board_ids = prev_state.get("live_board_message_ids") or []
+        if not old_board_ids and prev_state.get("live_board_message_id"):
+            old_board_ids = [prev_state.get("live_board_message_id")]
+        live_board_ids = old_board_ids
         if webhook:
-            live_board_id = upsert_live_board_embed(
-                webhook,
-                title=f"📋 LIVE ACTIONABLE BOARD — RS3 GE Engine v{VERSION}",
-                description=telemetry_desc,
-                fields=embed_fields,
-                footer_text=f"Sticky bottom board (silent auto-refresh) | limit-2 headroom active | Bond excluded from flips | Urgent pings buzz separately",
-                existing_msg_id=live_board_id,
-            )
+            live_board_ids = upsert_live_board_messages(webhook, boards_to_post, existing_msg_ids=old_board_ids)
+        live_board_id = live_board_ids[0] if live_board_ids else None
         alert_state["last_periodic_brief_ts"] = now_ts
     else:
         prev_state = load_json(LAST_RUN_STATE_PATH, {})
         live_board_id = prev_state.get("live_board_message_id")
+        live_board_ids = prev_state.get("live_board_message_ids") or ([live_board_id] if live_board_id else [])
         cur_sig_map = prev_state.get("top_price_sigs", {})
 
     if webhook and discord_chunks:
@@ -4049,6 +4176,7 @@ def main() -> None:
         "roster_count": len(roster_ids),
         "urgent_dips": dip_count,
         "live_board_message_id": live_board_id,
+        "live_board_message_ids": live_board_ids,
         "top_price_sigs": cur_sig_map,
     })
     print(f"[DONE] v{VERSION} complete. Roster={len(roster_ids)}, UrgentDips={dip_count}, Alerts={len(new_alerts)}")
