@@ -39,7 +39,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.0.6"
+VERSION = "4.0.7"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1760,7 +1760,7 @@ def build_high_ticket_radar(
                     "is_arb": True,
                     "is_slow_arb": True,
                     "bid": comp_ib_unit,
-                    "slow_buy_cost": int(cp.get("buy_slow_unit", comp_ib_unit)),
+                    "slow_buy_cost": int(cp.get("slow_cost_unit", comp_ib_unit)),
                     "fast_sell": cp["sell_fast_unit"],
                     "greedy_sell": cp["sell_greedy_unit"],
                     "finished_low": cp["finished_low"],
@@ -2113,12 +2113,19 @@ def evaluate_all_conversions(
             " + ".join(p_ib_parts),
             finished_low_u=s_lo, finished_high_u=s_hi,
         )
-        # UNPACK: buy Set -> unbox into pieces -> sell pieces
+        # UNPACK: buy Set -> unbox into pieces -> sell pieces (show input Set + all unpacked output pieces)
         unpack_gross = sum(p for _, p in p_sell_list)
+        s_vol_i = resolve_daily_vol(sid, volumes, None, h1)
+        s_lim_u = int(mapping[sid].get("limit") or 2)
+        unpack_in_entry = _fmt_comp_entry(
+            f"Buy 1x {set_name}", s_hi, s_lo, 1, fmt_daily_vol(s_vol_i),
+            lim=s_lim_u, dvol_int=s_vol_i, age_s=fmt_price_age(srow, cur_ts),
+        )
+        unpack_out_entries = [f"Sell {pe}" for pe in p_ib_parts]
         _add_play(
             f"setunpack:{sid}", "📂 UNPACK SET", "SET_UNPACK", f"{set_name} (Unpack)", inv_names,
             s_lo_eff, s_hi, unpack_gross, unpack_gross, None, 2,
-            _fmt_comp_entry(f"1x {set_name}", s_hi, s_lo, 1, fmt_daily_vol(resolve_daily_vol(sid, volumes, None, h1))),
+            " + ".join([unpack_in_entry] + unpack_out_entries),
             finished_low_u=p_slow_sum, finished_high_u=p_inst_sum,
             piece_sells=p_sell_list,
         )
