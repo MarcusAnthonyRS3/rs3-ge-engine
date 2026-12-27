@@ -39,8 +39,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.0.1"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.1 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "4.0.2"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.2 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -765,17 +765,28 @@ def upsert_live_board_embed(
 
     safe_fields: List[Dict[str, Any]] = []
     total_chars = len(title) + len(description) + len(footer_text)
-    for fld in fields[:25]:
+    # Always reserve space for the '📖 How to Read' legend field if present at the end
+    legend_fld = fields[-1] if (fields and "How to Read" in str(fields[-1].get("name", ""))) else None
+    body_flds = fields[:-1] if legend_fld else fields
+    legend_budget = (len(str(legend_fld.get("name", ""))) + len(str(legend_fld.get("value", "")))) if legend_fld else 0
+
+    for fld in body_flds[:24]:
         nm = str(fld.get("name", ""))[:256]
         val = str(fld.get("value", ""))
         if len(val) > 1020:
             val = val[:1017] + "..."
         if not val.strip():
             val = "—"
-        if total_chars + len(nm) + len(val) > 5850:
-            break
+        if total_chars + len(nm) + len(val) + legend_budget > 5880:
+            continue
         safe_fields.append({"name": nm, "value": val, "inline": bool(fld.get("inline", False))})
         total_chars += len(nm) + len(val)
+
+    if legend_fld:
+        lnm = str(legend_fld.get("name", ""))[:256]
+        lval = str(legend_fld.get("value", ""))[:1020]
+        if total_chars + len(lnm) + len(lval) <= 5950:
+            safe_fields.append({"name": lnm, "value": lval, "inline": False})
 
     embed = {
         "title": title[:256],
@@ -1879,7 +1890,8 @@ def evaluate_all_conversions(
         f_lo = finished_low_u if finished_low_u > 0 else 0
         f_hi = finished_high_u if finished_high_u > 0 else sell_greedy_u
         if f_lo > 0 and f_hi > 0:
-            finished_spread = f"IS {f_lo:,} / IB {f_hi:,}"
+            fin_inv = " ⚠️inv" if f_lo > f_hi else ""
+            finished_spread = f"IS {f_lo:,} / IB {f_hi:,}{fin_inv}"
         elif f_hi > 0:
             finished_spread = f"IS N/A / IB {f_hi:,}"
         else:
@@ -3600,11 +3612,16 @@ def main() -> None:
                 dip_items.append((win_pct, net_v, str(r[3]), line))
 
         flip_items: List[Tuple[int, int, str, str]] = []
+        seen_flip_names: set = set()
         for fr in fast_rows + swing_rows:
             if fr[3] == "HOLD":
                 continue
+            fn_key = str(fr[2]).strip().lower()
+            if fn_key in seen_flip_names:
+                continue
             f_net = int(parse_num(fr[8], 0))
             if f_net >= min_brief_gp:
+                seen_flip_names.add(fn_key)
                 tag_s = str(fr[3])
                 det_s = str(fr[10])
                 base_f = 72 if "BUY NOW" in tag_s and "Overnight" not in tag_s else (62 if "Overnight" in tag_s else 45)
@@ -3764,22 +3781,39 @@ def main() -> None:
             f"🟢 **Updated:** `{now_str}` | **Scanned:** `{len(mapping):,}` items (`{fresh_2h_count:,}` fresh <2h)\n"
             f"**Window:** {verdict} | `{wknd_tag}` | **6h Self-Grade:** `{grade_wr_s}` | **Turnover:** `{turnover_count}/5` | **Proof Gate:** `{real_count}/20` ({real_wr*100:.0f}% WR)"
         )
+        def _pack_lines_under(items_list: List[Tuple[int, int, str, str]], max_items: int, max_chars: int = 990) -> Tuple[str, int]:
+            chosen: List[Tuple[int, int, str, str]] = []
+            out_lines: List[str] = []
+            for it in items_list[:max_items]:
+                cand = "\n".join(out_lines + [it[3]])
+                if out_lines and len(cand) > max_chars - 95:
+                    break
+                chosen.append(it)
+                out_lines.append(it[3])
+            body = "\n".join(out_lines)
+            ftr = _best_odds_footer(chosen)
+            if ftr and len(body) + len(ftr) + 1 <= max_chars:
+                body = body + "\n" + ftr
+            return body, len(chosen)
+
         embed_fields: List[Dict[str, Any]] = []
         if flip_items:
+            f_val, f_cnt = _pack_lines_under(flip_items, max_items=4, max_chars=990)
             embed_fields.append({
-                "name": f"⚡ HOT RIGHT NOW — Active & Swing Flips (Top {min(5, len(flip_items))} of {len(flip_items)})",
-                "value": "\n".join(x[3] for x in flip_items[:5]) + "\n" + _best_odds_footer(flip_items[:5]),
+                "name": f"⚡ HOT RIGHT NOW — Unique Active & Swing Flips (Top {f_cnt} of {len(flip_items)})",
+                "value": f_val,
                 "inline": False,
             })
         if dip_items:
+            d_val, d_cnt = _pack_lines_under(dip_items, max_items=4, max_chars=990)
             embed_fields.append({
-                "name": f"🔥 FRESH DIPS & OVERNIGHT SWINGS (Top {min(5, len(dip_items))} of {len(dip_items)})",
-                "value": "\n".join(x[3] for x in dip_items[:5]) + "\n" + _best_odds_footer(dip_items[:5]),
+                "name": f"🔥 FRESH DIPS & OVERNIGHT SWINGS (Top {d_cnt} of {len(dip_items)})",
+                "value": d_val,
                 "inline": False,
             })
         if arb_items:
-            # Keep full multi-component breakdowns cleanly within Discord's 1024-char field limit by splitting into 2 fields if needed
-            arb_top = arb_items[:5]
+            # Show Top 3 ARBs with 100% intact multiline component breakdowns so DECANTS & Quick Key always fit
+            arb_top = arb_items[:3]
             cur_blk: List[str] = []
             blk_idx = 1
             for _, _, _, a_line in arb_top:
@@ -3796,16 +3830,17 @@ def main() -> None:
                     cur_blk.append(a_line)
             if cur_blk:
                 footer_a = "\n" + _best_odds_footer(arb_top)
-                val_a = "\n".join(cur_blk) + (footer_a if len("\n".join(cur_blk)) + len(footer_a) <= 1020 else "")
+                val_a = "\n".join(cur_blk) + (footer_a if len("\n".join(cur_blk)) + len(footer_a) <= 1015 else "")
                 embed_fields.append({
-                    "name": f"🧩 BEST ARBs & RECIPES (cont.)" if blk_idx > 1 else f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})",
+                    "name": f"🧩 BEST ARBs & RECIPES ({blk_idx})" if blk_idx > 1 else f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})",
                     "value": val_a,
                     "inline": False,
                 })
         if dec_items:
+            dec_val, dec_cnt = _pack_lines_under(dec_items, max_items=3, max_chars=820)
             embed_fields.append({
-                "name": f"🧪 TOP DECANTS (Top {min(3, len(dec_items))} of {len(dec_items)} | Max Guild)",
-                "value": "\n".join(x[3] for x in dec_items[:3]) + "\n" + _best_odds_footer(dec_items[:3]),
+                "name": f"🧪 TOP DECANTS (Top {dec_cnt} of {len(dec_items)} | Max Guild)",
+                "value": dec_val,
                 "inline": False,
             })
         if not embed_fields:
