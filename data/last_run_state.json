@@ -1,29 +1,29 @@
 {
   "version": "4.0.3",
-  "last_run_utc": "2026-12-27 05:21 UTC",
+  "last_run_utc": "2026-12-27 06:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 31,
-  "live_board_message_id": "1586614943019565127",
+  "urgent_dips": 28,
+  "live_board_message_id": "1586626768436207771",
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
       "sig": "282090061:301605462",
       "since": 1798348878
     },
+    "Fractured Staff of Armadyl": {
+      "sig": "933000000:982078020",
+      "since": 1798351696
+    },
     "Elite Dracolich chaps": {
       "sig": "263464366:279048143",
       "since": 1798343557
     },
-    "Third age druidic robe bottom": {
-      "sig": "107270054:149086411",
-      "since": 1798343557
+    "Dracolich vambraces": {
+      "sig": "15023008:23752080",
+      "since": 1798351696
     },
-    "Brooch of the Gods": {
-      "sig": "70047484:84001495",
-      "since": 1798341822
-    },
-    "Immaculate alloy bar": {
-      "sig": "3071513:3516195",
-      "since": 1798348878
+    "Armadyl armour set (Pack)": {
+      "sig": "10947513:19003050",
+      "since": 1798351696
     }
   }
 }

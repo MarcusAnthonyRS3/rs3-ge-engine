@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798341822,
+  "last_snap_ts": 1798351696,
   "pending": [
     {
       "id": "1393",
@@ -7,7 +7,7 @@
       "buy": 4844,
       "sell": 6405,
       "ts": 1798341822,
-      "min_low": 4587,
+      "min_low": 4562,
       "max_high": 6599
     },
     {
@@ -61,7 +61,7 @@
       "buy": 410318,
       "sell": 452503,
       "ts": 1798341822,
-      "min_low": 405045,
+      "min_low": 405000,
       "max_high": 457776
     },
     {
@@ -79,7 +79,7 @@
       "buy": 4844,
       "sell": 6405,
       "ts": 1798341822,
-      "min_low": 4587,
+      "min_low": 4562,
       "max_high": 6599
     },
     {
@@ -115,7 +115,7 @@
       "buy": 410318,
       "sell": 452503,
       "ts": 1798341822,
-      "min_low": 405045,
+      "min_low": 405000,
       "max_high": 457776
     },
     {
@@ -214,7 +214,7 @@
       "buy": 53166226,
       "sell": 60054750,
       "ts": 1798341822,
-      "min_low": 53113113,
+      "min_low": 53000000,
       "max_high": 58499999
     },
     {
@@ -252,6 +252,267 @@
       "ts": 1798341822,
       "min_low": 26667056,
       "max_high": 27000000
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 894168,
+      "sell": 963077,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 70402,
+      "sell": 87823,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30209",
+      "name": "Airut bones",
+      "buy": 6955,
+      "sell": 7927,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1395",
+      "name": "Water battlestaff",
+      "buy": 4727,
+      "sell": 5348,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 12855,
+      "sell": 13819,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 409836,
+      "sell": 448524,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 457,
+      "sell": 509,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55193",
+      "name": "Overload ingredient set",
+      "buy": 48286,
+      "sell": 51766,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 894168,
+      "sell": 963077,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 70402,
+      "sell": 87823,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30209",
+      "name": "Airut bones",
+      "buy": 6955,
+      "sell": 7927,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1395",
+      "name": "Water battlestaff",
+      "buy": 4727,
+      "sell": 5348,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 12855,
+      "sell": 13819,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 409836,
+      "sell": 448524,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 457,
+      "sell": 509,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55193",
+      "name": "Overload ingredient set",
+      "buy": 48286,
+      "sell": 51766,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56114",
+      "name": "Elite Dracolich hauberk",
+      "buy": 282090061,
+      "sell": 301605462,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51772",
+      "name": "Fractured Staff of Armadyl",
+      "buy": 933000000,
+      "sell": 982078020,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56132",
+      "name": "Elite Dracolich chaps",
+      "buy": 263464366,
+      "sell": 279048143,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56100",
+      "name": "Dracolich vambraces",
+      "buy": 15023008,
+      "sell": 23752080,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50457",
+      "name": "Alchemical hydrix",
+      "buy": 76645989,
+      "sell": 82483659,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51782",
+      "name": "Staff of Armadyl's fractured shaft",
+      "buy": 305803158,
+      "sell": 330660990,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 53053000,
+      "sell": 60052164,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1001961,
+      "sell": 2054249,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56096",
+      "name": "Dracolich boots",
+      "buy": 16179054,
+      "sell": 23721632,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43393",
+      "name": "Greater Barge ability codex",
+      "buy": 117559788,
+      "sell": 124302138,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33505",
+      "name": "Puzzle box skipping ticket",
+      "buy": 1013803,
+      "sell": 1078151,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5628806,
+      "sell": 7425000,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37034",
+      "name": "Anima Core helm of Zaros",
+      "buy": 7367802,
+      "sell": 8259224,
+      "ts": 1798351696,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {}
