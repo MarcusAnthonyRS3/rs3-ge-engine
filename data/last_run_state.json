@@ -1,9 +1,9 @@
 {
   "version": "4.0.3",
-  "last_run_utc": "2026-12-27 06:08 UTC",
+  "last_run_utc": "2026-12-27 06:43 UTC",
   "roster_count": 239,
-  "urgent_dips": 28,
-  "live_board_message_id": "1586626768436207771",
+  "urgent_dips": 27,
+  "live_board_message_id": "1586635665867546776",
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
       "sig": "282090061:301605462",
@@ -21,9 +21,9 @@
       "sig": "15023008:23752080",
       "since": 1798351696
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "10947513:19003050",
-      "since": 1798351696
+    "Heart of the Warrior": {
+      "sig": "11122111:15216003",
+      "since": 1798353818
     }
   }
 }
