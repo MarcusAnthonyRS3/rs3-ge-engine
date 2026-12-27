@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798377547,
+  "last_snap_ts": 1798386074,
   "pending": [
     {
       "id": "52806",
@@ -232,7 +232,7 @@
       "buy": 15511766,
       "sell": 21274110,
       "ts": 1798369919,
-      "min_low": 19728832,
+      "min_low": 18789364,
       "max_high": 21500000
     },
     {
@@ -269,7 +269,7 @@
       "sell": 12203,
       "ts": 1798377547,
       "min_low": 10361,
-      "max_high": 12458
+      "max_high": 12470
     },
     {
       "id": "55601",
@@ -295,7 +295,7 @@
       "buy": 2854,
       "sell": 3651,
       "ts": 1798377547,
-      "min_low": 2755,
+      "min_low": 2742,
       "max_high": 3270
     },
     {
@@ -341,7 +341,7 @@
       "sell": 12203,
       "ts": 1798377547,
       "min_low": 10361,
-      "max_high": 12458
+      "max_high": 12470
     },
     {
       "id": "55601",
@@ -359,7 +359,7 @@
       "sell": 15248,
       "ts": 1798377547,
       "min_low": 12721,
-      "max_high": 15518
+      "max_high": 15528
     },
     {
       "id": "371",
@@ -475,7 +475,7 @@
       "buy": 15511766,
       "sell": 21285000,
       "ts": 1798377547,
-      "min_low": 19728832,
+      "min_low": 18789364,
       "max_high": 21500000
     },
     {
@@ -504,6 +504,267 @@
       "ts": 1798377547,
       "min_low": 1600000,
       "max_high": 1868048
+    },
+    {
+      "id": "48682",
+      "name": "Primal starter",
+      "buy": 383589,
+      "sell": 518177,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60764",
+      "name": "Raw giant chinchompa meat",
+      "buy": 274925,
+      "sell": 319238,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60774",
+      "name": "Apex sinew",
+      "buy": 287865,
+      "sell": 305465,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60769",
+      "name": "Raw giant kebbit meat",
+      "buy": 309999,
+      "sell": 345556,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 149600,
+      "sell": 194400,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2340,
+      "sell": 2745,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30027",
+      "name": "Malevolent energy",
+      "buy": 834702,
+      "sell": 936290,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21621",
+      "name": "Fellstalk seed",
+      "buy": 5346,
+      "sell": 7261,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48682",
+      "name": "Primal starter",
+      "buy": 383589,
+      "sell": 518177,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60764",
+      "name": "Raw giant chinchompa meat",
+      "buy": 274925,
+      "sell": 319238,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60769",
+      "name": "Raw giant kebbit meat",
+      "buy": 309999,
+      "sell": 345556,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 149600,
+      "sell": 194400,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47690",
+      "name": "Yew incense sticks",
+      "buy": 2330,
+      "sell": 3011,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52805",
+      "name": "Powder of burials",
+      "buy": 608499,
+      "sell": 676499,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2340,
+      "sell": 2745,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63938",
+      "name": "Exalted essence",
+      "buy": 819,
+      "sell": 980,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 11211200,
+      "sell": 15347508,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51782",
+      "name": "Staff of Armadyl's fractured shaft",
+      "buy": 305803158,
+      "sell": 330660495,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 53166226,
+      "sell": 60018416,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52032",
+      "name": "Enhanced nightmare gauntlets",
+      "buy": 29079197,
+      "sell": 41461947,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5332630,
+      "sell": 6534000,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11694",
+      "name": "Armadyl godsword",
+      "buy": 4036886,
+      "sell": 4616549,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37049",
+      "name": "Anima Core legs of Zamorak",
+      "buy": 5353308,
+      "sell": 6340269,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30011",
+      "name": "Malevolent greaves",
+      "buy": 27480030,
+      "sell": 32175000,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3147898,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37043",
+      "name": "Anima Core helm of Zamorak",
+      "buy": 5313263,
+      "sell": 6676131,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28614",
+      "name": "Tectonic robe bottom",
+      "buy": 17366344,
+      "sell": 21285000,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11698",
+      "name": "Saradomin godsword",
+      "buy": 1386859,
+      "sell": 1756898,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59925",
+      "name": "Nodon spike harness",
+      "buy": 391800468,
+      "sell": 434308356,
+      "ts": 1798386074,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
