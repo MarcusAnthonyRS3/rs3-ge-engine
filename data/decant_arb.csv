@@ -1,64 +1,70 @@
 Updated_UTC,Potion_Base,Comp_IB,Finished_IB,Limit_4h,Sets_Per_Limit,Capital_GP,Net_GP_Limit,Net_ROI,Vol_1h_Min,Finished_Spread,Daily_Vol
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Prayer potion (4)+Flask→(6),2861,32811,789,526,11199329,5714201,51.02%,176,"IS 25,976 / IB 32,811","In 46.9k/d / Out 2,104/d","+526× Potion flask @ 17,000","  · Quick Sell (Dump @ IS `25,976`): **+2.19M** (+19.56%)
-  · Slow Sell (@ IB `32,811`): **+5.71M** (+51.02%)
-  · Buy `789×` **Prayer potion (4)** (Instabuy: IB `2,861` / IS `2,861` *(save 0 slow)* | Vol `46.9k/d`)
-  · Buy `526×` **Potion flask** (Instabuy: IB `17,000` / IS `16,528` *(save 248k slow)* | Vol `105.0k/d`)
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Prayer potion (3)+Flask→(6),2529,32811,1052,526,10132338,6781192,66.93%,2383,"IS 25,976 / IB 32,811","In 49.7k/d / Out 2,104/d","+526× Potion flask @ 14,205","  · Quick Sell (Dump @ IS `25,976`): **+3.26M** (+32.15%)
+  · Slow Sell (@ IB `32,811`): **+6.78M** (+66.93%)
+  · Buy `1,052×` **Prayer potion (3)** (Instabuy: IB `2,529` / IS `2,500` *(save 31k slow)* | Vol `49.7k/d`)
+  · Buy `526×` **Potion flask** (Instabuy: IB `14,205` / IS `14,000` *(save 108k slow)* | Vol `105.0k/d`)
   · Decant (Max Guild) → `526×` **Prayer flask (6)** | Spread `IS 25,976 / IB 32,811` (Vol `2,104/d`)",94
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Super magic potion (3)→(4),3941,7990,2500,1875,9852500,4830625,49.03%,2489,"IS 5,878 / IB 7,990",In 37.7k/d / Out 25.1k/d,,"  · Quick Sell (Dump @ IS `5,878`): **+949k** (+9.64%)
-  · Slow Sell (@ IB `7,990`): **+4.83M** (+49.03%)
-  · Buy `2,500×` **Super magic potion (3)** (Instabuy: IB `3,941` / IS `3,941` *(save 0 slow)* | Vol `37.7k/d`)
-  · Decant (Max Guild) → `1,875×` **Super magic potion (4)** | Spread `IS 5,878 / IB 7,990` (Vol `25.1k/d`)",94
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Super antifire (3)+Flask→(6),13100,50999,678,339,14644800,2298420,15.69%,26,"IS 46,587 / IB 50,999","In 18.7k/d / Out 1,356/d","+339× Potion flask @ 17,000","  · Quick Sell (Dump @ IS `46,587`): **+833k** (+5.69%)
-  · Slow Sell (@ IB `50,999`): **+2.30M** (+15.69%)
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Super magic potion (3)→(4),4368,7990,2500,1875,10920000,3763125,34.46%,557,"IS 7,208 / IB 7,990",In 37.7k/d / Out 25.1k/d,,"  · Quick Sell (Dump @ IS `7,208`): **+2.33M** (+21.29%)
+  · Slow Sell (@ IB `7,990`): **+3.76M** (+34.46%)
+  · Buy `2,500×` **Super magic potion (3)** (Instabuy: IB `4,368` / IS `5,055` *(save 0 slow)* | Vol `37.7k/d`)
+  · Decant (Max Guild) → `1,875×` **Super magic potion (4)** | Spread `IS 7,208 / IB 7,990` (Vol `25.1k/d`)",94
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Super antifire (3)+Flask→(6),13100,50999,678,339,13697295,3245925,23.70%,38,"IS 46,587 / IB 50,999","In 18.7k/d / Out 1,356/d","+339× Potion flask @ 14,205","  · Quick Sell (Dump @ IS `46,587`): **+1.78M** (+13.00%)
+  · Slow Sell (@ IB `50,999`): **+3.25M** (+23.70%)
   · Buy `678×` **Super antifire (3)** (Instabuy: IB `13,100` / IS `12,350` *(save 508k slow)* | Vol `18.7k/d`)
-  · Buy `339×` **Potion flask** (Instabuy: IB `17,000` / IS `16,528` *(save 160k slow)* | Vol `105.0k/d`)
+  · Buy `339×` **Potion flask** (Instabuy: IB `14,205` / IS `14,000` *(save 69k slow)* | Vol `105.0k/d`)
   · Decant (Max Guild) → `339×` **Super antifire flask (6)** | Spread `IS 46,587 / IB 50,999` (Vol `1,356/d`)",94
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Super attack (3)→(4),2396,4059,2500,1875,5990000,1468750,24.52%,3744,"IS 3,367 / IB 4,059",In 51.4k/d / Out 18.4k/d,,"  · Quick Sell (Dump @ IS `3,367`): **+198k** (+3.30%)
-  · Slow Sell (@ IB `4,059`): **+1.47M** (+24.52%)
-  · Buy `2,500×` **Super attack (3)** (Instabuy: IB `2,396` / IS `2,200` *(save 490k slow)* | Vol `51.4k/d`)
-  · Decant (Max Guild) → `1,875×` **Super attack (4)** | Spread `IS 3,367 / IB 4,059` (Vol `18.4k/d`)",94
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Super strength (1)→(4),1415,8460,2228,557,3152620,1465467,46.48%,140,"IS 8,108 / IB 8,460","In 8,915/d / Out 15.8k/d",,"  · Quick Sell (Dump @ IS `8,108`): **+1.27M** (+40.39%)
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Super antifire (3)→(4),13100,19035,2500,1875,32750000,2228125,6.80%,304,"IS 18,002 / IB 19,035",In 18.7k/d / Out 19.8k/d,,"  · Quick Sell (Dump @ IS `18,002`): **+329k** (+1.00%)
+  · Slow Sell (@ IB `19,035`): **+2.23M** (+6.80%)
+  · Buy `2,500×` **Super antifire (3)** (Instabuy: IB `13,100` / IS `12,350` *(save 1.88M slow)* | Vol `18.7k/d`)
+  · Decant (Max Guild) → `1,875×` **Super antifire (4)** | Spread `IS 18,002 / IB 19,035` (Vol `19.8k/d`)",94
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Super strength (1)→(4),1415,8460,2228,557,3152620,1465467,46.48%,2,"IS 8,108 / IB 8,460","In 8,915/d / Out 15.8k/d",,"  · Quick Sell (Dump @ IS `8,108`): **+1.27M** (+40.39%)
   · Slow Sell (@ IB `8,460`): **+1.47M** (+46.48%)
   · Buy `2,228×` **Super strength (1)** (Instabuy: IB `1,415` / IS `1,394` *(save 47k slow)* | Vol `8,915/d`)
   · Decant (Max Guild) → `557×` **Super strength (4)** | Spread `IS 8,108 / IB 8,460` (Vol `15.8k/d`)",94
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Super ranging potion (1)→(4),908,7224,1608,402,1460064,1386096,94.93%,260,"IS 7,150 / IB 7,224","In 6,446/d / Out 17.7k/d",,"  · Quick Sell (Dump @ IS `7,150`): **+1.36M** (+92.92%)
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Super ranging potion (1)→(4),908,7224,1608,402,1460064,1386096,94.93%,0,"IS 7,150 / IB 7,224","In 6,446/d / Out 17.7k/d",,"  · Quick Sell (Dump @ IS `7,150`): **+1.36M** (+92.92%)
   · Slow Sell (@ IB `7,224`): **+1.39M** (+94.93%)
   · Buy `1,608×` **Super ranging potion (1)** (Instabuy: IB `908` / IS `1,070` *(save 0 slow)* | Vol `6,446/d`)
   · Decant (Max Guild) → `402×` **Super ranging potion (4)** | Spread `IS 7,150 / IB 7,224` (Vol `17.7k/d`)",94
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Antifire (4)+Flask→(6),6000,50000,81,54,1404000,1242000,88.46%,0,"IS 37,215 / IB 50,000",In 25.1k/d / Out 218/d,"+54× Potion flask @ 17,000","  · Quick Sell (Dump @ IS `37,215`): **+565k** (+40.27%)
-  · Slow Sell (@ IB `50,000`): **+1.24M** (+88.46%)
-  · Buy `81×` **Antifire (4)** (Instabuy: IB `6,000` / IS `5,002` *(save 81k slow)* | Vol `25.1k/d`)
-  · Buy `54×` **Potion flask** (Instabuy: IB `17,000` / IS `16,528` *(save 25k slow)* | Vol `105.0k/d`)
-  · Decant (Max Guild) → `54×` **Antifire flask (6)** | Spread `IS 37,215 / IB 50,000` (Vol `218/d`)",90
-2026-12-27 00:11 UTC,⚡ INSTANT | Weapon poison+++ (3)→(4),26000,38000,756,567,19656000,1459080,7.42%,695,"IS 32,802 / IB 38,000","In 6,293/d / Out 2,276/d",,"  · Quick Sell (Dump @ IS `32,802`): **-1.43M** (-7.27%)
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Antifire (3)+Flask→(6),5000,50000,108,54,1307070,1338930,102.44%,0,"IS 38,000 / IB 50,000",In 12.0k/d / Out 218/d,"+54× Potion flask @ 14,205","  · Quick Sell (Dump @ IS `38,000`): **+704k** (+53.85%)
+  · Slow Sell (@ IB `50,000`): **+1.34M** (+102.44%)
+  · Buy `108×` **Antifire (3)** (Instabuy: IB `5,000` / IS `3,525` *(save 159k slow)* | Vol `12.0k/d`)
+  · Buy `54×` **Potion flask** (Instabuy: IB `14,205` / IS `14,000` *(save 11k slow)* | Vol `105.0k/d`)
+  · Decant (Max Guild) → `54×` **Antifire flask (6)** | Spread `IS 38,000 / IB 50,000` (Vol `218/d`)",90
+2026-12-27 01:14 UTC,⚡ INSTANT | Weapon poison+++ (3)→(4),26000,38000,756,567,19656000,1459080,7.42%,1,"IS 32,802 / IB 38,000","In 6,293/d / Out 2,276/d",,"  · Quick Sell (Dump @ IS `32,802`): **-1.43M** (-7.27%)
   · Slow Sell (@ IB `38,000`): **+1.46M** (+7.42%)
   · Buy `756×` **Weapon poison+++ (3)** (Instabuy: IB `26,000` / IS `23,763` *(save 1.69M slow)* | Vol `6,293/d`)
   · Decant (Max Guild) → `567×` **Weapon poison+++ (4)** | Spread `IS 32,802 / IB 38,000` (Vol `2,276/d`)",84
-2026-12-27 00:11 UTC,🐢 SLOW BID | Antifire (3)→(4),3525,6000,2500,1875,8812500,2212500,25.11%,2,"IS 5,002 / IB 6,000",In 12.0k/d / Out 25.1k/d,,"  · Quick Sell (Dump @ IS `5,002`): **+379k** (+4.30%)
-  · Slow Sell (@ IB `6,000`): **+2.21M** (+25.11%)
-  · Buy `2,500×` **Antifire (3)** (Slow-Buy: IB `5,000` / IS `3,525` *(save 3.69M slow)* | Vol `12.0k/d`)
-  · Decant (Max Guild) → `1,875×` **Antifire (4)** | Spread `IS 5,002 / IB 6,000` (Vol `25.1k/d`)",68
-2026-12-27 00:11 UTC,🐢 SLOW BID | Super antifire (3)→(4),12350,17990,2500,1875,30875000,2183125,7.07%,234,"IS 17,990 / IB 17,990",In 18.7k/d / Out 19.8k/d,,"  · Quick Sell (Dump @ IS `17,990`): **+2.18M** (+7.07%)
-  · Slow Sell (@ IB `17,990`): **+2.18M** (+7.07%)
-  · Buy `2,500×` **Super antifire (3)** (Slow-Buy: IB `13,100` / IS `12,350` *(save 1.88M slow)* | Vol `18.7k/d`)
-  · Decant (Max Guild) → `1,875×` **Super antifire (4)** | Spread `IS 17,990 / IB 17,990` (Vol `19.8k/d`)",68
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Extreme necromancy (1)→(4),1131,9498,692,173,782652,827805,105.77%,0,"IS 9,294 / IB 9,498","In 2,779/d / Out 11.8k/d",,"  · Quick Sell (Dump @ IS `9,294`): **+793k** (+101.35%)
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Antifire (3)→(4),5000,7315,2500,1875,12500000,941875,7.54%,312,"IS 7,092 / IB 7,315",In 12.0k/d / Out 25.1k/d,,"  · Quick Sell (Dump @ IS `7,092`): **+533k** (+4.26%)
+  · Slow Sell (@ IB `7,315`): **+942k** (+7.54%)
+  · Buy `2,500×` **Antifire (3)** (Instabuy: IB `5,000` / IS `3,525` *(save 3.69M slow)* | Vol `12.0k/d`)
+  · Decant (Max Guild) → `1,875×` **Antifire (4)** | Spread `IS 7,092 / IB 7,315` (Vol `25.1k/d`)",94
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Extreme necromancy (1)→(4),1131,9498,692,173,782652,827805,105.77%,0,"IS 9,294 / IB 9,498","In 2,779/d / Out 11.8k/d",,"  · Quick Sell (Dump @ IS `9,294`): **+793k** (+101.35%)
   · Slow Sell (@ IB `9,498`): **+828k** (+105.77%)
   · Buy `692×` **Extreme necromancy (1)** (Instabuy: IB `1,131` / IS `1,799` *(save 0 slow)* | Vol `2,779/d`)
   · Decant (Max Guild) → `173×` **Extreme necromancy (4)** | Spread `IS 9,294 / IB 9,498` (Vol `11.8k/d`)",94
-2026-12-27 00:11 UTC,🐢 SLOW BID | Super defence (3)→(4),4888,7621,2500,1875,12220000,1784375,14.60%,208,"IS 6,887 / IB 7,621",In 43.5k/d / Out 18.8k/d,,"  · Quick Sell (Dump @ IS `6,887`): **+436k** (+3.57%)
-  · Slow Sell (@ IB `7,621`): **+1.78M** (+14.60%)
-  · Buy `2,500×` **Super defence (3)** (Slow-Buy: IB `5,500` / IS `4,888` *(save 1.53M slow)* | Vol `43.5k/d`)
-  · Decant (Max Guild) → `1,875×` **Super defence (4)** | Spread `IS 6,887 / IB 7,621` (Vol `18.8k/d`)",68
-2026-12-27 00:11 UTC,⚡ INSTANT | Super necromancy (3)→(4),7628,10783,2500,1875,19070000,745000,3.91%,200,"IS 8,300 / IB 10,783",In 30.5k/d / Out 16.3k/d,,"  · Quick Sell (Dump @ IS `8,300`): **-3.82M** (-20.02%)
+2026-12-27 01:14 UTC,⚡ INSTANT | Super Saradomin brew (3)+Flask→(6),50710,122500,358,179,20696875,792075,3.83%,0,"IS 111,111 / IB 122,500","In 1,439/d / Out 31.2k/d","+179× Potion flask @ 14,205","  · Quick Sell (Dump @ IS `111,111`): **-1.21M** (-5.83%)
+  · Slow Sell (@ IB `122,500`): **+792k** (+3.83%)
+  · Buy `358×` **Super Saradomin brew (3)** (Instabuy: IB `50,710` / IS `49,207` *(save 538k slow)* | Vol `1,439/d`)
+  · Buy `179×` **Potion flask** (Instabuy: IB `14,205` / IS `14,000` *(save 37k slow)* | Vol `105.0k/d`)
+  · Decant (Max Guild) → `179×` **Super Saradomin brew flask (6)** | Spread `IS 111,111 / IB 122,500` (Vol `31.2k/d`)",84
+2026-12-27 01:14 UTC,⚡ INSTANT | Super necromancy (3)→(4),7628,10783,2500,1875,19070000,745000,3.91%,2063,"IS 8,300 / IB 10,783",In 30.5k/d / Out 16.3k/d,,"  · Quick Sell (Dump @ IS `8,300`): **-3.82M** (-20.02%)
   · Slow Sell (@ IB `10,783`): **+745k** (+3.91%)
   · Buy `2,500×` **Super necromancy (3)** (Instabuy: IB `7,628` / IS `7,300` *(save 820k slow)* | Vol `30.5k/d`)
   · Decant (Max Guild) → `1,875×` **Super necromancy (4)** | Spread `IS 8,300 / IB 10,783` (Vol `16.3k/d`)",84
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Super restore (3)→(4),1235,1841,2500,1875,3087500,296875,9.62%,773,"IS 1,797 / IB 1,841",In 12.3k/d / Out 83.7k/d,,"  · Quick Sell (Dump @ IS `1,797`): **+216k** (+7.00%)
-  · Slow Sell (@ IB `1,841`): **+297k** (+9.62%)
-  · Buy `2,500×` **Super restore (3)** (Instabuy: IB `1,235` / IS `1,232` *(save 8k slow)* | Vol `12.3k/d`)
-  · Decant (Max Guild) → `1,875×` **Super restore (4)** | Spread `IS 1,797 / IB 1,841` (Vol `83.7k/d`)",94
-2026-12-27 00:11 UTC,⚡ INSTANT [IS-SAFE] | Saradomin brew (2)→(4),1431,4635,316,158,452196,265598,58.74%,1,"IS 4,205 / IB 4,635","In 1,271/d / Out 46.4k/d",,"  · Quick Sell (Dump @ IS `4,205`): **+199k** (+43.99%)
+2026-12-27 01:14 UTC,⚡ INSTANT | Prayer renewal (3)+Flask→(6),12249,42719,396,198,7663194,626076,8.17%,131,"IS 39,002 / IB 42,719",In 16.0k/d / Out 795/d,"+198× Potion flask @ 14,205","  · Quick Sell (Dump @ IS `39,002`): **-95k** (-1.24%)
+  · Slow Sell (@ IB `42,719`): **+626k** (+8.17%)
+  · Buy `396×` **Prayer renewal (3)** (Instabuy: IB `12,249` / IS `12,190` *(save 23k slow)* | Vol `16.0k/d`)
+  · Buy `198×` **Potion flask** (Instabuy: IB `14,205` / IS `14,000` *(save 41k slow)* | Vol `105.0k/d`)
+  · Decant (Max Guild) → `198×` **Prayer renewal flask (6)** | Spread `IS 39,002 / IB 42,719` (Vol `795/d`)",84
+2026-12-27 01:14 UTC,🐢 SLOW BID | Super defence (3)→(4),4888,7260,2500,1875,12220000,1120625,9.17%,2833,"IS 6,887 / IB 7,260",In 43.5k/d / Out 18.8k/d,,"  · Quick Sell (Dump @ IS `6,887`): **+436k** (+3.57%)
+  · Slow Sell (@ IB `7,260`): **+1.12M** (+9.17%)
+  · Buy `2,500×` **Super defence (3)** (Slow-Buy: IB `5,573` / IS `4,888` *(save 1.71M slow)* | Vol `43.5k/d`)
+  · Decant (Max Guild) → `1,875×` **Super defence (4)** | Spread `IS 6,887 / IB 7,260` (Vol `18.8k/d`)",68
+2026-12-27 01:14 UTC,⚡ INSTANT [IS-SAFE] | Saradomin brew (2)→(4),1431,4635,316,158,452196,265598,58.74%,1,"IS 4,206 / IB 4,635","In 1,271/d / Out 46.4k/d",,"  · Quick Sell (Dump @ IS `4,206`): **+199k** (+44.03%)
   · Slow Sell (@ IB `4,635`): **+266k** (+58.74%)
   · Buy `316×` **Saradomin brew (2)** (Instabuy: IB `1,431` / IS `1,105` *(save 103k slow)* | Vol `1,271/d`)
-  · Decant (Max Guild) → `158×` **Saradomin brew (4)** | Spread `IS 4,205 / IB 4,635` (Vol `46.4k/d`)",94
+  · Decant (Max Guild) → `158×` **Saradomin brew (4)** | Spread `IS 4,206 / IB 4,635` (Vol `46.4k/d`)",94
+2026-12-27 01:14 UTC,⚡ INSTANT | Prayer potion (3)→(4),2529,3600,2500,1875,6322500,292500,4.63%,3244,"IS 2,861 / IB 3,600",In 49.7k/d / Out 46.9k/d,,"  · Quick Sell (Dump @ IS `2,861`): **-1.06M** (-16.84%)
+  · Slow Sell (@ IB `3,600`): **+292k** (+4.63%)
+  · Buy `2,500×` **Prayer potion (3)** (Instabuy: IB `2,529` / IS `2,500` *(save 72k slow)* | Vol `49.7k/d`)
+  · Decant (Max Guild) → `1,875×` **Prayer potion (4)** | Spread `IS 2,861 / IB 3,600` (Vol `46.9k/d`)",84
