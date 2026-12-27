@@ -1,28 +1,24 @@
 {
   "version": "4.1.9",
-  "last_run_utc": "2026-12-27 12:15 UTC",
+  "last_run_utc": "2026-12-27 13:19 UTC",
   "roster_count": 239,
-  "urgent_dips": 21,
-  "live_board_message_id": "1586719203677970596",
+  "urgent_dips": 22,
+  "live_board_message_id": "1586735203710144756",
   "live_board_message_ids": [
-    "1586719203677970596",
-    "1586719206873894993",
-    "1586719209000407101",
-    "1586719211315531960",
-    "1586719213597237401"
+    "1586735203710144756",
+    "1586735206092775599",
+    "1586735208957222913",
+    "1586735211423465614",
+    "1586735213784858768"
   ],
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
       "sig": "283110828:301167920",
       "since": 1798371875
     },
-    "Greater Barge ability codex": {
-      "sig": "109081013:124174434",
-      "since": 1798366183
-    },
     "Heart of the Warrior": {
-      "sig": "11122111:15347508",
-      "since": 1798366183
+      "sig": "11211200:15347508",
+      "since": 1798377547
     },
     "Staff of Armadyl's fractured shaft": {
       "sig": "305803158:330660495",
@@ -31,6 +27,10 @@
     "Torva platebody": {
       "sig": "53166226:60018416",
       "since": 1798369919
+    },
+    "Malevolent cuirass": {
+      "sig": "37283763:47025000",
+      "since": 1798377547
     }
   }
 }

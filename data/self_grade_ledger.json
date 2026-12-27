@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798369919,
+  "last_snap_ts": 1798377547,
   "pending": [
     {
       "id": "50163",
@@ -142,7 +142,7 @@
       "buy": 15910,
       "sell": 18438,
       "ts": 1798359913,
-      "min_low": 15595,
+      "min_low": 13010,
       "max_high": 18753
     },
     {
@@ -341,7 +341,7 @@
       "sell": 593,
       "ts": 1798369919,
       "min_low": 500,
-      "max_high": 602
+      "max_high": 635
     },
     {
       "id": "44838",
@@ -350,7 +350,7 @@
       "sell": 8353,
       "ts": 1798369919,
       "min_low": 7036,
-      "max_high": 7869
+      "max_high": 8499
     },
     {
       "id": "40324",
@@ -367,8 +367,8 @@
       "buy": 9973,
       "sell": 10757,
       "ts": 1798369919,
-      "min_low": 9837,
-      "max_high": 10855
+      "min_low": 9721,
+      "max_high": 11000
     },
     {
       "id": "56114",
@@ -494,7 +494,277 @@
       "sell": 21274110,
       "ts": 1798369919,
       "min_low": 19728832,
-      "max_high": 21489000
+      "max_high": 21500000
+    },
+    {
+      "id": "50694",
+      "name": "Orgone",
+      "buy": 5937,
+      "sell": 6895,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3867990,
+      "sell": 4162222,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49480",
+      "name": "Vulcanised rubber",
+      "buy": 6760,
+      "sell": 7374,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58998",
+      "name": "Soft porcelain clay",
+      "buy": 10565,
+      "sell": 12203,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55601",
+      "name": "Powerful necroplasm",
+      "buy": 517,
+      "sell": 565,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48773",
+      "name": "Golden dragonfruit",
+      "buy": 8715,
+      "sell": 9637,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50688",
+      "name": "Compass rose",
+      "buy": 2854,
+      "sell": 3651,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6979",
+      "name": "Granite (500g)",
+      "buy": 2096,
+      "sell": 2826,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50694",
+      "name": "Orgone",
+      "buy": 5937,
+      "sell": 6895,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3867990,
+      "sell": 4162222,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49480",
+      "name": "Vulcanised rubber",
+      "buy": 6760,
+      "sell": 7374,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58998",
+      "name": "Soft porcelain clay",
+      "buy": 10565,
+      "sell": 12203,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55601",
+      "name": "Powerful necroplasm",
+      "buy": 517,
+      "sell": 565,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 13001,
+      "sell": 15248,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "371",
+      "name": "Raw swordfish",
+      "buy": 252,
+      "sell": 338,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52805",
+      "name": "Powder of burials",
+      "buy": 547262,
+      "sell": 613363,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56114",
+      "name": "Elite Dracolich hauberk",
+      "buy": 283110828,
+      "sell": 301167920,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 11211200,
+      "sell": 15347508,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51782",
+      "name": "Staff of Armadyl's fractured shaft",
+      "buy": 305803158,
+      "sell": 330660495,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 53166226,
+      "sell": 60018416,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30008",
+      "name": "Malevolent cuirass",
+      "buy": 37283763,
+      "sell": 47025000,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33505",
+      "name": "Puzzle box skipping ticket",
+      "buy": 1013803,
+      "sell": 1078151,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28611",
+      "name": "Tectonic robe top",
+      "buy": 23267649,
+      "sell": 26730000,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37049",
+      "name": "Anima Core legs of Zamorak",
+      "buy": 5340237,
+      "sell": 6633000,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52032",
+      "name": "Enhanced nightmare gauntlets",
+      "buy": 29079197,
+      "sell": 41461947,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5328518,
+      "sell": 6534000,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28614",
+      "name": "Tectonic robe bottom",
+      "buy": 15511766,
+      "sell": 21285000,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11694",
+      "name": "Armadyl godsword",
+      "buy": 4036886,
+      "sell": 4616549,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20143",
+      "name": "Torva platelegs",
+      "buy": 30331302,
+      "sell": 34150539,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11698",
+      "name": "Saradomin godsword",
+      "buy": 1386859,
+      "sell": 1849367,
+      "ts": 1798377547,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
