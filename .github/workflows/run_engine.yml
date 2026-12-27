@@ -5,11 +5,15 @@ schedule:
 workflow_dispatch:
 inputs:
 mode:
-description: 'Run mode (report_now, auto, check_item)'
+description: 'Run mode (report_now, auto, learn_now)'
 required: false
 default: 'report_now'
+check_item:
+description: 'Item name for GE Check (iOS Shortcut / manual)'
+required: false
+default: ''
 item:
-description: 'Item name for check_item mode'
+description: 'Item name alias (optional)'
 required: false
 default: ''
 permissions:
@@ -28,16 +32,18 @@ fetch-depth: 0
 with:
 python-version: '3.11'
 - name: Install dependencies
+env:
+CHECK_ITEM: ${{ github.event.inputs.check_item || github.event.inputs.item }}
 run: |
 pip install --quiet requests
-if [ "${{ github.event.inputs.mode }}" = "check_item" ]; then
+if [ -n "$CHECK_ITEM" ]; then
 pip install --quiet matplotlib
 fi
 - name: Run RS3 GE Engine
 env:
 ACTIVE_OFFERS_CSV_URL: ${{ secrets.ACTIVE_OFFERS_CSV_URL }}
 BANK_INVENTORY_CSV_URL: ${{ secrets.BANK_INVENTORY_CSV_URL }}
-CHECK_ITEM: ${{ github.event.inputs.item }}
+CHECK_ITEM: ${{ github.event.inputs.check_item || github.event.inputs.item }}
 DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 run: python engine.py ${{ github.event.inputs.mode || 'auto' }}
 - name: Commit & Push Data Safely
