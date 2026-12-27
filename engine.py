@@ -39,8 +39,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.0.0"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "4.0.1"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.1 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -481,14 +481,19 @@ def calc_range_pos_pct(price: float, low_30d: float, high_30d: float) -> Optiona
 
 
 def calc_flip_score(net_gp_4h: float, daily_vol: float, volatility_pct: float, dependability_pct: float = 65.0) -> int:
-    """0-100 Volatility-Adjusted Flip Score: margin * volume / volatility, weighted by dependability."""
+    """0-99 Volatility-Adjusted Flip Score: balanced across profit (35), liquidity (25), dependability (25), stability (15)."""
     if net_gp_4h <= 0 or daily_vol <= 0:
         return 0
-    vol_denom = max(0.015, float(volatility_pct or 0.05))
-    raw = (math.log10(max(10.0, net_gp_4h)) * math.log10(max(2.0, daily_vol))) / (vol_denom * 10.0)
-    dep_mult = 0.6 + 0.4 * (max(0.0, min(100.0, dependability_pct)) / 100.0)
-    score = raw * 18.0 * dep_mult
-    return int(max(1, min(99, round(score))))
+    # Profit component: 1.5M -> ~14, 10M -> ~24, 30M -> ~31, 100M+ -> 35
+    gp_pts = min(35.0, max(0.0, (math.log10(max(100_000.0, net_gp_4h)) - 5.0) * 11.5))
+    # Liquidity component: 5/d -> ~7, 50/d -> ~14, 500/d -> ~21, 5000+/d -> 25
+    vol_pts = min(25.0, max(0.0, math.log10(max(1.0, daily_vol)) * 6.8))
+    # Dependability component (0-100% -> 0-25 pts)
+    dep_pts = (max(0.0, min(100.0, float(dependability_pct))) / 100.0) * 25.0
+    # Volatility stability component (lower volatility = higher stability score, 0-15 pts)
+    v = max(0.01, float(volatility_pct or 0.08))
+    stab_pts = max(0.0, min(15.0, 15.0 - max(0.0, (v - 0.03)) * 55.0))
+    return int(max(1, min(99, round(gp_pts + vol_pts + dep_pts + stab_pts))))
 
 
 def fmt_vol_lim(daily_vol: int, limit_4h: int) -> str:
@@ -681,8 +686,9 @@ def update_thin_book_tracker(
         if age_h >= 24.0 and not tr.get("check_24h"):
             tr["check_24h"] = f"{'CLEARED' if cleared else 'NO_FILL'} (IB {cur_hi:,} / IS {cur_lo:,})"
 
-    # Discover new >2.0x IB/IS spreads with meaningful GP potential
+    # Discover new >2.0x IB/IS spreads ranked by liquidity * GP potential (filter out low-vol junk)
     bucket_4h = now_ts // 14400
+    new_cands: List[Tuple[float, Dict[str, Any]]] = []
     for iid, info in mapping.items():
         if iid == BOND_ITEM_ID:
             continue
@@ -690,27 +696,36 @@ def update_thin_book_tracker(
         l_row = latest.get(sk, {})
         lo = int(l_row.get("low") or 0)
         hi = int(l_row.get("high") or 0)
-        if lo < 50 or hi <= lo * 2.0 or price_age_seconds(l_row, now_ts) > 7200:
+        if lo < 500 or hi <= lo * 2.0 or hi > lo * 30.0 or price_age_seconds(l_row, now_ts) > 7200:
+            continue
+        dvol = resolve_daily_vol(iid, volumes, None, h1)
+        if dvol < 20:
             continue
         lim = int(info.get("limit") or 10)
         pot_gp = rs3_net_per_item(lo, hi, iid) * effective_buy_limit(lim)
-        if pot_gp < 3_000_000:
+        if pot_gp < 5_000_000:
             continue
         if (sk, bucket_4h) not in existing_keys:
-            tracked.append({
-                "ts": now_ts,
-                "time_utc": now_str,
-                "id": iid,
-                "name": info.get("name", ""),
-                "init_is": lo,
-                "init_ib": hi,
-                "ratio": round(hi / float(lo), 2),
-                "daily_vol": resolve_daily_vol(iid, volumes, None, h1),
-                "check_4h": "",
-                "check_12h": "",
-                "check_24h": "",
-            })
-            existing_keys.add((sk, bucket_4h))
+            new_cands.append((
+                pot_gp * math.log10(max(10.0, float(dvol))),
+                {
+                    "ts": now_ts,
+                    "time_utc": now_str,
+                    "id": iid,
+                    "name": info.get("name", ""),
+                    "init_is": lo,
+                    "init_ib": hi,
+                    "ratio": round(hi / float(lo), 2),
+                    "daily_vol": dvol,
+                    "check_4h": "",
+                    "check_12h": "",
+                    "check_24h": "",
+                },
+            ))
+    new_cands.sort(key=lambda x: -x[0])
+    for _, rec in new_cands[:30]:
+        tracked.append(rec)
+        existing_keys.add((str(rec["id"]), bucket_4h))
 
     tracked = tracked[-150:]
     save_json(THIN_BOOK_STATE_PATH, {"items": tracked})
@@ -1361,6 +1376,7 @@ def analyze_timeseries_points(points: List[Dict[str, Any]]) -> Dict[str, Any]:
         "high_30d": round(high_30d),
         "volatility_pct": round(volatility_pct, 4),
         "dependability_pct": dependability_pct,
+        "ts_slope_30d": round(((mids[-1] - mids[0]) / float(mids[0])), 4) if (len(mids) >= 6 and mids[0] > 0) else 0.0,
         "weekend_discount_pct": round(wknd_disc, 4),
         "dip_events": dip_events,
         "rebound_rate": round(rebound_rate, 3),
@@ -1386,9 +1402,10 @@ def _probe_timeseries_template(sample_id: int) -> Optional[str]:
 
 
 def sync_wiki_timeseries(item_ids: List[int], now_ts: int, force: bool = False) -> Dict[str, Any]:
-    """Layer 1: RS3 Wiki /timeseries (concurrent, self-probing, cached 6h)."""
-    cache = load_json(HT_TIMESERIES_PATH, {"updated_ts": 0, "items": {}})
-    if not force and (now_ts - cache.get("updated_ts", 0)) < 21000 and len(cache.get("items", {})) >= max(1, len(item_ids) // 2):
+    """Layer 1: RS3 Wiki /timeseries (concurrent, self-probing, cached 6h; auto-refreshes on schema upgrade)."""
+    cache = load_json(HT_TIMESERIES_PATH, {"schema": 0, "updated_ts": 0, "items": {}})
+    schema_ok = int(cache.get("schema", 0)) >= 4
+    if not force and schema_ok and (now_ts - cache.get("updated_ts", 0)) < 21000 and len(cache.get("items", {})) >= max(1, len(item_ids) // 2):
         return cache
 
     items_ts: Dict[str, Any] = cache.get("items", {})
@@ -1416,7 +1433,7 @@ def sync_wiki_timeseries(item_ids: List[int], now_ts: int, force: bool = False) 
             except Exception:
                 continue
 
-    cache = {"updated_ts": now_ts, "items": items_ts}
+    cache = {"schema": 4, "updated_ts": now_ts, "items": items_ts}
     save_json(HT_TIMESERIES_PATH, cache)
     return cache
 
@@ -1524,6 +1541,8 @@ def build_high_ticket_radar(
             continue
 
         slope_30d = float(mc_st.get("slope_30d") or 0.0)
+        if slope_30d == 0.0 and ts_st.get("ts_slope_30d"):
+            slope_30d = float(ts_st.get("ts_slope_30d") or 0.0)
         slope_90d = float(mc_st.get("slope_90d") or 0.0)
         avg_vol = float(resolve_daily_vol(iid, volumes, macro_items, h1))
         wknd_disc = float(ts_st.get("weekend_discount_pct") or 0.0)
@@ -1641,8 +1660,9 @@ def build_high_ticket_radar(
     for cp in conv_plays:
         if cp["slow_net_total"] >= min_net_gp and cp["slow_roi"] >= 0.025:
             is_thin = bool(cp.get("thin_spread", False))
-            is_inst = (not is_thin) and cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
-            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else cp["signal"])
+            is_floor_ok = bool(cp.get("is_floor_safe", False))
+            is_inst = (not is_thin) and is_floor_ok and cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
+            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else ("🧩 SLOW-SELL ARB" if cp["inst_net_total"] >= min_net_gp else cp["signal"]))
             comp_ib_unit = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
             row = [
                 now_str,
@@ -1791,10 +1811,11 @@ def evaluate_all_conversions(
         else:
             vol_bit = f" ({age_s})" if age_s else ""
         if lo > 0:
+            inv_flag = " ⚠️inv" if lo > hi else ""
             lo_s = f"{lo:,}" if exact_gp else fmt_gp(lo)
             save_tot = max(0, (hi - lo) * max(1, qty))
             save_s = fmt_gp(save_tot) if save_tot > 0 else "0"
-            return f"{label}@IB `{hi_s}` / IS `{lo_s}` *(save {save_s} slow)*{vol_bit}"
+            return f"{label}@IB `{hi_s}` / IS `{lo_s}`{inv_flag} *(save {save_s} slow)*{vol_bit}"
         return f"{label}@IB `{hi_s}` / IS `N/A`{vol_bit}"
 
     def _add_play(
@@ -1879,7 +1900,7 @@ def evaluate_all_conversions(
             if slow_cost_u > 0 and slow_cost_u < base_cost_u:
                 qs_net = (is_floor_after_tax - slow_cost_u) * qty
                 qs_roi = (is_floor_after_tax - slow_cost_u) / float(slow_cost_u)
-                q_slow_bit = f" | From Slow-Comps: **{('+' if qs_net >= 0 else '')}{fmt_gp(qs_net)}** ({qs_roi*100:+.1f}%)"
+                q_slow_bit = f" (Slow-Comps: **{('+' if qs_net >= 0 else '')}{fmt_gp(qs_net)}**, {qs_roi*100:+.1f}%)"
             quick_tag = f"QuickSell: Dump @ IS `{fmt_gp(f_lo)}`: **{q_sign}{fmt_gp(q_net_tot)}** ({q_roi*100:+.2f}%){q_slow_bit}"
         else:
             quick_tag = "QuickSell: Dump @ IS `N/A`"
@@ -1891,7 +1912,7 @@ def evaluate_all_conversions(
             if slow_cost_u > 0 and slow_cost_u < base_cost_u:
                 ss_net = (ib_after_tax - slow_cost_u) * qty
                 ss_roi = (ib_after_tax - slow_cost_u) / float(slow_cost_u)
-                s_slow_bit = f" | From Slow-Comps: **{('+' if ss_net >= 0 else '')}{fmt_gp(ss_net)}** ({ss_roi*100:+.1f}%)"
+                s_slow_bit = f" (Slow-Comps: **{('+' if ss_net >= 0 else '')}{fmt_gp(ss_net)}**, {ss_roi*100:+.1f}%)"
             slow_tag = f"SlowSell: @ IB `{fmt_gp(f_hi)}`: **{s_sign}{fmt_gp(s_net_tot)}** ({s_roi*100:+.2f}%){s_slow_bit}"
         else:
             slow_tag = "SlowSell: @ IB `N/A`"
@@ -3467,12 +3488,12 @@ def main() -> None:
         arb_buckets = {
             "ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE",
             "ALCH_CRAFT", "HYDRIX_CRAFT", "ALCH_JEWELRY", "T90_CRAFT",
-            "DIVINE_CHARGE", "HERB_UNF",
+            "DIVINE_CHARGE", "HERB_UNF", "DUST_CONVERT",
         }
         min_brief_gp = int(cfg.get("high_ticket_min_net_gp", 3_000_000))
         all_qual = [
             r for r in radar_rows
-            if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️"))
+            if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️", "⚠️"))
             and int(parse_num(r[9], 0)) >= min_brief_gp
         ]
         def _parse_vol_num(vs: Any) -> float:
@@ -3561,8 +3582,20 @@ def main() -> None:
                     except Exception:
                         pass
                 win_pct = int(max(35, min(92, round(base_w + adj))))
+                # Extract v4.0 telemetry tokens from Notes so they actually appear on Discord!
+                n_toks = [t.strip() for t in note_s.split("|")]
+                h_tag = next((t for t in n_toks if t.startswith(("⚡ ACTIVE", "🌙 OVERNIGHT", "🧪 PROBE"))), "")
+                slot_hr_t = next((t for t in n_toks if "/slot-hr" in t), "")
+                score_t = next((t for t in n_toks if t.startswith("Score ")), "")
+                dep_t = next((t for t in n_toks if t.startswith("Dep ")), "")
+                pos_t = next((t for t in n_toks if t.startswith("30dPos ")), "")
+                age_t = next((t for t in n_toks if t.startswith("⏱️")), "")
+                lim_t = next((t for t in n_toks if "lim/d" in t), "")
+                meta_bits = " | ".join(x for x in [h_tag, slot_hr_t, score_t, dep_t, pos_t, age_t] if x)
+                vol_display = f"Vol `{r[15]}`" + (f" ({lim_t})" if lim_t else "")
                 line = (
-                    f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(net_v)}** ({r[10]}) | Vol `{r[15]}` | Reb {r[13]}"
+                    f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(net_v)}** ({r[10]})\n"
+                    f"  · {meta_bits} | {vol_display} | Reb {r[13]} | 30d {r[14]}"
                 )
                 dip_items.append((win_pct, net_v, str(r[3]), line))
 
@@ -3777,6 +3810,17 @@ def main() -> None:
             })
         if not embed_fields:
             embed_fields.append({"name": "📋 Status", "value": "No qualifying plays right now — hold cash.", "inline": False})
+        embed_fields.append({
+            "name": "📖 How to Read %s & Tags",
+            "value": (
+                "• **~Win%**: Est. odds the flip fills & profits (rebound + vol + trend)\n"
+                "• **Dep%**: Dependability (`90%+` = repeats steadily; `<30%` = fluke spike)\n"
+                "• **30dPos%**: Price in 30d range (`0%` = 30d low, `50%` = mid, `100%` = 30d high)\n"
+                "• **Reb%**: Past dips that bounced back to median within 7d | **30d +/-%**: 30d trend\n"
+                "• **X× lim/d**: Full 4h buy limits traded/day (`<1×` slow, `>5×` fast) | **⚡ ACTIVE** (≤4h) vs **🌙 OVERNIGHT** (>4h)"
+            ),
+            "inline": False,
+        })
 
         live_board_id = prev_state.get("live_board_message_id")
         if webhook:
