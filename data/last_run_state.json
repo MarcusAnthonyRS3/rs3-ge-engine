@@ -1,9 +1,15 @@
 {
-  "version": "4.0.7",
-  "last_run_utc": "2026-12-27 07:41 UTC",
+  "version": "4.1.2",
+  "last_run_utc": "2026-12-27 08:06 UTC",
   "roster_count": 239,
-  "urgent_dips": 22,
-  "live_board_message_id": "1586650307063062680",
+  "urgent_dips": 23,
+  "live_board_message_id": "1586656414162624683",
+  "live_board_message_ids": [
+    "1586656414162624683",
+    "1586656416494784524",
+    "1586656418390347821",
+    "1586656420500082721"
+  ],
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
       "sig": "282090061:301605462",
@@ -21,9 +27,9 @@
       "sig": "76645989:82483659",
       "since": 1798356126
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "12347184:18989898",
-      "since": 1798356646
+    "Staff of Armadyl's fractured shaft": {
+      "sig": "305803158:330660990",
+      "since": 1798358763
     }
   }
 }
