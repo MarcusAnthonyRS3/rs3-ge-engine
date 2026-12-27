@@ -1,4 +1,5 @@
 Run_UTC,Version,Catalog_Items,Fresh_2h,Enriched_Candidates,Qual_Flips,Qual_Dips,Qual_ARBs,Qual_Decants,Top5_Turnover,Top5_Frozen_4h,Thin_Traps_Tracked,SelfGrade_6h_WR
+2026-12-27 16:13 UTC,4.1.9,7390,3707,239,6,91,20,12,5,0,150,59% (51/86)
 2026-12-27 15:41 UTC,4.1.9,7390,3670,239,4,73,20,14,2,2,150,59% (51/86)
 2026-12-27 15:12 UTC,4.1.9,7390,3606,239,4,77,19,13,1,2,150,59% (51/86)
 2026-12-27 14:40 UTC,4.1.9,7390,3522,239,5,75,20,13,0,1,150,59% (51/86)

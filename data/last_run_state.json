@@ -1,36 +1,36 @@
 {
   "version": "4.1.9",
-  "last_run_utc": "2026-12-27 15:41 UTC",
+  "last_run_utc": "2026-12-27 16:13 UTC",
   "roster_count": 239,
-  "urgent_dips": 14,
-  "live_board_message_id": "1586770973540221059",
+  "urgent_dips": 18,
+  "live_board_message_id": "1586779117217382554",
   "live_board_message_ids": [
-    "1586770973540221059",
-    "1586770976417517640",
-    "1586770978288050220",
-    "1586770980947230793",
-    "1586770983082000495"
+    "1586779117217382554",
+    "1586779120438874183",
+    "1586779124997820618",
+    "1586779128839806977",
+    "1586779131469897951"
   ],
   "top_price_sigs": {
+    "Enchantment of metaphysics": {
+      "sig": "90091001:105408779",
+      "since": 1798388009
+    },
     "Heart of the Warrior": {
-      "sig": "11211200:15347508",
-      "since": 1798377547
+      "sig": "11211200:15216003",
+      "since": 1798388009
+    },
+    "Starbloom cloth": {
+      "sig": "38711:41267",
+      "since": 1798388009
     },
     "Staff of Armadyl's fractured shaft": {
-      "sig": "305803158:330660495",
-      "since": 1798366183
+      "sig": "305880593:330660000",
+      "since": 1798388009
     },
     "Torva platebody": {
-      "sig": "53166226:60018416",
-      "since": 1798369919
-    },
-    "Enhanced nightmare gauntlets": {
-      "sig": "29079197:41461947",
-      "since": 1798386074
-    },
-    "Anima Core body of Zamorak": {
-      "sig": "5332630:6534000",
-      "since": 1798386074
+      "sig": "53166226:59956953",
+      "since": 1798388009
     }
   }
 }
