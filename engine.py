@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.8"
+VERSION = "4.1.9"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -110,7 +110,7 @@ ITEM_CHECKS_HEADERS = [
     "Live_IB", "IB_Age", "Live_IS", "IS_Age", "Gross_Spread", "Net_Per_Item",
     "Net_ROI_Pct", "BreakEven_Sell", "Limit_4h", "Daily_Vol", "H1_Vol_Flow",
     "Range_30d", "Dip_Stats", "Suggested_Plan", "Trend_History",
-    "Arb_And_Exposure", "Full_Discord_Report",
+    "Arb_And_Exposure", "Wiki_Chart_URL", "Full_Discord_Report",
 ]
 
 # Constants
@@ -1165,6 +1165,231 @@ def post_discord(webhook_url: str, content: str) -> bool:
         if idx + 1 < len(chunks):
             time.sleep(0.35)
     return ok_all
+
+
+WIKI_PRICE_ITEM_URL = "https://prices.runescape.wiki/rs/item/{iid}"
+
+
+def wiki_item_url(iid: Optional[int]) -> str:
+    if iid and int(iid) > 0:
+        return WIKI_PRICE_ITEM_URL.format(iid=int(iid))
+    return ""
+
+
+def wiki_item_link(name: str, iid: Optional[int] = None, name_to_id: Optional[Dict[str, int]] = None) -> str:
+    """Return a Discord clickable masked link [name](https://prices.runescape.wiki/rs/item/{iid})."""
+    nm = str(name or "").strip()
+    if not nm or nm.startswith("[") and "](" in nm:
+        return nm
+    resolved = int(iid) if (iid and int(iid) > 0) else 0
+    if not resolved and name_to_id:
+        resolved = int(name_to_id.get(nm.lower(), 0) or 0)
+    if resolved > 0:
+        return f"[{nm}]({WIKI_PRICE_ITEM_URL.format(iid=resolved)})"
+    return nm
+
+
+def _link_bold_items_in_text(txt: str, name_to_id: Dict[str, int]) -> str:
+    """Auto-hyperlink **Item Name** spans (and **Item Name (extra)** / **Item A → B**) when known in RS3 mapping."""
+    if not txt or not name_to_id:
+        return txt
+
+    def _repl(m: re.Match) -> str:
+        inner = m.group(1)
+        if "](" in inner or "http://" in inner or "https://" in inner:
+            return m.group(0)
+        key = inner.strip().lower()
+        if key in name_to_id:
+            return f"**[{inner}]({WIKI_PRICE_ITEM_URL.format(iid=name_to_id[key])})**"
+        # Handle decant titles like "Super magic potion (3)→(4)" -> link finished "(4)" item
+        m_dec = re.match(r"^(.+?)\s*\((\d)\)\s*(?:→|->)\s*\((\d)\)$", inner.strip())
+        if m_dec:
+            base, d_to = m_dec.group(1).strip(), m_dec.group(3)
+            fin_key = f"{base} ({d_to})".lower()
+            if fin_key in name_to_id:
+                return f"**[{inner}]({WIKI_PRICE_ITEM_URL.format(iid=name_to_id[fin_key])})**"
+        # Handle recipe/ARB titles like "Anima Core helm of Zaros (Dormant + Crest)" or "Item A -> Item B"
+        for sep in (" (", " — ", " - ", " → ", " -> ", ": "):
+            if sep in inner:
+                head, tail = inner.split(sep, 1)
+                hkey = head.strip().lower()
+                if hkey in name_to_id:
+                    return f"**[{head}]({WIKI_PRICE_ITEM_URL.format(iid=name_to_id[hkey])}){sep}{tail}**"
+        return m.group(0)
+
+    return re.sub(r"\*\*([^\*\n]{2,95})\*\*", _repl, txt)
+
+
+def post_discord_with_file(webhook_url: str, content: str, file_path: Optional[Path]) -> bool:
+    """Post a Discord message with an optional PNG chart attached (falls back cleanly to post_discord)."""
+    if not webhook_url or not content.strip():
+        return False
+    if not file_path or not file_path.exists():
+        return post_discord(webhook_url, content)
+    chunks = _split_discord_chunks(content.strip(), limit=1900)
+    try:
+        import requests as _req  # type: ignore
+    except Exception:
+        return post_discord(webhook_url, content)
+
+    ok_all = True
+    for idx, ch in enumerate(chunks):
+        try:
+            if idx == len(chunks) - 1:
+                with file_path.open("rb") as fh:
+                    resp = _req.post(
+                        webhook_url,
+                        data={"payload_json": json.dumps({"content": ch})},
+                        files={"file": (file_path.name, fh, "image/png")},
+                        headers={"User-Agent": USER_AGENT},
+                        timeout=25,
+                    )
+            else:
+                resp = _req.post(
+                    webhook_url,
+                    json={"content": ch},
+                    headers={"User-Agent": USER_AGENT},
+                    timeout=15,
+                )
+            if not (200 <= resp.status_code < 300):
+                print(f"[WARN] Discord multipart post status {resp.status_code}")
+                ok_all = False
+        except Exception as exc:
+            print(f"[WARN] Discord multipart post failed: {exc}")
+            ok_all = False
+        if idx + 1 < len(chunks):
+            time.sleep(0.35)
+    return ok_all
+
+
+def _render_item_check_chart(
+    iid: int,
+    name: str,
+    now_ts: int,
+    ts_pts: List[Dict[str, Any]],
+    wg_series: List[Tuple[int, float]],
+    live_ib: int,
+    live_is: int,
+    p10: int,
+    med: int,
+) -> Optional[Path]:
+    """Render a dark-themed 30-day RS3 price & volume PNG chart for GE Check Discord posts."""
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        import matplotlib.dates as mdates
+        from matplotlib.ticker import FuncFormatter
+    except Exception:
+        return None
+
+    _tx_tz = ZoneInfo("America/Chicago") if ZoneInfo is not None else dt.timezone(dt.timedelta(hours=-6))
+    cutoff = now_ts - 30 * 86400
+    hi_pts: List[Tuple[dt.datetime, float]] = []
+    lo_pts: List[Tuple[dt.datetime, float]] = []
+    vol_pts: List[Tuple[dt.datetime, float]] = []
+
+    for pt in (ts_pts or []):
+        t_val = int(parse_num(pt.get("timestamp"), 0))
+        if t_val < cutoff or t_val <= 0:
+            continue
+        t_dt = dt.datetime.fromtimestamp(t_val, tz=dt.timezone.utc).astimezone(_tx_tz)
+        hi = parse_num(pt.get("avgHighPrice"), 0)
+        lo = parse_num(pt.get("avgLowPrice"), 0)
+        hv = parse_num(pt.get("highPriceVolume"), 0)
+        lv = parse_num(pt.get("lowPriceVolume"), 0)
+        if hi > 0:
+            hi_pts.append((t_dt, hi))
+        if lo > 0:
+            lo_pts.append((t_dt, lo))
+        if hv + lv > 0:
+            vol_pts.append((t_dt, hv + lv))
+
+    guide_pts: List[Tuple[dt.datetime, float]] = []
+    for t_val, val in (wg_series or []):
+        if t_val >= cutoff and val > 0:
+            guide_pts.append((dt.datetime.fromtimestamp(t_val, tz=dt.timezone.utc).astimezone(_tx_tz), float(val)))
+
+    if len(hi_pts) < 2 and len(lo_pts) < 2 and len(guide_pts) < 2:
+        return None
+
+    try:
+        bg_fig = "#1e1f22"
+        bg_ax = "#2b2d31"
+        grid_c = "#3f4147"
+        txt_c = "#f2f3f5"
+        muted_c = "#b5bac1"
+
+        has_vol = len(vol_pts) >= 2
+        if has_vol:
+            fig, (ax1, ax2) = plt.subplots(
+                2, 1, figsize=(9.0, 5.2), dpi=140, sharex=True,
+                gridspec_kw={"height_ratios": [3.4, 1.1], "hspace": 0.08},
+            )
+            axes = (ax1, ax2)
+        else:
+            fig, ax1 = plt.subplots(1, 1, figsize=(9.0, 4.4), dpi=140)
+            ax2 = None
+            axes = (ax1,)
+
+        fig.patch.set_facecolor(bg_fig)
+        for ax in axes:
+            ax.set_facecolor(bg_ax)
+            ax.grid(True, color=grid_c, linestyle="--", linewidth=0.6, alpha=0.7)
+            ax.tick_params(colors=muted_c, labelsize=8.5)
+            for sp in ax.spines.values():
+                sp.set_color(grid_c)
+
+        if guide_pts:
+            guide_pts.sort(key=lambda x: x[0])
+            ax1.plot(
+                [p[0] for p in guide_pts], [p[1] for p in guide_pts],
+                color="#5865f2", linewidth=1.4, alpha=0.75, linestyle="-", label="30d Guide",
+            )
+        if hi_pts:
+            hi_pts.sort(key=lambda x: x[0])
+            ax1.plot(
+                [p[0] for p in hi_pts], [p[1] for p in hi_pts],
+                color="#2ecc71", linewidth=2.0, label=f"Instabuy (Live {fmt_gp(live_ib)})" if live_ib > 0 else "Instabuy",
+            )
+        if lo_pts:
+            lo_pts.sort(key=lambda x: x[0])
+            ax1.plot(
+                [p[0] for p in lo_pts], [p[1] for p in lo_pts],
+                color="#f39c12", linewidth=2.0, label=f"Instasell (Live {fmt_gp(live_is)})" if live_is > 0 else "Instasell",
+            )
+
+        if p10 > 0:
+            ax1.axhline(p10, color="#00d2d3", linestyle=":", linewidth=1.3, alpha=0.9, label=f"p10 Floor ({fmt_gp(p10)})")
+        if med > 0:
+            ax1.axhline(med, color="#a29bfe", linestyle="--", linewidth=1.2, alpha=0.85, label=f"Median ({fmt_gp(med)})")
+
+        ax1.yaxis.set_major_formatter(FuncFormatter(lambda y, _: fmt_gp(int(round(y)))))
+        ax1.set_title(
+            f"{name} (ID {iid}) — 30-Day Live Price & Spread",
+            color=txt_c, fontsize=11.5, fontweight="bold", pad=10,
+        )
+        leg = ax1.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor=bg_fig, edgecolor=grid_c)
+        for t_lbl in leg.get_texts():
+            t_lbl.set_color(txt_c)
+
+        if ax2 is not None:
+            vol_pts.sort(key=lambda x: x[0])
+            ax2.bar([p[0] for p in vol_pts], [p[1] for p in vol_pts], width=0.22, color="#3498db", alpha=0.75)
+            ax2.set_ylabel("Vol", color=muted_c, fontsize=8.5)
+            ax2.yaxis.set_major_formatter(FuncFormatter(lambda y, _: fmt_gp(int(round(y)))))
+            ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b %d", tz=_tx_tz))
+        else:
+            ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d", tz=_tx_tz))
+
+        fig.autofmt_xdate(rotation=20, ha="right")
+        out_path = Path(f"/tmp/ge_check_{iid}.png")
+        fig.savefig(out_path, bbox_inches="tight", facecolor=bg_fig)
+        plt.close(fig)
+        return out_path if out_path.exists() and out_path.stat().st_size > 1000 else None
+    except Exception as exc:
+        print(f"[WARN] Chart render failed for {name}: {exc}")
+        return None
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -3356,6 +3581,7 @@ def run_single_item_check(
 
     ts_stats: Dict[str, Any] = {}
     ts_series: List[Tuple[int, float]] = []
+    ts_pts: List[Dict[str, Any]] = []
     tpl = _probe_timeseries_template(iid)
     if tpl:
         ts_raw = http_get_json(tpl.format(iid=iid), timeout=15)
@@ -3473,7 +3699,7 @@ def run_single_item_check(
                 exposure_lines.append(f"Bank ({b.get('Tab', '?')}): ×{bqty:,} ({b.get('Status', 'BANKED')})")
 
     lines = [
-        f"🔎 **GE Deep Dive: {name}** (`ID {iid}` | {is_f2p} | 4h Limit: `{limit:,}` | {tax_note} | `{fmt_texas_time(now_utc)}`)",
+        f"🔎 **GE Deep Dive: {wiki_item_link(name, iid)}** (`ID {iid}` | {is_f2p} | 4h Limit: `{limit:,}` | {tax_note} | `{fmt_texas_time(now_utc)}`)",
         f"**Verdict:** {verdict}",
         "",
         "**Live Market**",
@@ -3622,14 +3848,16 @@ def run_single_item_check(
             _plan_str,
             _trend_str,
             " || ".join(_arb_exp_parts),
+            wiki_item_url(iid),
             msg,
         ])
     except Exception as _csv_err:
         print(f"[WARN] Failed writing item_checks.csv: {_csv_err}")
+    chart_path = _render_item_check_chart(iid, name, now_ts, ts_pts, wg_series, live_ib, live_is, p10, med)
     print(msg)
     if webhook:
         out_msg = f"<@{ping_uid}>\n{msg}" if ping_uid else msg
-        post_discord(webhook, out_msg)
+        post_discord_with_file(webhook, out_msg, chart_path)
 
 
 # =============================================================================
@@ -3707,9 +3935,9 @@ def build_all_slots_action_lines(
                         act = f"🛑 **PULL / HOLD** — outbid at IS `{l_is:,}`, chasing leaves only {roi_new*100:+.1f}% net vs IB"
                 else:
                     act = f"✅ **HOLD** — top of book (your bid `{op:,}` >= live IS `{l_is:,}`)"
-                out.append(f"• **{slot} BUY** `{qty:,}×` **{nm}** @ `{op:,}` | Live IS `{l_is:,}` / IB `{l_ib:,}` ({age_s}) → {act}")
+                out.append(f"• **{slot} BUY** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` | Live IS `{l_is:,}` / IB `{l_ib:,}` ({age_s}) → {act}")
             else:
-                out.append(f"• **{slot} BUY** `{qty:,}×` **{nm}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
+                out.append(f"• **{slot} BUY** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
         else:  # OPEN_SELL
             tax_op = rs3_ge_tax(op, sid) if sid else int(op * 0.02)
             be = rs3_breakeven_sell(ba, sid) if ba > 0 else 0
@@ -3732,9 +3960,9 @@ def build_all_slots_action_lines(
                 else:
                     profit_s = f" (est +{fmt_gp(net_op)})" if (ba > 0 and net_op > 0) else ""
                     act = f"✅ **HOLD** — competitive at/below live IB `{l_ib:,}`, likely filling soon{profit_s}"
-                out.append(f"• **{slot} SELL** `{qty:,}×` **{nm}** @ `{op:,}` | Live IB `{l_ib:,}` ({age_s}) → {act}")
+                out.append(f"• **{slot} SELL** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` | Live IB `{l_ib:,}` ({age_s}) → {act}")
             else:
-                out.append(f"• **{slot} SELL** `{qty:,}×` **{nm}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
+                out.append(f"• **{slot} SELL** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
     return out
 
 
@@ -3791,7 +4019,7 @@ def build_bank_inventory_sell_lines(
             roi = (sell_target - tax_u - avg_cost) / float(avg_cost)
             if sell_target >= be and ((net_tot >= 500_000 and roi >= 0.02) or (net_tot >= 200_000 and roi >= 0.06)):
                 line = (
-                    f"• 💰 **LIST NOW** ({tab}) `{qty:,}×` **{nm}** → Sell @ `{sell_target:,}` "
+                    f"• 💰 **LIST NOW** ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → Sell @ `{sell_target:,}` "
                     f"(Cost `{avg_cost:,}` · BE `{be:,}` · **+{fmt_gp(net_tot)}** / {roi*100:+.1f}% · {age_s})"
                 )
                 profit_hits.append((net_tot, line))
@@ -3800,7 +4028,7 @@ def build_bank_inventory_sell_lines(
                 net_after_tax = (sell_target - tax_u) * qty
                 is_s = f"`{l_is:,}`" if l_is > 0 else "`N/A`"
                 line = (
-                    f"• 📦 **TRAPPED GP** ({tab}) `{qty:,}×` **{nm}** → ~**{fmt_gp(net_after_tax)}** net "
+                    f"• 📦 **TRAPPED GP** ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → ~**{fmt_gp(net_after_tax)}** net "
                     f"(IB `{l_ib:,}` / IS {is_s} · {age_s})"
                 )
                 liquid_hits.append((net_after_tax, line))
@@ -4554,8 +4782,10 @@ def main() -> None:
                 out_flds.append({"name": fnm, "value": val_s, "inline": False})
                 blk_idx += 1
 
+            _board_n2id = {str(info.get("name", "")).strip().lower(): int(k_id) for k_id, info in mapping.items() if info.get("name")}
             cur_lines: List[str] = []
-            for _, _, _, item_txt in top_slice:
+            for _, _, _, _raw_item_txt in top_slice:
+                item_txt = _link_bold_items_in_text(_raw_item_txt, _board_n2id)
                 if len(item_txt) > 1010:
                     if cur_lines:
                         _emit("\n".join(cur_lines))
