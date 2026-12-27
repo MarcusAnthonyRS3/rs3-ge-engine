@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RS3 GE Self-Learning Engine — v3.9.5 (Quick/Slow Sell Profits + Always-On IS & Slow-Buy Savings + Max Guild)
+RS3 GE Self-Learning Engine — v4.0.0 (Full-Market Funnel + Dependability/Slot-Hr + 6h Self-Grader + Pinned Board + 60s Watchdog)
 =======================================================================
 Automated RuneScape 3 Grand Exchange scanner, high-ticket semi-lowball
 fishing engine, multi-piece assembly arbitrage detector, active-offer
@@ -23,6 +23,7 @@ Key v3.9.3 Upgrades (Explicit IB + Slow-Buy IS & Savings per Component, Bond 10%
 
 from __future__ import annotations
 
+import argparse
 import csv
 import datetime as dt
 import io
@@ -38,8 +39,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "3.9.5"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/3.9.5 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "4.0.0"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -62,6 +63,9 @@ HT_TICKS_PATH = DATA_DIR / "high_ticket_ticks.jsonl"
 ALERT_STATE_PATH = DATA_DIR / "alert_state.json"
 LEARNED_WEIGHTS_PATH = DATA_DIR / "learned_weights.json"
 LAST_RUN_STATE_PATH = DATA_DIR / "last_run_state.json"
+VOL_HISTORY_PATH = DATA_DIR / "vol_history.json"
+SELF_GRADE_PATH = DATA_DIR / "self_grade_ledger.json"
+THIN_BOOK_STATE_PATH = DATA_DIR / "thin_book_state.json"
 
 # Output CSVs (kept in repo root for Google Sheet Apps Script / IMPORTDATA)
 DASHBOARD_CSV = ROOT_DIR / "dashboard.csv"
@@ -73,6 +77,8 @@ LEARNING_REPORT_CSV = ROOT_DIR / "learning_report.csv"
 CATEGORY_SCANNER_CSV = ROOT_DIR / "category_scanner.csv"
 DECANT_ARB_CSV = ROOT_DIR / "decant_arb.csv"
 MACHINE_ARB_CSV = ROOT_DIR / "machine_arbitrage.csv"
+ENGINE_HEALTH_CSV = ROOT_DIR / "engine_health_log.csv"
+THIN_BOOK_CSV = ROOT_DIR / "thin_book_tracker.csv"
 
 # Constants
 BOND_ITEM_ID = 29492
@@ -279,7 +285,18 @@ ASSEMBLY_RECIPES: List[Tuple[str, str, List[Tuple[str, int]]]] = [
     ("Grace of the elves", "ALCH_JEWELRY", [("Alchemical onyx", 1), ("Gold bar", 1)]),
     ("Luck of the dwarves", "ALCH_JEWELRY", [("Alchemical onyx", 1), ("Gold bar", 1)]),
     ("Passage of the abyss", "ALCH_JEWELRY", [("Alchemical onyx", 1), ("Gold bar", 1)]),
-    ("Brooch of the gods", "ALCH_JEWELRY", [("Alchemical hydrix", 1), ("Gold bar", 1)]),
+    ("Brooch of the gods", "ALCH_JEWELRY", [("Alchemical hydrix", 1), ("Elder rune bar", 5), ("Gold leaf", 5)]),
+    # Expanded T70-T95 Weapons, Shields & Gear Assemblies
+    ("Armadyl godsword", "ASSEMBLY_ARB", [("Godsword blade", 1), ("Armadyl hilt", 1)]),
+    ("Bandos godsword", "ASSEMBLY_ARB", [("Godsword blade", 1), ("Bandos hilt", 1)]),
+    ("Saradomin godsword", "ASSEMBLY_ARB", [("Godsword blade", 1), ("Saradomin hilt", 1)]),
+    ("Zamorak godsword", "ASSEMBLY_ARB", [("Godsword blade", 1), ("Zamorak hilt", 1)]),
+    ("Masterwork spear of annihilation", "ASSEMBLY_ARB", [("Masterwork spear of annihilation tip", 1), ("Spear of annihilation", 1)]),
+    ("Armadyl battlestaff", "ASSEMBLY_ARB", [("Orb of Armadyl", 100), ("Battlestaff", 1)]),
+    ("Dragonfire shield", "ASSEMBLY_ARB", [("Anti-dragon shield", 1), ("Draconic visage", 1)]),
+    ("Amulet of fury", "HYDRIX_CRAFT", [("Onyx", 1), ("Gold bar", 1)]),
+    ("Regen bracelet", "HYDRIX_CRAFT", [("Onyx", 1), ("Gold bar", 1)]),
+    ("Ring of stone", "HYDRIX_CRAFT", [("Onyx", 1), ("Gold bar", 1)]),
     # GWD2 Anima Core (All 4 Factions)
     ("Anima Core helm of Zaros", "ASSEMBLY_ARB", [("Dormant Anima Core helm", 1), ("Crest of Zaros", 1)]),
     ("Anima Core body of Zaros", "ASSEMBLY_ARB", [("Dormant Anima Core body", 1), ("Crest of Zaros", 1)]),
@@ -443,6 +460,358 @@ def rs3_breakeven_sell(buy_price: int, item_id: int = 0) -> int:
         est += 1
     return est
 
+
+
+
+# =============================================================================
+# v4.0 HELPERS: BUY-LIMIT HEADROOM, RANGE POSITION, FLIP SCORE, VOL/LIM, AGE
+# =============================================================================
+def effective_buy_limit(limit: int) -> int:
+    """Reserve 2 units of buy-limit headroom on limit >= 10 for in-game price checks."""
+    lim = max(1, int(limit or 1))
+    return max(1, lim - 2) if lim >= 10 else lim
+
+
+def calc_range_pos_pct(price: float, low_30d: float, high_30d: float) -> Optional[int]:
+    """0% = at 30-day low, 100% = at 30-day high."""
+    if price <= 0 or low_30d <= 0 or high_30d <= low_30d:
+        return None
+    pct = (price - low_30d) / float(high_30d - low_30d) * 100.0
+    return int(max(0, min(100, round(pct))))
+
+
+def calc_flip_score(net_gp_4h: float, daily_vol: float, volatility_pct: float, dependability_pct: float = 65.0) -> int:
+    """0-100 Volatility-Adjusted Flip Score: margin * volume / volatility, weighted by dependability."""
+    if net_gp_4h <= 0 or daily_vol <= 0:
+        return 0
+    vol_denom = max(0.015, float(volatility_pct or 0.05))
+    raw = (math.log10(max(10.0, net_gp_4h)) * math.log10(max(2.0, daily_vol))) / (vol_denom * 10.0)
+    dep_mult = 0.6 + 0.4 * (max(0.0, min(100.0, dependability_pct)) / 100.0)
+    score = raw * 18.0 * dep_mult
+    return int(max(1, min(99, round(score))))
+
+
+def fmt_vol_lim(daily_vol: int, limit_4h: int) -> str:
+    """Format 'Vol 12.4k/d | Lim 10k | 1.2x lim/d' so user sees all 3 without mental math."""
+    lim = max(1, int(limit_4h or 1))
+    vol_s = fmt_daily_vol(daily_vol)
+    lim_s = fmt_gp(lim) if lim >= 1000 else str(lim)
+    if daily_vol > 0:
+        ratio = daily_vol / float(lim)
+        r_s = f"{ratio:.1f}x" if ratio < 100 else f"{ratio:.0f}x"
+    else:
+        r_s = "N/A"
+    return f"Vol `{vol_s}` | Lim `{lim_s}` | `{r_s} lim/d`"
+
+
+def fmt_price_age(l_row: Dict[str, Any], now_ts: int) -> str:
+    """Compact human-readable age of the most recent executed trade."""
+    ts = max(int(l_row.get("highTime") or 0), int(l_row.get("lowTime") or 0))
+    if ts <= 0:
+        return "⏱️ N/A"
+    delta = max(0, now_ts - ts)
+    if delta < 60:
+        return f"⏱️ {delta}s"
+    if delta < 3600:
+        return f"⏱️ {delta // 60}m"
+    if delta < 86400:
+        return f"⏱️ {delta / 3600.0:.1f}h"
+    return f"⏱️ {delta / 86400.0:.1f}d"
+
+
+def price_age_seconds(l_row: Dict[str, Any], now_ts: int) -> int:
+    ts = max(int(l_row.get("highTime") or 0), int(l_row.get("lowTime") or 0))
+    if ts <= 0:
+        return 999_999
+    return max(0, now_ts - ts)
+
+
+def classify_horizon(est_fill_h: float, is_thin: bool = False) -> str:
+    """Dual-horizon tag: Active (<=4h) vs Overnight (>4h) vs Probe (thin book)."""
+    if is_thin:
+        return "🧪 PROBE"
+    if est_fill_h <= 4.0:
+        return "⚡ ACTIVE"
+    return "🌙 OVERNIGHT"
+
+
+def update_vol_history(now_ts: int, h5m: Dict[str, Any], h1: Dict[str, Any]) -> Dict[str, Dict[str, int]]:
+    """Persist rolling snapshots of /5m and /1h volumes to estimate 4h/12h/24h/48h/72h windows."""
+    hist = load_json(VOL_HISTORY_PATH, {"snapshots": []})
+    snaps = hist.get("snapshots", [])
+    # Keep at most 72h of hourly buckets (deduplicated to 1 snapshot per ~55 min)
+    cutoff = now_ts - 72 * 3600
+    snaps = [s for s in snaps if int(s.get("ts", 0)) >= cutoff]
+    if not snaps or (now_ts - int(snaps[-1].get("ts", 0))) >= 3300:
+        compact_1h: Dict[str, int] = {}
+        for iid_s, row in h1.items():
+            v = int(row.get("highPriceVolume") or 0) + int(row.get("lowPriceVolume") or 0)
+            if v > 0:
+                compact_1h[iid_s] = v
+        snaps.append({"ts": now_ts, "v1h": compact_1h})
+        save_json(VOL_HISTORY_PATH, {"snapshots": snaps[-75:]})
+
+    # Aggregate rolling windows for fast lookup
+    agg: Dict[str, Dict[str, int]] = {}
+    for iid_s, row in h5m.items():
+        v5 = int(row.get("highPriceVolume") or 0) + int(row.get("lowPriceVolume") or 0)
+        if v5 > 0:
+            agg.setdefault(iid_s, {})["5m"] = v5
+    for iid_s, row in h1.items():
+        v1 = int(row.get("highPriceVolume") or 0) + int(row.get("lowPriceVolume") or 0)
+        if v1 > 0:
+            agg.setdefault(iid_s, {})["1h"] = v1
+    for win_h, label in ((4, "4h"), (12, "12h"), (24, "24h"), (48, "48h"), (72, "72h")):
+        w_cut = now_ts - win_h * 3600
+        for s in snaps:
+            if int(s.get("ts", 0)) >= w_cut:
+                for iid_s, v in s.get("v1h", {}).items():
+                    d = agg.setdefault(iid_s, {})
+                    d[label] = d.get(label, 0) + int(v)
+    return agg
+
+
+def update_self_grade_ledger(
+    now_ts: int,
+    now_str: str,
+    recommendations: List[Dict[str, Any]],
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+) -> Dict[str, Dict[str, int]]:
+    """
+    Gielinor Gains + osrs-flipwatch 6-hour automated pessimistic self-grader.
+    Snapshots recommendations every ~2h, then grades them 6h later against actual trades:
+    pessimistic fill requires market low <= buy_target AND subsequent high >= sell_target (or net > 0).
+    Returns per-item {item_id_str: {"wins": W, "total": N}}.
+    """
+    ledger = load_json(SELF_GRADE_PATH, {"last_snap_ts": 0, "pending": [], "history": {}})
+    pending: List[Dict[str, Any]] = ledger.get("pending", [])
+    history: Dict[str, List[int]] = ledger.get("history", {})
+
+    # 1. Update running min_low / max_high observed on pending items & grade items >= 6h old
+    still_pending: List[Dict[str, Any]] = []
+    for p in pending:
+        sk = str(p.get("id", ""))
+        l_row = latest.get(sk, {})
+        h_row = h1.get(sk, {})
+        obs_lo = [x for x in (int(l_row.get("low") or 0), int(h_row.get("avgLowPrice") or 0)) if x > 0]
+        obs_hi = [x for x in (int(l_row.get("high") or 0), int(h_row.get("avgHighPrice") or 0)) if x > 0]
+        if obs_lo:
+            cur_min = min(obs_lo)
+            p["min_low"] = cur_min if not p.get("min_low") else min(int(p["min_low"]), cur_min)
+        if obs_hi:
+            cur_max = max(obs_hi)
+            p["max_high"] = cur_max if not p.get("max_high") else max(int(p["max_high"]), cur_max)
+
+        age_s = now_ts - int(p.get("ts", now_ts))
+        if age_s >= 21600:  # 6 hours elapsed -> pessimistic grade
+            buy_t = int(p.get("buy", 0))
+            sell_t = int(p.get("sell", 0))
+            m_lo = int(p.get("min_low", 0))
+            m_hi = int(p.get("max_high", 0))
+            # Pessimistic fill: market had to trade at or below buy_t AND at or above sell_t
+            filled_buy = (m_lo > 0 and m_lo <= buy_t)
+            filled_sell = (m_hi > 0 and m_hi >= sell_t)
+            win = 1 if (filled_buy and filled_sell) else 0
+            arr = history.setdefault(sk, [])
+            arr.append(win)
+            history[sk] = arr[-10:]  # Keep last 10 checks
+        elif age_s < 86400:
+            still_pending.append(p)
+
+    # 2. Snapshot new recommendations every 2 hours
+    if now_ts - int(ledger.get("last_snap_ts", 0)) >= 7200 and recommendations:
+        for rec in recommendations[:40]:
+            sk = str(rec.get("id", ""))
+            if not sk or int(rec.get("buy", 0)) <= 0 or int(rec.get("sell", 0)) <= 0:
+                continue
+            still_pending.append({
+                "id": sk,
+                "name": rec.get("name", ""),
+                "buy": int(rec["buy"]),
+                "sell": int(rec["sell"]),
+                "ts": now_ts,
+                "min_low": 0,
+                "max_high": 0,
+            })
+        ledger["last_snap_ts"] = now_ts
+
+    ledger["pending"] = still_pending[-400:]
+    ledger["history"] = history
+    save_json(SELF_GRADE_PATH, ledger)
+
+    summary: Dict[str, Dict[str, int]] = {}
+    for sk, arr in history.items():
+        if arr:
+            summary[sk] = {"wins": sum(arr), "total": len(arr)}
+    return summary
+
+
+def update_thin_book_tracker(
+    now_ts: int,
+    now_str: str,
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+    volumes: Dict[str, int],
+) -> int:
+    """
+    Track >2.0x IB/IS 'merch war' spreads and check 4h / 12h / 24h later whether trades actually cleared near IB.
+    Writes thin_book_tracker.csv and returns count of active tracked traps.
+    """
+    state = load_json(THIN_BOOK_STATE_PATH, {"items": []})
+    tracked: List[Dict[str, Any]] = state.get("items", [])
+    existing_keys = {(str(x.get("id")), int(x.get("ts", 0)) // 14400) for x in tracked}
+
+    # Evaluate existing tracked traps at 4h / 12h / 24h
+    for tr in tracked:
+        sk = str(tr.get("id", ""))
+        l_row = latest.get(sk, {})
+        h_row = h1.get(sk, {})
+        cur_hi = int(l_row.get("high") or 0)
+        cur_lo = int(l_row.get("low") or 0)
+        h_hi_vol = int(h_row.get("highPriceVolume") or 0)
+        age_h = (now_ts - int(tr.get("ts", now_ts))) / 3600.0
+        init_ib = int(tr.get("init_ib", 0))
+        cleared = (cur_hi >= int(init_ib * 0.90) and h_hi_vol > 0)
+        if age_h >= 4.0 and not tr.get("check_4h"):
+            tr["check_4h"] = f"{'CLEARED' if cleared else 'NO_FILL'} (IB {cur_hi:,} / IS {cur_lo:,})"
+        if age_h >= 12.0 and not tr.get("check_12h"):
+            tr["check_12h"] = f"{'CLEARED' if cleared else 'NO_FILL'} (IB {cur_hi:,} / IS {cur_lo:,})"
+        if age_h >= 24.0 and not tr.get("check_24h"):
+            tr["check_24h"] = f"{'CLEARED' if cleared else 'NO_FILL'} (IB {cur_hi:,} / IS {cur_lo:,})"
+
+    # Discover new >2.0x IB/IS spreads with meaningful GP potential
+    bucket_4h = now_ts // 14400
+    for iid, info in mapping.items():
+        if iid == BOND_ITEM_ID:
+            continue
+        sk = str(iid)
+        l_row = latest.get(sk, {})
+        lo = int(l_row.get("low") or 0)
+        hi = int(l_row.get("high") or 0)
+        if lo < 50 or hi <= lo * 2.0 or price_age_seconds(l_row, now_ts) > 7200:
+            continue
+        lim = int(info.get("limit") or 10)
+        pot_gp = rs3_net_per_item(lo, hi, iid) * effective_buy_limit(lim)
+        if pot_gp < 3_000_000:
+            continue
+        if (sk, bucket_4h) not in existing_keys:
+            tracked.append({
+                "ts": now_ts,
+                "time_utc": now_str,
+                "id": iid,
+                "name": info.get("name", ""),
+                "init_is": lo,
+                "init_ib": hi,
+                "ratio": round(hi / float(lo), 2),
+                "daily_vol": resolve_daily_vol(iid, volumes, None, h1),
+                "check_4h": "",
+                "check_12h": "",
+                "check_24h": "",
+            })
+            existing_keys.add((sk, bucket_4h))
+
+    tracked = tracked[-150:]
+    save_json(THIN_BOOK_STATE_PATH, {"items": tracked})
+
+    rows = [
+        [
+            t.get("time_utc", ""), t.get("name", ""), t.get("init_is", 0), t.get("init_ib", 0),
+            f"{t.get('ratio', 0):.2f}x", t.get("daily_vol", 0),
+            t.get("check_4h", ""), t.get("check_12h", ""), t.get("check_24h", ""),
+        ]
+        for t in reversed(tracked)
+    ]
+    write_csv(
+        THIN_BOOK_CSV,
+        ["Detected_UTC", "Item_Name", "Init_IS", "Init_IB", "IB_IS_Ratio", "Daily_Vol", "Check_4h", "Check_12h", "Check_24h"],
+        rows,
+    )
+    return len(tracked)
+
+
+def upsert_live_board_embed(
+    webhook_url: str,
+    title: str,
+    description: str,
+    fields: List[Dict[str, Any]],
+    footer_text: str,
+    color: int = 0x2ECC71,
+    existing_msg_id: Optional[str] = None,
+) -> Optional[str]:
+    """
+    Edit-in-place pinned live board embed via Discord Webhook PATCH /messages/{id}.
+    Falls back to POST ?wait=true if no message_id exists or message was deleted (404).
+    Enforces Discord's 1024 char/field and 6000 total char limits safely.
+    """
+    if not webhook_url:
+        return existing_msg_id
+
+    safe_fields: List[Dict[str, Any]] = []
+    total_chars = len(title) + len(description) + len(footer_text)
+    for fld in fields[:25]:
+        nm = str(fld.get("name", ""))[:256]
+        val = str(fld.get("value", ""))
+        if len(val) > 1020:
+            val = val[:1017] + "..."
+        if not val.strip():
+            val = "—"
+        if total_chars + len(nm) + len(val) > 5850:
+            break
+        safe_fields.append({"name": nm, "value": val, "inline": bool(fld.get("inline", False))})
+        total_chars += len(nm) + len(val)
+
+    embed = {
+        "title": title[:256],
+        "description": description[:4096],
+        "color": color,
+        "fields": safe_fields,
+        "footer": {"text": footer_text[:2048]},
+    }
+    payload = json.dumps({"content": "", "embeds": [embed]}).encode("utf-8")
+    base_url = webhook_url.split("?")[0].rstrip("/")
+
+    # Try PATCH first if we have an existing pinned board message ID
+    if existing_msg_id:
+        patch_url = f"{base_url}/messages/{existing_msg_id}"
+        req = urllib.request.Request(
+            patch_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+            method="PATCH",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                if 200 <= resp.status < 300:
+                    return existing_msg_id
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                print(f"[WARN] Discord PATCH live board failed ({exc.code}): {exc}")
+                return existing_msg_id
+            print("[INFO] Previous live board message not found (404); posting a fresh board.")
+        except Exception as exc:
+            print(f"[WARN] Discord PATCH live board error: {exc}")
+            return existing_msg_id
+
+    # POST new message with ?wait=true so Discord returns the message ID
+    post_url = f"{base_url}?wait=true"
+    req = urllib.request.Request(
+        post_url,
+        data=payload,
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+            new_id = str(body.get("id") or "")
+            if new_id:
+                print(f"[INFO] Created new live board message id={new_id} (pin this message in #general).")
+                return new_id
+    except Exception as exc:
+        print(f"[WARN] Discord POST live board failed: {exc}")
+    return existing_msg_id
 
 def format_components_multiline(comp_str: str, indent: str = "  ") -> str:
     """Format a 'Comps IB: ... (Tot X)' string with one component per line showing explicit IB, IS, slow-buy savings, and Vol."""
@@ -751,6 +1120,65 @@ def resolve_roster_ids(mapping: Dict[int, Dict[str, Any]]) -> Dict[int, Tuple[st
     return resolved
 
 
+
+
+def discover_full_market_candidates(
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    h5m: Dict[str, Any],
+    h1: Dict[str, Any],
+    volumes: Dict[str, int],
+    now_ts: int,
+    cfg: Dict[str, Any],
+    existing_ids: set,
+    max_dynamic: int = 120,
+) -> Dict[int, Tuple[str, str]]:
+    """
+    v4.0 Stage-1 Full-Market Funnel (~5,000+ tradeable RS3 items, any tier, zero arbitrary price floor).
+    Hard-excludes Bonds (29492). Filters by Net GP per 4h Limit >= 1.5M, active liquidity, and freshness.
+    Returns top dynamic candidates to enrich with /timeseries without rate-limiting the Wiki API.
+    """
+    min_net_4h = int(cfg.get("liquid_min_net_gp", 1_500_000))
+    scored: List[Tuple[float, int, str]] = []
+    for iid, info in mapping.items():
+        if iid == BOND_ITEM_ID or iid in existing_ids:
+            continue
+        name = str(info.get("name") or "").strip()
+        if not name or any(s in name for s in ("+ 1", "+ 2", "+ 3", "+ 4", "+ 5")):
+            continue
+        sk = str(iid)
+        l_row = latest.get(sk, {})
+        lo = int(l_row.get("low") or 0)
+        hi = int(l_row.get("high") or 0)
+        if lo <= 0 or hi <= lo:
+            continue
+        if price_age_seconds(l_row, now_ts) > 21600:  # <= 6h fresh
+            continue
+        h1_row = h1.get(sk, {})
+        h5_row = h5m.get(sk, {})
+        v1h = int(h1_row.get("highPriceVolume") or 0) + int(h1_row.get("lowPriceVolume") or 0)
+        v5m = int(h5_row.get("highPriceVolume") or 0) + int(h5_row.get("lowPriceVolume") or 0)
+        dvol = resolve_daily_vol(iid, volumes, None, h1)
+        if dvol < 4 and v1h < 2 and v5m < 1:
+            continue
+        lim = effective_buy_limit(int(info.get("limit") or 10))
+        net_u = rs3_net_per_item(lo, hi, iid)
+        roi = rs3_net_roi(lo, hi, iid)
+        if net_u <= 0 or roi < 0.02 or roi > 0.60:
+            continue
+        net_4h = net_u * lim
+        if net_4h < min_net_4h:
+            continue
+        # Rank by liquidity-weighted net potential
+        vol_lim_ratio = min(10.0, dvol / float(max(1, lim))) if dvol > 0 else 0.5
+        scored.append((net_4h * (0.5 + vol_lim_ratio), iid, name))
+
+    scored.sort(key=lambda x: -x[0])
+    out: Dict[int, Tuple[str, str]] = {}
+    for _, iid, name in scored[:max_dynamic]:
+        out[iid] = (name, "FULL_MARKET_SCAN")
+    return out
+
 def sync_weird_gloop_90d(item_ids: List[int], now_ts: int, force: bool = False) -> Dict[str, Any]:
     """Layer 2: Weird Gloop 90-day daily history + Jagex fallback (cached 24h)."""
     cache = load_json(MACRO_90D_PATH, {"updated_ts": 0, "items": {}})
@@ -885,11 +1313,54 @@ def analyze_timeseries_points(points: List[Dict[str, Any]]) -> Dict[str, Any]:
     rebound_rate = (rebounds / dip_events) if dip_events > 0 else 0.0
     avg_reb_h = statistics.mean(rebound_hours) if rebound_hours else 0.0
 
+    # v4.0: 30d Range (low/high), p95_high, volatility_pct, and Dependability/Entropy score (uni_buy/uni_sell)
+    p95_high = percentile(highs if highs else mids, 0.95)
+    low_30d = min(lows) if lows else min(mids)
+    high_30d = max(highs) if highs else max(mids)
+    volatility_pct = ((p80_high - p10_low) / med) if med > 0 else 0.05
+
+    # Dependability / Entropy score (0-100%): split timeline into up to 8 chronological buckets
+    # and measure how evenly good buy (<= p10*1.03) and good sell (>= p80*0.97) prices recur.
+    n_pts = len(ordered_lows)
+    n_buckets = min(8, max(2, n_pts // 3))
+    buy_hits = [0] * n_buckets
+    sell_hits = [0] * n_buckets
+    price_span = max(0.0, high_30d - low_30d)
+    buy_band = (low_30d + price_span * 0.20) if price_span > 0 else p10_low
+    sell_band = (high_30d - price_span * 0.20) if price_span > 0 else p80_high
+    for idx, (_, lo_v, hi_v) in enumerate(ordered_lows):
+        b = min(n_buckets - 1, int(idx * n_buckets / max(1, n_pts)))
+        if lo_v <= buy_band:
+            buy_hits[b] += 1
+        if hi_v >= sell_band:
+            sell_hits[b] += 1
+
+    def _norm_entropy(counts: List[int]) -> float:
+        tot = sum(counts)
+        if tot <= 1:
+            return 0.0
+        ent = 0.0
+        for c in counts:
+            if c > 0:
+                p = c / float(tot)
+                ent -= p * math.log(p)
+        max_ent = math.log(len(counts))
+        return (ent / max_ent) if max_ent > 0 else 0.0
+
+    uni_buy = _norm_entropy(buy_hits)
+    uni_sell = _norm_entropy(sell_hits)
+    dependability_pct = int(round(((uni_buy + uni_sell) / 2.0) * 100.0))
+
     return {
         "samples": len(mids),
         "p10_low": round(p10_low),
         "median": round(med),
         "p80_high": round(p80_high),
+        "p95_high": round(p95_high),
+        "low_30d": round(low_30d),
+        "high_30d": round(high_30d),
+        "volatility_pct": round(volatility_pct, 4),
+        "dependability_pct": dependability_pct,
         "weekend_discount_pct": round(wknd_disc, 4),
         "dip_events": dip_events,
         "rebound_rate": round(rebound_rate, 3),
@@ -1031,12 +1502,15 @@ def build_high_ticket_radar(
     urgent_dips: List[Dict[str, Any]] = []
 
     for iid, (name, bucket) in roster.items():
+        if iid == BOND_ITEM_ID:
+            continue
         sk = str(iid)
         l_row = latest.get(sk, {})
         h_row = h1.get(sk, {})
         ts_st = ts_items.get(sk, {})
         mc_st = macro_items.get(sk, {})
-        limit_4h = int(mapping.get(iid, {}).get("limit") or 2)
+        raw_limit_4h = int(mapping.get(iid, {}).get("limit") or 2)
+        limit_4h = effective_buy_limit(raw_limit_4h)
 
         live_low = int(l_row.get("low") or 0)
         live_high = int(l_row.get("high") or 0)
@@ -1120,10 +1594,23 @@ def build_high_ticket_radar(
             rank_tier = 3
 
         dvol_int = int(round(avg_vol))
+        now_ts_r = int(now_utc.timestamp())
+        low_30d_v = float(ts_st.get("low_30d") or p10_low or 0)
+        high_30d_v = float(ts_st.get("high_30d") or p80_high or 0)
+        rpos = calc_range_pos_pct(live_low if live_low > 0 else med, low_30d_v, high_30d_v)
+        rpos_s = f"30dPos {rpos}%" if rpos is not None else "30dPos N/A"
+        dep_pct = int(ts_st.get("dependability_pct") or 65)
+        volat_pct = float(ts_st.get("volatility_pct") or 0.05)
+        fscore = calc_flip_score(net_gp_fast, max(1.0, avg_vol), volat_pct, dep_pct)
+        est_h = max(1.0, avg_reb_h if avg_reb_h > 0 else (4.0 if dvol_int >= raw_limit_4h else 12.0))
+        gp_slot_hr = net_gp_fast / est_h
+        is_thin_ht = (live_low > 0 and live_high > int(live_low * 2.0))
+        hmode = classify_horizon(est_h, is_thin=is_thin_ht)
+        age_s = fmt_price_age(l_row, now_ts_r)
         notes = (
-            f"Live {fmt_gp(live_low)}/{fmt_gp(live_high)} | p10 {fmt_gp(p10_low)} | "
-            f"WkndDisc {wknd_disc*100:+.1f}% | Reb {reb_rate*100:.0f}% ({avg_reb_h:.0f}h) | "
-            f"30d {slope_30d*100:+.1f}% | Vol {fmt_daily_vol(dvol_int)}"
+            f"{hmode} | {fmt_gp(gp_slot_hr)}/slot-hr | Score {fscore} | Dep {dep_pct}% | {rpos_s} | {age_s} | "
+            f"{fmt_vol_lim(dvol_int, raw_limit_4h)} | Live {fmt_gp(live_low)}/{fmt_gp(live_high)} | "
+            f"p10 {fmt_gp(p10_low)} | Reb {reb_rate*100:.0f}% ({avg_reb_h:.0f}h) | 30d {slope_30d*100:+.1f}%"
         )
         row = [
             now_str,
@@ -1292,9 +1779,17 @@ def evaluate_all_conversions(
 
     plays: List[Dict[str, Any]] = []
 
-    def _fmt_comp_entry(label: str, hi: int, lo: int, qty: int = 1, vol_s: str = "", exact_gp: bool = False) -> str:
+    def _fmt_comp_entry(
+        label: str, hi: int, lo: int, qty: int = 1, vol_s: str = "", exact_gp: bool = False,
+        lim: int = 0, dvol_int: int = 0, age_s: str = "",
+    ) -> str:
         hi_s = f"{hi:,}" if exact_gp else fmt_gp(hi)
-        vol_bit = f" (Vol `{vol_s}`)" if vol_s else ""
+        if lim > 0 and dvol_int > 0:
+            vol_bit = f" ({fmt_vol_lim(dvol_int, lim)}" + (f" | {age_s})" if age_s else ")")
+        elif vol_s:
+            vol_bit = f" (Vol `{vol_s}`" + (f" | {age_s})" if age_s else ")")
+        else:
+            vol_bit = f" ({age_s})" if age_s else ""
         if lo > 0:
             lo_s = f"{lo:,}" if exact_gp else fmt_gp(lo)
             save_tot = max(0, (hi - lo) * max(1, qty))
@@ -1380,16 +1875,34 @@ def evaluate_all_conversions(
             q_net_tot = (is_floor_after_tax - base_cost_u) * qty
             q_roi = (is_floor_after_tax - base_cost_u) / float(base_cost_u)
             q_sign = "+" if q_net_tot >= 0 else ""
-            quick_tag = f"QuickSell: Dump @ IS `{fmt_gp(f_lo)}`: **{q_sign}{fmt_gp(q_net_tot)}** ({q_roi*100:+.2f}%)"
+            q_slow_bit = ""
+            if slow_cost_u > 0 and slow_cost_u < base_cost_u:
+                qs_net = (is_floor_after_tax - slow_cost_u) * qty
+                qs_roi = (is_floor_after_tax - slow_cost_u) / float(slow_cost_u)
+                q_slow_bit = f" | From Slow-Comps: **{('+' if qs_net >= 0 else '')}{fmt_gp(qs_net)}** ({qs_roi*100:+.1f}%)"
+            quick_tag = f"QuickSell: Dump @ IS `{fmt_gp(f_lo)}`: **{q_sign}{fmt_gp(q_net_tot)}** ({q_roi*100:+.2f}%){q_slow_bit}"
         else:
             quick_tag = "QuickSell: Dump @ IS `N/A`"
         if f_hi > 0 and base_cost_u > 0:
             s_net_tot = (ib_after_tax - base_cost_u) * qty
             s_roi = (ib_after_tax - base_cost_u) / float(base_cost_u)
             s_sign = "+" if s_net_tot >= 0 else ""
-            slow_tag = f"SlowSell: @ IB `{fmt_gp(f_hi)}`: **{s_sign}{fmt_gp(s_net_tot)}** ({s_roi*100:+.2f}%)"
+            s_slow_bit = ""
+            if slow_cost_u > 0 and slow_cost_u < base_cost_u:
+                ss_net = (ib_after_tax - slow_cost_u) * qty
+                ss_roi = (ib_after_tax - slow_cost_u) / float(slow_cost_u)
+                s_slow_bit = f" | From Slow-Comps: **{('+' if ss_net >= 0 else '')}{fmt_gp(ss_net)}** ({ss_roi*100:+.1f}%)"
+            slow_tag = f"SlowSell: @ IB `{fmt_gp(f_hi)}`: **{s_sign}{fmt_gp(s_net_tot)}** ({s_roi*100:+.2f}%){s_slow_bit}"
         else:
             slow_tag = "SlowSell: @ IB `N/A`"
+        # Auto-generate 1-line Play call (identify biggest slow-buy saving component)
+        play_tip = ""
+        if is_floor_safe:
+            play_tip = "Play: 💡 IB all comps & insta-dump at IS for instant locked profit"
+        elif inst_cost_u > 0 and slow_cost_u > 0 and (inst_cost_u - slow_cost_u) >= 500_000:
+            play_tip = f"Play: 💡 Slow-buy highest-spread comp(s) to save {fmt_gp(inst_cost_u - slow_cost_u)}/set, IB tight pieces"
+        else:
+            play_tip = "Play: 💡 IB comps & slow-sell finished @ IB (check volume before scaling)"
         save_per_set = max(0, inst_cost_u - slow_cost_u) if (inst_cost_u > 0 and slow_cost_u > 0) else 0
         if inst_cost_u > 0 and slow_cost_u > 0:
             tot_summary = f"Tot {fmt_gp(inst_cost_u)}, Slow-Buy Tot {fmt_gp(slow_cost_u)} — save {fmt_gp(save_per_set)}/set"
@@ -1401,7 +1914,7 @@ def evaluate_all_conversions(
         spread_tag = f"Finished Spread: {finished_spread}" + (" [THIN]" if thin_spread else "")
         inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u * qty)} ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
         vol_tag = f"Vol {fmt_daily_vol(out_dvol)}"
-        notes = " | ".join(x for x in [comp_tot_tag, spread_tag, quick_tag, slow_tag, inst_tag, vol_tag] if x)
+        notes = " | ".join(x for x in [comp_tot_tag, spread_tag, quick_tag, slow_tag, play_tip, inst_tag, vol_tag] if x)
         plays.append({
             "daily_vol": out_dvol,
             "thin_spread": thin_spread,
@@ -1671,6 +2184,38 @@ def evaluate_all_conversions(
                 finished_low_u=u_lo, finished_high_u=u_hi,
             )
 
+
+    # 7. Irreversible Gem-to-Dust Grinding (1x Gem -> 10x Dust — ⚠️ IRREVERSIBLE)
+    for gem_nm, dust_nm, dust_mult in [
+        ("Alchemical hydrix", "Alchemical hydrix dust", 10),
+        ("Onyx", "Onyx dust", 10),
+    ]:
+        gid = name_to_id.get(gem_nm.lower())
+        did = name_to_id.get(dust_nm.lower())
+        if not gid or not did:
+            continue
+        grow = latest.get(str(gid), {})
+        drow = latest.get(str(did), {})
+        glo = int(grow.get("low") or grow.get("high") or 0)
+        ghi = int(grow.get("high") or grow.get("low") or 0)
+        dlo = int(drow.get("low") or 0)
+        dhi = int(drow.get("high") or 0)
+        if glo <= 0 or dhi <= 0:
+            continue
+        if not filter_item_lower and (not _is_fresh(drow) or not _comp_ok(gid, 1, grow)):
+            continue
+        glim = effective_buy_limit(int(mapping[gid].get("limit") or 10))
+        gvol = resolve_daily_vol(gid, volumes, None, h1)
+        gage = fmt_price_age(grow, cur_ts)
+        _add_play(
+            f"dust:{gid}", "⚠️ IRREVERSIBLE DUST", "DUST_CONVERT", f"{gem_nm} → {dust_mult}× {dust_nm} (⚠️ IRREVERSIBLE)",
+            [gem_nm, dust_nm],
+            glo, ghi,
+            int(dhi * 0.99) * dust_mult, dhi * dust_mult, did, glim,
+            _fmt_comp_entry(f"1x {gem_nm}", ghi, glo, 1, fmt_daily_vol(gvol), lim=int(mapping[gid].get("limit") or 10), dvol_int=gvol, age_s=gage),
+            finished_low_u=dlo * dust_mult, finished_high_u=dhi * dust_mult,
+        )
+
     plays.sort(key=lambda x: -x["slow_net_total"])
     return plays
 
@@ -1724,11 +2269,40 @@ def run_active_offer_watchdog(
         is_f2p = "F2P" if mapping.get(iid, {}).get("members") is False else "P2P"
 
         dvol_str = fmt_daily_vol(resolve_daily_vol(iid, volumes, None, None)) if iid else "N/A"
+        placed_ts = int(now_ts - age_h * 3600) if placed_raw else 0
+        low_time = int(l_row.get("lowTime") or 0)
+        high_time = int(l_row.get("highTime") or 0)
+        age_p = fmt_price_age(l_row, now_ts)
         action = "HOLD"
-        detail = f"Live IS {live_low:,} / IB {live_high:,} | Vol {dvol_str} | Age {age_h:.1f}h"
+        detail = f"Live IS {live_low:,} / IB {live_high:,} | Vol {dvol_str} | {age_p} | Offer Age {age_h:.1f}h"
 
         if status == "OPEN_SELL":
-            # Only trigger STOP LOSS when real Bought_At cost basis is entered!
+            # 1. Undercut detection: live_high < offer_price AFTER we placed the offer
+            if offer_price > 0 and live_high > 0 and live_high < offer_price and (placed_ts == 0 or high_time > placed_ts):
+                new_sell = max(1, live_high - 1)
+                be_sell = rs3_breakeven_sell(bought_at, iid) if bought_at > 0 else 0
+                if bought_at > 0:
+                    new_net = rs3_net_per_item(bought_at, new_sell, iid) * max(1, qty)
+                    new_roi = rs3_net_roi(bought_at, new_sell, iid)
+                    if new_sell < be_sell:
+                        action = "⬇️ UNDERCUT (HOLD — BELOW BREAK-EVEN)"
+                        detail = (
+                            f"Undercut at IB `{live_high:,}` (yours `{offer_price:,}` | {age_p}). "
+                            f"⚠️ Chasing to `{new_sell:,}` drops below break-even `{be_sell:,}` ({new_roi*100:+.1f}%) — **HOLD** or re-evaluate."
+                        )
+                    else:
+                        action = "⬇️ UNDERCUT"
+                        detail = (
+                            f"Undercut at IB `{live_high:,}` (yours `{offer_price:,}` | {age_p}). "
+                            f"Edit Sell → `{new_sell:,}` | New Net **{fmt_gp(new_net)}** ({new_roi*100:+.1f}%)"
+                        )
+                else:
+                    action = "⬇️ UNDERCUT"
+                    detail = f"Undercut at IB `{live_high:,}` (yours `{offer_price:,}` | {age_p}). Edit Sell → `{new_sell:,}`"
+                alert_rows.append([now_ts, now_str, "OFFER_UNDERCUT", item_name, is_f2p, f"[{slot}] {detail}"])
+                discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
+
+            # 2. Only trigger STOP LOSS when real Bought_At cost basis is entered!
             if bought_at > 0 and live_low > 0:
                 drawdown = (live_low - bought_at) / float(bought_at)
                 if drawdown <= -stop_loss_pct and (live_high == 0 or live_high < offer_price * 0.96):
@@ -1742,6 +2316,28 @@ def run_active_offer_watchdog(
                 detail = f"Stale buy — not buying ({age_h:.1f}h >= 24h | Vol {dvol_str}); cancel to free slot"
                 alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                 discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
+            elif offer_price > 0 and live_low > offer_price and (placed_ts == 0 or low_time > placed_ts):
+                new_buy = live_low + 1
+                if live_high > new_buy:
+                    new_net = rs3_net_per_item(new_buy, live_high, iid) * max(1, qty)
+                    new_roi = rs3_net_roi(new_buy, live_high, iid)
+                    if new_roi < 0.015:
+                        action = "⬆️ OUTBID (HOLD/CANCEL — ROI BROKEN)"
+                        detail = (
+                            f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). "
+                            f"⚠️ Chasing to `{new_buy:,}` leaves only {new_roi*100:+.1f}% vs IB `{live_high:,}` — **HOLD / CANCEL**."
+                        )
+                    else:
+                        action = "⬆️ OUTBID"
+                        detail = (
+                            f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). "
+                            f"Edit Buy → `{new_buy:,}` | Est Net **{fmt_gp(new_net)}** ({new_roi*100:+.1f}% vs IB `{live_high:,}`)"
+                        )
+                else:
+                    action = "⬆️ OUTBID"
+                    detail = f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). Edit Buy → `{new_buy:,}`"
+                alert_rows.append([now_ts, now_str, "OFFER_OUTBID", item_name, is_f2p, f"[{slot}] {detail}"])
+                discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
             elif live_low > 0 and live_high > 0:
                 live_roi = rs3_net_roi(live_low, live_high, iid)
                 if live_roi < 0.015 and offer_price < live_low * 0.85:
@@ -1789,6 +2385,8 @@ def scan_fast_and_swing(
 
     now_ts = int(time.time())
     for iid, info in mapping.items():
+        if iid == BOND_ITEM_ID:
+            continue
         name = info.get("name", "")
         if not name or "+ 1" in name or "+ 2" in name or "+ 3" in name or "+ 4" in name or "+ 5" in name:
             continue
@@ -1802,7 +2400,8 @@ def scan_fast_and_swing(
         v_lo = int(h_row.get("lowPriceVolume") or 0)
         v_hi = int(h_row.get("highPriceVolume") or 0)
         vol_1h = v_lo + v_hi
-        limit_4h = int(info.get("limit") or 100)
+        raw_limit_4h = int(info.get("limit") or 100)
+        limit_4h = effective_buy_limit(raw_limit_4h)
         is_f2p = "F2P" if info.get("members") is False else "P2P"
 
         if lo <= 0 or hi <= lo or vol_1h < 20:
@@ -1850,10 +2449,14 @@ def scan_fast_and_swing(
             if net_fast >= f_min_gp and roi >= f_min_roi:
                 est_fill_h = max(0.5, min(4.0, qty_fast / max(1.0, thin_vol * vol_cap)))
                 gp_hr = net_fast / est_fill_h
-                tag = f"4h | {'BUY NOW' if flow >= 0.75 else 'CAUTION (Dumping)'} | {p_count}x"
+                dvol_i = resolve_daily_vol(iid, volumes, None, h1)
+                is_thin_f = (lo > 0 and hi > int(lo * 2.0))
+                hmode = classify_horizon(est_fill_h, is_thin=is_thin_f)
+                age_s = fmt_price_age(l_row, now_ts)
+                tag = f"{hmode} | {'BUY NOW' if flow >= 0.75 else 'CAUTION (Dumping)'} | {p_count}x"
                 fast_cands.append((gp_hr, [
                     now_str, "", name, tag, buy_t, sell_t, qty_fast, qty_fast * buy_t,
-                    net_fast, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/hr | Vol:{fmt_daily_vol(resolve_daily_vol(iid, volumes, None, h1))} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
+                    net_fast, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/slot-hr | {fmt_vol_lim(dvol_i, raw_limit_4h)} | {age_s} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
 
         # Swing 8-12h sizing (uncapped slot GP)
@@ -1864,10 +2467,14 @@ def scan_fast_and_swing(
             if net_swing >= s_min_gp and roi >= s_min_roi:
                 est_fill_h = max(1.5, min(10.0, qty_swing / max(1.0, thin_vol * vol_cap)))
                 gp_hr = net_swing / est_fill_h
-                tag = f"12h | {'BUY NOW (Overnight)' if flow >= 0.70 else 'WAIT (Dumping)'} | {p_count}x"
+                dvol_i = resolve_daily_vol(iid, volumes, None, h1)
+                is_thin_s = (lo > 0 and hi > int(lo * 2.0))
+                hmode_s = classify_horizon(est_fill_h, is_thin=is_thin_s)
+                age_s = fmt_price_age(l_row, now_ts)
+                tag = f"{hmode_s} | {'BUY NOW (Overnight)' if flow >= 0.70 else 'WAIT (Dumping)'} | {p_count}x"
                 swing_cands.append((net_swing, [
                     now_str, "", name, tag, buy_t, sell_t, qty_swing, qty_swing * buy_t,
-                    net_swing, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/hr | Vol:{fmt_daily_vol(resolve_daily_vol(iid, volumes, None, h1))} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
+                    net_swing, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/slot-hr | {fmt_vol_lim(dvol_i, raw_limit_4h)} | {age_s} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
 
         full_net = limit_4h * net_item
@@ -2602,6 +3209,61 @@ def run_single_item_check(
 # =============================================================================
 # MAIN EXECUTION LOOP
 # =============================================================================
+
+def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
+    """
+    60-Second Outbid / Undercut Watchdog Loop (designed for 5-min GitHub Actions cron).
+    Polls Wiki /latest every `interval_sec` seconds for `duration_sec` seconds against My_Active_Offers.
+    Deduplicates alerts per offer+price so Discord pings ONLY when an offer is newly outbid/undercut.
+    """
+    cfg = load_config()
+    webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
+
+    mapping_raw = http_get_json(f"{WIKI_BASE}/mapping")
+    if not mapping_raw:
+        print("[ERROR] Watchdog failed to load /mapping.")
+        return
+    mapping = {int(x["id"]): x for x in mapping_raw if "id" in x}
+    volumes = fetch_daily_volumes()
+    alert_state = load_json(ALERT_STATE_PATH, {})
+
+    start_ts = time.time()
+    cycle = 0
+    while True:
+        cycle += 1
+        now_utc = dt.datetime.now(tz=dt.timezone.utc)
+        now_ts = int(now_utc.timestamp())
+        now_str = now_utc.strftime("%Y-%m-%d %H:%M:%S UTC")
+
+        latest_raw = http_get_json(f"{WIKI_BASE}/latest")
+        if latest_raw and isinstance(latest_raw, dict):
+            latest = latest_raw.get("data", {})
+            _, _, offer_discord = run_active_offer_watchdog(now_utc, now_str, cfg, mapping, latest, volumes=volumes)
+            new_pings: List[str] = []
+            for line in offer_discord:
+                # Key by slot + item + exact alert text (re-pings if undercut price moves again!)
+                wkey = f"wd:{hash(line)}"
+                if now_ts - int(alert_state.get(wkey, 0)) >= 1800:
+                    new_pings.append(line)
+                    alert_state[wkey] = now_ts
+            if new_pings and webhook and not cfg.get("mute_stop_loss_alerts", False):
+                hdr = f"🚨 **60s Outbid / Undercut Watchdog ({now_utc.strftime('%H:%M UTC')})**"
+                body = f"{hdr}\n" + "\n".join(new_pings)
+                if ping_uid:
+                    body = f"<@{ping_uid}>\n{body}"
+                post_discord(webhook, body)
+                save_json(ALERT_STATE_PATH, alert_state)
+            print(f"[Watchdog cycle {cycle}] {now_str} | alerts={len(offer_discord)} | new_pings={len(new_pings)}")
+        else:
+            print(f"[Watchdog cycle {cycle}] {now_str} | /latest fetch failed")
+
+        elapsed = time.time() - start_ts
+        if elapsed + interval_sec > duration_sec:
+            break
+        time.sleep(interval_sec)
+
+
 def main() -> None:
     now_utc = dt.datetime.now(tz=dt.timezone.utc)
     now_ts = int(now_utc.timestamp())
@@ -2611,19 +3273,27 @@ def main() -> None:
 
     print(f"[RS3 GE Engine v{VERSION}] Starting run at {now_str}")
 
-    # 1. Fetch Wiki /mapping, /latest, /1h
+    # 1. Fetch Wiki /mapping, /latest, /5m, /1h
     mapping_raw = http_get_json(f"{WIKI_BASE}/mapping")
     latest_raw = http_get_json(f"{WIKI_BASE}/latest")
+    h5m_raw = http_get_json(f"{WIKI_BASE}/5m")
     h1_raw = http_get_json(f"{WIKI_BASE}/1h")
     if not mapping_raw or not latest_raw:
         print("[ERROR] Failed to fetch core Wiki API feeds; aborting cleanly.")
+        if webhook:
+            ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
+            msg = f"🔧 **AUDIT WARNING ({now_str})** — Core Wiki API feed (`/mapping` or `/latest`) failed! Engine aborted safely."
+            post_discord(webhook, f"<@{ping_uid}>\n{msg}" if ping_uid else msg)
         return
 
     mapping = {int(x["id"]): x for x in mapping_raw if "id" in x}
     latest = latest_raw.get("data", {}) if isinstance(latest_raw, dict) else {}
+    h5m = h5m_raw.get("data", {}) if isinstance(h5m_raw, dict) else {}
     h1 = h1_raw.get("data", {}) if isinstance(h1_raw, dict) else {}
     volumes = fetch_daily_volumes()
-    print(f"[INFO] Loaded daily trade volumes for {len(volumes):,} RS3 items.")
+    vol_windows = update_vol_history(now_ts, h5m, h1)
+    fresh_2h_count = sum(1 for r in latest.values() if price_age_seconds(r, now_ts) <= 7200)
+    print(f"[INFO] Loaded {len(mapping):,} items ({fresh_2h_count:,} fresh <2h), {len(volumes):,} daily vols, {len(vol_windows):,} rolling vol windows.")
 
     # Fast path: Single-item GE Check Shortcut (CHECK_ITEM) -> ONLY post this item & exit!
     check_item = os.environ.get("CHECK_ITEM", "").strip()
@@ -2631,10 +3301,12 @@ def main() -> None:
         run_single_item_check(check_item, now_utc, now_str, cfg, webhook, mapping, latest, h1, volumes=volumes)
         return
 
-    # 2. Resolve High-Ticket Roster + Sync Multi-Source History
+    # 2. Resolve Core Roster + Stage-1 Full-Market Funnel (~5,000+ items -> top 120 dynamic finalists)
     roster = resolve_roster_ids(mapping)
+    dyn_cands = discover_full_market_candidates(mapping, latest, h5m, h1, volumes, now_ts, cfg, set(roster.keys()), max_dynamic=120)
+    roster.update(dyn_cands)
     roster_ids = sorted(roster.keys())
-    print(f"[INFO] Resolved {len(roster_ids)} High-Ticket Roster items.")
+    print(f"[INFO] Resolved {len(roster_ids)} total candidates ({len(dyn_cands)} dynamic from full-market scan).")
 
     append_local_ticks(now_ts, now_utc, roster, latest, h1)
     macro_cache = sync_weird_gloop_90d(roster_ids, now_ts)
@@ -2851,11 +3523,14 @@ def main() -> None:
                     win_pct = 78 if dvol_n >= 20 else 70
                 else:
                     win_pct = 64 if dvol_n >= 20 else 56
+                play_part = next((p.replace("Play:", "").strip() for p in note_parts if p.startswith("Play:")), "")
                 line = f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win** | ×{r[7]} | Vol `{r[15]}`)"
                 if quick_part:
                     line += f"\n  · Quick Sell ({quick_part})"
                 if slow_part:
                     line += f"\n  · Slow Sell ({slow_part})"
+                if play_part:
+                    line += f"\n  · {play_part}"
                 line += f"\n  · Finished Spread: `{spread_part}`"
                 if comp_ib_part:
                     line += "\n" + format_components_multiline(comp_ib_part)
@@ -2970,11 +3645,154 @@ def main() -> None:
         if not (dip_items or arb_items or flip_items or dec_items):
             sections.append("• No qualifying 3M+ plays right now — hold cash.")
 
-        brief_msg = "\n\n".join(sections)
+        # v4.0: 6-Hour Automated Self-Grader + Thin-Book Tracker + 4 Self-Audit Safeguards
+        name_to_id_m = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+        grade_recs: List[Dict[str, Any]] = []
+        for fr in fast_rows + swing_rows:
+            if fr[3] != "HOLD":
+                fid = name_to_id_m.get(str(fr[2]).strip().lower(), 0)
+                if fid:
+                    grade_recs.append({"id": fid, "name": fr[2], "buy": int(parse_num(fr[4], 0)), "sell": int(parse_num(fr[5], 0))})
+        for r in all_qual[:15]:
+            rid = name_to_id_m.get(str(r[3]).strip().lower(), 0)
+            if rid:
+                grade_recs.append({"id": rid, "name": r[3], "buy": int(parse_num(r[4], 0)), "sell": int(parse_num(r[5], 0))})
+        grade_summary = update_self_grade_ledger(now_ts, now_str, grade_recs, latest, h1)
+        tot_g_wins = sum(v["wins"] for v in grade_summary.values())
+        tot_g_all = sum(v["total"] for v in grade_summary.values())
+        grade_wr_s = f"{(tot_g_wins / tot_g_all * 100):.0f}% ({tot_g_wins}/{tot_g_all})" if tot_g_all > 0 else "Calibrating (6h)"
+
+        thin_tracked_cnt = update_thin_book_tracker(now_ts, now_str, mapping, latest, h1, volumes)
+
+        # Stuck-Board / Frozen-Price Auto-Audit (check if >=3 items in Top-5 stayed identical for >=4h)
+        prev_state = load_json(LAST_RUN_STATE_PATH, {})
+        prev_sig_map = prev_state.get("top_price_sigs", {})
+        cur_sig_map: Dict[str, Any] = {}
+        frozen_count = 0
+        turnover_count = 0
+        for r in all_qual[:5]:
+            nm_k = str(r[3])
+            p_sig = f"{r[4]}:{r[5]}"
+            prev_ent = prev_sig_map.get(nm_k)
+            if prev_ent and prev_ent.get("sig") == p_sig:
+                first_seen = int(prev_ent.get("since", now_ts))
+                cur_sig_map[nm_k] = {"sig": p_sig, "since": first_seen}
+                if (now_ts - first_seen) >= 14400:
+                    frozen_count += 1
+            else:
+                cur_sig_map[nm_k] = {"sig": p_sig, "since": now_ts}
+                turnover_count += 1
+
+        if frozen_count >= 3:
+            akey = f"audit_frozen:{now_ts // 14400}"
+            if now_ts - int(alert_state.get(akey, 0)) >= 14400:
+                discord_chunks.append(
+                    f"🔧 **AUDIT WARNING (Stuck Board)** — {frozen_count}/5 Top items stayed at identical prices for ≥4h. "
+                    f"Check Wiki `/latest` freshness or volume filters."
+                )
+                alert_state[akey] = now_ts
+
+        # Append Engine Health Log CSV
+        health_rows: List[List[Any]] = []
+        if ENGINE_HEALTH_CSV.exists():
+            with ENGINE_HEALTH_CSV.open("r", encoding="utf-8") as f:
+                rdr = csv.reader(f)
+                next(rdr, None)
+                health_rows = list(rdr)
+        health_rows.insert(0, [
+            now_str, VERSION, len(mapping), fresh_2h_count, len(roster_ids),
+            len(flip_items), len(dip_items), len(arb_items), len(dec_items),
+            turnover_count, frozen_count, thin_tracked_cnt, grade_wr_s,
+        ])
+        write_csv(
+            ENGINE_HEALTH_CSV,
+            [
+                "Run_UTC", "Version", "Catalog_Items", "Fresh_2h", "Enriched_Candidates",
+                "Qual_Flips", "Qual_Dips", "Qual_ARBs", "Qual_Decants",
+                "Top5_Turnover", "Top5_Frozen_4h", "Thin_Traps_Tracked", "SelfGrade_6h_WR",
+            ],
+            health_rows[:200],
+        )
+
+        # Daily 1-Card Audit Digest (~14:00 UTC / 8:00 AM CST)
+        if now_utc.hour == 14 and now_utc.minute < 15:
+            dkey = f"daily_audit:{now_utc.strftime('%Y-%m-%d')}"
+            if not alert_state.get(dkey):
+                discord_chunks.append(
+                    f"🩺 **Daily Engine Audit Digest ({now_utc.strftime('%Y-%m-%d')})**\n"
+                    f"• **Catalog:** `{len(mapping):,}` items scanned (`{fresh_2h_count:,}` fresh <2h) | Enriched `{len(roster_ids)}`\n"
+                    f"• **6h Pessimistic Self-Grade:** `{grade_wr_s}`\n"
+                    f"• **Top-5 Frozen (≥4h):** `{frozen_count}/5` | **Thin-Book Traps Tracked:** `{thin_tracked_cnt}`"
+                )
+                alert_state[dkey] = now_ts
+
+        # Build Pinned Auto-Updating Live Board Embed (single #general channel)
+        telemetry_desc = (
+            f"🟢 **Updated:** `{now_str}` | **Scanned:** `{len(mapping):,}` items (`{fresh_2h_count:,}` fresh <2h)\n"
+            f"**Window:** {verdict} | `{wknd_tag}` | **6h Self-Grade:** `{grade_wr_s}` | **Turnover:** `{turnover_count}/5` | **Proof Gate:** `{real_count}/20` ({real_wr*100:.0f}% WR)"
+        )
+        embed_fields: List[Dict[str, Any]] = []
+        if flip_items:
+            embed_fields.append({
+                "name": f"⚡ HOT RIGHT NOW — Active & Swing Flips (Top {min(5, len(flip_items))} of {len(flip_items)})",
+                "value": "\n".join(x[3] for x in flip_items[:5]) + "\n" + _best_odds_footer(flip_items[:5]),
+                "inline": False,
+            })
+        if dip_items:
+            embed_fields.append({
+                "name": f"🔥 FRESH DIPS & OVERNIGHT SWINGS (Top {min(5, len(dip_items))} of {len(dip_items)})",
+                "value": "\n".join(x[3] for x in dip_items[:5]) + "\n" + _best_odds_footer(dip_items[:5]),
+                "inline": False,
+            })
+        if arb_items:
+            # Keep full multi-component breakdowns cleanly within Discord's 1024-char field limit by splitting into 2 fields if needed
+            arb_top = arb_items[:5]
+            cur_blk: List[str] = []
+            blk_idx = 1
+            for _, _, _, a_line in arb_top:
+                candidate = "\n".join(cur_blk + [a_line])
+                if cur_blk and len(candidate) > 980:
+                    embed_fields.append({
+                        "name": f"🧩 BEST ARBs & RECIPES ({blk_idx})" if blk_idx > 1 else f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})",
+                        "value": "\n".join(cur_blk),
+                        "inline": False,
+                    })
+                    cur_blk = [a_line]
+                    blk_idx += 1
+                else:
+                    cur_blk.append(a_line)
+            if cur_blk:
+                footer_a = "\n" + _best_odds_footer(arb_top)
+                val_a = "\n".join(cur_blk) + (footer_a if len("\n".join(cur_blk)) + len(footer_a) <= 1020 else "")
+                embed_fields.append({
+                    "name": f"🧩 BEST ARBs & RECIPES (cont.)" if blk_idx > 1 else f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})",
+                    "value": val_a,
+                    "inline": False,
+                })
+        if dec_items:
+            embed_fields.append({
+                "name": f"🧪 TOP DECANTS (Top {min(3, len(dec_items))} of {len(dec_items)} | Max Guild)",
+                "value": "\n".join(x[3] for x in dec_items[:3]) + "\n" + _best_odds_footer(dec_items[:3]),
+                "inline": False,
+            })
+        if not embed_fields:
+            embed_fields.append({"name": "📋 Status", "value": "No qualifying plays right now — hold cash.", "inline": False})
+
+        live_board_id = prev_state.get("live_board_message_id")
         if webhook:
-            # Silent post (no @mention), auto-chunked cleanly if >1900 chars
-            post_discord(webhook, brief_msg)
+            live_board_id = upsert_live_board_embed(
+                webhook,
+                title=f"📋 LIVE ACTIONABLE BOARD — RS3 GE Engine v{VERSION}",
+                description=telemetry_desc,
+                fields=embed_fields,
+                footer_text=f"Pinned auto-updating board | limit-2 headroom active | Bond excluded from flips | Urgent pings post below",
+                existing_msg_id=live_board_id,
+            )
         alert_state["last_periodic_brief_ts"] = now_ts
+    else:
+        prev_state = load_json(LAST_RUN_STATE_PATH, {})
+        live_board_id = prev_state.get("live_board_message_id")
+        cur_sig_map = prev_state.get("top_price_sigs", {})
 
     if webhook and discord_chunks:
         ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
@@ -2984,9 +3802,31 @@ def main() -> None:
         post_discord(webhook, urgent_body)
 
     save_json(ALERT_STATE_PATH, alert_state)
-    save_json(LAST_RUN_STATE_PATH, {"version": VERSION, "last_run_utc": now_str, "roster_count": len(roster_ids), "urgent_dips": dip_count})
+    save_json(LAST_RUN_STATE_PATH, {
+        "version": VERSION,
+        "last_run_utc": now_str,
+        "roster_count": len(roster_ids),
+        "urgent_dips": dip_count,
+        "live_board_message_id": live_board_id,
+        "top_price_sigs": cur_sig_map,
+    })
     print(f"[DONE] v{VERSION} complete. Roster={len(roster_ids)}, UrgentDips={dip_count}, Alerts={len(new_alerts)}")
 
 
+def cli() -> None:
+    parser = argparse.ArgumentParser(description=f"RS3 GE Self-Learning Engine v{VERSION}")
+    parser.add_argument("--watchdog-loop", action="store_true", help="Run 60-second Outbid/Undercut Watchdog loop")
+    parser.add_argument("--duration", type=int, default=240, help="Watchdog loop total duration in seconds (default 240)")
+    parser.add_argument("--interval", type=int, default=60, help="Watchdog poll interval in seconds (default 60)")
+    parser.add_argument("--check-item", type=str, default="", help="Run single-item GE check for an item name")
+    args = parser.parse_args()
+    if args.check_item:
+        os.environ["CHECK_ITEM"] = args.check_item
+    if args.watchdog_loop:
+        run_watchdog_loop(duration_sec=args.duration, interval_sec=args.interval)
+    else:
+        main()
+
+
 if __name__ == "__main__":
-    main()
+    cli()
