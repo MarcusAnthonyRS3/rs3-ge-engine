@@ -1,9 +1,9 @@
 {
-  "version": "4.0.4",
-  "last_run_utc": "2026-12-27 07:22 UTC",
+  "version": "4.0.5",
+  "last_run_utc": "2026-12-27 07:30 UTC",
   "roster_count": 239,
   "urgent_dips": 22,
-  "live_board_message_id": "1586645346585677967",
+  "live_board_message_id": "1586647526512136295",
   "top_price_sigs": {
     "Elite Dracolich hauberk": {
       "sig": "282090061:301605462",
@@ -22,8 +22,8 @@
       "since": 1798356126
     },
     "Armadyl armour set (Pack)": {
-      "sig": "12347197:18989898",
-      "since": 1798356126
+      "sig": "12347184:18989898",
+      "since": 1798356646
     }
   }
 }
