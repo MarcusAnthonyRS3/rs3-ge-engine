@@ -1,28 +1,24 @@
 {
   "version": "4.1.9",
-  "last_run_utc": "2026-12-27 21:40 UTC",
+  "last_run_utc": "2026-12-27 22:12 UTC",
   "roster_count": 239,
   "urgent_dips": 18,
-  "live_board_message_id": "1586861428378435585",
+  "live_board_message_id": "1586869386386346015",
   "live_board_message_ids": [
-    "1586861428378435585",
-    "1586861430982967419",
-    "1586861433478451462",
-    "1586861436477374617",
-    "1586861438813610015"
+    "1586869386386346015",
+    "1586869389091799053",
+    "1586869391411122271",
+    "1586869394213052539",
+    "1586869397119705400"
   ],
   "top_price_sigs": {
-    "Elite Dracolich hauberk": {
-      "sig": "283272211:300987261",
-      "since": 1798407637
-    },
     "Brooch of the Gods": {
-      "sig": "60060000:83897473",
-      "since": 1798398662
+      "sig": "60060000:83896308",
+      "since": 1798409529
     },
-    "Enchantment of metaphysics": {
-      "sig": "90091001:105408779",
-      "since": 1798388009
+    "Super Saradomin brew flask (6)": {
+      "sig": "113463:128737",
+      "since": 1798409529
     },
     "Reprisal ability codex": {
       "sig": "23046578:49005000",
@@ -31,6 +27,10 @@
     "Anima Core helm of Sliske": {
       "sig": "8545980:13859993",
       "since": 1798407637
+    },
+    "Dracolich vambraces": {
+      "sig": "15082235:23586603",
+      "since": 1798409529
     }
   }
 }

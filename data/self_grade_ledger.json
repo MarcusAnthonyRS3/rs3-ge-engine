@@ -1,274 +1,13 @@
 {
-  "last_snap_ts": 1798402229,
+  "last_snap_ts": 1798409529,
   "pending": [
-    {
-      "id": "48682",
-      "name": "Primal starter",
-      "buy": 383589,
-      "sell": 518177,
-      "ts": 1798386074,
-      "min_low": 366766,
-      "max_high": 535000
-    },
-    {
-      "id": "60764",
-      "name": "Raw giant chinchompa meat",
-      "buy": 274925,
-      "sell": 319238,
-      "ts": 1798386074,
-      "min_low": 270000,
-      "max_high": 324777
-    },
-    {
-      "id": "60774",
-      "name": "Apex sinew",
-      "buy": 287865,
-      "sell": 305465,
-      "ts": 1798386074,
-      "min_low": 285666,
-      "max_high": 337777
-    },
-    {
-      "id": "60769",
-      "name": "Raw giant kebbit meat",
-      "buy": 309999,
-      "sell": 345556,
-      "ts": 1798386074,
-      "min_low": 305555,
-      "max_high": 350000
-    },
-    {
-      "id": "33507",
-      "name": "Costume skipping ticket",
-      "buy": 149600,
-      "sell": 194400,
-      "ts": 1798386074,
-      "min_low": 144000,
-      "max_high": 200000
-    },
-    {
-      "id": "40995",
-      "name": "Crystal skillchompa",
-      "buy": 2340,
-      "sell": 2745,
-      "ts": 1798386074,
-      "min_low": 2279,
-      "max_high": 2795
-    },
-    {
-      "id": "30027",
-      "name": "Malevolent energy",
-      "buy": 834702,
-      "sell": 936290,
-      "ts": 1798386074,
-      "min_low": 822004,
-      "max_high": 948988
-    },
-    {
-      "id": "21621",
-      "name": "Fellstalk seed",
-      "buy": 5346,
-      "sell": 7261,
-      "ts": 1798386074,
-      "min_low": 4250,
-      "max_high": 7500
-    },
-    {
-      "id": "48682",
-      "name": "Primal starter",
-      "buy": 383589,
-      "sell": 518177,
-      "ts": 1798386074,
-      "min_low": 366766,
-      "max_high": 535000
-    },
-    {
-      "id": "60764",
-      "name": "Raw giant chinchompa meat",
-      "buy": 274925,
-      "sell": 319238,
-      "ts": 1798386074,
-      "min_low": 270000,
-      "max_high": 324777
-    },
-    {
-      "id": "60769",
-      "name": "Raw giant kebbit meat",
-      "buy": 309999,
-      "sell": 345556,
-      "ts": 1798386074,
-      "min_low": 305555,
-      "max_high": 350000
-    },
-    {
-      "id": "33507",
-      "name": "Costume skipping ticket",
-      "buy": 149600,
-      "sell": 194400,
-      "ts": 1798386074,
-      "min_low": 144000,
-      "max_high": 200000
-    },
-    {
-      "id": "47690",
-      "name": "Yew incense sticks",
-      "buy": 2330,
-      "sell": 3011,
-      "ts": 1798386074,
-      "min_low": 2400,
-      "max_high": 4000
-    },
-    {
-      "id": "52805",
-      "name": "Powder of burials",
-      "buy": 608499,
-      "sell": 676499,
-      "ts": 1798386074,
-      "min_low": 547714,
-      "max_high": 684998
-    },
-    {
-      "id": "40995",
-      "name": "Crystal skillchompa",
-      "buy": 2340,
-      "sell": 2745,
-      "ts": 1798386074,
-      "min_low": 2279,
-      "max_high": 2795
-    },
-    {
-      "id": "63938",
-      "name": "Exalted essence",
-      "buy": 819,
-      "sell": 980,
-      "ts": 1798386074,
-      "min_low": 551,
-      "max_high": 1000
-    },
-    {
-      "id": "51461",
-      "name": "Heart of the Warrior",
-      "buy": 11211200,
-      "sell": 15347508,
-      "ts": 1798386074,
-      "min_low": 11200000,
-      "max_high": 18754281
-    },
-    {
-      "id": "51782",
-      "name": "Staff of Armadyl's fractured shaft",
-      "buy": 305803158,
-      "sell": 330660495,
-      "ts": 1798386074,
-      "min_low": 309609000,
-      "max_high": 305000000
-    },
-    {
-      "id": "20139",
-      "name": "Torva platebody",
-      "buy": 53166226,
-      "sell": 60018416,
-      "ts": 1798386074,
-      "min_low": 53000000,
-      "max_high": 56893077
-    },
-    {
-      "id": "52032",
-      "name": "Enhanced nightmare gauntlets",
-      "buy": 29079197,
-      "sell": 41461947,
-      "ts": 1798386074,
-      "min_low": 28333333,
-      "max_high": 37820578
-    },
-    {
-      "id": "37046",
-      "name": "Anima Core body of Zamorak",
-      "buy": 5332630,
-      "sell": 6534000,
-      "ts": 1798386074,
-      "min_low": 6044000,
-      "max_high": 7500000
-    },
-    {
-      "id": "11694",
-      "name": "Armadyl godsword",
-      "buy": 4036886,
-      "sell": 4616549,
-      "ts": 1798386074,
-      "min_low": 4300000,
-      "max_high": 4663181
-    },
-    {
-      "id": "37049",
-      "name": "Anima Core legs of Zamorak",
-      "buy": 5353308,
-      "sell": 6340269,
-      "ts": 1798386074,
-      "min_low": 6044000,
-      "max_high": 6405915
-    },
-    {
-      "id": "30011",
-      "name": "Malevolent greaves",
-      "buy": 27480030,
-      "sell": 32175000,
-      "ts": 1798386074,
-      "min_low": 28498144,
-      "max_high": 32500000
-    },
-    {
-      "id": "50164",
-      "name": "Small crate (classic components)",
-      "buy": 2913911,
-      "sell": 3147898,
-      "ts": 1798386074,
-      "min_low": 2911000,
-      "max_high": 3199000
-    },
-    {
-      "id": "37043",
-      "name": "Anima Core helm of Zamorak",
-      "buy": 5313263,
-      "sell": 6676131,
-      "ts": 1798386074,
-      "min_low": 6044000,
-      "max_high": 7556000
-    },
-    {
-      "id": "28614",
-      "name": "Tectonic robe bottom",
-      "buy": 17366344,
-      "sell": 21285000,
-      "ts": 1798386074,
-      "min_low": 18789364,
-      "max_high": 21500000
-    },
-    {
-      "id": "11698",
-      "name": "Saradomin godsword",
-      "buy": 1386859,
-      "sell": 1756898,
-      "ts": 1798386074,
-      "min_low": 1600000,
-      "max_high": 2144096
-    },
-    {
-      "id": "59925",
-      "name": "Nodon spike harness",
-      "buy": 391800468,
-      "sell": 434308356,
-      "ts": 1798386074,
-      "min_low": 461222333,
-      "max_high": 500000000
-    },
     {
       "id": "28465",
       "name": "Ascension bolts",
       "buy": 2869,
       "sell": 3426,
       "ts": 1798394051,
-      "min_low": 2600,
+      "min_low": 2580,
       "max_high": 3495
     },
     {
@@ -314,7 +53,7 @@
       "sell": 15248,
       "ts": 1798394051,
       "min_low": 12660,
-      "max_high": 15614
+      "max_high": 16067
     },
     {
       "id": "55600",
@@ -340,7 +79,7 @@
       "buy": 2869,
       "sell": 3426,
       "ts": 1798394051,
-      "min_low": 2600,
+      "min_low": 2580,
       "max_high": 3495
     },
     {
@@ -404,7 +143,7 @@
       "sell": 15248,
       "ts": 1798394051,
       "min_low": 12660,
-      "max_high": 15614
+      "max_high": 16067
     },
     {
       "id": "53369",
@@ -431,7 +170,7 @@
       "sell": 78632078,
       "ts": 1798394051,
       "min_low": 61400000,
-      "max_high": 77990000
+      "max_high": 82500000
     },
     {
       "id": "51461",
@@ -493,7 +232,7 @@
       "buy": 55555500,
       "sell": 59956953,
       "ts": 1798394051,
-      "min_low": 53000000,
+      "min_low": 50000000,
       "max_high": 56419807
     },
     {
@@ -593,7 +332,7 @@
       "sell": 4473,
       "ts": 1798402229,
       "min_low": 3808,
-      "max_high": 4546
+      "max_high": 4552
     },
     {
       "id": "49452",
@@ -665,7 +404,7 @@
       "sell": 4473,
       "ts": 1798402229,
       "min_low": 3808,
-      "max_high": 4546
+      "max_high": 4552
     },
     {
       "id": "49452",
@@ -710,7 +449,7 @@
       "sell": 123937226,
       "ts": 1798402229,
       "min_low": 111000011,
-      "max_high": 127410000
+      "max_high": 127418174
     },
     {
       "id": "37061",
@@ -781,7 +520,7 @@
       "buy": 55555500,
       "sell": 59956953,
       "ts": 1798402229,
-      "min_low": 53000000,
+      "min_low": 50000000,
       "max_high": 55500000
     },
     {
@@ -801,6 +540,276 @@
       "ts": 1798402229,
       "min_low": 30694230,
       "max_high": 33999999
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 72082,
+      "sell": 85343,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48684",
+      "name": "Primal main course",
+      "buy": 294765,
+      "sell": 342973,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58250",
+      "name": "Eternal magic logs",
+      "buy": 7249,
+      "sell": 7645,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 154902,
+      "sell": 194125,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 11671,
+      "sell": 12986,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51858",
+      "name": "Dragonkin bones",
+      "buy": 11136,
+      "sell": 11888,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11232",
+      "name": "Dragon dart tip",
+      "buy": 2605,
+      "sell": 3001,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "163",
+      "name": "Super defence (3)",
+      "buy": 5457,
+      "sell": 7041,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 72082,
+      "sell": 85343,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48684",
+      "name": "Primal main course",
+      "buy": 294765,
+      "sell": 342973,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 154902,
+      "sell": 194125,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 11671,
+      "sell": 12986,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51858",
+      "name": "Dragonkin bones",
+      "buy": 11136,
+      "sell": 11888,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11232",
+      "name": "Dragon dart tip",
+      "buy": 2605,
+      "sell": 3001,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "163",
+      "name": "Super defence (3)",
+      "buy": 5457,
+      "sell": 7041,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "267",
+      "name": "Clean dwarf weed",
+      "buy": 2577,
+      "sell": 2953,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50462",
+      "name": "Brooch of the Gods",
+      "buy": 60060000,
+      "sell": 83896308,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28227",
+      "name": "Super Saradomin brew flask (6)",
+      "buy": 113463,
+      "sell": 128737,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37630",
+      "name": "Reprisal ability codex",
+      "buy": 23046578,
+      "sell": 49005000,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37061",
+      "name": "Anima Core helm of Sliske",
+      "buy": 8545980,
+      "sell": 13859993,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56100",
+      "name": "Dracolich vambraces",
+      "buy": 15082235,
+      "sell": 23586603,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 50050000,
+      "sell": 59956953,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55597",
+      "name": "Powerful ghostly ink",
+      "buy": 14183,
+      "sell": 15312,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37043",
+      "name": "Anima Core helm of Zamorak",
+      "buy": 5313263,
+      "sell": 7480440,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5322283,
+      "sell": 6625961,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37067",
+      "name": "Anima Core legs of Sliske",
+      "buy": 8593893,
+      "sell": 9890097,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 11518,
+      "sell": 12801,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20143",
+      "name": "Torva platelegs",
+      "buy": 30512510,
+      "sell": 34148859,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3147898,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37064",
+      "name": "Anima Core body of Sliske",
+      "buy": 8555000,
+      "sell": 9475817,
+      "ts": 1798409529,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
@@ -843,6 +852,7 @@
       1
     ],
     "30027": [
+      1,
       1
     ],
     "51772": [
@@ -873,9 +883,11 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "20139": [
+      0,
       0,
       0,
       0,
@@ -948,6 +960,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "37034": [
@@ -984,6 +997,7 @@
     "51461": [
       1,
       1,
+      1,
       1
     ],
     "37040": [
@@ -993,14 +1007,17 @@
     "37049": [
       0,
       0,
+      0,
       0
     ],
     "52032": [
       0,
       0,
+      0,
       0
     ],
     "11698": [
+      0,
       0,
       0,
       0
@@ -1030,9 +1047,11 @@
       1
     ],
     "37043": [
+      0,
       0
     ],
     "28614": [
+      0,
       0,
       0
     ],
@@ -1065,15 +1084,58 @@
       1
     ],
     "52805": [
+      1,
       1
     ],
     "30008": [
       0
     ],
     "11694": [
+      0,
       0
     ],
     "20143": [
+      0
+    ],
+    "48682": [
+      1,
+      1
+    ],
+    "60764": [
+      1,
+      1
+    ],
+    "60774": [
+      1
+    ],
+    "60769": [
+      1,
+      1
+    ],
+    "33507": [
+      1,
+      1
+    ],
+    "40995": [
+      1,
+      1
+    ],
+    "21621": [
+      1
+    ],
+    "47690": [
+      0
+    ],
+    "63938": [
+      1
+    ],
+    "30011": [
+      0
+    ],
+    "50164": [
+      1
+    ],
+    "59925": [
       0
     ]
   }
