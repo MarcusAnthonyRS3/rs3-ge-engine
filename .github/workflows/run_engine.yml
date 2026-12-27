@@ -44,6 +44,7 @@ jobs:
 
       - name: Run RS3 GE Engine v3.7
         env:
+          ACTIVE_OFFERS_CSV_URL: ${{ secrets.ACTIVE_OFFERS_CSV_URL }}
           CHECK_ITEM: ${{ github.event.inputs.item }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python engine.py ${{ github.event.inputs.mode || 'auto' }}
