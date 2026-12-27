@@ -2,240 +2,6 @@
   "last_snap_ts": 1798386074,
   "pending": [
     {
-      "id": "52806",
-      "name": "Powder of penance",
-      "buy": 824999,
-      "sell": 936112,
-      "ts": 1798369919,
-      "min_low": 831849,
-      "max_high": 946646
-    },
-    {
-      "id": "18832",
-      "name": "Frost dragon bones",
-      "buy": 18960,
-      "sell": 20240,
-      "ts": 1798369919,
-      "min_low": 18800,
-      "max_high": 20400
-    },
-    {
-      "id": "49476",
-      "name": "Malachite green",
-      "buy": 7465,
-      "sell": 8031,
-      "ts": 1798369919,
-      "min_low": 7193,
-      "max_high": 8171
-    },
-    {
-      "id": "40324",
-      "name": "Vital spark",
-      "buy": 68773,
-      "sell": 74308,
-      "ts": 1798369919,
-      "min_low": 68194,
-      "max_high": 74999
-    },
-    {
-      "id": "52806",
-      "name": "Powder of penance",
-      "buy": 824999,
-      "sell": 936112,
-      "ts": 1798369919,
-      "min_low": 831849,
-      "max_high": 946646
-    },
-    {
-      "id": "18832",
-      "name": "Frost dragon bones",
-      "buy": 18960,
-      "sell": 20240,
-      "ts": 1798369919,
-      "min_low": 18800,
-      "max_high": 20400
-    },
-    {
-      "id": "49476",
-      "name": "Malachite green",
-      "buy": 7465,
-      "sell": 8031,
-      "ts": 1798369919,
-      "min_low": 7193,
-      "max_high": 8171
-    },
-    {
-      "id": "15329",
-      "name": "Super prayer (3)",
-      "buy": 14665,
-      "sell": 19399,
-      "ts": 1798369919,
-      "min_low": 15893,
-      "max_high": 19990
-    },
-    {
-      "id": "44806",
-      "name": "Luminite stone spirit",
-      "buy": 510,
-      "sell": 593,
-      "ts": 1798369919,
-      "min_low": 500,
-      "max_high": 657
-    },
-    {
-      "id": "44838",
-      "name": "Orikalkum bar",
-      "buy": 7182,
-      "sell": 8353,
-      "ts": 1798369919,
-      "min_low": 7036,
-      "max_high": 8499
-    },
-    {
-      "id": "40324",
-      "name": "Vital spark",
-      "buy": 68773,
-      "sell": 74308,
-      "ts": 1798369919,
-      "min_low": 68194,
-      "max_high": 74999
-    },
-    {
-      "id": "42954",
-      "name": "Onyx dust",
-      "buy": 9973,
-      "sell": 10757,
-      "ts": 1798369919,
-      "min_low": 9721,
-      "max_high": 11412
-    },
-    {
-      "id": "56114",
-      "name": "Elite Dracolich hauberk",
-      "buy": 282090061,
-      "sell": 301167920,
-      "ts": 1798369919,
-      "min_low": 282828000,
-      "max_high": 302898222
-    },
-    {
-      "id": "43393",
-      "name": "Greater Barge ability codex",
-      "buy": 109081013,
-      "sell": 124174434,
-      "ts": 1798369919,
-      "min_low": 108972041,
-      "max_high": 124999999
-    },
-    {
-      "id": "51461",
-      "name": "Heart of the Warrior",
-      "buy": 11122111,
-      "sell": 15347508,
-      "ts": 1798369919,
-      "min_low": 11111000,
-      "max_high": 18959000
-    },
-    {
-      "id": "51782",
-      "name": "Staff of Armadyl's fractured shaft",
-      "buy": 305803158,
-      "sell": 330660495,
-      "ts": 1798369919,
-      "min_low": 309609000,
-      "max_high": 305000000
-    },
-    {
-      "id": "20139",
-      "name": "Torva platebody",
-      "buy": 53166226,
-      "sell": 60018416,
-      "ts": 1798369919,
-      "min_low": 53113113,
-      "max_high": 56893077
-    },
-    {
-      "id": "37040",
-      "name": "Anima Core legs of Zaros",
-      "buy": 7642009,
-      "sell": 8612070,
-      "ts": 1798369919,
-      "min_low": 8242494,
-      "max_high": 8699061
-    },
-    {
-      "id": "37034",
-      "name": "Anima Core helm of Zaros",
-      "buy": 7609445,
-      "sell": 8513998,
-      "ts": 1798369919,
-      "min_low": 8000000,
-      "max_high": 8750000
-    },
-    {
-      "id": "37043",
-      "name": "Anima Core helm of Zamorak",
-      "buy": 5313263,
-      "sell": 7480440,
-      "ts": 1798369919,
-      "min_low": 6044000,
-      "max_high": 7556000
-    },
-    {
-      "id": "28611",
-      "name": "Tectonic robe top",
-      "buy": 23267649,
-      "sell": 26730000,
-      "ts": 1798369919,
-      "min_low": 26667056,
-      "max_high": 27000000
-    },
-    {
-      "id": "37046",
-      "name": "Anima Core body of Zamorak",
-      "buy": 5332626,
-      "sell": 6625961,
-      "ts": 1798369919,
-      "min_low": 6044000,
-      "max_high": 6692890
-    },
-    {
-      "id": "52032",
-      "name": "Enhanced nightmare gauntlets",
-      "buy": 29079197,
-      "sell": 41461947,
-      "ts": 1798369919,
-      "min_low": 29050147,
-      "max_high": 37989222
-    },
-    {
-      "id": "37049",
-      "name": "Anima Core legs of Zamorak",
-      "buy": 5345827,
-      "sell": 6633000,
-      "ts": 1798369919,
-      "min_low": 6044000,
-      "max_high": 6700000
-    },
-    {
-      "id": "11698",
-      "name": "Saradomin godsword",
-      "buy": 1344528,
-      "sell": 1937139,
-      "ts": 1798369919,
-      "min_low": 1600000,
-      "max_high": 2144096
-    },
-    {
-      "id": "28614",
-      "name": "Tectonic robe bottom",
-      "buy": 15511766,
-      "sell": 21274110,
-      "ts": 1798369919,
-      "min_low": 18789364,
-      "max_high": 21500000
-    },
-    {
       "id": "50694",
       "name": "Orgone",
       "buy": 5937,
@@ -367,7 +133,7 @@
       "buy": 252,
       "sell": 338,
       "ts": 1798377547,
-      "min_low": 239,
+      "min_low": 236,
       "max_high": 348
     },
     {
@@ -832,9 +598,11 @@
     "51782": [
       0,
       0,
+      0,
       0
     ],
     "20139": [
+      0,
       0,
       0,
       0
@@ -845,6 +613,7 @@
     ],
     "43393": [
       0,
+      1,
       1
     ],
     "56096": [
@@ -853,6 +622,7 @@
       0
     ],
     "28611": [
+      0,
       0
     ],
     "43164": [
@@ -862,6 +632,8 @@
     "40324": [
       0,
       0,
+      1,
+      1,
       1,
       1
     ],
@@ -885,7 +657,8 @@
     ],
     "56114": [
       1,
-      1
+      1,
+      0
     ],
     "56132": [
       0
@@ -895,9 +668,11 @@
     ],
     "37046": [
       0,
+      0,
       0
     ],
     "37034": [
+      0,
       0,
       0
     ],
@@ -928,18 +703,53 @@
       1
     ],
     "51461": [
+      1,
       1
     ],
     "37040": [
+      0,
       0
     ],
     "37049": [
+      0,
       0
     ],
     "52032": [
+      0,
       0
     ],
     "11698": [
+      0,
+      0
+    ],
+    "52806": [
+      0,
+      0
+    ],
+    "18832": [
+      1,
+      1
+    ],
+    "49476": [
+      1,
+      1
+    ],
+    "15329": [
+      0
+    ],
+    "44806": [
+      1
+    ],
+    "44838": [
+      1
+    ],
+    "42954": [
+      1
+    ],
+    "37043": [
+      0
+    ],
+    "28614": [
       0
     ]
   }
