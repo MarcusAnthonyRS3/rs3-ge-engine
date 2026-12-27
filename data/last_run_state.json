@@ -1,35 +1,35 @@
 {
   "version": "4.1.9",
-  "last_run_utc": "2026-12-27 16:13 UTC",
+  "last_run_utc": "2026-12-27 16:45 UTC",
   "roster_count": 239,
-  "urgent_dips": 18,
-  "live_board_message_id": "1586779117217382554",
+  "urgent_dips": 22,
+  "live_board_message_id": "1586787212584812631",
   "live_board_message_ids": [
-    "1586779117217382554",
-    "1586779120438874183",
-    "1586779124997820618",
-    "1586779128839806977",
-    "1586779131469897951"
+    "1586787212584812631",
+    "1586787215227490479",
+    "1586787217806725263",
+    "1586787220214513807",
+    "1586787222835830905"
   ],
   "top_price_sigs": {
     "Enchantment of metaphysics": {
       "sig": "90091001:105408779",
       "since": 1798388009
     },
+    "Reprisal ability codex": {
+      "sig": "23046578:49005000",
+      "since": 1798389943
+    },
     "Heart of the Warrior": {
       "sig": "11211200:15216003",
       "since": 1798388009
     },
     "Starbloom cloth": {
-      "sig": "38711:41267",
-      "since": 1798388009
+      "sig": "38718:41267",
+      "since": 1798389943
     },
     "Staff of Armadyl's fractured shaft": {
       "sig": "305880593:330660000",
-      "since": 1798388009
-    },
-    "Torva platebody": {
-      "sig": "53166226:59956953",
       "since": 1798388009
     }
   }
