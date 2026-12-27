@@ -1,14 +1,10 @@
 {
   "version": "4.0.0",
-  "last_run_utc": "2026-12-27 03:33 UTC",
+  "last_run_utc": "2026-12-27 03:43 UTC",
   "roster_count": 239,
-  "urgent_dips": 24,
+  "urgent_dips": 23,
   "live_board_message_id": "1586585514436202633",
   "top_price_sigs": {
-    "Fractured Staff of Armadyl": {
-      "sig": "933000000:974763900",
-      "since": 1798341822
-    },
     "Brooch of the Gods": {
       "sig": "70047484:84001495",
       "since": 1798341822
@@ -17,13 +13,17 @@
       "sig": "69308055:84150000",
       "since": 1798341822
     },
-    "Alchemical hydrix": {
-      "sig": "76042684:82483659",
-      "since": 1798341822
-    },
     "Cryptbloom boots": {
       "sig": "24544520:29965357",
       "since": 1798342428
+    },
+    "Alchemical hydrix": {
+      "sig": "76645989:82483659",
+      "since": 1798343035
+    },
+    "Dracolich coif": {
+      "sig": "32532500:48779182",
+      "since": 1798343035
     }
   }
 }
