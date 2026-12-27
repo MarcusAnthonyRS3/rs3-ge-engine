@@ -1,15 +1,15 @@
 {
   "version": "4.1.9",
-  "last_run_utc": "2026-12-27 19:11 UTC",
+  "last_run_utc": "2026-12-27 19:42 UTC",
   "roster_count": 239,
-  "urgent_dips": 23,
-  "live_board_message_id": "1586823782553882805",
+  "urgent_dips": 21,
+  "live_board_message_id": "1586831681955037206",
   "live_board_message_ids": [
-    "1586823782553882805",
-    "1586823784789188780",
-    "1586823787079540757",
-    "1586823789646323823",
-    "1586823791722369068"
+    "1586831681955037206",
+    "1586831684303855864",
+    "1586831686342025421",
+    "1586831688917450763",
+    "1586831691031257194"
   ],
   "top_price_sigs": {
     "Brooch of the Gods": {
@@ -24,13 +24,13 @@
       "sig": "23046578:49005000",
       "since": 1798389943
     },
-    "Greater Death's Swiftness ability codex": {
-      "sig": "61461400:78632078",
-      "since": 1798391978
-    },
     "Greater Barge ability codex": {
       "sig": "111111001:123937226",
       "since": 1798398662
+    },
+    "Anima Core helm of Sliske": {
+      "sig": "8545980:13859999",
+      "since": 1798400546
     }
   }
 }
