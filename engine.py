@@ -39,8 +39,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.0.2"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.2 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "4.0.3"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.3 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -795,32 +795,28 @@ def upsert_live_board_embed(
         "fields": safe_fields,
         "footer": {"text": footer_text[:2048]},
     }
-    payload = json.dumps({"content": "", "embeds": [embed]}).encode("utf-8")
+    # Sticky Bottom Board: flags=4096 (SUPPRESS_NOTIFICATIONS) so silent reposts never buzz your phone
+    payload = json.dumps({"content": "", "flags": 4096, "embeds": [embed]}).encode("utf-8")
     base_url = webhook_url.split("?")[0].rstrip("/")
 
-    # Try PATCH first if we have an existing pinned board message ID
+    # 1. Delete previous live board message so old boards never clutter #general
     if existing_msg_id:
-        patch_url = f"{base_url}/messages/{existing_msg_id}"
-        req = urllib.request.Request(
-            patch_url,
-            data=payload,
-            headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
-            method="PATCH",
+        del_url = f"{base_url}/messages/{existing_msg_id}"
+        del_req = urllib.request.Request(
+            del_url,
+            headers={"User-Agent": USER_AGENT},
+            method="DELETE",
         )
         try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                if 200 <= resp.status < 300:
-                    return existing_msg_id
+            with urllib.request.urlopen(del_req, timeout=10) as _:
+                pass
         except urllib.error.HTTPError as exc:
             if exc.code != 404:
-                print(f"[WARN] Discord PATCH live board failed ({exc.code}): {exc}")
-                return existing_msg_id
-            print("[INFO] Previous live board message not found (404); posting a fresh board.")
+                print(f"[WARN] Discord DELETE previous live board failed ({exc.code}): {exc}")
         except Exception as exc:
-            print(f"[WARN] Discord PATCH live board error: {exc}")
-            return existing_msg_id
+            print(f"[WARN] Discord DELETE previous live board error: {exc}")
 
-    # POST new message with ?wait=true so Discord returns the message ID
+    # 2. POST fresh silent live board at the very bottom of #general (?wait=true returns new message ID)
     post_url = f"{base_url}?wait=true"
     req = urllib.request.Request(
         post_url,
@@ -833,7 +829,7 @@ def upsert_live_board_embed(
             body = json.loads(resp.read().decode("utf-8"))
             new_id = str(body.get("id") or "")
             if new_id:
-                print(f"[INFO] Created new live board message id={new_id} (pin this message in #general).")
+                print(f"[INFO] Reposted sticky bottom live board message id={new_id}.")
                 return new_id
     except Exception as exc:
         print(f"[WARN] Discord POST live board failed: {exc}")
@@ -1899,8 +1895,10 @@ def evaluate_all_conversions(
 
         # Flag thin-market spike if finished IB is >60% above finished IS (or IS is missing on high-ticket)
         thin_spread = (f_lo <= 0 and f_hi >= 5_000_000) or (f_lo > 0 and f_hi > int(f_lo * 1.60))
-        is_floor_after_tax = (f_lo - rs3_ge_tax(f_lo, sell_out_id)) if (f_lo > 0 and piece_sells is None) else int(f_lo * 0.98)
-        is_floor_safe = (f_lo > 0 and inst_cost_u > 0 and (is_floor_after_tax - inst_cost_u) > 0)
+        # If IS > IB (stale inverted spread), use conservative min(IS, IB) as QuickSell floor
+        eff_quick_floor = min(f_lo, f_hi) if (f_lo > 0 and f_hi > 0) else f_lo
+        is_floor_after_tax = (eff_quick_floor - rs3_ge_tax(eff_quick_floor, sell_out_id)) if (eff_quick_floor > 0 and piece_sells is None) else int(eff_quick_floor * 0.98)
+        is_floor_safe = (eff_quick_floor > 0 and inst_cost_u > 0 and (is_floor_after_tax - inst_cost_u) > 0)
 
         ib_after_tax = (f_hi - rs3_ge_tax(f_hi, sell_out_id)) if (f_hi > 0 and piece_sells is None) else int(f_hi * 0.98)
         base_cost_u = inst_cost_u if inst_cost_u > 0 else slow_cost_u
@@ -2011,8 +2009,9 @@ def evaluate_all_conversions(
                 lim_sets = min(lim_sets, max(1, plim // max(1, pqty)))
             slow_cost += plo * pqty
             inst_cost += phi * pqty
-            pvol = fmt_daily_vol(resolve_daily_vol(pid, volumes, None, h1))
-            desc_parts_ib.append(_fmt_comp_entry(f"{pqty}x {pname}", phi, raw_lo, pqty, pvol))
+            pvol_i = resolve_daily_vol(pid, volumes, None, h1)
+            pvol = fmt_daily_vol(pvol_i)
+            desc_parts_ib.append(_fmt_comp_entry(f"{pqty}x {pname}", phi, raw_lo, pqty, pvol, lim=plim, dvol_int=pvol_i, age_s=fmt_price_age(prow, cur_ts)))
         if not ok:
             continue
         sig_map = {
@@ -2057,8 +2056,10 @@ def evaluate_all_conversions(
                 break
             p_slow_sum += plo
             p_inst_sum += phi
-            pvol = fmt_daily_vol(resolve_daily_vol(int(pid), volumes, None, h1))
-            p_ib_parts.append(_fmt_comp_entry(f"1x {pn}", phi, raw_lo, 1, pvol))
+            pvol_i = resolve_daily_vol(int(pid), volumes, None, h1)
+            pvol = fmt_daily_vol(pvol_i)
+            plim_s = int(mapping[int(pid)].get("limit") or 10)
+            p_ib_parts.append(_fmt_comp_entry(f"1x {pn}", phi, raw_lo, 1, pvol, lim=plim_s, dvol_int=pvol_i, age_s=fmt_price_age(prow, cur_ts)))
             p_sell_list.append((int(pid), int(phi * 0.99)))
         if not ok:
             continue
@@ -2487,7 +2488,8 @@ def scan_fast_and_swing(
                 hmode = classify_horizon(est_fill_h, is_thin=is_thin_f)
                 age_s = fmt_price_age(l_row, now_ts)
                 tag = f"{hmode} | {'BUY NOW' if flow >= 0.75 else 'CAUTION (Dumping)'} | {p_count}x"
-                fast_cands.append((gp_hr, [
+                rank_fast = gp_hr * (1.0 if flow >= 0.75 else 0.45)
+                fast_cands.append((rank_fast, [
                     now_str, "", name, tag, buy_t, sell_t, qty_fast, qty_fast * buy_t,
                     net_fast, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/slot-hr | {fmt_vol_lim(dvol_i, raw_limit_4h)} | {age_s} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
@@ -2505,7 +2507,8 @@ def scan_fast_and_swing(
                 hmode_s = classify_horizon(est_fill_h, is_thin=is_thin_s)
                 age_s = fmt_price_age(l_row, now_ts)
                 tag = f"{hmode_s} | {'BUY NOW (Overnight)' if flow >= 0.70 else 'WAIT (Dumping)'} | {p_count}x"
-                swing_cands.append((net_swing, [
+                rank_swing = net_swing * (1.0 if flow >= 0.70 else 0.45)
+                swing_cands.append((rank_swing, [
                     now_str, "", name, tag, buy_t, sell_t, qty_swing, qty_swing * buy_t,
                     net_swing, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/slot-hr | {fmt_vol_lim(dvol_i, raw_limit_4h)} | {age_s} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
@@ -3837,7 +3840,7 @@ def main() -> None:
                     "inline": False,
                 })
         if dec_items:
-            dec_val, dec_cnt = _pack_lines_under(dec_items, max_items=3, max_chars=820)
+            dec_val, dec_cnt = _pack_lines_under(dec_items, max_items=3, max_chars=1010)
             embed_fields.append({
                 "name": f"🧪 TOP DECANTS (Top {dec_cnt} of {len(dec_items)} | Max Guild)",
                 "value": dec_val,
@@ -3864,7 +3867,7 @@ def main() -> None:
                 title=f"📋 LIVE ACTIONABLE BOARD — RS3 GE Engine v{VERSION}",
                 description=telemetry_desc,
                 fields=embed_fields,
-                footer_text=f"Pinned auto-updating board | limit-2 headroom active | Bond excluded from flips | Urgent pings post below",
+                footer_text=f"Sticky bottom board (silent auto-refresh) | limit-2 headroom active | Bond excluded from flips | Urgent pings buzz separately",
                 existing_msg_id=live_board_id,
             )
         alert_state["last_periodic_brief_ts"] = now_ts
