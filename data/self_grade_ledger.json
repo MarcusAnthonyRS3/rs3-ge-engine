@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798394051,
+  "last_snap_ts": 1798402229,
   "pending": [
     {
       "id": "48682",
@@ -260,7 +260,7 @@
       "sell": 434308356,
       "ts": 1798386074,
       "min_low": 461222333,
-      "max_high": 493888000
+      "max_high": 499999999
     },
     {
       "id": "28465",
@@ -268,7 +268,7 @@
       "buy": 2869,
       "sell": 3426,
       "ts": 1798394051,
-      "min_low": 2777,
+      "min_low": 2600,
       "max_high": 3495
     },
     {
@@ -340,7 +340,7 @@
       "buy": 2869,
       "sell": 3426,
       "ts": 1798394051,
-      "min_low": 2777,
+      "min_low": 2600,
       "max_high": 3495
     },
     {
@@ -503,7 +503,7 @@
       "sell": 6341855,
       "ts": 1798394051,
       "min_low": 6044000,
-      "max_high": 6085619
+      "max_high": 6249997
     },
     {
       "id": "20143",
@@ -531,6 +531,276 @@
       "ts": 1798394051,
       "min_low": 28498144,
       "max_high": 32500000
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 409499,
+      "sell": 467723,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 409884,
+      "sell": 448524,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49496",
+      "name": "Cadmium red",
+      "buy": 7005,
+      "sell": 7904,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 4622,
+      "sell": 6262,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48626",
+      "name": "Weapon poison+++ flask (6)",
+      "buy": 50670,
+      "sell": 61559,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3892179,
+      "sell": 4155921,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49419",
+      "name": "Ripper Demon scroll (Death From Above)",
+      "buy": 3881,
+      "sell": 4473,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49452",
+      "name": "Leather scraps",
+      "buy": 2262,
+      "sell": 2560,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 409499,
+      "sell": 467723,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 409884,
+      "sell": 448524,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49496",
+      "name": "Cadmium red",
+      "buy": 7005,
+      "sell": 7904,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 4622,
+      "sell": 6262,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48626",
+      "name": "Weapon poison+++ flask (6)",
+      "buy": 50670,
+      "sell": 61559,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3892179,
+      "sell": 4155921,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49419",
+      "name": "Ripper Demon scroll (Death From Above)",
+      "buy": 3881,
+      "sell": 4473,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49452",
+      "name": "Leather scraps",
+      "buy": 2262,
+      "sell": 2560,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50462",
+      "name": "Brooch of the Gods",
+      "buy": 60060000,
+      "sell": 83897473,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53369",
+      "name": "Enchantment of metaphysics",
+      "buy": 90091001,
+      "sell": 105408779,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37630",
+      "name": "Reprisal ability codex",
+      "buy": 23046578,
+      "sell": 49005000,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43393",
+      "name": "Greater Barge ability codex",
+      "buy": 111111011,
+      "sell": 123937226,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37061",
+      "name": "Anima Core helm of Sliske",
+      "buy": 8545980,
+      "sell": 13859999,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 11211200,
+      "sell": 15216003,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59001",
+      "name": "Starbloom cloth",
+      "buy": 38720,
+      "sell": 41267,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30011",
+      "name": "Malevolent greaves",
+      "buy": 24855842,
+      "sell": 32175000,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37075",
+      "name": "Shadow glaive",
+      "buy": 2008006,
+      "sell": 5296463,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37067",
+      "name": "Anima Core legs of Sliske",
+      "buy": 8572954,
+      "sell": 9899993,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5328518,
+      "sell": 6534000,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 55555500,
+      "sell": 59956953,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11694",
+      "name": "Armadyl godsword",
+      "buy": 4041247,
+      "sell": 4603500,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20143",
+      "name": "Torva platelegs",
+      "buy": 30512510,
+      "sell": 34150539,
+      "ts": 1798402229,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
