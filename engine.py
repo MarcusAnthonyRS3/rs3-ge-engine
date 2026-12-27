@@ -39,7 +39,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.0.4"
+VERSION = "4.0.5"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -781,28 +781,42 @@ def upsert_live_board_embed(
 
     safe_fields: List[Dict[str, Any]] = []
     total_chars = len(title) + len(description) + len(footer_text)
-    # Always reserve space for the '📖 How to Read' legend field if present at the end
-    legend_fld = fields[-1] if (fields and "How to Read" in str(fields[-1].get("name", ""))) else None
-    body_flds = fields[:-1] if legend_fld else fields
-    legend_budget = (len(str(legend_fld.get("name", ""))) + len(str(legend_fld.get("value", "")))) if legend_fld else 0
+    # Always reserve space for '🧪 TOP DECANTS' and '📖 How to Read' so ARBs never crowd them out
+    reserved_tail: List[Dict[str, Any]] = []
+    body_flds: List[Dict[str, Any]] = []
+    for _f in fields:
+        _fnm = str(_f.get("name", ""))
+        if ("TOP DECANTS" in _fnm) or ("How to Read" in _fnm):
+            reserved_tail.append(_f)
+        else:
+            body_flds.append(_f)
+    tail_budget = sum(
+        len(str(rf.get("name", ""))[:256]) + min(len(str(rf.get("value", ""))), 1020)
+        for rf in reserved_tail
+    )
 
-    for fld in body_flds[:24]:
+    for fld in body_flds[:22]:
         nm = str(fld.get("name", ""))[:256]
         val = str(fld.get("value", ""))
         if len(val) > 1020:
             val = val[:1017] + "..."
         if not val.strip():
             val = "—"
-        if total_chars + len(nm) + len(val) + legend_budget > 5880:
+        if total_chars + len(nm) + len(val) + tail_budget > 5880:
             continue
         safe_fields.append({"name": nm, "value": val, "inline": bool(fld.get("inline", False))})
         total_chars += len(nm) + len(val)
 
-    if legend_fld:
-        lnm = str(legend_fld.get("name", ""))[:256]
-        lval = str(legend_fld.get("value", ""))[:1020]
-        if total_chars + len(lnm) + len(lval) <= 5950:
-            safe_fields.append({"name": lnm, "value": lval, "inline": False})
+    for rf in reserved_tail:
+        rnm = str(rf.get("name", ""))[:256]
+        rval = str(rf.get("value", ""))
+        if len(rval) > 1020:
+            rval = rval[:1017] + "..."
+        if not rval.strip():
+            rval = "—"
+        if total_chars + len(rnm) + len(rval) <= 5950:
+            safe_fields.append({"name": rnm, "value": rval, "inline": False})
+            total_chars += len(rnm) + len(rval)
 
     embed = {
         "title": title[:256],
@@ -1091,6 +1105,16 @@ def load_config() -> Dict[str, Any]:
     local = load_json(CONFIG_PATH, {})
     if isinstance(local, dict):
         cfg.update(local)
+
+    for _env_k, _cfg_k in (
+        ("REMOTE_CONFIG_CSV_URL", "remote_config_csv_url"),
+        ("ACTIVE_OFFERS_CSV_URL", "active_offers_csv_url"),
+        ("REAL_TRADE_LOG_CSV_URL", "real_trade_log_csv_url"),
+        ("BANK_INVENTORY_CSV_URL", "bank_inventory_csv_url"),
+    ):
+        _ev = os.environ.get(_env_k, "").strip()
+        if _ev:
+            cfg[_cfg_k] = _ev
 
     remote_url = cfg.get("remote_config_csv_url", "").strip()
     if remote_url:
@@ -1734,7 +1758,9 @@ def build_high_ticket_radar(
                     "name": f"{cp['title']} ({sig})",
                     "bucket": cp["bucket"],
                     "is_arb": True,
+                    "is_slow_arb": True,
                     "bid": comp_ib_unit,
+                    "slow_buy_cost": int(cp.get("buy_slow_unit", comp_ib_unit)),
                     "fast_sell": cp["sell_fast_unit"],
                     "greedy_sell": cp["sell_greedy_unit"],
                     "finished_low": cp["finished_low"],
@@ -3523,8 +3549,12 @@ def main() -> None:
         key = f"dip:{d['id']}"
         if now_ts - int(alert_state.get(key, 0)) >= 5400:
             if d.get("is_arb"):
+                if d.get("is_slow_arb") and int(d.get("slow_buy_cost", 0)) > 0:
+                    _comp_hdr = f"Comps Slow `{int(d['slow_buy_cost']):,}` (IB `{d['bid']:,}`)"
+                else:
+                    _comp_hdr = f"Comps IB `{d['bid']:,}`"
                 fresh_dips.append(
-                    f"• **{d['name']}** ({d['bucket']}): Comps IB `{d['bid']:,}` → Finished Spread `{d.get('finished_spread', 'N/A')}` "
+                    f"• **{d['name']}** ({d['bucket']}): {_comp_hdr} → Finished Spread `{d.get('finished_spread', 'N/A')}` "
                     f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}`)\n"
                     + format_components_multiline(d.get("comp_ib_desc", ""))
                 )
@@ -3870,30 +3900,55 @@ def main() -> None:
                 "inline": False,
             })
         if arb_items:
-            # Show Top 3 ARBs with 100% intact multiline component breakdowns so DECANTS & Quick Key always fit
-            arb_top = arb_items[:3]
-            cur_blk: List[str] = []
+            # Show Top 2 ARBs with 100% intact multiline component breakdowns (splitting 5-comp sets cleanly at newlines) so DECANTS & Quick Key always fit
+            arb_top = arb_items[:2]
             blk_idx = 1
+
+            def _emit_arb_field(text_val: str, is_cont: bool = False) -> None:
+                nonlocal blk_idx
+                if blk_idx == 1:
+                    fnm = f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})"
+                elif is_cont:
+                    fnm = "🧩 BEST ARBs & RECIPES (cont.)"
+                else:
+                    fnm = f"🧩 BEST ARBs & RECIPES ({blk_idx})"
+                embed_fields.append({"name": fnm, "value": text_val, "inline": False})
+                blk_idx += 1
+
+            cur_blk: List[str] = []
             for _, _, _, a_line in arb_top:
+                if len(a_line) > 1010:
+                    if cur_blk:
+                        _emit_arb_field("\n".join(cur_blk))
+                        cur_blk = []
+                    # Clean newline split for 5+ component sets (zero mid-line '...' clipping)
+                    sub_lines: List[str] = []
+                    first_part = True
+                    for ln in a_line.split("\n"):
+                        if sub_lines and len("\n".join(sub_lines + [ln])) > 1010:
+                            _emit_arb_field("\n".join(sub_lines), is_cont=(not first_part))
+                            sub_lines = [ln]
+                            first_part = False
+                        else:
+                            sub_lines.append(ln)
+                    if sub_lines:
+                        _emit_arb_field("\n".join(sub_lines), is_cont=(not first_part))
+                    continue
                 candidate = "\n".join(cur_blk + [a_line])
                 if cur_blk and len(candidate) > 980:
-                    embed_fields.append({
-                        "name": f"🧩 BEST ARBs & RECIPES ({blk_idx})" if blk_idx > 1 else f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})",
-                        "value": "\n".join(cur_blk),
-                        "inline": False,
-                    })
+                    _emit_arb_field("\n".join(cur_blk))
                     cur_blk = [a_line]
-                    blk_idx += 1
                 else:
                     cur_blk.append(a_line)
             if cur_blk:
                 footer_a = "\n" + _best_odds_footer(arb_top)
-                val_a = "\n".join(cur_blk) + (footer_a if len("\n".join(cur_blk)) + len(footer_a) <= 1015 else "")
-                embed_fields.append({
-                    "name": f"🧩 BEST ARBs & RECIPES ({blk_idx})" if blk_idx > 1 else f"🧩 BEST ARBs & RECIPES (Top {len(arb_top)} of {len(arb_items)})",
-                    "value": val_a,
-                    "inline": False,
-                })
+                joined_a = "\n".join(cur_blk)
+                val_a = joined_a + (footer_a if len(joined_a) + len(footer_a) <= 1015 else "")
+                _emit_arb_field(val_a)
+            elif embed_fields:
+                footer_a = "\n" + _best_odds_footer(arb_top)
+                if len(embed_fields[-1]["value"]) + len(footer_a) <= 1015:
+                    embed_fields[-1]["value"] += footer_a
         if dec_items:
             dec_val, dec_cnt = _pack_lines_under(dec_items, max_items=3, max_chars=1010)
             embed_fields.append({
