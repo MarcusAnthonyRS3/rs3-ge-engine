@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798386074,
+  "last_snap_ts": 1798394051,
   "pending": [
     {
       "id": "50694",
@@ -386,7 +386,7 @@
       "sell": 3011,
       "ts": 1798386074,
       "min_low": 2400,
-      "max_high": 3096
+      "max_high": 3157
     },
     {
       "id": "52805",
@@ -494,7 +494,7 @@
       "sell": 3147898,
       "ts": 1798386074,
       "min_low": 2911000,
-      "max_high": 3174621
+      "max_high": 3199000
     },
     {
       "id": "37043",
@@ -531,6 +531,276 @@
       "ts": 1798386074,
       "min_low": 461222333,
       "max_high": 485963618
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2869,
+      "sell": 3426,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60532",
+      "name": "Masterwork monochromatic dragon leather",
+      "buy": 3487900,
+      "sell": 3831100,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44793",
+      "name": "Necronium ore box",
+      "buy": 134637,
+      "sell": 184446,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "565",
+      "name": "Blood rune",
+      "buy": 255,
+      "sell": 293,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1615",
+      "name": "Dragonstone",
+      "buy": 3038,
+      "sell": 3342,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 13001,
+      "sell": 15248,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55600",
+      "name": "Greater necroplasm",
+      "buy": 274,
+      "sell": 309,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "590",
+      "name": "Tinderbox",
+      "buy": 2612,
+      "sell": 3317,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2869,
+      "sell": 3426,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60532",
+      "name": "Masterwork monochromatic dragon leather",
+      "buy": 3487900,
+      "sell": 3831100,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44793",
+      "name": "Necronium ore box",
+      "buy": 134637,
+      "sell": 184446,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55600",
+      "name": "Greater necroplasm",
+      "buy": 274,
+      "sell": 309,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2998",
+      "name": "Clean toadflax",
+      "buy": 1977,
+      "sell": 2249,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "565",
+      "name": "Blood rune",
+      "buy": 255,
+      "sell": 293,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1615",
+      "name": "Dragonstone",
+      "buy": 3038,
+      "sell": 3342,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 13001,
+      "sell": 15248,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53369",
+      "name": "Enchantment of metaphysics",
+      "buy": 90091001,
+      "sell": 105408779,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37630",
+      "name": "Reprisal ability codex",
+      "buy": 23046578,
+      "sell": 49005000,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53446",
+      "name": "Greater Death's Swiftness ability codex",
+      "buy": 61461400,
+      "sell": 78632078,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 11211200,
+      "sell": 15216003,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59001",
+      "name": "Starbloom cloth",
+      "buy": 38720,
+      "sell": 41267,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 65509,
+      "sell": 70397,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37075",
+      "name": "Shadow glaive",
+      "buy": 2008006,
+      "sell": 5296463,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5224441,
+      "sell": 6534000,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58502",
+      "name": "Eternal magic staff (saturated)",
+      "buy": 3221024,
+      "sell": 3502598,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 55555500,
+      "sell": 59956953,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37049",
+      "name": "Anima Core legs of Zamorak",
+      "buy": 5257099,
+      "sell": 6341855,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20143",
+      "name": "Torva platelegs",
+      "buy": 30512510,
+      "sell": 34150539,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11694",
+      "name": "Armadyl godsword",
+      "buy": 4041247,
+      "sell": 4554000,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30011",
+      "name": "Malevolent greaves",
+      "buy": 27480030,
+      "sell": 32175000,
+      "ts": 1798394051,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
