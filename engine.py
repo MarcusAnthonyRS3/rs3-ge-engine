@@ -30,16 +30,39 @@ import io
 import json
 import math
 import os
+import re
 import statistics
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+try:
+    from zoneinfo import ZoneInfo
+except Exception:
+    ZoneInfo = None  # type: ignore
+
+
+def fmt_texas_time(utc_dt: dt.datetime, include_seconds: bool = False) -> str:
+    """Format a UTC datetime in Texas Central Time (CST/CDT automatically via America/Chicago)."""
+    if utc_dt.tzinfo is None:
+        utc_dt = utc_dt.replace(tzinfo=dt.timezone.utc)
+    try:
+        if ZoneInfo is not None:
+            local_dt = utc_dt.astimezone(ZoneInfo("America/Chicago"))
+            tz_lbl = local_dt.tzname() or "CST"
+        else:
+            local_dt = utc_dt.astimezone(dt.timezone(dt.timedelta(hours=-6)))
+            tz_lbl = "CST"
+    except Exception:
+        local_dt = utc_dt.astimezone(dt.timezone(dt.timedelta(hours=-6)))
+        tz_lbl = "CST"
+    fmt = "%Y-%m-%d %I:%M:%S %p" if include_seconds else "%Y-%m-%d %I:%M %p"
+    return f"{local_dt.strftime(fmt)} {tz_lbl}"
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.1"
+VERSION = "4.1.2"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -3324,7 +3347,7 @@ def run_single_item_check(
                 exposure_lines.append(f"Bank ({b.get('Tab', '?')}): ×{bqty:,} ({b.get('Status', 'BANKED')})")
 
     lines = [
-        f"🔎 **GE Deep Dive: {name}** (`ID {iid}` | {is_f2p} | 4h Limit: `{limit:,}` | {tax_note})",
+        f"🔎 **GE Deep Dive: {name}** (`ID {iid}` | {is_f2p} | 4h Limit: `{limit:,}` | {tax_note} | `{fmt_texas_time(now_utc)}`)",
         f"**Verdict:** {verdict}",
         "",
         "**Live Market**",
@@ -3475,7 +3498,7 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     new_pings.append(line)
                     alert_state[wkey] = now_ts
             if new_pings and webhook and not cfg.get("mute_stop_loss_alerts", False):
-                hdr = f"🚨 **60s Outbid / Undercut Watchdog ({now_utc.strftime('%H:%M UTC')})**"
+                hdr = f"🚨 **60s Outbid / Undercut Watchdog ({fmt_texas_time(now_utc)})**"
                 body = f"{hdr}\n" + "\n".join(new_pings)
                 if ping_uid:
                     body = f"<@{ping_uid}>\n{body}"
@@ -3495,6 +3518,7 @@ def main() -> None:
     now_utc = dt.datetime.now(tz=dt.timezone.utc)
     now_ts = int(now_utc.timestamp())
     now_str = now_utc.strftime("%Y-%m-%d %H:%M UTC")
+    now_cst = fmt_texas_time(now_utc)
     cfg = load_config()
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 
@@ -3509,7 +3533,7 @@ def main() -> None:
         print("[ERROR] Failed to fetch core Wiki API feeds; aborting cleanly.")
         if webhook:
             ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
-            msg = f"🔧 **AUDIT WARNING ({now_str})** — Core Wiki API feed (`/mapping` or `/latest`) failed! Engine aborted safely."
+            msg = f"🔧 **AUDIT WARNING ({now_cst})** — Core Wiki API feed (`/mapping` or `/latest`) failed! Engine aborted safely."
             post_discord(webhook, f"<@{ping_uid}>\n{msg}" if ping_uid else msg)
         return
 
@@ -3898,7 +3922,7 @@ def main() -> None:
                 dec_items.append((win_pct, d_net, str(dr[1]), line))
 
         sections = [
-            f"📊 **RS3 GE Brief ({now_str})**",
+            f"📊 **RS3 GE Brief ({now_cst})**",
             f"**Window**: {verdict} | `{wknd_tag}` | `MondayGuard={monday_guard}` | **Proof Gate**: `{real_count}/20` ({real_wr*100:.0f}% WR, +{fmt_gp(real_net)})",
         ]
         if dip_items:
@@ -4006,7 +4030,7 @@ def main() -> None:
             dkey = f"daily_audit:{now_utc.strftime('%Y-%m-%d')}"
             if not alert_state.get(dkey):
                 discord_chunks.append(
-                    f"🩺 **Daily Engine Audit Digest ({now_utc.strftime('%Y-%m-%d')})**\n"
+                    f"🩺 **Daily Engine Audit Digest ({now_cst})**\n"
                     f"• **Catalog:** `{len(mapping):,}` items scanned (`{fresh_2h_count:,}` fresh <2h) | Enriched `{len(roster_ids)}`\n"
                     f"• **6h Pessimistic Self-Grade:** `{grade_wr_s}`\n"
                     f"• **Top-5 Frozen (≥4h):** `{frozen_count}/5` | **Thin-Book Traps Tracked:** `{thin_tracked_cnt}`"
@@ -4016,7 +4040,7 @@ def main() -> None:
         # v4.1.0: Multi-Board Silent Sticky Suite (Top 5 of EVERY category: HOT, DIPS, ARBs, RECIPES, DECANTS — zero truncation!)
         ao_tag = f" | **Active Filtered:** `{len(active_offer_names)}`" if active_offer_names else ""
         telemetry_desc = (
-            f"🟢 **Updated:** `{now_str}` | **Scanned:** `{len(mapping):,}` items (`{fresh_2h_count:,}` fresh <2h){ao_tag}\n"
+            f"🟢 **Updated:** `{now_cst}` | **Scanned:** `{len(mapping):,}` items (`{fresh_2h_count:,}` fresh <2h){ao_tag}\n"
             f"**Window:** {verdict} | `{wknd_tag}` | **6h Self-Grade:** `{grade_wr_s}` | **Turnover:** `{turnover_count}/5` | **Proof Gate:** `{real_count}/20` ({real_wr*100:.0f}% WR)"
         )
 
@@ -4168,7 +4192,7 @@ def main() -> None:
         ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
         urgent_body = "\n\n".join(discord_chunks)
         if ping_uid:
-            urgent_body = f"<@{ping_uid}>\n{urgent_body}"
+            urgent_body = f"<@{ping_uid}> · `{now_cst}`\n{urgent_body}"
         post_discord(webhook, urgent_body)
 
     save_json(ALERT_STATE_PATH, alert_state)
