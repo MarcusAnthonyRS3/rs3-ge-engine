@@ -7,7 +7,7 @@
   "flash:Adrenaline crystal": 1798261033,
   "flash:Aggression potion (4)": 1798261033,
   "flash:Banite stone spirit": 1798261033,
-  "last_periodic_brief_ts": 1798357176,
+  "last_periodic_brief_ts": 1798357306,
   "flash:Acadia frame": 1798261962,
   "flash:Adamant dart tip": 1798261962,
   "dip:20139": 1798357176,
@@ -62,5 +62,10 @@
   "dip:setpack:30905": 1798356646,
   "dip:setpack:30901": 1798356646,
   "dip:setunpack:30905": 1798356646,
-  "dip:setpack:40924": 1798357176
+  "dip:setpack:40924": 1798357176,
+  "dip:setpack:30903": 1798357306,
+  "dip:asm:37034": 1798357306,
+  "dip:asm:37046": 1798357306,
+  "dip:asm:37049": 1798357306,
+  "dip:asm:37040": 1798357306
 }
