@@ -39,7 +39,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.0.5"
+VERSION = "4.0.6"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -3145,28 +3145,56 @@ def run_single_item_check(
     dip_cnt = int(ts_stats.get("dip_events") or 0)
     slope_30d = float(wg.get("slope_30d") or 0.0)
 
+    # v4.0.6: Compute 72h change up front so verdict & targets never anchor to stale pre-crash 30d medians
+    chg_72h_pct: Optional[float] = None
+    _cur_mid_chk = (ref_buy + ref_sell) / 2.0 if (ref_buy > 0 and ref_sell > 0) else (ref_buy or ref_sell)
+    if ts_series and _cur_mid_chk > 0:
+        _t72 = now_ts - 3 * 86400
+        _best72 = min(ts_series, key=lambda x: abs(x[0] - _t72))
+        if abs(_best72[0] - _t72) <= 36 * 3600 and _best72[1] > 0:
+            chg_72h_pct = (_cur_mid_chk - _best72[1]) / _best72[1]
+
     semi_bid = min(ref_buy, p10) if (ref_buy > 0 and p10 > 0) else ref_buy
     if semi_bid > 0 and ref_buy > 0 and semi_bid < ref_buy * 0.90:
         semi_bid = round(ref_buy * 0.97)
-    fast_sell = max(ref_sell, med) if (ref_sell > 0 and med > 0) else ref_sell
-    greedy_sell = max(fast_sell, p80) if p80 > 0 else fast_sell
+    if slope_30d <= -0.15:
+        # 30d crash: never suggest stale pre-crash 30d median/p80 targets — anchor to live IB
+        fast_sell = ref_sell
+        greedy_sell = round(ref_sell * 1.03) if ref_sell > 0 else 0
+    else:
+        fast_sell = max(ref_sell, med) if (ref_sell > 0 and med > 0) else ref_sell
+        if ref_sell > 0 and fast_sell > round(ref_sell * 1.15):
+            fast_sell = round(ref_sell * 1.15)
+        greedy_sell = max(fast_sell, p80) if p80 > 0 else fast_sell
+        if ref_sell > 0 and greedy_sell > round(ref_sell * 1.30):
+            greedy_sell = round(ref_sell * 1.30)
 
     fast_net_1 = rs3_net_per_item(semi_bid, fast_sell, iid) if (semi_bid > 0 and fast_sell > 0) else 0
     fast_roi = rs3_net_roi(semi_bid, fast_sell, iid) if (semi_bid > 0 and fast_sell > 0) else 0.0
     greedy_net_1 = rs3_net_per_item(semi_bid, greedy_sell, iid) if (semi_bid > 0 and greedy_sell > 0) else 0
     greedy_roi = rs3_net_roi(semi_bid, greedy_sell, iid) if (semi_bid > 0 and greedy_sell > 0) else 0.0
 
+    # Blend Wiki 30d timeseries min/max with Weird Gloop guide range so 30d Range matches live trades
     low_30 = wg.get("low_30d", 0)
     high_30 = wg.get("high_30d", 0)
+    if ts_series:
+        _ts_vals = [int(round(v)) for t, v in ts_series if (now_ts - t) <= 31 * 86400 and v > 0]
+        if _ts_vals:
+            low_30 = min(x for x in (low_30, min(_ts_vals), ref_buy) if x > 0)
+            high_30 = max(low_30, high_30, max(_ts_vals), ref_sell)
     pos_30_str = ""
     if low_30 > 0 and high_30 > low_30 and ref_buy > 0:
         pct_pos = max(0.0, min(100.0, (ref_buy - low_30) / float(high_30 - low_30) * 100.0))
         pos_30_str = f" ({pct_pos:.0f}% of 30d range)"
 
+    _flow_val = (h1_hvol / float(max(1, h1_lvol))) if h1_vol > 0 else 1.0
     if ref_buy <= 0 or ref_sell <= 0:
         verdict = "🟡 THIN DATA — CHECK IN-GAME"
     elif slope_30d <= -0.15:
-        verdict = "🔴 AVOID — FALLING KNIFE (30d downtrend)"
+        if (chg_72h_pct is not None and chg_72h_pct >= -0.02) and roi_1 >= 0.02 and _flow_val >= 0.90:
+            verdict = f"🟡 SCALP ONLY — 30d CRASH (72h {chg_72h_pct*100:+.1f}% stabilized; quick flip only, DO NOT HOLD)"
+        else:
+            verdict = "🔴 AVOID — FALLING KNIFE (30d downtrend)"
     elif p10 > 0 and ref_buy <= p10 * 1.02 and (fast_roi >= 0.03 or fast_net_1 * max(1, max_qty) >= 5_000_000):
         verdict = "🔥 STRONG DIP BUY (Near p10 floor)"
     elif (roi_1 >= 0.03 and max_net >= 1_000_000) or (roi_1 >= 0.015 and max_net >= 2_500_000):
@@ -3700,6 +3728,7 @@ def main() -> None:
 
         flip_items: List[Tuple[int, int, str, str]] = []
         seen_flip_names: set = set()
+        _name_to_id_hot = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
         for fr in fast_rows + swing_rows:
             if fr[3] == "HOLD":
                 continue
@@ -3708,7 +3737,6 @@ def main() -> None:
                 continue
             f_net = int(parse_num(fr[8], 0))
             if f_net >= min_brief_gp:
-                seen_flip_names.add(fn_key)
                 tag_s = str(fr[3])
                 det_s = str(fr[10])
                 base_f = 72 if "BUY NOW" in tag_s and "Overnight" not in tag_s else (62 if "Overnight" in tag_s else 45)
@@ -3718,6 +3746,20 @@ def main() -> None:
                         base_f += 6 if px >= 5 else (3 if px >= 3 else 0)
                     except Exception:
                         pass
+                # v4.0.6: Check 30d trend on HOT candidates so falling knives are blocked from SWING and warned on FAST
+                _f_iid = _name_to_id_hot.get(fn_key, 0)
+                if _f_iid:
+                    try:
+                        _wg_hot = _fetch_weird_gloop_single_history(_f_iid)
+                        _sl_hot = float(_wg_hot.get("slope_30d") or 0.0)
+                        if _sl_hot <= -0.15:
+                            if str(fr[1]).startswith("SWING"):
+                                continue
+                            tag_s = tag_s + " | ⚠️ 30d CRASH — SCALP ONLY"
+                            base_f = max(40, base_f - 10)
+                    except Exception:
+                        pass
+                seen_flip_names.add(fn_key)
                 if "Flow:" in det_s:
                     try:
                         fl = float(det_s.split("Flow:")[1].split("x")[0].strip())
@@ -3730,7 +3772,7 @@ def main() -> None:
                         base_f += 5
                 win_pct = int(max(35, min(88, base_f)))
                 line = (
-                    f"• **{fr[2]}** (`{fr[1]}` | {fr[3]} | **~{win_pct}% Win**): Buy `{int(parse_num(fr[4])):,}` → Sell `{int(parse_num(fr[5])):,}` | ×{int(parse_num(fr[6])):,} | **+{fmt_gp(f_net)}** ({fr[9]}) | {fr[10]}"
+                    f"• **{fr[2]}** (`{fr[1]}` | {tag_s} | **~{win_pct}% Win**): Buy `{int(parse_num(fr[4])):,}` → Sell `{int(parse_num(fr[5])):,}` | ×{int(parse_num(fr[6])):,} | **+{fmt_gp(f_net)}** ({fr[9]}) | {fr[10]}"
                 )
                 flip_items.append((win_pct, f_net, str(fr[2]), line))
 
