@@ -1,4 +1,6 @@
 Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,Check_24h
+2026-12-27 09:05 UTC,Adamant platebody + 2,40844,100000,2.45x,424,,,
+2026-12-27 09:05 UTC,Weapon poison (3),2398,6918,2.88x,1114,,,
 2026-12-27 09:00 UTC,Archaeology potion (4),1500,3700,2.47x,80,,,
 2026-12-27 09:00 UTC,Plain smithing urn (no rune),11162,29999,2.69x,73,,,
 2026-12-27 09:00 UTC,Night spider egg (unchecked),69001,146304,2.12x,94,,,
@@ -147,5 +149,3 @@ Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,
 2026-12-27 07:39 UTC,Leather cowl,1000,4100,4.10x,75,,,
 2026-12-27 07:39 UTC,Super invention (4),3411,7500,2.20x,1353,,,
 2026-12-27 07:39 UTC,Light Creature scroll (Enlightenment),580,4945,8.53x,29,,,
-2026-12-27 07:39 UTC,Fever spider egg (unchecked),124822,350000,2.80x,29,,,
-2026-12-27 07:39 UTC,Necronium armoured boots + 4,50005,199999,4.00x,161,,,
