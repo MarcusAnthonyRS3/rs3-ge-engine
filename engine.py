@@ -62,7 +62,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.5"
+VERSION = "4.1.6"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -3655,6 +3655,82 @@ def build_all_slots_action_lines(
     return out
 
 
+def build_bank_inventory_sell_lines(
+    bank_rows: List[Dict[str, str]],
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    now_ts: int,
+    active_offer_names: Optional[set] = None,
+    max_items: int = 5,
+) -> Tuple[List[str], List[str]]:
+    """Scan Bank_Inventory CSV (Sell_Eligible=YES) for trapped GP ready to list on GE.
+    Returns (all_display_lines, profit_ready_lines).
+    """
+    if not bank_rows:
+        return (
+            ["ℹ️ Set GitHub Secret `BANK_INVENTORY_CSV_URL` to track bank & backpack sell timing."],
+            [],
+        )
+    active_set = active_offer_names or set()
+    n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+    profit_hits: List[Tuple[int, str]] = []
+    liquid_hits: List[Tuple[int, str]] = []
+
+    for row in bank_rows:
+        elig = str(row.get("Sell_Eligible", "")).strip().upper()
+        st = str(row.get("Status", "")).strip().upper()
+        nm = str(row.get("Item_Name", "")).strip()
+        tab = str(row.get("Tab", "Bank")).strip() or "Bank"
+        if elig != "YES" or st == "SOLD" or not nm or nm.startswith("["):
+            continue
+        if nm.lower() in active_set:
+            continue
+        qty = int(parse_num(row.get("Qty"), 0))
+        if qty <= 0:
+            continue
+        avg_cost = int(parse_num(row.get("Avg_Cost_GP"), 0))
+        sid = n2id.get(nm.lower(), 0)
+        if not sid:
+            continue
+        lr = latest.get(str(sid), {})
+        l_ib = int(lr.get("high") or 0)
+        l_is = int(lr.get("low") or 0)
+        if l_ib <= 0:
+            continue
+        age_s = fmt_price_age(lr, now_ts)
+        sell_target = max(1, l_ib - 1)
+        tax_u = rs3_ge_tax(sell_target, sid)
+        gross_val = sell_target * qty
+
+        if avg_cost > 0:
+            be = rs3_breakeven_sell(avg_cost, sid)
+            net_tot = (sell_target - tax_u - avg_cost) * qty
+            roi = (sell_target - tax_u - avg_cost) / float(avg_cost)
+            if sell_target >= be and ((net_tot >= 500_000 and roi >= 0.02) or (net_tot >= 200_000 and roi >= 0.06)):
+                line = (
+                    f"• 💰 **LIST NOW** ({tab}) `{qty:,}×` **{nm}** → Sell @ `{sell_target:,}` "
+                    f"(Cost `{avg_cost:,}` · BE `{be:,}` · **+{fmt_gp(net_tot)}** / {roi*100:+.1f}% · {age_s})"
+                )
+                profit_hits.append((net_tot, line))
+        else:
+            if gross_val >= 2_000_000:
+                net_after_tax = (sell_target - tax_u) * qty
+                is_s = f"`{l_is:,}`" if l_is > 0 else "`N/A`"
+                line = (
+                    f"• 📦 **TRAPPED GP** ({tab}) `{qty:,}×` **{nm}** → ~**{fmt_gp(net_after_tax)}** net "
+                    f"(IB `{l_ib:,}` / IS {is_s} · {age_s})"
+                )
+                liquid_hits.append((net_after_tax, line))
+
+    profit_hits.sort(key=lambda x: x[0], reverse=True)
+    liquid_hits.sort(key=lambda x: x[0], reverse=True)
+    profit_lines = [ln for _, ln in profit_hits[:max_items]]
+    combined = profit_lines + [ln for _, ln in liquid_hits[:max(0, max_items - len(profit_lines))]]
+    if not combined:
+        combined = ["✅ No bank/backpack items currently above break-even sell targets."]
+    return combined, profit_lines
+
+
 def _watchdog_action_signature(slot_lines: List[str]) -> Tuple[str, bool]:
     """Build a stable fingerprint of slot actions (ignoring price-age timers) and whether any real action is needed."""
     sig_parts: List[str] = []
@@ -3710,7 +3786,16 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
             latest = latest_raw.get("data", {})
             _, _, offer_discord = run_active_offer_watchdog(now_utc, now_str, cfg, mapping, latest, volumes=volumes)
             wd_offers = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
+            wd_active_nms = {
+                str(_ao.get("Item_Name", "")).strip().lower()
+                for _ao in wd_offers
+                if str(_ao.get("Status", "")).strip().upper() in ("OPEN_BUY", "OPEN_SELL") and _ao.get("Item_Name")
+            }
             all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts)
+            wd_bank_rows = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
+            _, wd_bank_ready = build_bank_inventory_sell_lines(
+                wd_bank_rows, mapping, latest, now_ts, active_offer_names=wd_active_nms, max_items=3
+            )
 
             cur_sig, needs_action = _watchdog_action_signature(all_wd_lines)
             prev_sig = str(wd_state.get("last_action_sig", ""))
@@ -3748,6 +3833,12 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                 wd_fields.append({
                     "name": "📊 ALL GE SLOTS — Live 60s Check" if blk == 1 else f"📊 ALL GE SLOTS ({blk})",
                     "value": "\n".join(cur_f),
+                    "inline": False,
+                })
+            if wd_bank_ready:
+                wd_fields.append({
+                    "name": "🎒 BANK & BACKPACK — Profitable to List Now",
+                    "value": "\n".join(wd_bank_ready)[:1015],
                     "inline": False,
                 })
 
@@ -4475,6 +4566,10 @@ def main() -> None:
         slot_action_lines = build_all_slots_action_lines(
             active_offer_rows, mapping, latest, now_ts, main_recs=_main_recs, f2p_recs=_f2p_recs
         )
+        bank_inv_rows = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
+        bank_sell_lines, _ = build_bank_inventory_sell_lines(
+            bank_inv_rows, mapping, latest, now_ts, active_offer_names=active_offer_names, max_items=5
+        )
 
         # Board 4: Decants (Top 5 | Max Guild) + My GE Slots Action Plan + Quick Key Legend
         b4_fields: List[Dict[str, Any]] = []
@@ -4497,6 +4592,13 @@ def main() -> None:
             b4_fields.append({
                 "name": "📊 MY GE SLOTS — Live Action Plan" if _slot_blk == 1 else f"📊 MY GE SLOTS ({_slot_blk})",
                 "value": "\n".join(_slot_cur),
+                "inline": False,
+            })
+        if bank_sell_lines:
+            _b_txt = "\n".join(bank_sell_lines)[:1015]
+            b4_fields.append({
+                "name": "🎒 BANK & BACKPACK — Ready to List",
+                "value": _b_txt,
                 "inline": False,
             })
         b4_fields.append({
