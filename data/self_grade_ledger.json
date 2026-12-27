@@ -2,258 +2,6 @@
   "last_snap_ts": 1798359913,
   "pending": [
     {
-      "id": "1393",
-      "name": "Fire battlestaff",
-      "buy": 4844,
-      "sell": 6405,
-      "ts": 1798341822,
-      "min_low": 4562,
-      "max_high": 6599
-    },
-    {
-      "id": "57185",
-      "name": "Zephyrium ore",
-      "buy": 15050,
-      "sell": 19450,
-      "ts": 1798341822,
-      "min_low": 14500,
-      "max_high": 20000
-    },
-    {
-      "id": "29322",
-      "name": "Radiant energy",
-      "buy": 176,
-      "sell": 227,
-      "ts": 1798341822,
-      "min_low": 170,
-      "max_high": 243
-    },
-    {
-      "id": "58998",
-      "name": "Soft porcelain clay",
-      "buy": 10360,
-      "sell": 12076,
-      "ts": 1798341822,
-      "min_low": 10146,
-      "max_high": 12407
-    },
-    {
-      "id": "1395",
-      "name": "Water battlestaff",
-      "buy": 4510,
-      "sell": 5390,
-      "ts": 1798341822,
-      "min_low": 4400,
-      "max_high": 5500
-    },
-    {
-      "id": "47282",
-      "name": "Large bladed rune salvage",
-      "buy": 27466,
-      "sell": 28827,
-      "ts": 1798341822,
-      "min_low": 27000,
-      "max_high": 28996
-    },
-    {
-      "id": "52802",
-      "name": "Powder of protection",
-      "buy": 410318,
-      "sell": 452503,
-      "ts": 1798341822,
-      "min_low": 405000,
-      "max_high": 457776
-    },
-    {
-      "id": "47715",
-      "name": "Torstol incense sticks",
-      "buy": 12946,
-      "sell": 15242,
-      "ts": 1798341822,
-      "min_low": 12446,
-      "max_high": 15530
-    },
-    {
-      "id": "1393",
-      "name": "Fire battlestaff",
-      "buy": 4844,
-      "sell": 6405,
-      "ts": 1798341822,
-      "min_low": 4562,
-      "max_high": 6599
-    },
-    {
-      "id": "57185",
-      "name": "Zephyrium ore",
-      "buy": 15050,
-      "sell": 19450,
-      "ts": 1798341822,
-      "min_low": 14500,
-      "max_high": 20000
-    },
-    {
-      "id": "58998",
-      "name": "Soft porcelain clay",
-      "buy": 10360,
-      "sell": 12076,
-      "ts": 1798341822,
-      "min_low": 10146,
-      "max_high": 12407
-    },
-    {
-      "id": "1395",
-      "name": "Water battlestaff",
-      "buy": 4510,
-      "sell": 5390,
-      "ts": 1798341822,
-      "min_low": 4400,
-      "max_high": 5500
-    },
-    {
-      "id": "52802",
-      "name": "Powder of protection",
-      "buy": 410318,
-      "sell": 452503,
-      "ts": 1798341822,
-      "min_low": 405000,
-      "max_high": 457776
-    },
-    {
-      "id": "47715",
-      "name": "Torstol incense sticks",
-      "buy": 12946,
-      "sell": 15242,
-      "ts": 1798341822,
-      "min_low": 12446,
-      "max_high": 15530
-    },
-    {
-      "id": "29322",
-      "name": "Radiant energy",
-      "buy": 176,
-      "sell": 227,
-      "ts": 1798341822,
-      "min_low": 170,
-      "max_high": 243
-    },
-    {
-      "id": "30027",
-      "name": "Malevolent energy",
-      "buy": 854533,
-      "sell": 938494,
-      "ts": 1798341822,
-      "min_low": 844039,
-      "max_high": 948988
-    },
-    {
-      "id": "51772",
-      "name": "Fractured Staff of Armadyl",
-      "buy": 933000000,
-      "sell": 974763900,
-      "ts": 1798341822,
-      "min_low": 960131000,
-      "max_high": 992494994
-    },
-    {
-      "id": "50462",
-      "name": "Brooch of the Gods",
-      "buy": 70047484,
-      "sell": 84001495,
-      "ts": 1798341822,
-      "min_low": 69977507,
-      "max_high": 79296710
-    },
-    {
-      "id": "50457",
-      "name": "Alchemical hydrix",
-      "buy": 76042684,
-      "sell": 82483659,
-      "ts": 1798341822,
-      "min_low": 75966718,
-      "max_high": 77975000
-    },
-    {
-      "id": "52268",
-      "name": "Cryptbloom boots",
-      "buy": 24539515,
-      "sell": 29965357,
-      "ts": 1798341822,
-      "min_low": 24515000,
-      "max_high": 29499311
-    },
-    {
-      "id": "56104",
-      "name": "Dracolich coif",
-      "buy": 32532500,
-      "sell": 48779182,
-      "ts": 1798341822,
-      "min_low": 32500000,
-      "max_high": 45929604
-    },
-    {
-      "id": "56100",
-      "name": "Dracolich vambraces",
-      "buy": 15023008,
-      "sell": 23759998,
-      "ts": 1798341822,
-      "min_low": 15008000,
-      "max_high": 22000000
-    },
-    {
-      "id": "51782",
-      "name": "Staff of Armadyl's fractured shaft",
-      "buy": 305803158,
-      "sell": 330660990,
-      "ts": 1798341822,
-      "min_low": 307309000,
-      "max_high": 305000000
-    },
-    {
-      "id": "20139",
-      "name": "Torva platebody",
-      "buy": 53166226,
-      "sell": 60054750,
-      "ts": 1798341822,
-      "min_low": 53000000,
-      "max_high": 58499999
-    },
-    {
-      "id": "11700",
-      "name": "Zamorak godsword",
-      "buy": 1001961,
-      "sell": 1963858,
-      "ts": 1798341822,
-      "min_low": 861011,
-      "max_high": 2075000
-    },
-    {
-      "id": "43393",
-      "name": "Greater Barge ability codex",
-      "buy": 117534263,
-      "sell": 124460331,
-      "ts": 1798341822,
-      "min_low": 118888888,
-      "max_high": 123989000
-    },
-    {
-      "id": "56096",
-      "name": "Dracolich boots",
-      "buy": 16179054,
-      "sell": 23868212,
-      "ts": 1798341822,
-      "min_low": 16162892,
-      "max_high": 22000000
-    },
-    {
-      "id": "28611",
-      "name": "Tectonic robe top",
-      "buy": 22677729,
-      "sell": 26730000,
-      "ts": 1798341822,
-      "min_low": 26667056,
-      "max_high": 27000000
-    },
-    {
       "id": "43164",
       "name": "Ancient scale",
       "buy": 894168,
@@ -296,7 +44,7 @@
       "sell": 13819,
       "ts": 1798351696,
       "min_low": 12000,
-      "max_high": 13362
+      "max_high": 13940
     },
     {
       "id": "52802",
@@ -368,7 +116,7 @@
       "sell": 13819,
       "ts": 1798351696,
       "min_low": 12000,
-      "max_high": 13362
+      "max_high": 13940
     },
     {
       "id": "52802",
@@ -485,7 +233,7 @@
       "sell": 124302138,
       "ts": 1798351696,
       "min_low": 118888888,
-      "max_high": 123989000
+      "max_high": 124999999
     },
     {
       "id": "33505",
@@ -494,7 +242,7 @@
       "sell": 1078151,
       "ts": 1798351696,
       "min_low": 1013782,
-      "max_high": 1068159
+      "max_high": 1085284
     },
     {
       "id": "37046",
@@ -521,7 +269,7 @@
       "sell": 9514100,
       "ts": 1798359913,
       "min_low": 8777000,
-      "max_high": 9712439
+      "max_high": 9999997
     },
     {
       "id": "55339",
@@ -593,7 +341,7 @@
       "sell": 9514100,
       "ts": 1798359913,
       "min_low": 8777000,
-      "max_high": 9712439
+      "max_high": 9999997
     },
     {
       "id": "55339",
@@ -665,7 +413,7 @@
       "sell": 301605462,
       "ts": 1798359913,
       "min_low": 281808253,
-      "max_high": 302499145
+      "max_high": 303000000
     },
     {
       "id": "56100",
@@ -728,7 +476,7 @@
       "sell": 8392230,
       "ts": 1798359913,
       "min_low": 8300002,
-      "max_high": 8477000
+      "max_high": 8477163
     },
     {
       "id": "37046",
@@ -776,5 +524,76 @@
       "max_high": 1956707
     }
   ],
-  "history": {}
+  "history": {
+    "1393": [
+      1,
+      1
+    ],
+    "57185": [
+      1,
+      1
+    ],
+    "29322": [
+      1,
+      1
+    ],
+    "58998": [
+      1,
+      1
+    ],
+    "1395": [
+      1,
+      1
+    ],
+    "47282": [
+      1
+    ],
+    "52802": [
+      1,
+      1
+    ],
+    "47715": [
+      1,
+      1
+    ],
+    "30027": [
+      1
+    ],
+    "51772": [
+      0
+    ],
+    "50462": [
+      0
+    ],
+    "50457": [
+      0
+    ],
+    "52268": [
+      0
+    ],
+    "56104": [
+      0
+    ],
+    "56100": [
+      0
+    ],
+    "51782": [
+      0
+    ],
+    "20139": [
+      0
+    ],
+    "11700": [
+      1
+    ],
+    "43393": [
+      0
+    ],
+    "56096": [
+      0
+    ],
+    "28611": [
+      0
+    ]
+  }
 }
