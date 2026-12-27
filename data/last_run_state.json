@@ -1,29 +1,29 @@
 {
-  "version": "4.0.0",
-  "last_run_utc": "2026-12-27 03:43 UTC",
+  "version": "4.0.1",
+  "last_run_utc": "2026-12-27 03:52 UTC",
   "roster_count": 239,
-  "urgent_dips": 23,
+  "urgent_dips": 30,
   "live_board_message_id": "1586585514436202633",
   "top_price_sigs": {
+    "Elite Dracolich hauberk": {
+      "sig": "281088808:301605462",
+      "since": 1798343557
+    },
+    "Elite Dracolich chaps": {
+      "sig": "263464366:279048143",
+      "since": 1798343557
+    },
+    "Third age druidic robe bottom": {
+      "sig": "107270054:149086411",
+      "since": 1798343557
+    },
+    "Large crate (vintage components)": {
+      "sig": "3451810:3883074",
+      "since": 1798343557
+    },
     "Brooch of the Gods": {
       "sig": "70047484:84001495",
       "since": 1798341822
-    },
-    "Virtus armour set (Pack)": {
-      "sig": "69308055:84150000",
-      "since": 1798341822
-    },
-    "Cryptbloom boots": {
-      "sig": "24544520:29965357",
-      "since": 1798342428
-    },
-    "Alchemical hydrix": {
-      "sig": "76645989:82483659",
-      "since": 1798343035
-    },
-    "Dracolich coif": {
-      "sig": "32532500:48779182",
-      "since": 1798343035
     }
   }
 }

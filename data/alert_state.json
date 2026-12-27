@@ -2,12 +2,12 @@
   "dip:51094": 1798261033,
   "dip:50457": 1798340309,
   "dip:40600": 1798323268,
-  "dip:56100": 1798334094,
-  "dip:56096": 1798320830,
+  "dip:56100": 1798343557,
+  "dip:56096": 1798343557,
   "flash:Adrenaline crystal": 1798261033,
   "flash:Aggression potion (4)": 1798261033,
   "flash:Banite stone spirit": 1798261033,
-  "last_periodic_brief_ts": 1798343035,
+  "last_periodic_brief_ts": 1798343557,
   "flash:Acadia frame": 1798261962,
   "flash:Adamant dart tip": 1798261962,
   "dip:20139": 1798262523,
@@ -49,5 +49,6 @@
   "flash:Varrock teleport (item)": 1798334094,
   "flash:White marble": 1798340309,
   "dip:43393": 1798343035,
-  "flash:Venomous dinosaur (unchecked)": 1798337241
+  "flash:Venomous dinosaur (unchecked)": 1798337241,
+  "flash:Black chinchompa": 1798343557
 }
