@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798359913,
+  "last_snap_ts": 1798369919,
   "pending": [
     {
       "id": "43164",
@@ -16,7 +16,7 @@
       "buy": 70402,
       "sell": 87823,
       "ts": 1798351696,
-      "min_low": 68225,
+      "min_low": 68082,
       "max_high": 76684
     },
     {
@@ -88,7 +88,7 @@
       "buy": 70402,
       "sell": 87823,
       "ts": 1798351696,
-      "min_low": 68225,
+      "min_low": 68082,
       "max_high": 76684
     },
     {
@@ -295,8 +295,8 @@
       "buy": 68857,
       "sell": 73920,
       "ts": 1798359913,
-      "min_low": 68225,
-      "max_high": 74683
+      "min_low": 68082,
+      "max_high": 74999
     },
     {
       "id": "48499",
@@ -332,7 +332,7 @@
       "sell": 15758,
       "ts": 1798359913,
       "min_low": 13600,
-      "max_high": 15997
+      "max_high": 15999
     },
     {
       "id": "50163",
@@ -367,8 +367,8 @@
       "buy": 68857,
       "sell": 73920,
       "ts": 1798359913,
-      "min_low": 68225,
-      "max_high": 74683
+      "min_low": 68082,
+      "max_high": 74999
     },
     {
       "id": "48499",
@@ -395,7 +395,7 @@
       "sell": 15758,
       "ts": 1798359913,
       "min_low": 13600,
-      "max_high": 15997
+      "max_high": 15999
     },
     {
       "id": "47716",
@@ -431,7 +431,7 @@
       "sell": 15216003,
       "ts": 1798359913,
       "min_low": 11111000,
-      "max_high": 17816566
+      "max_high": 18959000
     },
     {
       "id": "50457",
@@ -476,7 +476,7 @@
       "sell": 8392230,
       "ts": 1798359913,
       "min_low": 8300002,
-      "max_high": 8477163
+      "max_high": 8699061
     },
     {
       "id": "37046",
@@ -511,7 +511,7 @@
       "buy": 29229374,
       "sell": 41461947,
       "ts": 1798359913,
-      "min_low": 29200174,
+      "min_low": 29050147,
       "max_high": 38105661
     },
     {
@@ -522,6 +522,240 @@
       "ts": 1798359913,
       "min_low": 1600000,
       "max_high": 1956707
+    },
+    {
+      "id": "52806",
+      "name": "Powder of penance",
+      "buy": 824999,
+      "sell": 936112,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "18832",
+      "name": "Frost dragon bones",
+      "buy": 18960,
+      "sell": 20240,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49476",
+      "name": "Malachite green",
+      "buy": 7465,
+      "sell": 8031,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 68773,
+      "sell": 74308,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52806",
+      "name": "Powder of penance",
+      "buy": 824999,
+      "sell": 936112,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "18832",
+      "name": "Frost dragon bones",
+      "buy": 18960,
+      "sell": 20240,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49476",
+      "name": "Malachite green",
+      "buy": 7465,
+      "sell": 8031,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15329",
+      "name": "Super prayer (3)",
+      "buy": 14665,
+      "sell": 19399,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44806",
+      "name": "Luminite stone spirit",
+      "buy": 510,
+      "sell": 593,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44838",
+      "name": "Orikalkum bar",
+      "buy": 7182,
+      "sell": 8353,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 68773,
+      "sell": 74308,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42954",
+      "name": "Onyx dust",
+      "buy": 9973,
+      "sell": 10757,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56114",
+      "name": "Elite Dracolich hauberk",
+      "buy": 282090061,
+      "sell": 301167920,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43393",
+      "name": "Greater Barge ability codex",
+      "buy": 109081013,
+      "sell": 124174434,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 11122111,
+      "sell": 15347508,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51782",
+      "name": "Staff of Armadyl's fractured shaft",
+      "buy": 305803158,
+      "sell": 330660495,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 53166226,
+      "sell": 60018416,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7642009,
+      "sell": 8612070,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37034",
+      "name": "Anima Core helm of Zaros",
+      "buy": 7609445,
+      "sell": 8513998,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37043",
+      "name": "Anima Core helm of Zamorak",
+      "buy": 5313263,
+      "sell": 7480440,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28611",
+      "name": "Tectonic robe top",
+      "buy": 23267649,
+      "sell": 26730000,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5332626,
+      "sell": 6625961,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52032",
+      "name": "Enhanced nightmare gauntlets",
+      "buy": 29079197,
+      "sell": 41461947,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37049",
+      "name": "Anima Core legs of Zamorak",
+      "buy": 5345827,
+      "sell": 6633000,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11698",
+      "name": "Saradomin godsword",
+      "buy": 1344528,
+      "sell": 1937139,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28614",
+      "name": "Tectonic robe bottom",
+      "buy": 15511766,
+      "sell": 21274110,
+      "ts": 1798369919,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
