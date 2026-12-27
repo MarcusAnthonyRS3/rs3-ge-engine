@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.7"
+VERSION = "4.1.8"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -104,6 +104,14 @@ DECANT_ARB_CSV = ROOT_DIR / "decant_arb.csv"
 MACHINE_ARB_CSV = ROOT_DIR / "machine_arbitrage.csv"
 ENGINE_HEALTH_CSV = ROOT_DIR / "engine_health_log.csv"
 THIN_BOOK_CSV = ROOT_DIR / "thin_book_tracker.csv"
+ITEM_CHECKS_CSV = ROOT_DIR / "item_checks.csv"
+ITEM_CHECKS_HEADERS = [
+    "Time_CST", "Time_UTC", "Item_Name", "Item_ID", "F2P", "Verdict",
+    "Live_IB", "IB_Age", "Live_IS", "IS_Age", "Gross_Spread", "Net_Per_Item",
+    "Net_ROI_Pct", "BreakEven_Sell", "Limit_4h", "Daily_Vol", "H1_Vol_Flow",
+    "Range_30d", "Dip_Stats", "Suggested_Plan", "Trend_History",
+    "Arb_And_Exposure", "Full_Discord_Report",
+]
 
 # Constants
 BOND_ITEM_ID = 29492
@@ -3261,6 +3269,30 @@ def _fetch_weird_gloop_single_history(item_id: int) -> Dict[str, Any]:
     return out
 
 
+def _ensure_item_checks_csv_exists() -> None:
+    """Ensure item_checks.csv exists with headers so Google Sheet IMPORTDATA never errors."""
+    if not ITEM_CHECKS_CSV.exists():
+        write_csv(ITEM_CHECKS_CSV, ITEM_CHECKS_HEADERS, [])
+
+
+def _append_item_check_csv(row: List[Any], max_rows: int = 50) -> None:
+    """Prepend the newest item check to item_checks.csv (keeping latest max_rows, newest on top)."""
+    existing: List[List[str]] = []
+    for candidate in (ITEM_CHECKS_CSV, DATA_DIR / "item_checks.csv"):
+        if candidate.exists():
+            try:
+                with candidate.open("r", encoding="utf-8", newline="") as f:
+                    reader = list(csv.reader(f))
+                if len(reader) > 1:
+                    existing = reader[1:]
+                break
+            except Exception:
+                pass
+    clean_row = [str(v).replace("\r\n", " || ").replace("\n", " || ").replace("\r", " ") for v in row]
+    merged = [clean_row] + existing[: max(0, max_rows - 1)]
+    write_csv(ITEM_CHECKS_CSV, ITEM_CHECKS_HEADERS, merged)
+
+
 def run_single_item_check(
     query: str,
     now_utc: dt.datetime,
@@ -3544,6 +3576,56 @@ def run_single_item_check(
 
     ping_uid = str(cfg.get("discord_ping_user_id", "") or "").strip()
     msg = "\n".join(lines)
+    try:
+        _daily_vol_str = fmt_daily_vol(
+            resolve_daily_vol(iid, volumes, None, h1, float(wg.get("avg_vol_30d") or 0))
+        )
+        _range_str = (
+            f"{low_30:,} - {high_30:,}{pos_30_str} | Guide {int(wg.get('guide') or 0):,}"
+            if (low_30 > 0 and high_30 > 0)
+            else f"Guide {int(wg.get('guide') or 0):,}" if wg else ""
+        )
+        _dip_str = (
+            f"p10 {p10:,} | Med {med:,} | p80 {p80:,} | Wknd {wknd_disc*100:+.1f}% | "
+            f"Reb {reb_rate*100:.0f}% ({dip_cnt} dips, avg {reb_h:.0f}h)"
+            if ts_stats
+            else ""
+        )
+        _plan_str = (
+            f"Bid {semi_bid:,} -> Fast {fast_sell:,} ({fast_net_1:+,} / {fast_roi*100:+.1f}%) | "
+            f"Greedy {greedy_sell:,} ({greedy_net_1:+,} / {greedy_roi*100:+.1f}%)"
+        )
+        _trend_str = " | ".join(h.replace("`", "") for h in horizon_entries)
+        _arb_exp_parts = [a.replace("\n", " / ") for a in arb_lines]
+        if exposure_lines:
+            _arb_exp_parts.append("Exposure: " + " ; ".join(exposure_lines))
+        _append_item_check_csv([
+            fmt_texas_time(now_utc),
+            now_str,
+            name,
+            iid,
+            is_f2p,
+            verdict,
+            live_ib,
+            ib_age,
+            live_is,
+            is_age,
+            gross_spread,
+            net_1,
+            f"{roi_1*100:+.2f}%",
+            be_sell,
+            limit,
+            _daily_vol_str,
+            f"{h1_vol:,} | {flow_lbl}",
+            _range_str,
+            _dip_str,
+            _plan_str,
+            _trend_str,
+            " || ".join(_arb_exp_parts),
+            msg,
+        ])
+    except Exception as _csv_err:
+        print(f"[WARN] Failed writing item_checks.csv: {_csv_err}")
     print(msg)
     if webhook:
         out_msg = f"<@{ping_uid}>\n{msg}" if ping_uid else msg
@@ -3981,6 +4063,8 @@ def main() -> None:
     real_wins = sum(1 for r in real_trades if r.get("Result", "").upper() == "WIN")
     real_net = sum(parse_num(r.get("Real_Net_GP"), 0) for r in real_trades if r.get("Item_Name"))
     real_wr = (real_wins / real_count) if real_count > 0 else 0.0
+
+    _ensure_item_checks_csv_exists()
 
     # 7. Build Dashboard & Latest_Brief (NO DXP fields anywhere!)
     monday_guard = "ON" if is_monday_update_guard(now_utc) else "OFF"
