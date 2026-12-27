@@ -1,6 +1,29 @@
 {
-  "version": "3.9.5",
-  "last_run_utc": "2026-12-27 02:58 UTC",
-  "roster_count": 119,
-  "urgent_dips": 26
+  "version": "4.0.0",
+  "last_run_utc": "2026-12-27 03:23 UTC",
+  "roster_count": 239,
+  "urgent_dips": 25,
+  "live_board_message_id": "1586585514436202633",
+  "top_price_sigs": {
+    "Fractured Staff of Armadyl": {
+      "sig": "933000000:974763900",
+      "since": 1798341822
+    },
+    "Brooch of the Gods": {
+      "sig": "70047484:84001495",
+      "since": 1798341822
+    },
+    "Virtus armour set (Pack)": {
+      "sig": "69308055:84150000",
+      "since": 1798341822
+    },
+    "Alchemical hydrix": {
+      "sig": "76042684:82483659",
+      "since": 1798341822
+    },
+    "Cryptbloom boots": {
+      "sig": "24539515:29965357",
+      "since": 1798341822
+    }
+  }
 }
