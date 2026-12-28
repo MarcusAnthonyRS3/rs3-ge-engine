@@ -1,11 +1,11 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 20:22 UTC",
+  "last_run_utc": "2026-12-28 20:25 UTC",
   "roster_count": 239,
   "urgent_dips": 8,
-  "live_board_message_id": "1587204109465952418",
+  "live_board_message_id": "1587204823466643599",
   "live_board_message_ids": [
-    "1587204109465952418"
+    "1587204823466643599"
   ],
   "top_price_sigs": {
     "Malevolent cuirass": {
@@ -13,8 +13,8 @@
       "since": 1798489055
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "11928236:18315000",
-      "since": 1798489055
+      "sig": "12074147:18315000",
+      "since": 1798489512
     },
     "Anima Core legs of Zaros": {
       "sig": "7573828:8242931",
