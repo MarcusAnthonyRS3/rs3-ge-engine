@@ -63,8 +63,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.0.0"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/5.0.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "5.1.0"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -91,6 +91,8 @@ WATCHDOG_STATE_PATH = DATA_DIR / "watchdog_state.json"
 VOL_HISTORY_PATH = DATA_DIR / "vol_history.json"
 SELF_GRADE_PATH = DATA_DIR / "self_grade_ledger.json"
 THIN_BOOK_STATE_PATH = DATA_DIR / "thin_book_state.json"
+OUTCOMES_STATE_PATH = DATA_DIR / "call_outcomes_pending.json"
+NEWS_CACHE_PATH = DATA_DIR / "news_cache.json"
 
 # Output CSVs (kept in repo root for Google Sheet Apps Script / IMPORTDATA)
 DASHBOARD_CSV = ROOT_DIR / "dashboard.csv"
@@ -104,6 +106,8 @@ DECANT_ARB_CSV = ROOT_DIR / "decant_arb.csv"
 MACHINE_ARB_CSV = ROOT_DIR / "machine_arbitrage.csv"
 ENGINE_HEALTH_CSV = ROOT_DIR / "engine_health_log.csv"
 THIN_BOOK_CSV = ROOT_DIR / "thin_book_tracker.csv"
+CALL_OUTCOMES_CSV = ROOT_DIR / "call_outcomes.csv"
+MARKET_REGIME_CSV = ROOT_DIR / "market_regime_log.csv"
 ITEM_CHECKS_CSV = ROOT_DIR / "item_checks.csv"
 ITEM_CHECKS_HEADERS = [
     "Time_CST", "Time_UTC", "Item_Name", "Item_ID", "F2P", "Verdict",
@@ -1078,10 +1082,16 @@ def upsert_live_board_messages(
     return new_ids
 
 
-def load_self_grade_blacklist(min_samples: int = 3, max_wr: float = 0.35) -> Dict[int, Tuple[int, int, float]]:
-    """Return {item_id: (wins, total, wr)} for items that failed 6h self-grading (WR < 35% with n >= 3)."""
+def load_self_grade_blacklist(
+    min_samples: int = 3,
+    max_wr: float = 0.35,
+    half_life_days: float = 14.0,
+    now_ts: Optional[int] = None,
+) -> Dict[int, Tuple[int, int, float]]:
+    """Return {item_id: (wins, total, decayed_wr)} using 14-day exponential decay (backwards-compatible with raw [0,1] lists)."""
     ledger = load_json(SELF_GRADE_PATH, {})
     hist = ledger.get("history", {}) if isinstance(ledger, dict) else {}
+    cur_ts = int(now_ts) if now_ts is not None else int(time.time())
     bl: Dict[int, Tuple[int, int, float]] = {}
     for k, outcomes in hist.items():
         if not isinstance(outcomes, list) or len(outcomes) < min_samples:
@@ -1090,12 +1100,392 @@ def load_self_grade_blacklist(min_samples: int = 3, max_wr: float = 0.35) -> Dic
             iid = int(k)
         except Exception:
             continue
-        wins = sum(1 for x in outcomes if int(x) == 1)
-        tot = len(outcomes)
-        wr = wins / float(tot)
+        w_wins = 0.0
+        w_tot = 0.0
+        raw_wins = 0
+        raw_tot = 0
+        for ent in outcomes:
+            if isinstance(ent, dict):
+                ok = 1 if int(ent.get("ok", 0)) == 1 else 0
+                ets = int(ent.get("ts", cur_ts))
+                age_d = max(0.0, (cur_ts - ets) / 86400.0)
+                if age_d > 45.0:
+                    continue
+                wt = 0.5 ** (age_d / max(1.0, half_life_days))
+            else:
+                ok = 1 if int(ent) == 1 else 0
+                wt = 1.0
+            raw_wins += ok
+            raw_tot += 1
+            w_wins += ok * wt
+            w_tot += wt
+        if raw_tot < min_samples or w_tot <= 0.5:
+            continue
+        wr = w_wins / w_tot
         if wr < max_wr:
-            bl[iid] = (wins, tot, wr)
+            bl[iid] = (raw_wins, raw_tot, wr)
     return bl
+
+
+# =============================================================================
+# v5.1.0 QUANT MICROSTRUCTURE, REGIME CLASSIFIER & MULTI-HORIZON OUTCOME ENGINE
+# =============================================================================
+
+def compute_ofi(h5m_row: Dict[str, Any], h1_row: Dict[str, Any]) -> Tuple[float, float]:
+    """Compute 5m and 1h Order-Flow Imbalance: (highVol - lowVol) / (highVol + lowVol) in [-1, +1]."""
+    def _ofi(row: Dict[str, Any]) -> float:
+        if not isinstance(row, dict):
+            return 0.0
+        hv = float(row.get("highPriceVolume") or 0)
+        lv = float(row.get("lowPriceVolume") or 0)
+        tot = hv + lv
+        return round((hv - lv) / tot, 3) if tot > 0 else 0.0
+    return _ofi(h5m_row), _ofi(h1_row)
+
+
+def compute_vwap(h5m_row: Dict[str, Any], h1_row: Dict[str, Any]) -> int:
+    """Volume-Weighted Average Price across 5m and 1h windows (resistant to 1-unit spikes)."""
+    num = 0.0
+    den = 0.0
+    for row in (h5m_row, h1_row):
+        if not isinstance(row, dict):
+            continue
+        ah = float(row.get("avgHighPrice") or 0)
+        hv = float(row.get("highPriceVolume") or 0)
+        al = float(row.get("avgLowPrice") or 0)
+        lv = float(row.get("lowPriceVolume") or 0)
+        if ah > 0 and hv > 0:
+            num += ah * hv
+            den += hv
+        if al > 0 and lv > 0:
+            num += al * lv
+            den += lv
+    return int(round(num / den)) if den > 0 else 0
+
+
+def is_single_print_spike(l_row: Dict[str, Any], h1_row: Dict[str, Any]) -> bool:
+    """Detect thin-book 1-unit instabuy spikes: live IB > 1.08x 1h avgHigh with <=2 hourly high-prints."""
+    if not isinstance(l_row, dict) or not isinstance(h1_row, dict):
+        return False
+    ib = int(l_row.get("high") or 0)
+    avg_hi = int(h1_row.get("avgHighPrice") or 0)
+    hv = int(h1_row.get("highPriceVolume") or 0)
+    if ib > 0 and avg_hi > 0 and hv <= 2 and ib > int(avg_hi * 1.08):
+        return True
+    return False
+
+
+def compute_14d_zscore(live_price: int, ts_st: Dict[str, Any], mc_st: Dict[str, Any]) -> Optional[float]:
+    """Volatility-normalized Z-score: (live_price - median) / (volatility * median)."""
+    med = float(ts_st.get("median") or mc_st.get("median_30d") or 0)
+    volat = float(ts_st.get("volatility_pct") or 0.0)
+    if live_price <= 0 or med <= 0:
+        return None
+    std_gp = max(med * max(0.015, volat), 1.0)
+    z = (float(live_price) - med) / std_gp
+    return round(max(-5.0, min(5.0, z)), 2)
+
+
+def compute_structural_floor(iid: int, info: Dict[str, Any]) -> Tuple[int, str]:
+    """Return hard RS3 structural price floor (High Alch floor - 585 overhead) for asymmetric downside protection."""
+    ha = int(info.get("highalch") or 0)
+    if ha >= 10_000:
+        return max(0, ha - 585), "ALCH_FLOOR"
+    return 0, ""
+
+
+def classify_rs3_sector(name: str, bucket: str = "") -> str:
+    """Group RS3 items into market sectors for cross-sectional relative-strength tracking."""
+    nl = str(name or "").lower()
+    bl = str(bucket or "").upper()
+    if "CODEX" in bl or "codex" in nl or "incantation" in nl:
+        return "CODEX"
+    if "EOF" in bl or "ALCH" in bl or "HYDRIX" in bl or any(k in nl for k in ("hydrix", "onyx", "finality", "souls", "reaper", "brooch", "grace of the elves", "luck of the dwarves", "fortunate")):
+        return "EOF_INVENTION"
+    if any(k in nl for k in ("potion", "flask", "bomb", "powder", "rune", "arrow", "bolt", "chinchompa", "blubber", "sailfish", "incense", "charge")):
+        return "CONSUMABLES"
+    if any(k in nl for k in ("partyhat", "santa hat", "h'ween", "halloween", "mask", "dye", "phat", "walk token")):
+        return "RARES_CLUES"
+    if any(k in nl for k in ("bar", "ore", "log", "plank", "cloth", "hide", "leather", "herb", "seed", "energy", "crate", "chronote", "talisman")):
+        return "SKILLING_MATS"
+    return "PVM_GEAR"
+
+
+def fetch_rs3_news_tag(now_utc: dt.datetime, now_ts: int) -> str:
+    """Check cached RS3 official news RSS (6h cache) to tag game updates / patch days."""
+    cache = load_json(NEWS_CACHE_PATH, {})
+    if isinstance(cache, dict) and (now_ts - int(cache.get("ts", 0))) < 21600 and cache.get("tag"):
+        return str(cache["tag"])
+    tag = "MON_UPDATE" if (now_utc.weekday() == 0 and 9 <= now_utc.hour <= 16) else "NONE"
+    try:
+        req = urllib.request.Request(RS_NEWS_RSS, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            xml_txt = resp.read().decode("utf-8", errors="ignore")
+        m_title = re.search(r"<item>.*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>.*?<pubDate>(.*?)</pubDate>", xml_txt, flags=re.S)
+        if m_title:
+            title_s = re.sub(r"\s+", " ", m_title.group(1)).strip()[:55]
+            pub_s = m_title.group(2).strip()
+            # Tag if published within last 24h
+            try:
+                from email.utils import parsedate_to_datetime
+                pdt = parsedate_to_datetime(pub_s)
+                if pdt.tzinfo is None:
+                    pdt = pdt.replace(tzinfo=dt.timezone.utc)
+                if (now_utc - pdt).total_seconds() <= 86400:
+                    tag = f"NEWS: {title_s}"
+            except Exception:
+                pass
+    except Exception:
+        pass
+    save_json(NEWS_CACHE_PATH, {"ts": now_ts, "tag": tag})
+    return tag
+
+
+def compute_market_regime(
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+    macro_cache: Dict[str, Any],
+    fresh_2h_count: int,
+) -> Dict[str, Any]:
+    """Classify overall GE market weather (Market Breadth + Spread Width + Stale-API Circuit Breaker)."""
+    if fresh_2h_count < 150:
+        return {
+            "regime": "FEED_STALE",
+            "feed_stale": True,
+            "breadth_below_pct": 0.0,
+            "median_spread_pct": 0.0,
+            "sample_n": 0,
+            "top_sector": "N/A",
+            "weak_sector": "N/A",
+        }
+    mc_items = macro_cache.get("items", {}) if isinstance(macro_cache, dict) else {}
+    below_cnt = 0
+    tot_cnt = 0
+    spreads: List[float] = []
+    sector_slopes: Dict[str, List[float]] = {}
+    for sk, mrow in mc_items.items():
+        if not isinstance(mrow, dict):
+            continue
+        med30 = float(mrow.get("median_30d") or 0)
+        lrow = latest.get(str(sk), {})
+        lo = int(lrow.get("low") or 0)
+        hi = int(lrow.get("high") or 0)
+        if med30 > 0 and lo > 0:
+            tot_cnt += 1
+            if lo < med30 * 0.99:
+                below_cnt += 1
+        if lo > 0 and hi > lo:
+            sp = (hi - lo) / float(lo)
+            if 0.0 < sp < 0.50:
+                spreads.append(sp)
+        slp = float(mrow.get("slope_30d") or 0.0)
+        try:
+            nm = str(mapping.get(int(sk), {}).get("name", ""))
+        except Exception:
+            nm = ""
+        if nm and slp != 0.0:
+            sec = classify_rs3_sector(nm)
+            sector_slopes.setdefault(sec, []).append(slp)
+
+    breadth_pct = round((below_cnt / float(tot_cnt)) * 100.0, 1) if tot_cnt >= 10 else 50.0
+    med_sp = round(statistics.median(spreads) * 100.0, 2) if spreads else 0.0
+    if breadth_pct >= 65.0:
+        regime = "RISK_OFF_DUMP"
+    elif breadth_pct <= 35.0:
+        regime = "BOUNCE_RECOVERY"
+    else:
+        regime = "NORMAL_CHOP"
+
+    sec_avgs = {s: (sum(vs) / len(vs)) for s, vs in sector_slopes.items() if len(vs) >= 3}
+    top_sec = max(sec_avgs.items(), key=lambda x: x[1])[0] if sec_avgs else "N/A"
+    weak_sec = min(sec_avgs.items(), key=lambda x: x[1])[0] if sec_avgs else "N/A"
+    return {
+        "regime": regime,
+        "feed_stale": False,
+        "breadth_below_pct": breadth_pct,
+        "median_spread_pct": med_sp,
+        "sample_n": tot_cnt,
+        "top_sector": top_sec,
+        "weak_sector": weak_sec,
+    }
+
+
+CALL_OUTCOMES_HEADERS = [
+    "Snap_UTC", "CST_Hour", "DOW", "Regime", "News_Tag", "Shadow_Blocked", "Block_Reason",
+    "Lane", "Sector", "Item_Name", "Item_ID", "Bid", "Sell_Target", "Vol_Daily",
+    "Slope_30d_Pct", "OFI_1h", "ZScore_14d", "Floor_Dist_Pct",
+    "Buy_Hit_6h", "Sell_Hit_6h", "Buy_Hit_24h", "Sell_Hit_24h", "Buy_Hit_48h", "Sell_Hit_48h",
+    "Max_Drawdown_Pct", "Est_Net_ROI_Pct", "Realized_Sim_GP_SlotHr",
+]
+
+
+def update_call_outcomes(
+    now_ts: int,
+    now_utc: dt.datetime,
+    now_str: str,
+    new_snapshots: List[Dict[str, Any]],
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+    regime_info: Dict[str, Any],
+    news_tag: str,
+) -> Dict[str, Any]:
+    """Multi-horizon (6h / 24h / 48h) outcome tracker + shadow-grader for blocked calls."""
+    state = load_json(OUTCOMES_STATE_PATH, {"last_snap_ts": 0, "pending": []})
+    pending: List[Dict[str, Any]] = list(state.get("pending", []))
+    graduated_rows: List[List[Any]] = []
+    still_pending: List[Dict[str, Any]] = []
+
+    for rec in pending:
+        sid = str(rec.get("id", ""))
+        lr = latest.get(sid, {})
+        hr = h1.get(sid, {})
+        cur_lo = int(lr.get("low") or hr.get("avgLowPrice") or 0)
+        cur_hi = int(lr.get("high") or hr.get("avgHighPrice") or 0)
+        bid = int(rec.get("bid", 0))
+        sell_t = int(rec.get("sell", 0))
+        age_h = (now_ts - int(rec.get("ts", now_ts))) / 3600.0
+
+        if cur_lo > 0:
+            rec["min_low"] = min(int(rec.get("min_low") or cur_lo), cur_lo)
+        if cur_hi > 0:
+            rec["max_high"] = max(int(rec.get("max_high") or cur_hi), cur_hi)
+
+        # Pessimistic fill checks: buy fills if market traded <= bid; sell fills after buy if market traded >= sell_t
+        if cur_lo > 0 and bid > 0 and cur_lo <= bid:
+            rec["buy_hit"] = True
+            if not rec.get("buy_hit_h"):
+                rec["buy_hit_h"] = round(age_h, 2)
+        if rec.get("buy_hit") and cur_hi > 0 and sell_t > 0 and cur_hi >= sell_t:
+            rec["sell_hit"] = True
+            if not rec.get("sell_hit_h"):
+                rec["sell_hit_h"] = round(age_h, 2)
+
+        for hz in (6, 24, 48):
+            if age_h >= hz and not rec.get(f"chk_{hz}h"):
+                rec[f"chk_{hz}h"] = True
+                rec[f"buy_{hz}h"] = 1 if rec.get("buy_hit") else 0
+                rec[f"sell_{hz}h"] = 1 if rec.get("sell_hit") else 0
+
+        if age_h >= 48.0 or (rec.get("buy_hit") and rec.get("sell_hit") and age_h >= 6.0):
+            # Fill any unchecked later horizons with final hit state
+            for hz in (6, 24, 48):
+                if f"buy_{hz}h" not in rec:
+                    rec[f"buy_{hz}h"] = 1 if rec.get("buy_hit") else 0
+                    rec[f"sell_{hz}h"] = 1 if rec.get("sell_hit") else 0
+            min_l = int(rec.get("min_low") or bid)
+            dd_pct = round(((min_l - bid) / float(bid)) * 100.0, 2) if (bid > 0 and min_l > 0) else 0.0
+            est_net = int(rec.get("est_net_gp", 0))
+            hold_h = max(0.5, float(rec.get("sell_hit_h") or 48.0))
+            sim_gp_hr = int(round(est_net / hold_h)) if rec.get("sell_hit") else 0
+            graduated_rows.append([
+                rec.get("snap_utc", ""), rec.get("cst_hour", ""), rec.get("dow", ""),
+                rec.get("regime", ""), rec.get("news_tag", ""),
+                "YES" if rec.get("shadow") else "NO", rec.get("block_reason", ""),
+                rec.get("lane", ""), rec.get("sector", ""), rec.get("name", ""), rec.get("id", ""),
+                bid, sell_t, rec.get("vol", 0), rec.get("slope_30d", 0.0),
+                rec.get("ofi_1h", 0.0), rec.get("zscore", ""), rec.get("floor_dist", ""),
+                rec.get("buy_6h", 0), rec.get("sell_6h", 0),
+                rec.get("buy_24h", 0), rec.get("sell_24h", 0),
+                rec.get("buy_48h", 0), rec.get("sell_48h", 0),
+                dd_pct, rec.get("roi_pct", 0.0), sim_gp_hr,
+            ])
+        else:
+            still_pending.append(rec)
+
+    # Snapshot new calls every 2 hours (keeps dataset clean and bounded)
+    if (now_ts - int(state.get("last_snap_ts", 0))) >= 7200 and new_snapshots:
+        try:
+            cst_dt = now_utc.astimezone(ZoneInfo("America/Chicago")) if ZoneInfo else (now_utc - dt.timedelta(hours=6))
+        except Exception:
+            cst_dt = now_utc - dt.timedelta(hours=6)
+        cst_h = cst_dt.hour
+        dow_s = cst_dt.strftime("%a")
+        for sn in new_snapshots[:30]:
+            still_pending.append({
+                "ts": now_ts,
+                "snap_utc": now_str,
+                "cst_hour": cst_h,
+                "dow": dow_s,
+                "regime": regime_info.get("regime", "NORMAL_CHOP"),
+                "news_tag": news_tag,
+                "shadow": bool(sn.get("shadow", False)),
+                "block_reason": str(sn.get("block_reason", "")),
+                "lane": str(sn.get("lane", "")),
+                "sector": str(sn.get("sector", "")),
+                "name": str(sn.get("name", "")),
+                "id": int(sn.get("id", 0)),
+                "bid": int(sn.get("bid", 0)),
+                "sell": int(sn.get("sell", 0)),
+                "vol": int(sn.get("vol", 0)),
+                "slope_30d": round(float(sn.get("slope_30d", 0.0)) * 100.0, 2),
+                "ofi_1h": float(sn.get("ofi_1h", 0.0)),
+                "zscore": sn.get("zscore", ""),
+                "floor_dist": sn.get("floor_dist", ""),
+                "est_net_gp": int(sn.get("est_net_gp", 0)),
+                "roi_pct": round(float(sn.get("roi_pct", 0.0)) * 100.0, 2),
+                "min_low": int(sn.get("bid", 0)),
+                "max_high": int(sn.get("bid", 0)),
+                "buy_hit": False,
+                "sell_hit": False,
+            })
+        state["last_snap_ts"] = now_ts
+
+    state["pending"] = still_pending[-400:]
+    save_json(OUTCOMES_STATE_PATH, state)
+
+    existing_rows: List[List[Any]] = []
+    if CALL_OUTCOMES_CSV.exists():
+        with CALL_OUTCOMES_CSV.open("r", encoding="utf-8") as f:
+            rdr = csv.reader(f)
+            next(rdr, None)
+            existing_rows = list(rdr)
+    if graduated_rows or not CALL_OUTCOMES_CSV.exists():
+        merged = (graduated_rows + existing_rows)[:2000]
+        write_csv(CALL_OUTCOMES_CSV, CALL_OUTCOMES_HEADERS, merged)
+        existing_rows = merged
+    return {
+        "pending_count": len(state["pending"]),
+        "graduated_this_run": len(graduated_rows),
+        "total_logged": len(existing_rows),
+    }
+
+
+def build_weekly_learning_digest(now_cst: str, regime_info: Dict[str, Any], bl_count: int) -> str:
+    """Build 1 concise Sunday Learning Digest from call_outcomes.csv (7-day window)."""
+    if not CALL_OUTCOMES_CSV.exists():
+        return ""
+    rows: List[Dict[str, str]] = []
+    with CALL_OUTCOMES_CSV.open("r", encoding="utf-8") as f:
+        rdr = csv.DictReader(f)
+        for r in rdr:
+            rows.append(r)
+    if len(rows) < 5:
+        return (
+            f"🧠 **Weekly Learning Digest ({now_cst})**\n"
+            f"• Collecting baseline multi-horizon outcomes (`{len(rows)}` graduated so far) | Active Blacklist: `{bl_count}` items\n"
+            f"• Current Regime: `{regime_info.get('regime')}` (`{regime_info.get('breadth_below_pct')}%` below 30d med)"
+        )
+    recent = rows[:300]
+    active = [r for r in recent if r.get("Shadow_Blocked") != "YES"]
+    shadow = [r for r in recent if r.get("Shadow_Blocked") == "YES"]
+    lane_stats: Dict[str, List[int]] = {}
+    for r in active:
+        ln = r.get("Lane") or "OTHER"
+        hit = 1 if r.get("Sell_Hit_48h") == "1" else 0
+        lane_stats.setdefault(ln, []).append(hit)
+    lane_lines = [
+        f"`{ln}`: {sum(v)}/{len(v)} ({sum(v)/len(v)*100:.0f}% 48h fill)"
+        for ln, v in sorted(lane_stats.items(), key=lambda x: -(sum(x[1])/max(1, len(x[1]))))
+    ]
+    sh_avoided = sum(1 for r in shadow if r.get("Sell_Hit_48h") == "0")
+    sh_pct = (sh_avoided / len(shadow) * 100.0) if shadow else 0.0
+    return (
+        f"🧠 **Weekly Learning Digest ({now_cst})**\n"
+        f"• **Active Calls Graded (48h):** {' | '.join(lane_lines) if lane_lines else 'Calibrating'}\n"
+        f"• **Shadow-Blocked Traps Avoided:** `{sh_avoided}/{len(shadow)}` ({sh_pct:.0f}% would have failed) | **14d Blacklist:** `{bl_count}` items\n"
+        f"• **Market Weather:** `{regime_info.get('regime')}` | Strongest Sector: `{regime_info.get('top_sector')}` | Weakest: `{regime_info.get('weak_sector')}`"
+    )
 
 
 def can_send_push_alert(
@@ -1263,13 +1653,16 @@ def _split_discord_chunks(content: str, limit: int = 1900) -> List[str]:
     return chunks
 
 
-def post_discord(webhook_url: str, content: str) -> bool:
+def post_discord(webhook_url: str, content: str, silent: bool = False) -> bool:
     if not webhook_url or not content.strip():
         return False
     chunks = _split_discord_chunks(content.strip(), limit=1900)
     ok_all = True
     for idx, ch in enumerate(chunks):
-        payload = json.dumps({"content": ch}).encode("utf-8")
+        body: Dict[str, Any] = {"content": ch}
+        if silent:
+            body["flags"] = 4096  # SUPPRESS_NOTIFICATIONS
+        payload = json.dumps(body).encode("utf-8")
         req = urllib.request.Request(
             webhook_url,
             data=payload,
@@ -2170,10 +2563,15 @@ def build_high_ticket_radar(
         net_roi_fast = rs3_net_roi(semi_bid, fast_sell, iid)
         net_gp_greedy = rs3_net_per_item(semi_bid, greedy_sell, iid) * qty
 
-        # v5.0.0 Gate checks: Self-Grade Blacklist + Tight Falling-Knife (-2% 30d) + Velocity Floor (>=30/d)
+        # v5.1.0 Quant Signals: Single-Print Spike, OFI, 14d Z-Score, Structural Floor
         if "_sg_blacklist" not in locals():
             _sg_blacklist = load_self_grade_blacklist(min_samples=3, max_wr=0.35)
         sg_ban = _sg_blacklist.get(iid)
+        sp_spike = is_single_print_spike(l_row, h_row)
+        _, ofi_1h = compute_ofi({}, h_row)
+        z_14d = compute_14d_zscore(live_low if live_low > 0 else semi_bid, ts_st, mc_st)
+        fl_gp, fl_type = compute_structural_floor(iid, mapping.get(iid, {}))
+        fl_dist_pct = round(((semi_bid - fl_gp) / float(fl_gp)) * 100.0, 1) if (fl_gp > 0 and semi_bid > 0) else None
         high_vel_bounce_override = (avg_vol >= 50 and reb_rate >= 0.90 and sg_ban is None and slope_30d >= -0.08)
         falling_knife = ((slope_30d < max_30d_drop) and not high_vel_bounce_override) or (slope_90d < max_90d_drop)
         low_vol = (avg_vol < min_daily_vol)
@@ -2182,6 +2580,9 @@ def build_high_ticket_radar(
 
         if sg_ban is not None:
             signal = f"⛔ SELF-GRADE BAN ({sg_ban[0]}/{sg_ban[1]})"
+            rank_tier = 4
+        elif sp_spike:
+            signal = "⛔ SINGLE-PRINT SPIKE"
             rank_tier = 4
         elif falling_knife:
             signal = "⛔ FALLING KNIFE"
@@ -2230,8 +2631,11 @@ def build_high_ticket_radar(
         is_thin_ht = (live_low > 0 and live_high > int(live_low * 2.0))
         hmode = classify_horizon(est_h, is_thin=is_thin_ht)
         age_s = fmt_price_age(l_row, now_ts_r)
+        z_tok = f"Z {z_14d:+.1f}σ" if z_14d is not None else "Z N/A"
+        ofi_tok = f"OFI {ofi_1h:+.2f}" + (" ⚠️dump" if ofi_1h < -0.5 else "")
+        fl_tok = f" | Floor +{fl_dist_pct:.1f}% ({fl_type})" if (fl_dist_pct is not None and fl_dist_pct <= 15.0) else ""
         notes = (
-            f"{hmode} | {fmt_gp(gp_slot_hr)}/slot-hr | Score {fscore} | Dep {dep_pct}% | {rpos_s} | {age_s} | "
+            f"{hmode} | {fmt_gp(gp_slot_hr)}/slot-hr | Score {fscore} | {z_tok} | {ofi_tok}{fl_tok} | Dep {dep_pct}% | {rpos_s} | {age_s} | "
             f"{fmt_vol_lim(dvol_int, raw_limit_4h)} | Live {fmt_gp(live_low)}/{fmt_gp(live_high)} | "
             f"p10 {fmt_gp(p10_low)} | Reb {reb_rate*100:.0f}% ({avg_reb_h:.0f}h) | 30d {slope_30d*100:+.1f}%"
         )
@@ -2254,9 +2658,13 @@ def build_high_ticket_radar(
             fmt_daily_vol(dvol_int),
             notes,
         ]
+        # v5.1.0 EV/Slot-Hr ranking with OFI inflection, Z-score dislocation, and Structural Floor bonus
         speed_mult = 1.0 if (avg_reb_h <= 0 or avg_reb_h <= 24.0) else (0.90 if avg_reb_h <= 48.0 else 0.80)
         eff_reb = reb_rate if ts_st.get("dip_events", 0) > 0 else 0.70
-        exp_score = net_gp_fast * max(0.25, eff_reb) * speed_mult
+        ofi_mult = 0.75 if ofi_1h < -0.50 else (1.12 if ofi_1h >= 0.10 else 1.0)
+        z_mult = 1.15 if (z_14d is not None and z_14d <= -1.5) else 1.0
+        fl_mult = 1.15 if (fl_dist_pct is not None and fl_dist_pct <= 6.0) else 1.0
+        exp_score = gp_slot_hr * max(0.25, eff_reb) * speed_mult * ofi_mult * z_mult * fl_mult
         rows.append((rank_tier, -exp_score, row))
 
     # Comprehensive Conversion & Arbitrage Engine (Assembly, Sets, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine, Unf)
@@ -3086,6 +3494,8 @@ def scan_fast_and_swing(
 
         if lo <= 0 or hi <= lo or vol_1h < 20:
             continue
+        if is_single_print_spike(l_row, h_row):
+            continue  # v5.1.0: block 1-unit instabuy traps
 
         # Flash Dump Sniper (realistic fill cap: max 20% of 4h limit AND 50% of 1h volume)
         if avg_lo > 0 and lo < avg_lo * (1.0 - float(cfg["flash_dump_min_drop_pct"])):
@@ -4084,7 +4494,7 @@ def build_all_slots_action_lines(
             continue
         if st not in ("OPEN_BUY", "OPEN_SELL"):
             continue
-        placed_raw = str(ao.get("Placed_UTC", "")).strip()
+        placed_raw = str(ao.get("Placed_UTC", "")).strip().replace("UTC", "").replace("T", " ").rstrip("Z").strip()
         age_h = 0.0
         for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
             try:
@@ -4155,6 +4565,13 @@ def build_all_slots_action_lines(
                     else:
                         act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut @ IB `{l_ib:,}`"
                         is_action = True
+                elif ba > 0 and age_h >= 24.0 and l_ib >= int(be * 1.02):
+                    step_p = max(int(be * 1.02), l_ib - 1)
+                    tax_st = rs3_ge_tax(step_p, sid) if sid else int(step_p * 0.02)
+                    net_st = (step_p - tax_st - ba) * max(1, qty)
+                    roi_st = (step_p - tax_st - ba) / float(ba)
+                    act = f"⏱️ **STEP SELL ({age_h:.0f}h+) → `{step_p:,}`** — free slot before bagging (+{fmt_gp(net_st)} / {roi_st*100:.1f}%)"
+                    is_action = True
                 else:
                     profit_s = f" (est +{fmt_gp(net_op)})" if (ba > 0 and net_op > 0) else ""
                     act = f"✅ **HOLD** — competitive vs IB `{l_ib:,}`{profit_s}"
@@ -4460,6 +4877,24 @@ def main() -> None:
     append_local_ticks(now_ts, now_utc, roster, latest, h1)
     macro_cache = sync_weird_gloop_90d(roster_ids, now_ts)
     ts_cache = sync_wiki_timeseries(roster_ids, now_ts)
+    regime_info = compute_market_regime(mapping, latest, h1, macro_cache, fresh_2h_count)
+    news_tag = fetch_rs3_news_tag(now_utc, now_ts)
+    reg_rows: List[List[Any]] = []
+    if MARKET_REGIME_CSV.exists():
+        with MARKET_REGIME_CSV.open("r", encoding="utf-8") as f:
+            rdr = csv.reader(f)
+            next(rdr, None)
+            reg_rows = list(rdr)
+    reg_rows.insert(0, [
+        now_str, regime_info["regime"], regime_info["breadth_below_pct"],
+        regime_info["median_spread_pct"], fresh_2h_count, news_tag,
+        regime_info["top_sector"], regime_info["weak_sector"],
+    ])
+    write_csv(
+        MARKET_REGIME_CSV,
+        ["Run_UTC", "Regime", "Breadth_Below_Med_Pct", "Median_Spread_Pct", "Fresh_2h_Items", "News_Tag", "Top_Sector", "Weakest_Sector"],
+        reg_rows[:500],
+    )
 
     # 3. Run Active Offer Watchdog (15-min cadence)
     offer_brief_rows, offer_alerts, offer_discord = run_active_offer_watchdog(now_utc, now_str, cfg, mapping, latest, volumes=volumes)
@@ -4614,9 +5049,9 @@ def main() -> None:
         if _nm and _st in ("OPEN_BUY", "OPEN_SELL"):
             active_offer_names.add(_nm)
 
-    # Only push IS-SAFE Instant Arbs >= 5M (no slow arbs, no noisy dip/flash spam)
+    # Stale-API Circuit Breaker: suppress new buy/arb push alerts if Wiki feed is frozen
     fresh_arbs = []
-    for d in urgent_dips:
+    for d in ([] if regime_info.get("feed_stale") else urgent_dips):
         if not d.get("is_arb") or d.get("is_slow_arb"):
             continue
         if int(d.get("net_fast", 0)) < 5_000_000:
@@ -5047,12 +5482,75 @@ def main() -> None:
             main_recs=_main_recs, f2p_recs=_f2p_recs, cfg=cfg, compact_action_only=True,
         )
 
+        # Dedicated F2P Alt Lane (if no F2P rec yet, pick top liquid F2P item from fast/swing/category scanner)
+        if not _f2p_recs:
+            for _cr in cat_rows:
+                if str(_cr[3]).strip().upper() == "F2P" and str(_cr[2]).strip().lower() not in active_offer_names:
+                    _f2p_recs.append(f"**{_cr[2]}** (F2P Flip · Buy `{int(parse_num(_cr[4],0)):,}` → `{int(parse_num(_cr[5],0)):,}` · +{fmt_gp(int(parse_num(_cr[8],0)))})")
+                    if len(_f2p_recs) >= 2:
+                        break
+
+        # v5.1.0 Multi-Horizon Outcome Tracker + Shadow-Grader (logs active & blocked calls to call_outcomes.csv)
+        _out_snaps: List[Dict[str, Any]] = []
+        for _rr in radar_rows[:40]:
+            _r_sig = str(_rr[1])
+            _r_nm = str(_rr[3])
+            _r_id = _board_n2id.get(_r_nm.lower(), 0)
+            if not _r_id:
+                continue
+            _is_blk = _r_sig.startswith("⛔")
+            _lane = "INSTANT_ARB" if "ARB" in _r_sig else "DIP_SWING"
+            _, _ofi1 = compute_ofi({}, h1.get(str(_r_id), {}))
+            _out_snaps.append({
+                "id": _r_id, "name": _r_nm, "lane": _lane,
+                "sector": classify_rs3_sector(_r_nm, str(_rr[2])),
+                "shadow": _is_blk, "block_reason": _r_sig if _is_blk else "",
+                "bid": int(parse_num(_rr[4], 0)), "sell": int(parse_num(_rr[5], 0)),
+                "vol": resolve_daily_vol(_r_id, volumes, None, h1),
+                "slope_30d": float(parse_num(str(_rr[14]).replace("%", "").replace("+", ""), 0.0)) / 100.0,
+                "ofi_1h": _ofi1, "est_net_gp": int(parse_num(_rr[9], 0)),
+                "roi_pct": float(parse_num(str(_rr[10]).replace("%", ""), 0.0)) / 100.0,
+            })
+        for _fr in (fast_rows + swing_rows)[:10]:
+            if _fr[3] == "HOLD":
+                continue
+            _fid = _board_n2id.get(str(_fr[2]).strip().lower(), 0)
+            if not _fid:
+                continue
+            _, _ofi1 = compute_ofi({}, h1.get(str(_fid), {}))
+            _out_snaps.append({
+                "id": _fid, "name": str(_fr[2]), "lane": "FAST_FLIP",
+                "sector": classify_rs3_sector(str(_fr[2])),
+                "shadow": False, "block_reason": "",
+                "bid": int(parse_num(_fr[4], 0)), "sell": int(parse_num(_fr[5], 0)),
+                "vol": resolve_daily_vol(_fid, volumes, None, h1),
+                "slope_30d": 0.0, "ofi_1h": _ofi1,
+                "est_net_gp": int(parse_num(_fr[8], 0)),
+                "roi_pct": float(parse_num(str(_fr[9]).replace("%", ""), 0.0)) / 100.0,
+            })
+        _out_stats = update_call_outcomes(now_ts, now_utc, now_str, _out_snaps, latest, h1, regime_info, news_tag)
+
+        # Weekly Sunday Learning Digest (Sunday ~8:00 PM CST / Monday 02:00 UTC, silent)
+        if now_utc.weekday() == 0 and now_utc.hour == 2 and now_utc.minute < 15:
+            _wkey = f"weekly_learn:{now_utc.strftime('%Y-%W')}"
+            if not alert_state.get(_wkey):
+                _bl_cnt = len(load_self_grade_blacklist(min_samples=3, max_wr=0.35))
+                _wmsg = build_weekly_learning_digest(now_cst, regime_info, _bl_cnt)
+                if _wmsg and webhook:
+                    post_discord(webhook, _wmsg, silent=True)
+                alert_state[_wkey] = now_ts
+
         bag_hdr = (
             f"🎒 **Unsold Bags:** `{bag_stats['bag_count']}` items (`~{fmt_gp(bag_stats['known_cost_gp'])}` known cost)"
             if bag_stats["bag_count"] > 0 else "🎒 **Unsold Bags:** `0` tracked"
         )
+        reg_badge = (
+            "⚠️ **FEED STALE — HOLD NEW BIDS**"
+            if regime_info.get("feed_stale")
+            else f"**Weather:** `{regime_info['regime']}` (`{regime_info['breadth_below_pct']:.0f}%` <30d med)"
+        )
         telemetry_desc = (
-            f"🟢 **Updated:** `{now_cst}` | **Window:** {verdict}\n"
+            f"🟢 **Updated:** `{now_cst}` | {reg_badge}\n"
             f"{bag_hdr} | **Realized Net:** `{'+' if real_net >= 0 else ''}{fmt_gp(real_net)}`"
         )
 
@@ -5074,7 +5572,7 @@ def main() -> None:
             },
         ]
 
-        sticky_footer = "v5.0.0 Mobile Action Desk (silent auto-refresh) | 12h/5-day push cap | 30% max concentration | Bond excluded"
+        sticky_footer = "v5.1.0 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
         boards_to_post: List[Dict[str, Any]] = [{
             "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
             "description": telemetry_desc,
