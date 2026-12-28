@@ -1,11 +1,11 @@
 {
   "version": "5.1.1",
-  "last_run_utc": "2026-12-28 05:38 UTC",
+  "last_run_utc": "2026-12-28 05:47 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1586981781624725507",
+  "urgent_dips": 7,
+  "live_board_message_id": "1586983886066417667",
   "live_board_message_ids": [
-    "1586981781624725507"
+    "1586983886066417667"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
@@ -13,8 +13,8 @@
       "since": 1798434704
     },
     "Armadyl armour set (Pack)": {
-      "sig": "13802703:18258570",
-      "since": 1798436335
+      "sig": "12777732:18258570",
+      "since": 1798436837
     },
     "Tectonic robe top": {
       "sig": "24159480:26363902",
