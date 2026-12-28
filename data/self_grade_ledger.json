@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798463009,
+  "last_snap_ts": 1798472113,
   "pending": [
     {
       "id": "49979",
@@ -25,7 +25,7 @@
       "buy": 997900,
       "sell": 1053100,
       "ts": 1798453766,
-      "min_low": 991938,
+      "min_low": 991000,
       "max_high": 1068000
     },
     {
@@ -62,7 +62,7 @@
       "sell": 14948,
       "ts": 1798453766,
       "min_low": 12721,
-      "max_high": 15302
+      "max_high": 16400
     },
     {
       "id": "43357",
@@ -223,7 +223,7 @@
       "buy": 1001908,
       "sell": 1057101,
       "ts": 1798463009,
-      "min_low": 994646,
+      "min_low": 991000,
       "max_high": 1064000
     },
     {
@@ -233,7 +233,7 @@
       "sell": 6161000,
       "ts": 1798463009,
       "min_low": 5810000,
-      "max_high": 6199995
+      "max_high": 6200000
     },
     {
       "id": "49979",
@@ -350,7 +350,7 @@
       "sell": 3710,
       "ts": 1798463009,
       "min_low": 2594,
-      "max_high": 3834
+      "max_high": 4473
     },
     {
       "id": "51461",
@@ -441,6 +441,258 @@
       "ts": 1798463009,
       "min_low": 19513113,
       "max_high": 20390000
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 845800,
+      "sell": 892200,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1289018,
+      "sell": 1601163,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53060",
+      "name": "Wen arrow",
+      "buy": 779,
+      "sell": 1049,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59200",
+      "name": "Exquisite woodcutting urn (no rune)",
+      "buy": 33699,
+      "sell": 38595,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 13092,
+      "sell": 16033,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52299",
+      "name": "Deathspore arrows",
+      "buy": 1245,
+      "sell": 1610,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 347463,
+      "sell": 379052,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48674",
+      "name": "Extra fine sand",
+      "buy": 2550,
+      "sell": 2950,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53060",
+      "name": "Wen arrow",
+      "buy": 779,
+      "sell": 1049,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59200",
+      "name": "Exquisite woodcutting urn (no rune)",
+      "buy": 33699,
+      "sell": 38595,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1289018,
+      "sell": 1601163,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 13092,
+      "sell": 16033,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52299",
+      "name": "Deathspore arrows",
+      "buy": 1245,
+      "sell": 1610,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 347463,
+      "sell": 379052,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "8782",
+      "name": "Mahogany plank",
+      "buy": 817,
+      "sell": 918,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53",
+      "name": "Headless shaft",
+      "buy": 51,
+      "sell": 57,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37064",
+      "name": "Anima Core body of Sliske",
+      "buy": 8561392,
+      "sell": 10498947,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37061",
+      "name": "Anima Core helm of Sliske",
+      "buy": 8671731,
+      "sell": 10052467,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12012000,
+      "sell": 15347990,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28227",
+      "name": "Super Saradomin brew flask (6)",
+      "buy": 115130,
+      "sell": 128737,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55426",
+      "name": "Deathwarden robe top (tier 90)",
+      "buy": 3634079,
+      "sell": 4086015,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146990,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44548",
+      "name": "Grace of the elves",
+      "buy": 42452193,
+      "sell": 42065099,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1014723,
+      "sell": 1871100,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50465",
+      "name": "Essence of Finality amulet",
+      "buy": 141148439,
+      "sell": 158799971,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 66181,
+      "sell": 70475,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20135",
+      "name": "Torva full helm",
+      "buy": 19532626,
+      "sell": 22305657,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37021",
+      "name": "Crest of Sliske",
+      "buy": 8075174,
+      "sell": 8930711,
+      "ts": 1798472113,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

@@ -1,31 +1,31 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 14:58 UTC",
+  "last_run_utc": "2026-12-28 15:35 UTC",
   "roster_count": 239,
   "urgent_dips": 5,
-  "live_board_message_id": "1587122674042146851",
+  "live_board_message_id": "1587131846393602250",
   "live_board_message_ids": [
-    "1587122674042146851"
+    "1587131846393602250"
   ],
   "top_price_sigs": {
-    "Armadyl godsword": {
-      "sig": "3552982:4705427",
-      "since": 1798469926
+    "Anima Core body of Sliske": {
+      "sig": "8561392:10498947",
+      "since": 1798472113
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "12435928:18017010",
-      "since": 1798469926
+    "Anima Core helm of Sliske": {
+      "sig": "8671731:10052467",
+      "since": 1798472113
     },
     "Heart of the Warrior": {
       "sig": "12012000:15347990",
       "since": 1798456631
     },
+    "Super Saradomin brew flask (6)": {
+      "sig": "115130:128737",
+      "since": 1798472113
+    },
     "Deathwarden robe top (tier 90)": {
       "sig": "3634079:4086015",
-      "since": 1798469926
-    },
-    "Small crate (classic components)": {
-      "sig": "2913911:3146990",
       "since": 1798469926
     }
   }
