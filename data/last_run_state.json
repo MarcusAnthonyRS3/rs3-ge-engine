@@ -1,11 +1,11 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 07:31 UTC",
+  "last_run_utc": "2026-12-28 07:42 UTC",
   "roster_count": 239,
   "urgent_dips": 9,
-  "live_board_message_id": "1587010192200040550",
+  "live_board_message_id": "1587012877494263929",
   "live_board_message_ids": [
-    "1587010192200040550"
+    "1587012877494263929"
   ],
   "top_price_sigs": {
     "Armadyl godsword": {
@@ -16,13 +16,13 @@
       "sig": "5418669:6632998",
       "since": 1798443108
     },
-    "Sirenic mask": {
-      "sig": "991930:1473120",
-      "since": 1798440654
-    },
     "Anima Core helm of Zaros": {
       "sig": "7688090:8167498",
       "since": 1798443108
+    },
+    "Sirenic mask": {
+      "sig": "993807:1473120",
+      "since": 1798443744
     },
     "Heart of the Warrior": {
       "sig": "12012000:15216003",
