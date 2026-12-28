@@ -1,11 +1,11 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 15:35 UTC",
+  "last_run_utc": "2026-12-28 15:41 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587131846393602250",
+  "urgent_dips": 4,
+  "live_board_message_id": "1587133360160120855",
   "live_board_message_ids": [
-    "1587131846393602250"
+    "1587133360160120855"
   ],
   "top_price_sigs": {
     "Anima Core body of Sliske": {
@@ -20,13 +20,13 @@
       "sig": "12012000:15347990",
       "since": 1798456631
     },
-    "Super Saradomin brew flask (6)": {
-      "sig": "115130:128737",
-      "since": 1798472113
-    },
     "Deathwarden robe top (tier 90)": {
       "sig": "3634079:4086015",
       "since": 1798469926
+    },
+    "Small crate (classic components)": {
+      "sig": "2913911:3146990",
+      "since": 1798472475
     }
   }
 }
