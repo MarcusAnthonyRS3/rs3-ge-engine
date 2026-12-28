@@ -1,32 +1,32 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 13:03 UTC",
+  "last_run_utc": "2026-12-28 14:13 UTC",
   "roster_count": 239,
-  "urgent_dips": 8,
-  "live_board_message_id": "1587093662658199715",
+  "urgent_dips": 7,
+  "live_board_message_id": "1587111244333187215",
   "live_board_message_ids": [
-    "1587093662658199715"
+    "1587111244333187215"
   ],
   "top_price_sigs": {
+    "Armadyl godsword": {
+      "sig": "3557982:4705427",
+      "since": 1798467201
+    },
+    "Anima Core helm of Zaros": {
+      "sig": "7735195:8514000",
+      "since": 1798467201
+    },
     "Robes of subjugation set (Pack)": {
-      "sig": "12344760:18807277",
-      "since": 1798463009
+      "sig": "12393659:18711000",
+      "since": 1798467201
     },
     "Armadyl armour set (Pack)": {
-      "sig": "12448558:18067500",
-      "since": 1798463009
+      "sig": "13432579:18018000",
+      "since": 1798467201
     },
     "Heart of the Warrior": {
       "sig": "12012000:15347990",
       "since": 1798456631
-    },
-    "Super Saradomin brew flask (6)": {
-      "sig": "115130:128737",
-      "since": 1798453766
-    },
-    "Deathwarden robe top (tier 90)": {
-      "sig": "3634079:4086015",
-      "since": 1798463009
     }
   }
 }
