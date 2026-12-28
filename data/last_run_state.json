@@ -1,16 +1,16 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 08:18 UTC",
+  "last_run_utc": "2026-12-28 09:30 UTC",
   "roster_count": 239,
-  "urgent_dips": 9,
-  "live_board_message_id": "1587021963136729109",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587040142219018282",
   "live_board_message_ids": [
-    "1587021963136729109"
+    "1587040142219018282"
   ],
   "top_price_sigs": {
     "Robes of subjugation set (Pack)": {
-      "sig": "12384373:18315000",
-      "since": 1798444931
+      "sig": "12133334:18163741",
+      "since": 1798450249
     },
     "Immaculate alloy bar": {
       "sig": "3153150:3489904",
@@ -20,13 +20,13 @@
       "sig": "12012000:15216003",
       "since": 1798444653
     },
-    "Super Saradomin brew flask (6)": {
-      "sig": "115015:128737",
-      "since": 1798444931
+    "Small crate (classic components)": {
+      "sig": "2913911:3147898",
+      "since": 1798450249
     },
-    "Deathwarden robe top (tier 90)": {
-      "sig": "3634079:4086015",
-      "since": 1798444931
+    "Binding contract (blood reaver)": {
+      "sig": "60445:70369",
+      "since": 1798450249
     }
   }
 }
