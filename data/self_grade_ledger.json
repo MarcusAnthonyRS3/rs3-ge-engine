@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798481008,
+  "last_snap_ts": 1798489055,
   "pending": [
     {
       "id": "43164",
@@ -62,7 +62,7 @@
       "sell": 379052,
       "ts": 1798472113,
       "min_low": 343515,
-      "max_high": 388043
+      "max_high": 397900
     },
     {
       "id": "48674",
@@ -70,7 +70,7 @@
       "buy": 2550,
       "sell": 2950,
       "ts": 1798472113,
-      "min_low": 2454,
+      "min_low": 2382,
       "max_high": 3000
     },
     {
@@ -125,7 +125,7 @@
       "sell": 379052,
       "ts": 1798472113,
       "min_low": 343515,
-      "max_high": 388043
+      "max_high": 397900
     },
     {
       "id": "8782",
@@ -179,7 +179,7 @@
       "sell": 128737,
       "ts": 1798472113,
       "min_low": 115015,
-      "max_high": 119981
+      "max_high": 120790
     },
     {
       "id": "55426",
@@ -205,7 +205,7 @@
       "buy": 42452193,
       "sell": 42065099,
       "ts": 1798472113,
-      "min_low": 42000000,
+      "min_low": 41000000,
       "max_high": 42974998
     },
     {
@@ -295,7 +295,7 @@
       "buy": 5287,
       "sell": 5546,
       "ts": 1798481008,
-      "min_low": 5053,
+      "min_low": 5013,
       "max_high": 5578
     },
     {
@@ -304,7 +304,7 @@
       "buy": 746,
       "sell": 918,
       "ts": 1798481008,
-      "min_low": 670,
+      "min_low": 650,
       "max_high": 893
     },
     {
@@ -323,7 +323,7 @@
       "sell": 247316,
       "ts": 1798481008,
       "min_low": 212005,
-      "max_high": 249999
+      "max_high": 250000
     },
     {
       "id": "26295",
@@ -367,7 +367,7 @@
       "buy": 746,
       "sell": 918,
       "ts": 1798481008,
-      "min_low": 670,
+      "min_low": 650,
       "max_high": 893
     },
     {
@@ -377,7 +377,7 @@
       "sell": 531,
       "ts": 1798481008,
       "min_low": 455,
-      "max_high": 539
+      "max_high": 545
     },
     {
       "id": "29324",
@@ -468,6 +468,267 @@
       "ts": 1798481008,
       "min_low": 8251000,
       "max_high": 8436535
+    },
+    {
+      "id": "48926",
+      "name": "Bottled dinosaur roar",
+      "buy": 4942,
+      "sell": 5893,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4200676,
+      "sell": 4820305,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 2284,
+      "sell": 3099,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49480",
+      "name": "Vulcanised rubber",
+      "buy": 6855,
+      "sell": 8035,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 11648,
+      "sell": 12756,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1790,
+      "sell": 1977,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 219115,
+      "sell": 237677,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1271,
+      "sell": 1404,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4200676,
+      "sell": 4820305,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 2284,
+      "sell": 3099,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49480",
+      "name": "Vulcanised rubber",
+      "buy": 6855,
+      "sell": 8035,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 11648,
+      "sell": 12756,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1790,
+      "sell": 1977,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 219115,
+      "sell": 237677,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48926",
+      "name": "Bottled dinosaur roar",
+      "buy": 4942,
+      "sell": 5893,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1271,
+      "sell": 1404,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30008",
+      "name": "Malevolent cuirass",
+      "buy": 35354823,
+      "sell": 46926000,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7573828,
+      "sell": 8242931,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11694",
+      "name": "Armadyl godsword",
+      "buy": 3664998,
+      "sell": 4470155,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30011",
+      "name": "Malevolent greaves",
+      "buy": 23569882,
+      "sell": 27653803,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12059999,
+      "sell": 15347990,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55426",
+      "name": "Deathwarden robe top (tier 90)",
+      "buy": 3634079,
+      "sell": 4088609,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146990,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49405",
+      "name": "Binding contract (blood reaver)",
+      "buy": 60445,
+      "sell": 70369,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21622",
+      "name": "Morchella mushroom",
+      "buy": 5506,
+      "sell": 8098,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1014721,
+      "sell": 1797204,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7583993,
+      "sell": 8078285,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29857",
+      "name": "Sirenic hauberk",
+      "buy": 2924988,
+      "sell": 4355999,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29860",
+      "name": "Sirenic chaps",
+      "buy": 1949992,
+      "sell": 2870999,
+      "ts": 1798489055,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

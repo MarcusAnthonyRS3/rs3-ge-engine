@@ -1,32 +1,32 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 19:36 UTC",
+  "last_run_utc": "2026-12-28 20:17 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1587192572101529842",
+  "urgent_dips": 8,
+  "live_board_message_id": "1587202904224432291",
   "live_board_message_ids": [
-    "1587192572101529842"
+    "1587202904224432291"
   ],
   "top_price_sigs": {
-    "Grace of the elves": {
-      "sig": "40068595:42510600",
-      "since": 1798486592
-    },
-    "Anima Core helm of Sliske": {
-      "sig": "8671731:10394998",
-      "since": 1798485454
+    "Malevolent cuirass": {
+      "sig": "35354823:46926000",
+      "since": 1798489055
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "11938079:18163741",
-      "since": 1798486592
+      "sig": "11928236:18315000",
+      "since": 1798489055
     },
-    "Anima Core body of Sliske": {
-      "sig": "8567634:9701998",
-      "since": 1798486065
+    "Anima Core legs of Zaros": {
+      "sig": "7573828:8242931",
+      "since": 1798489055
     },
     "Armadyl godsword": {
-      "sig": "3881184:4705427",
-      "since": 1798486065
+      "sig": "3664998:4470155",
+      "since": 1798489055
+    },
+    "Malevolent greaves": {
+      "sig": "23569882:27653803",
+      "since": 1798489055
     }
   }
 }
