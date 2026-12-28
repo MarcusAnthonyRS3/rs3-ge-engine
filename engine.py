@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.1.0"
+VERSION = "5.1.1"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1651,6 +1651,26 @@ def _split_discord_chunks(content: str, limit: int = 1900) -> List[str]:
     if cur:
         chunks.append("\n".join(cur))
     return chunks
+
+
+def _safe_truncate_md(text: str, limit: int = 1000) -> str:
+    """Truncate Discord embed field text cleanly at line/word boundaries without leaving unclosed markdown."""
+    s = (text or "").strip()
+    if len(s) <= limit:
+        return s
+    cut = s[: max(1, limit - 4)]
+    nl = cut.rfind("\n")
+    if nl > int(limit * 0.5):
+        cut = cut[:nl].rstrip()
+    else:
+        sp = cut.rfind(" ")
+        if sp > int(limit * 0.6):
+            cut = cut[:sp].rstrip()
+    if cut.count("`") % 2 == 1:
+        cut += "`"
+    if cut.count("**") % 2 == 1:
+        cut += "**"
+    return cut + "..."
 
 
 def post_discord(webhook_url: str, content: str, silent: bool = False) -> bool:
@@ -5422,15 +5442,11 @@ def main() -> None:
         _f2p_recs: List[str] = []
         _all_arbs = sorted(arb_items + recipe_items + dec_items, key=lambda x: (x[0], x[1]), reverse=True)
         _inst_arbs = [x for x in _all_arbs if x[0] >= 85] or _all_arbs
+        lane1_val = "None qualifying right now."
         if _inst_arbs:
             _w1, _n1, _nm1, _txt1 = _inst_arbs[0]
-            _l1 = _link_bold_items_in_text(_txt1, _board_n2id)
-            if len(_l1) > 460:
-                _l1 = _l1[:457] + "..."
-            top3_lines.append(f"1️⃣ **⚡ INSTANT ARB (<15m)**\n{_l1}")
+            lane1_val = _safe_truncate_md(_link_bold_items_in_text(_txt1, _board_n2id), 1000)
             _main_recs.append(f"**{_nm1}** (Instant Arb · +{fmt_gp(_n1)})")
-        else:
-            top3_lines.append("1️⃣ **⚡ INSTANT ARB (<15m)** — None qualifying right now.")
 
         # Lane 2: Best High-Velocity FAST FLIP (Consumables >= 100/d vol)
         _hv_flips: List[Tuple[int, int, str, str]] = []
@@ -5455,27 +5471,22 @@ def main() -> None:
             )
             _hv_flips.append((_fvol, _fnet, _fnm, _fln))
         _hv_flips.sort(key=lambda x: x[1], reverse=True)
+        lane2_val = "None qualifying right now."
         if _hv_flips:
             _, _n2, _nm2, _txt2 = _hv_flips[0]
-            top3_lines.append(f"2️⃣ **🔄 FAST FLIP (100+/d Consumable)**\n{_txt2}")
+            lane2_val = _safe_truncate_md(_txt2, 1000)
             _main_recs.append(f"**{_nm2}** (Fast Flip · +{fmt_gp(_n2)})")
             _fid2 = _board_n2id.get(_nm2.lower(), 0)
             if _fid2 and mapping.get(_fid2, {}).get("members") is False:
                 _f2p_recs.append(f"**{_nm2}** (Fast Flip · +{fmt_gp(_n2)})")
-        else:
-            top3_lines.append("2️⃣ **🔄 FAST FLIP (100+/d Consumable)** — None qualifying right now.")
 
         # Lane 3: Best Clean DIP SWING (12-48h, Vol >= 30/d, 30d >= -2%, not blacklisted)
         _clean_dips = sorted(dip_items, key=lambda x: (x[0], x[1]), reverse=True)
+        lane3_val = "No clean non-falling-knife dip right now (hold cash)."
         if _clean_dips:
             _w3, _n3, _nm3, _txt3 = _clean_dips[0]
-            _l3 = _link_bold_items_in_text(_txt3, _board_n2id)
-            if len(_l3) > 320:
-                _l3 = _l3[:317] + "..."
-            top3_lines.append(f"3️⃣ **🎯 DIP SWING (12–48h)**\n{_l3}")
+            lane3_val = _safe_truncate_md(_link_bold_items_in_text(_txt3, _board_n2id), 1000)
             _main_recs.append(f"**{_nm3}** (Dip Swing · +{fmt_gp(_n3)})")
-        else:
-            top3_lines.append("3️⃣ **🎯 DIP SWING (12–48h)** — No clean non-falling-knife dip right now (hold cash).")
 
         slot_action_lines = build_all_slots_action_lines(
             active_offer_rows, mapping, latest, now_ts,
@@ -5557,22 +5568,32 @@ def main() -> None:
         desk_fields: List[Dict[str, Any]] = [
             {
                 "name": "⚡ DO THIS NOW (Your Slots)",
-                "value": "\n".join(slot_action_lines)[:1015] or "✅ All slots on track — no action needed.",
+                "value": _safe_truncate_md("\n".join(slot_action_lines), 1000) or "✅ All slots on track — no action needed.",
                 "inline": False,
             },
             {
-                "name": "💰 TOP 3 PLAYS RIGHT NOW",
-                "value": "\n\n".join(top3_lines)[:1015],
+                "name": "1️⃣ ⚡ INSTANT ARB (<15m)",
+                "value": lane1_val,
+                "inline": False,
+            },
+            {
+                "name": "2️⃣ 🔄 FAST FLIP (100+/d Consumable)",
+                "value": lane2_val,
+                "inline": False,
+            },
+            {
+                "name": "3️⃣ 🎯 DIP SWING (12–48h)",
+                "value": lane3_val,
                 "inline": False,
             },
             {
                 "name": "🎒 BAG EXIT TRIGGERS (Bank & Backpack)",
-                "value": "\n".join(bank_sell_lines)[:1015],
+                "value": _safe_truncate_md("\n".join(bank_sell_lines), 1000) or "✅ No bag exit triggers firing right now.",
                 "inline": False,
             },
         ]
 
-        sticky_footer = "v5.1.0 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
+        sticky_footer = "v5.1.1 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
         boards_to_post: List[Dict[str, Any]] = [{
             "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
             "description": telemetry_desc,
