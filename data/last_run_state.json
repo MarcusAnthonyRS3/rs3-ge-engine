@@ -1,32 +1,32 @@
 {
   "version": "5.0.0",
-  "last_run_utc": "2026-12-28 03:47 UTC",
+  "last_run_utc": "2026-12-28 04:04 UTC",
   "roster_count": 239,
   "urgent_dips": 7,
-  "live_board_message_id": "1586953654391414795",
+  "live_board_message_id": "1586958168888451205",
   "live_board_message_ids": [
-    "1586953654391414795"
+    "1586958168888451205"
   ],
   "top_price_sigs": {
     "Brooch of the Gods": {
-      "sig": "60060000:83896308",
-      "since": 1798409529
+      "sig": "60060000:83862331",
+      "since": 1798430699
     },
     "Immaculate alloy bar": {
-      "sig": "3153150:3516195",
-      "since": 1798414826
-    },
-    "Anima Core helm of Zaros": {
-      "sig": "7005497:8514000",
-      "since": 1798426632
+      "sig": "3153150:3489904",
+      "since": 1798430699
     },
     "Deathwarden robe top (tier 90)": {
       "sig": "3634079:4086015",
       "since": 1798426993
     },
     "Sirenic chaps": {
-      "sig": "1967804:4950000",
-      "since": 1798429628
+      "sig": "1963404:4950000",
+      "since": 1798430699
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "11554975:19119728",
+      "since": 1798430699
     }
   }
 }
