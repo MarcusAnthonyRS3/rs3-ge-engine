@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.1.2"
+VERSION = "5.1.3"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1651,6 +1651,121 @@ def _split_discord_chunks(content: str, limit: int = 1900) -> List[str]:
     if cur:
         chunks.append("\n".join(cur))
     return chunks
+
+
+def _norm_ge_item_name(name: str) -> str:
+    """Normalize GE item/recipe names so '(Pack)'/'(Unpack)' variants match base item names."""
+    s = str(name or "").strip().lower()
+    for suf in (" (pack)", " (unpack)", " (set)"):
+        if s.endswith(suf):
+            s = s[: -len(suf)].strip()
+    return s
+
+
+def _parse_utc_ts_loose(raw: str) -> Optional[int]:
+    """Parse UTC timestamp strings like '2026-12-28 05:37' or '2026-12-28 5:06 UTC' into epoch seconds."""
+    s = str(raw or "").strip().replace("UTC", "").replace("T", " ").rstrip("Z").strip()
+    if not s:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            d = dt.datetime.strptime(s, fmt).replace(tzinfo=dt.timezone.utc)
+            return int(d.timestamp())
+        except Exception:
+            continue
+    return None
+
+
+def update_4h_buy_limit_locks(
+    active_offer_rows: List[Dict[str, str]],
+    real_trades: List[Dict[str, str]],
+    mapping: Dict[int, Dict[str, Any]],
+    alert_state: Dict[str, Any],
+    now_ts: int,
+) -> set:
+    """Track rolling 4-hour GE buy limits from My_Active_Offers + Real_Trade_Log and return normalized locked item names."""
+    n2lim: Dict[str, int] = {}
+    for _iid, _info in mapping.items():
+        _nm = _norm_ge_item_name(str(_info.get("name", "")))
+        if _nm:
+            n2lim[_nm] = int(_info.get("limit") or 0)
+
+    # Known bottleneck component limits for Set Packs / Assembly Arbs
+    bottleneck_limits: Dict[str, int] = {
+        "robes of subjugation set": 1,
+        "armadyl armour set": 1,
+        "bandos armour set": 1,
+        "anima core body of zaros": 10,
+        "anima core helm of zaros": 10,
+        "anima core legs of zaros": 10,
+        "essence of finality amulet": 2,
+        "brooch of the gods": 2,
+    }
+
+    events: List[Dict[str, Any]] = list(alert_state.get("buy_limit_events", []))
+    seen_keys: set = set(alert_state.get("buy_limit_seen_keys", []))
+
+    # Prune events older than 4 hours (14,400s)
+    events = [e for e in events if (now_ts - int(e.get("ts", 0))) < 14400]
+
+    # 1. Record active offers with Placed_UTC (or now_ts)
+    for ao in active_offer_rows:
+        st = str(ao.get("Status", "")).strip().upper()
+        if st not in ("OPEN_BUY", "OPEN_SELL"):
+            continue
+        nm = _norm_ge_item_name(str(ao.get("Item_Name", "")))
+        qty = int(parse_num(ao.get("Qty"), 0))
+        if not nm or qty <= 0:
+            continue
+        pts = _parse_utc_ts_loose(str(ao.get("Placed_UTC", "")))
+        ev_ts = pts if (pts and (now_ts - pts) < 14400) else None
+        if ev_ts is None:
+            continue
+        ek = f"ao:{ao.get('Slot','')}:{nm}:{qty}:{ev_ts}"
+        if ek not in seen_keys:
+            seen_keys.add(ek)
+            events.append({"name": nm, "qty": qty, "ts": ev_ts})
+
+    # 2. Record newly closed trades in Real_Trade_Log (tracks 4h cooldown even after slot clears)
+    for idx, rt in enumerate(real_trades):
+        nm = _norm_ge_item_name(str(rt.get("Item_Name", "")))
+        qty = int(parse_num(rt.get("Qty"), 0))
+        if not nm or qty <= 0:
+            continue
+        closed_raw = str(rt.get("Closed_UTC", "") or rt.get("Date", "")).strip()
+        cts = _parse_utc_ts_loose(closed_raw)
+        ek = f"rt:{idx}:{nm}:{qty}:{rt.get('Real_Net_GP', '')}"
+        if ek in seen_keys:
+            continue
+        seen_keys.add(ek)
+        # Only start a 4h lock if Closed_UTC is within 4h, OR if it's a brand-new trade row detected after baseline
+        if cts is not None:
+            if (now_ts - cts) < 14400:
+                events.append({"name": nm, "qty": qty, "ts": cts})
+        elif alert_state.get("buy_limit_initialized"):
+            # New trade row with date-only string detected on this run -> lock from now_ts
+            events.append({"name": nm, "qty": qty, "ts": now_ts})
+
+    alert_state["buy_limit_initialized"] = True
+    alert_state["buy_limit_events"] = events[-200:]
+    alert_state["buy_limit_seen_keys"] = list(seen_keys)[-400:]
+
+    # Sum 4h purchased qty per normalized item and compare to GE 4h limit
+    qty_4h: Dict[str, int] = {}
+    for e in events:
+        if (now_ts - int(e.get("ts", 0))) < 14400:
+            nm = str(e.get("name", ""))
+            qty_4h[nm] = qty_4h.get(nm, 0) + int(e.get("qty", 0))
+
+    locked: set = set()
+    for nm, qsum in qty_4h.items():
+        lim = bottleneck_limits.get(nm, n2lim.get(nm, 0))
+        if lim <= 0:
+            continue
+        eff_lim = effective_buy_limit(lim) if lim >= 10 else lim
+        if qsum >= max(1, eff_lim):
+            locked.add(nm)
+    return locked
 
 
 def _safe_truncate_md(text: str, limit: int = 1000) -> str:
@@ -5068,6 +5183,8 @@ def main() -> None:
         _nm = str(_ao.get("Item_Name", "")).strip().lower()
         if _nm and _st in ("OPEN_BUY", "OPEN_SELL"):
             active_offer_names.add(_nm)
+    buy_limit_locked_names = update_4h_buy_limit_locks(active_offer_rows, real_trades, mapping, alert_state, now_ts)
+    blocked_buy_names = {_norm_ge_item_name(x) for x in active_offer_names} | buy_limit_locked_names
 
     # Stale-API Circuit Breaker: suppress new buy/arb push alerts if Wiki feed is frozen
     fresh_arbs = []
@@ -5076,7 +5193,7 @@ def main() -> None:
             continue
         if int(d.get("net_fast", 0)) < 5_000_000:
             continue
-        if str(d.get("name", "")).strip().lower() in active_offer_names:
+        if _norm_ge_item_name(str(d.get("name", ""))) in blocked_buy_names:
             continue
         if len(fresh_arbs) >= 2:
             break
@@ -5131,7 +5248,7 @@ def main() -> None:
         arb_items: List[Tuple[int, int, str, str]] = []
         recipe_items: List[Tuple[int, int, str, str]] = []
         for r in all_qual:
-            if str(r[3]).strip().lower() in active_offer_names:
+            if _norm_ge_item_name(str(r[3])) in blocked_buy_names:
                 continue
             dvol_n = _parse_vol_num(r[15])
             net_v = int(parse_num(r[9], 0))
@@ -5243,7 +5360,7 @@ def main() -> None:
             if fr[3] == "HOLD":
                 continue
             fn_key = str(fr[2]).strip().lower()
-            if fn_key in seen_flip_names or fn_key in active_offer_names:
+            if fn_key in seen_flip_names or _norm_ge_item_name(fn_key) in blocked_buy_names:
                 continue
             f_net = int(parse_num(fr[8], 0))
             if f_net >= min_brief_gp:
@@ -5454,7 +5571,7 @@ def main() -> None:
             if _fr[3] == "HOLD":
                 continue
             _fnm = str(_fr[2]).strip()
-            if _fnm.lower() in active_offer_names:
+            if _norm_ge_item_name(_fnm) in blocked_buy_names:
                 continue
             _fid = _board_n2id.get(_fnm.lower(), 0)
             _fvol = resolve_daily_vol(_fid, volumes, None, h1) if _fid else 0
@@ -5489,7 +5606,7 @@ def main() -> None:
             _main_recs.append(f"**{_nm3}** (Dip Swing · +{fmt_gp(_n3)})")
 
         # Dedicated Full-Market F2P Alt Lane (runs BEFORE slot_action_lines so F2P 1-3 always get live F2P plays)
-        _f2p_seen = set(active_offer_names)
+        _f2p_seen = set(blocked_buy_names)
         if len(_f2p_recs) < 3:
             _f2p_cands: List[Tuple[int, str, str]] = []
             _f2p_bl = load_self_grade_blacklist(min_samples=3, max_wr=0.35)
@@ -5646,7 +5763,7 @@ def main() -> None:
             },
         ]
 
-        sticky_footer = "v5.1.2 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
+        sticky_footer = "v5.1.3 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
         boards_to_post: List[Dict[str, Any]] = [{
             "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
             "description": telemetry_desc,
