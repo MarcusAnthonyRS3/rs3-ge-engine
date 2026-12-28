@@ -1,32 +1,32 @@
 {
-  "version": "5.0.0",
-  "last_run_utc": "2026-12-28 04:04 UTC",
+  "version": "5.1.0",
+  "last_run_utc": "2026-12-28 04:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1586958168888451205",
+  "urgent_dips": 10,
+  "live_board_message_id": "1586966496515457117",
   "live_board_message_ids": [
-    "1586958168888451205"
+    "1586966496515457117"
   ],
   "top_price_sigs": {
+    "Sirenic chaps": {
+      "sig": "1988772:4950000",
+      "since": 1798432686
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "11456277:19119728",
+      "since": 1798432686
+    },
+    "Divine charge (Incandescent energy)": {
+      "sig": "3225:65340",
+      "since": 1798432686
+    },
     "Brooch of the Gods": {
       "sig": "60060000:83862331",
       "since": 1798430699
     },
-    "Immaculate alloy bar": {
-      "sig": "3153150:3489904",
-      "since": 1798430699
-    },
-    "Deathwarden robe top (tier 90)": {
-      "sig": "3634079:4086015",
-      "since": 1798426993
-    },
-    "Sirenic chaps": {
-      "sig": "1963404:4950000",
-      "since": 1798430699
-    },
-    "Robes of subjugation set (Pack)": {
-      "sig": "11554975:19119728",
-      "since": 1798430699
+    "Armadyl armour set (Pack)": {
+      "sig": "13117209:17839744",
+      "since": 1798432686
     }
   }
 }
