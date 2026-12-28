@@ -1,32 +1,32 @@
 {
   "version": "5.1.1",
-  "last_run_utc": "2026-12-28 04:54 UTC",
+  "last_run_utc": "2026-12-28 05:11 UTC",
   "roster_count": 239,
-  "urgent_dips": 9,
-  "live_board_message_id": "1586970662541729925",
+  "urgent_dips": 7,
+  "live_board_message_id": "1586974947455148128",
   "live_board_message_ids": [
-    "1586970662541729925"
+    "1586974947455148128"
   ],
   "top_price_sigs": {
-    "Anima Core helm of Zaros": {
-      "sig": "7000024:8514000",
-      "since": 1798433604
-    },
     "Anima Core body of Zaros": {
-      "sig": "7014665:8204124",
-      "since": 1798433604
+      "sig": "7014665:8080739",
+      "since": 1798434704
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "11908024:19119728",
-      "since": 1798433604
+      "sig": "12243103:19119728",
+      "since": 1798434704
     },
     "Armadyl armour set (Pack)": {
-      "sig": "14301525:18117000",
-      "since": 1798433604
+      "sig": "14015197:18258570",
+      "since": 1798434704
     },
     "Sirenic mask": {
-      "sig": "1005376:1473120",
-      "since": 1798433604
+      "sig": "993480:1473120",
+      "since": 1798434704
+    },
+    "Immaculate alloy bar": {
+      "sig": "3153150:3489904",
+      "since": 1798434704
     }
   }
 }
