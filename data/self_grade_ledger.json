@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798453766,
+  "last_snap_ts": 1798463009,
   "pending": [
     {
       "id": "51816",
@@ -161,7 +161,7 @@
       "sell": 6632998,
       "ts": 1798443744,
       "min_low": 6044000,
-      "max_high": 6699998
+      "max_high": 6743550
     },
     {
       "id": "37034",
@@ -287,7 +287,7 @@
       "sell": 3809,
       "ts": 1798453766,
       "min_low": 3300,
-      "max_high": 3865
+      "max_high": 4000
     },
     {
       "id": "41811",
@@ -323,7 +323,7 @@
       "sell": 3809,
       "ts": 1798453766,
       "min_low": 3300,
-      "max_high": 3865
+      "max_high": 4000
     },
     {
       "id": "47715",
@@ -341,7 +341,7 @@
       "sell": 2911212,
       "ts": 1798453766,
       "min_low": 2722825,
-      "max_high": 2999999
+      "max_high": 3080830
     },
     {
       "id": "36380",
@@ -367,7 +367,7 @@
       "buy": 141,
       "sell": 193,
       "ts": 1798453766,
-      "min_low": 135,
+      "min_low": 27,
       "max_high": 199
     },
     {
@@ -477,6 +477,240 @@
       "ts": 1798453766,
       "min_low": 8251000,
       "max_high": 8436535
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2779,
+      "sell": 3413,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "41811",
+      "name": "Tower skipping ticket",
+      "buy": 1001908,
+      "sell": 1057101,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "45991",
+      "name": "Glorious bar",
+      "buy": 5849000,
+      "sell": 6161000,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1289018,
+      "sell": 1601163,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29448",
+      "name": "Guthix rest flask (6)",
+      "buy": 40663,
+      "sell": 44519,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33506",
+      "name": "Knot skipping ticket",
+      "buy": 455820,
+      "sell": 504869,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32843",
+      "name": "Crystal flask",
+      "buy": 6100,
+      "sell": 6901,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40303",
+      "name": "Feather of Ma'at",
+      "buy": 713,
+      "sell": 817,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2779,
+      "sell": 3413,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15270",
+      "name": "Raw rocktail",
+      "buy": 818,
+      "sell": 887,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1289018,
+      "sell": 1601163,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29448",
+      "name": "Guthix rest flask (6)",
+      "buy": 40663,
+      "sell": 44519,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33506",
+      "name": "Knot skipping ticket",
+      "buy": 455820,
+      "sell": 504869,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32843",
+      "name": "Crystal flask",
+      "buy": 6100,
+      "sell": 6901,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40303",
+      "name": "Feather of Ma'at",
+      "buy": 713,
+      "sell": 817,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "857",
+      "name": "Yew shortbow",
+      "buy": 2718,
+      "sell": 3710,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12012000,
+      "sell": 15347990,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28227",
+      "name": "Super Saradomin brew flask (6)",
+      "buy": 115130,
+      "sell": 128737,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55426",
+      "name": "Deathwarden robe top (tier 90)",
+      "buy": 3634079,
+      "sell": 4086015,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146990,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51858",
+      "name": "Dragonkin bones",
+      "buy": 10260,
+      "sell": 11369,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21622",
+      "name": "Morchella mushroom",
+      "buy": 5506,
+      "sell": 8098,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44548",
+      "name": "Grace of the elves",
+      "buy": 42452194,
+      "sell": 42545248,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "39812",
+      "name": "Luck of the dwarves",
+      "buy": 42452194,
+      "sell": 41027633,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50465",
+      "name": "Essence of Finality amulet",
+      "buy": 142142003,
+      "sell": 158799971,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20135",
+      "name": "Torva full helm",
+      "buy": 20041595,
+      "sell": 22305657,
+      "ts": 1798463009,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
