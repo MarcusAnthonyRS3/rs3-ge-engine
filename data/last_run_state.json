@@ -1,32 +1,32 @@
 {
   "version": "5.1.0",
-  "last_run_utc": "2026-12-28 04:44 UTC",
+  "last_run_utc": "2026-12-28 04:53 UTC",
   "roster_count": 239,
-  "urgent_dips": 10,
-  "live_board_message_id": "1586968038677160048",
+  "urgent_dips": 9,
+  "live_board_message_id": "1586970333028552818",
   "live_board_message_ids": [
-    "1586968038677160048"
+    "1586970333028552818"
   ],
   "top_price_sigs": {
     "Anima Core helm of Zaros": {
-      "sig": "6830209:8514000",
-      "since": 1798433058
+      "sig": "7000024:8514000",
+      "since": 1798433604
     },
     "Anima Core body of Zaros": {
-      "sig": "6844850:8204124",
-      "since": 1798433058
-    },
-    "Divine charge (Incandescent energy)": {
-      "sig": "3225:65340",
-      "since": 1798432686
+      "sig": "7014665:8204124",
+      "since": 1798433604
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "12061818:19119728",
-      "since": 1798433058
+      "sig": "11908024:19119728",
+      "since": 1798433604
     },
     "Armadyl armour set (Pack)": {
-      "sig": "13117209:17839744",
-      "since": 1798432686
+      "sig": "14301525:18117000",
+      "since": 1798433604
+    },
+    "Sirenic mask": {
+      "sig": "1005376:1473120",
+      "since": 1798433604
     }
   }
 }
