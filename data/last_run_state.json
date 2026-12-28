@@ -1,15 +1,15 @@
 {
   "version": "4.1.9",
-  "last_run_utc": "2026-12-28 00:10 UTC",
+  "last_run_utc": "2026-12-28 01:12 UTC",
   "roster_count": 239,
-  "urgent_dips": 16,
-  "live_board_message_id": "1586899146835624038",
+  "urgent_dips": 22,
+  "live_board_message_id": "1586914757372551170",
   "live_board_message_ids": [
-    "1586899146835624038",
-    "1586899149025190031",
-    "1586899151147376713",
-    "1586899153093525564",
-    "1586899155492675647"
+    "1586914757372551170",
+    "1586914759981408509",
+    "1586914762070036604",
+    "1586914764808786074",
+    "1586914767270973541"
   ],
   "top_price_sigs": {
     "Brooch of the Gods": {
@@ -20,17 +20,17 @@
       "sig": "23046578:49005000",
       "since": 1798389943
     },
-    "Anima Core helm of Sliske": {
-      "sig": "8545980:13859986",
-      "since": 1798416633
-    },
     "Immaculate alloy bar": {
       "sig": "3153150:3516195",
       "since": 1798414826
     },
-    "Deathwarden robe top (tier 90)": {
-      "sig": "3634079:4086015",
-      "since": 1798416633
+    "Starbloom cloth": {
+      "sig": "38720:41267",
+      "since": 1798420353
+    },
+    "Anima Core body of Zamorak": {
+      "sig": "5322283:7876440",
+      "since": 1798420353
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798409529,
+  "last_snap_ts": 1798420353,
   "pending": [
     {
       "id": "40310",
@@ -7,7 +7,7 @@
       "buy": 409499,
       "sell": 467723,
       "ts": 1798402229,
-      "min_low": 389000,
+      "min_low": 387414,
       "max_high": 474452
     },
     {
@@ -79,7 +79,7 @@
       "buy": 409499,
       "sell": 467723,
       "ts": 1798402229,
-      "min_low": 389000,
+      "min_low": 387414,
       "max_high": 474452
     },
     {
@@ -197,7 +197,7 @@
       "sell": 15216003,
       "ts": 1798402229,
       "min_low": 11200000,
-      "max_high": 18754281
+      "max_high": 18959000
     },
     {
       "id": "59001",
@@ -242,7 +242,7 @@
       "sell": 6534000,
       "ts": 1798402229,
       "min_low": 6044000,
-      "max_high": 7500000
+      "max_high": 7956000
     },
     {
       "id": "20139",
@@ -277,7 +277,7 @@
       "buy": 72082,
       "sell": 85343,
       "ts": 1798409529,
-      "min_low": 68229,
+      "min_low": 68082,
       "max_high": 88500
     },
     {
@@ -305,7 +305,7 @@
       "sell": 194125,
       "ts": 1798409529,
       "min_low": 144000,
-      "max_high": 209503
+      "max_high": 223000
     },
     {
       "id": "48075",
@@ -314,7 +314,7 @@
       "sell": 12986,
       "ts": 1798409529,
       "min_low": 11507,
-      "max_high": 13160
+      "max_high": 13161
     },
     {
       "id": "51858",
@@ -322,7 +322,7 @@
       "buy": 11136,
       "sell": 11888,
       "ts": 1798409529,
-      "min_low": 11042,
+      "min_low": 10670,
       "max_high": 11989
     },
     {
@@ -349,7 +349,7 @@
       "buy": 72082,
       "sell": 85343,
       "ts": 1798409529,
-      "min_low": 68229,
+      "min_low": 68082,
       "max_high": 88500
     },
     {
@@ -368,7 +368,7 @@
       "sell": 194125,
       "ts": 1798409529,
       "min_low": 144000,
-      "max_high": 209503
+      "max_high": 223000
     },
     {
       "id": "48075",
@@ -377,7 +377,7 @@
       "sell": 12986,
       "ts": 1798409529,
       "min_low": 11507,
-      "max_high": 13160
+      "max_high": 13161
     },
     {
       "id": "51858",
@@ -385,7 +385,7 @@
       "buy": 11136,
       "sell": 11888,
       "ts": 1798409529,
-      "min_low": 11042,
+      "min_low": 10670,
       "max_high": 11989
     },
     {
@@ -485,7 +485,7 @@
       "sell": 7480440,
       "ts": 1798409529,
       "min_low": 6044000,
-      "max_high": 7268597
+      "max_high": 7556000
     },
     {
       "id": "37046",
@@ -494,7 +494,7 @@
       "sell": 6625961,
       "ts": 1798409529,
       "min_low": 6044000,
-      "max_high": 7324445
+      "max_high": 7956000
     },
     {
       "id": "37067",
@@ -512,7 +512,7 @@
       "sell": 12801,
       "ts": 1798409529,
       "min_low": 11507,
-      "max_high": 13160
+      "max_high": 13161
     },
     {
       "id": "20143",
@@ -540,6 +540,276 @@
       "ts": 1798409529,
       "min_low": 9000000,
       "max_high": 10000000
+    },
+    {
+      "id": "37070",
+      "name": "Dragon Rider lance",
+      "buy": 8188216,
+      "sell": 9493946,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28627",
+      "name": "Tectonic energy",
+      "buy": 522064,
+      "sell": 573563,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9342",
+      "name": "Onyx bolts",
+      "buy": 3153,
+      "sell": 4171,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63918",
+      "name": "Remnant energy",
+      "buy": 228,
+      "sell": 283,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63878",
+      "name": "Bog 'n' Hog stew",
+      "buy": 37828,
+      "sell": 46124,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63396",
+      "name": "Elder rune arrowheads",
+      "buy": 293,
+      "sell": 367,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59756",
+      "name": "Meteorite cannonball",
+      "buy": 2137,
+      "sell": 2370,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15270",
+      "name": "Raw rocktail",
+      "buy": 823,
+      "sell": 929,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37070",
+      "name": "Dragon Rider lance",
+      "buy": 8188216,
+      "sell": 9493946,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28627",
+      "name": "Tectonic energy",
+      "buy": 522064,
+      "sell": 573563,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9342",
+      "name": "Onyx bolts",
+      "buy": 3153,
+      "sell": 4171,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63918",
+      "name": "Remnant energy",
+      "buy": 228,
+      "sell": 283,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63878",
+      "name": "Bog 'n' Hog stew",
+      "buy": 37828,
+      "sell": 46124,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63396",
+      "name": "Elder rune arrowheads",
+      "buy": 293,
+      "sell": 367,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1325057,
+      "sell": 1605168,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55338",
+      "name": "Bone rune",
+      "buy": 335,
+      "sell": 371,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50462",
+      "name": "Brooch of the Gods",
+      "buy": 60060000,
+      "sell": 83896308,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37630",
+      "name": "Reprisal ability codex",
+      "buy": 23046578,
+      "sell": 49005000,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "45988",
+      "name": "Immaculate alloy bar",
+      "buy": 3153150,
+      "sell": 3516195,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59001",
+      "name": "Starbloom cloth",
+      "buy": 38720,
+      "sell": 41267,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5322283,
+      "sell": 7876440,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55426",
+      "name": "Deathwarden robe top (tier 90)",
+      "buy": 3634079,
+      "sell": 4086015,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33505",
+      "name": "Puzzle box skipping ticket",
+      "buy": 1006987,
+      "sell": 1078151,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20139",
+      "name": "Torva platebody",
+      "buy": 53306366,
+      "sell": 59956953,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55597",
+      "name": "Powerful ghostly ink",
+      "buy": 14183,
+      "sell": 15312,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56100",
+      "name": "Dracolich vambraces",
+      "buy": 15082235,
+      "sell": 23586603,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11694",
+      "name": "Armadyl godsword",
+      "buy": 3535875,
+      "sell": 4859519,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37067",
+      "name": "Anima Core legs of Sliske",
+      "buy": 8591170,
+      "sell": 9899010,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30011",
+      "name": "Malevolent greaves",
+      "buy": 24855842,
+      "sell": 32076000,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37043",
+      "name": "Anima Core helm of Zamorak",
+      "buy": 5313263,
+      "sell": 7480440,
+      "ts": 1798420353,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
