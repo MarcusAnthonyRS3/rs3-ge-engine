@@ -63,8 +63,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "4.1.9"
-USER_AGENT = "RS3-GE-Self-Learning-Engine/4.0.4 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
+VERSION = "5.0.0"
+USER_AGENT = "RS3-GE-Self-Learning-Engine/5.0.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
@@ -128,11 +128,20 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "swing_min_net_gp": 2_500_000,
     "high_ticket_min_net_gp": 3_000_000,
     "high_ticket_min_net_roi": 0.04,
-    "high_ticket_max_30d_drop_pct": -0.10,
+    "high_ticket_max_30d_drop_pct": -0.02,
     "high_ticket_max_90d_drop_pct": -0.20,
-    "high_ticket_min_daily_vol": 4,
+    "high_ticket_min_daily_vol": 30,
     "high_ticket_min_rebound_rate": 0.50,
     "stop_loss_pct": 0.04,
+    "watchdog_min_roi": 0.04,
+    "max_concentration_pct": 0.30,
+    "stale_buy_cancel_hours": 6.0,
+    "underwater_sell_review_hours": 48.0,
+    "push_alert_cooldown_sec": 43200,
+    "push_alert_daily_cap": 5,
+    "arb_max_price_age_sec": 3600,
+    "shard_min_daily_vol": 500,
+    "machine_alch_min_limit_4h": 60,
     "mute_stop_loss_alerts": False,
     "mute_4h_discord_brief": False,
     "report_interval_hours": 0.25,
@@ -1067,6 +1076,118 @@ def upsert_live_board_messages(
         if idx < len(expanded) - 1:
             time.sleep(0.35)
     return new_ids
+
+
+def load_self_grade_blacklist(min_samples: int = 3, max_wr: float = 0.35) -> Dict[int, Tuple[int, int, float]]:
+    """Return {item_id: (wins, total, wr)} for items that failed 6h self-grading (WR < 35% with n >= 3)."""
+    ledger = load_json(SELF_GRADE_PATH, {})
+    hist = ledger.get("history", {}) if isinstance(ledger, dict) else {}
+    bl: Dict[int, Tuple[int, int, float]] = {}
+    for k, outcomes in hist.items():
+        if not isinstance(outcomes, list) or len(outcomes) < min_samples:
+            continue
+        try:
+            iid = int(k)
+        except Exception:
+            continue
+        wins = sum(1 for x in outcomes if int(x) == 1)
+        tot = len(outcomes)
+        wr = wins / float(tot)
+        if wr < max_wr:
+            bl[iid] = (wins, tot, wr)
+    return bl
+
+
+def can_send_push_alert(
+    alert_state: Dict[str, Any],
+    now_ts: int,
+    now_utc: dt.datetime,
+    key: str,
+    metric_val: float = 0.0,
+    cooldown_sec: int = 43200,
+    daily_cap: int = 5,
+) -> bool:
+    """Enforce 12h per-item cooldown (re-ping early ONLY if metric improves >= 5%) and hard max 5 push pings/day."""
+    day_key = now_utc.strftime("%Y-%m-%d")
+    daily_counts = alert_state.get("push_daily_counts", {})
+    if not isinstance(daily_counts, dict):
+        daily_counts = {}
+    if int(daily_counts.get(day_key, 0)) >= daily_cap:
+        return False
+    push_items = alert_state.get("push_items", {})
+    if not isinstance(push_items, dict):
+        push_items = {}
+    prev = push_items.get(key)
+    if isinstance(prev, dict):
+        prev_ts = int(prev.get("ts", 0))
+        prev_m = float(prev.get("metric", 0.0))
+        if (now_ts - prev_ts) < cooldown_sec:
+            if not (metric_val > 0 and prev_m > 0 and metric_val >= prev_m * 1.05):
+                return False
+    return True
+
+
+def record_push_alert(
+    alert_state: Dict[str, Any],
+    now_ts: int,
+    now_utc: dt.datetime,
+    key: str,
+    metric_val: float = 0.0,
+) -> None:
+    """Record a sent push alert against both the per-item 12h cooldown and the daily 5-ping cap."""
+    day_key = now_utc.strftime("%Y-%m-%d")
+    daily_counts = alert_state.get("push_daily_counts")
+    if not isinstance(daily_counts, dict):
+        daily_counts = {}
+        alert_state["push_daily_counts"] = daily_counts
+    # Prune old days (keep last 7)
+    for old_d in sorted(daily_counts.keys())[:-7]:
+        daily_counts.pop(old_d, None)
+    daily_counts[day_key] = int(daily_counts.get(day_key, 0)) + 1
+    push_items = alert_state.get("push_items")
+    if not isinstance(push_items, dict):
+        push_items = {}
+        alert_state["push_items"] = push_items
+    push_items[key] = {"ts": now_ts, "metric": float(metric_val)}
+
+
+def summarize_bank_bags(
+    bank_rows: List[Dict[str, str]],
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Summarize total unsold bag count and known cost basis from Bank_Inventory (replaces retired Win-Rate)."""
+    n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+    bag_count = 0
+    known_cost_gp = 0
+    est_mkt_gp = 0
+    by_item_cap: Dict[str, int] = {}
+    for row in bank_rows or []:
+        elig = str(row.get("Sell_Eligible", "")).strip().upper()
+        st = str(row.get("Status", "")).strip().upper()
+        nm = str(row.get("Item_Name", "")).strip()
+        if elig != "YES" or st == "SOLD" or not nm or nm.startswith("["):
+            continue
+        qty = int(parse_num(row.get("Qty"), 0))
+        if qty <= 0:
+            continue
+        bag_count += 1
+        avg_cost = int(parse_num(row.get("Avg_Cost_GP"), 0))
+        sid = n2id.get(nm.lower(), 0)
+        l_ib = int(latest.get(str(sid), {}).get("high") or 0) if sid else 0
+        if avg_cost > 0:
+            known_cost_gp += avg_cost * qty
+            by_item_cap[nm] = by_item_cap.get(nm, 0) + (avg_cost * qty)
+        elif l_ib > 0:
+            by_item_cap[nm] = by_item_cap.get(nm, 0) + (l_ib * qty)
+        if l_ib > 0:
+            est_mkt_gp += l_ib * qty
+    return {
+        "bag_count": bag_count,
+        "known_cost_gp": known_cost_gp,
+        "est_mkt_gp": est_mkt_gp,
+        "by_item_cap": by_item_cap,
+    }
 
 
 def format_components_multiline(comp_str: str, indent: str = "  ") -> str:
@@ -2049,13 +2170,20 @@ def build_high_ticket_radar(
         net_roi_fast = rs3_net_roi(semi_bid, fast_sell, iid)
         net_gp_greedy = rs3_net_per_item(semi_bid, greedy_sell, iid) * qty
 
-        # Gate checks
-        falling_knife = (slope_30d < max_30d_drop) or (slope_90d < max_90d_drop)
-        low_vol = (avg_vol > 0 and avg_vol < min_daily_vol and vol_1h < 2)
+        # v5.0.0 Gate checks: Self-Grade Blacklist + Tight Falling-Knife (-2% 30d) + Velocity Floor (>=30/d)
+        if "_sg_blacklist" not in locals():
+            _sg_blacklist = load_self_grade_blacklist(min_samples=3, max_wr=0.35)
+        sg_ban = _sg_blacklist.get(iid)
+        high_vel_bounce_override = (avg_vol >= 50 and reb_rate >= 0.90 and sg_ban is None and slope_30d >= -0.08)
+        falling_knife = ((slope_30d < max_30d_drop) and not high_vel_bounce_override) or (slope_90d < max_90d_drop)
+        low_vol = (avg_vol < min_daily_vol)
         in_dip_zone = (live_low > 0 and p10_low > 0 and live_low <= p10_low * 1.02)
         near_dip = (live_low > 0 and p10_low > 0 and live_low <= p10_low * 1.05)
 
-        if falling_knife:
+        if sg_ban is not None:
+            signal = f"⛔ SELF-GRADE BAN ({sg_ban[0]}/{sg_ban[1]})"
+            rank_tier = 4
+        elif falling_knife:
             signal = "⛔ FALLING KNIFE"
             rank_tier = 4
         elif low_vol:
@@ -2181,7 +2309,7 @@ def build_high_ticket_radar(
                     "reb_rate": 1.0,
                     "daily_vol": cp.get("daily_vol", 0),
                 })
-            elif (not is_thin) and cp["slow_net_total"] >= 10_000_000 and cp["bucket"] in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT"):
+            elif False and (not is_thin) and cp["slow_net_total"] >= 10_000_000 and cp["bucket"] in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT"):
                 urgent_dips.append({
                     "id": cp["alert_key"],
                     "name": f"{cp['title']} ({sig})",
@@ -2261,12 +2389,11 @@ def evaluate_all_conversions(
     """Evaluate Assembly, GE Set Pack/Unpack, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine Charges, Herb (unf)."""
     volumes = volumes or {}
     cur_ts = int(now_ts) if now_ts is not None else int(time.time())
-    max_age_sec = 86400  # 24h freshness cutoff for automated ARB radar (blocks dead/ghost prices)
+    max_age_sec = int(cfg.get("arb_max_price_age_sec", 3600))  # v5.0.0: 60m freshness cutoff for automated ARB radar
 
     def _is_fresh(item_row: Dict[str, Any], max_sec: int = max_age_sec) -> bool:
         ht = item_row.get("highTime")
         lt = item_row.get("lowTime")
-        # Prefer highTime since we buy components at IB (high) and sell finished at IB (high)
         ts = int(ht or lt or 0)
         if ts <= 0:
             return False
@@ -2278,7 +2405,9 @@ def evaluate_all_conversions(
         if not _is_fresh(crow, max_age_sec):
             return False
         cvol = resolve_daily_vol(cid, volumes, None, h1)
-        min_vol = max(2, cqty // 2)  # e.g. 120 shards needs >=60/d; 1 boss piece needs >=2/d
+        if cvol <= 0:
+            return False  # Hard-reject Vol = N/A phantom prices
+        min_vol = max(2, cqty // 2)
         return cvol >= min_vol
 
     bankroll = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000) * (1.0 - parse_num(cfg.get("cash_reserve_pct"), 0.0)))
@@ -2590,8 +2719,15 @@ def evaluate_all_conversions(
         fu_hi = int(fu_row.get("high") or 0)
         if sh_lo <= 0 or sh_hi <= 0 or fu_hi < 5_000_000:
             continue
-        if not filter_item_lower and (not _is_fresh(fu_row) or not _comp_ok(sh_id, 120, sh_row)):
-            continue
+        sh_dvol_chk = resolve_daily_vol(sh_id, volumes, None, h1)
+        min_sh_vol = int(cfg.get("shard_min_daily_vol", 500))
+        if not filter_item_lower:
+            if not _is_fresh(fu_row) or not _comp_ok(sh_id, 120, sh_row):
+                continue
+            if sh_dvol_chk < min_sh_vol:
+                continue
+            if sh_hi < int((fu_hi / 120.0) * 0.25):
+                continue  # Sanity guard against stale/corrupt shard prices (e.g. 101 gp dead shards)
         sh_name = str(mapping[sh_id].get("name", ""))
         fu_name = str(mapping[full_id].get("name", ""))
         sh_lim = int(mapping[sh_id].get("limit") or 120)
@@ -2762,6 +2898,9 @@ def run_active_offer_watchdog(
     offers = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
     name_to_id = {info["name"].strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
     stop_loss_pct = float(cfg.get("stop_loss_pct", 0.04))
+    min_wd_roi = float(cfg.get("watchdog_min_roi", 0.04))
+    stale_buy_h = float(cfg.get("stale_buy_cancel_hours", 6.0))
+    underwater_sell_h = float(cfg.get("underwater_sell_review_hours", 48.0))
 
     brief_rows: List[List[Any]] = []
     alert_rows: List[List[Any]] = []
@@ -2812,10 +2951,23 @@ def run_active_offer_watchdog(
                     new_net = rs3_net_per_item(bought_at, new_sell, iid) * max(1, qty)
                     new_roi = rs3_net_roi(bought_at, new_sell, iid)
                     if new_sell < be_sell:
-                        action = "⬇️ UNDERCUT (HOLD — BELOW BREAK-EVEN)"
+                        if age_h >= underwater_sell_h:
+                            action = "🛑 CUT vs HOLD (>48h UNDERWATER)"
+                            detail = (
+                                f"Underwater {age_h:.0f}h at IB `{live_high:,}` vs BE `{be_sell:,}` ({new_roi*100:+.1f}%). "
+                                f"Decide: cut loss @ `{new_sell:,}` to free slot or hold in bank."
+                            )
+                        else:
+                            action = "⬇️ UNDERCUT (HOLD — BELOW BREAK-EVEN)"
+                            detail = (
+                                f"Undercut at IB `{live_high:,}` (yours `{offer_price:,}` | {age_p}). "
+                                f"⚠️ Chasing to `{new_sell:,}` drops below break-even `{be_sell:,}` ({new_roi*100:+.1f}%) — **HOLD**."
+                            )
+                    elif new_roi < min_wd_roi:
+                        action = "⬇️ UNDERCUT (HOLD — ROI < 4%)"
                         detail = (
                             f"Undercut at IB `{live_high:,}` (yours `{offer_price:,}` | {age_p}). "
-                            f"⚠️ Chasing to `{new_sell:,}` drops below break-even `{be_sell:,}` ({new_roi*100:+.1f}%) — **HOLD** or re-evaluate."
+                            f"Chasing to `{new_sell:,}` leaves only {new_roi*100:+.1f}% (<4% floor) — **HOLD**."
                         )
                     else:
                         action = "⬇️ UNDERCUT"
@@ -2838,9 +2990,9 @@ def run_active_offer_watchdog(
                     alert_rows.append([now_ts, now_str, "OFFER_PRICE_DROPPING", item_name, is_f2p, f"[{slot}] {detail}"])
                     discord_lines.append(f"• **{slot} — PRICE DROPPING** | {item_name} (×{qty:,}): {detail}")
         elif status == "OPEN_BUY":
-            if age_h >= 24.0:
+            if age_h >= stale_buy_h:
                 action = "CANCEL BUY"
-                detail = f"Stale buy — not buying ({age_h:.1f}h >= 24h | Vol {dvol_str}); cancel to free slot"
+                detail = f"Unfilled {age_h:.1f}h (>{stale_buy_h:.0f}h limit | Vol {dvol_str}) — cancel & redeploy slot"
                 alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                 discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
             elif offer_price > 0 and live_low > offer_price and (placed_ts == 0 or low_time > placed_ts) and not (live_high > 0 and live_low > live_high):
@@ -2848,11 +3000,11 @@ def run_active_offer_watchdog(
                 if live_high > new_buy:
                     new_net = rs3_net_per_item(new_buy, live_high, iid) * max(1, qty)
                     new_roi = rs3_net_roi(new_buy, live_high, iid)
-                    if new_roi < 0.015:
-                        action = "⬆️ OUTBID (HOLD/CANCEL — ROI BROKEN)"
+                    if new_roi < min_wd_roi:
+                        action = "⬆️ OUTBID (HOLD/CANCEL — ROI < 4%)"
                         detail = (
                             f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). "
-                            f"⚠️ Chasing to `{new_buy:,}` leaves only {new_roi*100:+.1f}% vs IB `{live_high:,}` — **HOLD / CANCEL**."
+                            f"⚠️ Chasing to `{new_buy:,}` leaves only {new_roi*100:+.1f}% (<4% floor) — **HOLD / CANCEL**."
                         )
                     else:
                         action = "⬆️ OUTBID"
@@ -2911,8 +3063,9 @@ def scan_fast_and_swing(
     cat_rows: List[Tuple[float, List[Any]]] = []
 
     now_ts = int(time.time())
+    _sg_bl_fs = load_self_grade_blacklist(min_samples=3, max_wr=0.35)
     for iid, info in mapping.items():
-        if iid == BOND_ITEM_ID:
+        if iid == BOND_ITEM_ID or iid in _sg_bl_fs:
             continue
         name = info.get("name", "")
         if not name or "+ 1" in name or "+ 2" in name or "+ 3" in name or "+ 4" in name or "+ 5" in name:
@@ -3299,6 +3452,8 @@ def scan_machine_arb(now_str: str, mapping: Dict[int, Dict[str, Any]], latest: D
         ha = int(info.get("highalch") or 0)
         if ha < 15000:
             continue
+        if int(info.get("limit") or 0) < 60:
+            continue  # v5.0.0: Alchemiser mk. II needs >=60/4h (15/hr) to run 24/7
         buy = int(latest.get(str(iid), {}).get("high") or 0)
         vol = int((h1.get(str(iid), {}).get("highPriceVolume") or 0) + (h1.get(str(iid), {}).get("lowPriceVolume") or 0))
         if buy <= 0 or vol < 25:
@@ -3871,6 +4026,8 @@ def build_all_slots_action_lines(
     now_ts: int,
     main_recs: Optional[List[str]] = None,
     f2p_recs: Optional[List[str]] = None,
+    cfg: Optional[Dict[str, Any]] = None,
+    compact_action_only: bool = False,
 ) -> List[str]:
     """Build unified, reasoned action lines for EVERY real GE slot (Main 1-8 + F2P 1-2).
 
@@ -3882,11 +4039,21 @@ def build_all_slots_action_lines(
             "ℹ️ Set GitHub Secret `ACTIVE_OFFERS_CSV_URL` to enable live slot-by-slot GE action advice & active-offer filtering."
         ]
     n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+    cfg = cfg or {}
+    min_wd_roi = float(cfg.get("watchdog_min_roi", 0.04))
+    stale_buy_h = float(cfg.get("stale_buy_cancel_hours", 6.0))
+    underwater_sell_h = float(cfg.get("underwater_sell_review_hours", 48.0))
+    bankroll_gp = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000))
+    max_conc_pct = float(cfg.get("max_concentration_pct", 0.30))
+    now_utc_s = dt.datetime.fromtimestamp(now_ts, tz=dt.timezone.utc)
     m_recs = list(main_recs or [])
     f_recs = list(f2p_recs or [])
     m_idx = 0
     f_idx = 0
     out: List[str] = []
+    action_lines: List[str] = []
+    ok_hold_count = 0
+    item_cap_map: Dict[str, int] = {}
 
     for ao in active_offer_rows:
         slot = str(ao.get("Slot", "")).strip()
@@ -3911,33 +4078,58 @@ def build_all_slots_action_lines(
                     m_idx += 1
                 else:
                     rec_txt = " → Empty slot (check Boards 1–4 for top open play)"
-            out.append(f"• **{slot}** (`EMPTY`){rec_txt}")
+            ln = f"• **{slot}** (`EMPTY`){rec_txt}"
+            out.append(ln)
+            action_lines.append(ln)
             continue
         if st not in ("OPEN_BUY", "OPEN_SELL"):
             continue
+        placed_raw = str(ao.get("Placed_UTC", "")).strip()
+        age_h = 0.0
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+            try:
+                p_dt = dt.datetime.strptime(placed_raw, fmt).replace(tzinfo=dt.timezone.utc)
+                age_h = max(0.0, (now_utc_s - p_dt).total_seconds() / 3600.0)
+                break
+            except Exception:
+                continue
+        cap_unit = ba if (st == "OPEN_SELL" and ba > 0) else op
+        if cap_unit > 0 and qty > 0:
+            item_cap_map[nm] = item_cap_map.get(nm, 0) + (cap_unit * qty)
         sid = n2id.get(nm.lower(), 0)
         lr = latest.get(str(sid), {}) if sid else {}
         l_ib = int(lr.get("high") or 0)
         l_is = int(lr.get("low") or 0)
         age_s = fmt_price_age(lr, now_ts) if lr else "⏱️ N/A"
+        is_action = False
         if st == "OPEN_BUY":
-            if l_is > 0 and l_ib > 0:
+            if age_h >= stale_buy_h:
+                act = f"⏳ **CANCEL BUY** — unfilled {age_h:.0f}h (>{stale_buy_h:.0f}h limit); free slot & redeploy"
+                is_action = True
+            elif l_is > 0 and l_ib > 0:
                 if l_is > l_ib:
-                    act = f"✅ **HOLD** — inverted spread (IS `{l_is:,}` > IB `{l_ib:,}`); don't overpay above IB"
+                    act = f"✅ **HOLD** — inverted spread (IS `{l_is:,}` > IB `{l_ib:,}`)"
                 elif l_is > op:
                     new_bid = l_is + 1
                     tax_b = rs3_ge_tax(l_ib, sid) if sid else int(l_ib * 0.02)
                     net_new = (l_ib - tax_b - new_bid) * max(1, qty)
                     roi_new = (l_ib - tax_b - new_bid) / float(max(1, new_bid))
-                    if roi_new >= 0.015 and net_new > 0:
-                        act = f"⬆️ **RAISE BID → `{new_bid:,}`** — outbid at IS `{l_is:,}`; raising still leaves +{fmt_gp(net_new)} ({roi_new*100:.1f}% vs IB)"
+                    if roi_new >= min_wd_roi and net_new > 0:
+                        act = f"⬆️ **RAISE BID → `{new_bid:,}`** — outbid @ IS `{l_is:,}`; leaves +{fmt_gp(net_new)} ({roi_new*100:.1f}%)"
+                        is_action = True
                     else:
-                        act = f"🛑 **PULL / HOLD** — outbid at IS `{l_is:,}`, chasing leaves only {roi_new*100:+.1f}% net vs IB"
+                        act = f"🛑 **CANCEL / HOLD** — outbid @ IS `{l_is:,}`, chasing leaves only {roi_new*100:+.1f}% (<4% floor)"
+                        is_action = True
                 else:
-                    act = f"✅ **HOLD** — top of book (your bid `{op:,}` >= live IS `{l_is:,}`)"
-                out.append(f"• **{slot} BUY** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` | Live IS `{l_is:,}` / IB `{l_ib:,}` ({age_s}) → {act}")
+                    act = f"✅ **HOLD** — top of book (`{op:,}` >= IS `{l_is:,}`)"
             else:
-                out.append(f"• **{slot} BUY** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
+                act = "✅ **HOLD** — awaiting fresh market tick"
+            ln = f"• **{slot} BUY** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` ({age_s}) → {act}"
+            out.append(ln)
+            if is_action:
+                action_lines.append(ln)
+            else:
+                ok_hold_count += 1
         else:  # OPEN_SELL
             tax_op = rs3_ge_tax(op, sid) if sid else int(op * 0.02)
             be = rs3_breakeven_sell(ba, sid) if ba > 0 else 0
@@ -3949,20 +4141,48 @@ def build_all_slots_action_lines(
                     if ba > 0:
                         net_ns = (new_sell - tax_ns - ba) * max(1, qty)
                         roi_ns = (new_sell - tax_ns - ba) / float(ba)
-                        if new_sell >= be and roi_ns >= 0.015 and net_ns > 0:
-                            act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut at IB `{l_ib:,}`; still locks +{fmt_gp(net_ns)} ({roi_ns*100:.1f}%)"
+                        if new_sell >= be and roi_ns >= min_wd_roi and net_ns > 0:
+                            act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut @ IB `{l_ib:,}`; locks +{fmt_gp(net_ns)} ({roi_ns*100:.1f}%)"
+                            is_action = True
+                        elif age_h >= underwater_sell_h and l_ib < be:
+                            act = f"🛑 **CUT vs HOLD** — underwater {age_h:.0f}h (IB `{l_ib:,}` vs BE `{be:,}`)"
+                            is_action = True
                         elif l_ib < int(ba * 0.94):
-                            act = f"🛑 **REVIEW / STOP-LOSS** — IB `{l_ib:,}` is >6% under cost (BE `{be:,}`)"
+                            act = f"🛑 **REVIEW / STOP-LOSS** — IB `{l_ib:,}` >6% under cost (BE `{be:,}`)"
+                            is_action = True
                         else:
-                            act = f"⚠️ **HOLD** — undercut at IB `{l_ib:,}`, but chasing drops below BE `{be:,}` (don't sell at a loss)"
+                            act = f"⚠️ **HOLD** — undercut @ IB `{l_ib:,}` (chasing drops <4% ROI or <BE `{be:,}`)"
                     else:
-                        act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut at live IB `{l_ib:,}`"
+                        act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut @ IB `{l_ib:,}`"
+                        is_action = True
                 else:
                     profit_s = f" (est +{fmt_gp(net_op)})" if (ba > 0 and net_op > 0) else ""
-                    act = f"✅ **HOLD** — competitive at/below live IB `{l_ib:,}`, likely filling soon{profit_s}"
-                out.append(f"• **{slot} SELL** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` | Live IB `{l_ib:,}` ({age_s}) → {act}")
+                    act = f"✅ **HOLD** — competitive vs IB `{l_ib:,}`{profit_s}"
             else:
-                out.append(f"• **{slot} SELL** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` → ✅ **HOLD** — awaiting fresh market tick")
+                act = "✅ **HOLD** — awaiting fresh market tick"
+            ln = f"• **{slot} SELL** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` ({age_s}) → {act}"
+            out.append(ln)
+            if is_action:
+                action_lines.append(ln)
+            else:
+                ok_hold_count += 1
+
+    # v5.0.0 Portfolio Concentration Guard (>30% bankroll in one item)
+    conc_warns: List[str] = []
+    if bankroll_gp > 0:
+        for inm, cap_v in sorted(item_cap_map.items(), key=lambda x: -x[1]):
+            pct = cap_v / float(bankroll_gp)
+            if pct > max_conc_pct:
+                conc_warns.append(f"⚠️ **CONCENTRATION:** **{inm}** is `{fmt_gp(cap_v)}` (**{pct*100:.0f}%** of bankroll > 30% cap — trim before adding)")
+    if compact_action_only:
+        res = list(action_lines)
+        if ok_hold_count > 0:
+            res.append(f"✅ **Other {ok_hold_count} slot(s) on track** — no action needed.")
+        elif not res:
+            res.append("✅ All slots on track — no action needed.")
+        res.extend(conc_warns)
+        return res
+    out.extend(conc_warns)
     return out
 
 
@@ -4013,6 +4233,8 @@ def build_bank_inventory_sell_lines(
         tax_u = rs3_ge_tax(sell_target, sid)
         gross_val = sell_target * qty
 
+        ib_age_sec = price_age_seconds(lr, now_ts)
+        stale_warn = " ⚠️ *stale IB (>60m) — check 1 first*" if ib_age_sec > 3600 else ""
         if avg_cost > 0:
             be = rs3_breakeven_sell(avg_cost, sid)
             net_tot = (sell_target - tax_u - avg_cost) * qty
@@ -4020,25 +4242,15 @@ def build_bank_inventory_sell_lines(
             if sell_target >= be and ((net_tot >= 500_000 and roi >= 0.02) or (net_tot >= 200_000 and roi >= 0.06)):
                 line = (
                     f"• 💰 **LIST NOW** ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → Sell @ `{sell_target:,}` "
-                    f"(Cost `{avg_cost:,}` · BE `{be:,}` · **+{fmt_gp(net_tot)}** / {roi*100:+.1f}% · {age_s})"
+                    f"(Cost `{avg_cost:,}` · BE `{be:,}` · **+{fmt_gp(net_tot)}** / {roi*100:+.1f}% · {age_s}){stale_warn}"
                 )
                 profit_hits.append((net_tot, line))
-        else:
-            if gross_val >= 2_000_000:
-                net_after_tax = (sell_target - tax_u) * qty
-                is_s = f"`{l_is:,}`" if l_is > 0 else "`N/A`"
-                line = (
-                    f"• 📦 **TRAPPED GP** ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → ~**{fmt_gp(net_after_tax)}** net "
-                    f"(IB `{l_ib:,}` / IS {is_s} · {age_s})"
-                )
-                liquid_hits.append((net_after_tax, line))
 
     profit_hits.sort(key=lambda x: x[0], reverse=True)
-    liquid_hits.sort(key=lambda x: x[0], reverse=True)
     profit_lines = [ln for _, ln in profit_hits[:max_items]]
-    combined = profit_lines + [ln for _, ln in liquid_hits[:max(0, max_items - len(profit_lines))]]
+    combined = list(profit_lines)
     if not combined:
-        combined = ["✅ No bank/backpack items currently above break-even sell targets."]
+        combined = ["✅ No bank/backpack bags currently above break-even."]
     return combined, profit_lines
 
 
@@ -4102,7 +4314,7 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                 for _ao in wd_offers
                 if str(_ao.get("Status", "")).strip().upper() in ("OPEN_BUY", "OPEN_SELL") and _ao.get("Item_Name")
             }
-            all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts)
+            all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts, cfg=cfg)
             wd_bank_rows = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
             _, wd_bank_ready = build_bank_inventory_sell_lines(
                 wd_bank_rows, mapping, latest, now_ts, active_offer_names=wd_active_nms, max_items=3
@@ -4168,10 +4380,10 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     wd_state["watchdog_message_id"] = new_wd_mid
                     state_dirty = True
 
-            # Smart buzzing: ONLY buzz @user on real actionable moves (ignore pure HOLD / HOLD-below-BE)
+            # Smart buzzing (v5.0.0): ONLY buzz @user on real actionable moves (>=4% ROI, ignore HOLDs)
             actionable_alerts = [
                 ln for ln in offer_discord
-                if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln
+                if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln and "HOLD — ROI < 4%" not in ln
             ]
             new_pings: List[str] = []
             for line in actionable_alerts:
@@ -4276,10 +4488,20 @@ def main() -> None:
         "Updated_UTC", "Category", "Item_Name", "F2P", "Buy_Target", "Sell_Target",
         "Buy_Limit_4h", "Full_Limit_Cap", "Full_Limit_Net_GP", "Net_ROI", "Vol_1h", "Persistence"
     ], cat_rows)
+    decant_csv_rows = [
+        [
+            r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11],
+            r[12] if len(r) > 12 else "",
+            str(r[13]).replace("\n", " | ") if len(r) > 13 else "",
+            r[14] if len(r) > 14 else "",
+        ]
+        for r in decant_rows
+    ]
     write_csv(DECANT_ARB_CSV, [
-        "Updated_UTC", "Potion_Base", "Comp_IB", "Finished_IB", "Limit_4h",
-        "Sets_Per_Limit", "Capital_GP", "Net_GP_Limit", "Net_ROI", "Vol_1h_Min", "Finished_Spread", "Daily_Vol"
-    ], decant_rows)
+        "Updated_UTC", "Potion_Base", "Comp_IB", "Finished_IB", "Qty_In",
+        "Qty_Out", "Capital_GP", "Net_GP_Limit", "Net_ROI", "Vol_1h_Min",
+        "Finished_Spread", "Daily_Vol", "Flask_Note", "Step_Summary", "Est_Win_Pct"
+    ], decant_csv_rows)
     write_csv(MACHINE_ARB_CSV, [
         "Updated_UTC", "Machine", "Input_Item", "Output_Path", "Buy_Price",
         "Net_Per_Item", "Daily_Net_GP", "Weekly_Net_GP", "Stock_Cap_GP", "Notes"
@@ -4365,22 +4587,25 @@ def main() -> None:
     merged_alerts = (new_alerts + existing_alerts)[:100]
     write_csv(ALERTS_LOG_CSV, ["TS", "Time_UTC", "Alert_Type", "Item_Name", "F2P", "Details"], merged_alerts)
 
-    # 9. Instant Discord Alerts (deduplicated with 90-min cooldown)
+    # 9. v5.0.0 Disciplined Push Alerts (12h cooldown, re-ping only if >=5% better, hard max 5 pings/day)
+    # ONLY true A+ triggers buzz: (1) ACTION_REQUIRED on active slot (>=4% ROI), (2) IS-SAFE Instant Arb >= 5M, (3) BAG_EXIT_READY
     alert_state = load_json(ALERT_STATE_PATH, {})
+    push_cd = int(cfg.get("push_alert_cooldown_sec", 43200))
+    push_cap = int(cfg.get("push_alert_daily_cap", 5))
     discord_chunks: List[str] = []
 
     actionable_offer_discord = [
         ln for ln in offer_discord
-        if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln
+        if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln and "HOLD — ROI < 4%" not in ln
     ]
     if actionable_offer_discord and not cfg.get("mute_stop_loss_alerts", False):
         _clean_off = [re.sub(r"⏱️[^)|]*", "", ln).strip() for ln in actionable_offer_discord]
         key = "offers:" + hashlib.md5("|".join(sorted(_clean_off)).encode("utf-8")).hexdigest()[:12]
-        if now_ts - int(alert_state.get(key, 0)) >= 2700:
-            discord_chunks.append("🔔 **RS3 Active Offer Action Required (Full Slot Check)**\n" + "\n".join(actionable_offer_discord))
-            alert_state[key] = now_ts
+        if can_send_push_alert(alert_state, now_ts, now_utc, key, metric_val=float(len(actionable_offer_discord)), cooldown_sec=push_cd, daily_cap=push_cap):
+            discord_chunks.append("🔔 **ACTION REQUIRED — Your Active GE Slots**\n" + "\n".join(actionable_offer_discord))
+            record_push_alert(alert_state, now_ts, now_utc, key, metric_val=float(len(actionable_offer_discord)))
 
-    # v4.0.4 / v4.1.3: Load active GE offers once for both Board/Sniper filtering and My GE Slots Action Plan
+    # Load active GE offers & bank inventory once for filtering, Action Desk, and Bag Exit pushes
     active_offer_rows = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
     active_offer_names: set = set()
     for _ao in active_offer_rows:
@@ -4389,44 +4614,28 @@ def main() -> None:
         if _nm and _st in ("OPEN_BUY", "OPEN_SELL"):
             active_offer_names.add(_nm)
 
-    fresh_dips = []
+    # Only push IS-SAFE Instant Arbs >= 5M (no slow arbs, no noisy dip/flash spam)
+    fresh_arbs = []
     for d in urgent_dips:
+        if not d.get("is_arb") or d.get("is_slow_arb"):
+            continue
+        if int(d.get("net_fast", 0)) < 5_000_000:
+            continue
         if str(d.get("name", "")).strip().lower() in active_offer_names:
             continue
-        if len(fresh_dips) >= 5:
+        if len(fresh_arbs) >= 2:
             break
-        key = f"dip:{d['id']}"
-        if now_ts - int(alert_state.get(key, 0)) >= 5400:
-            if d.get("is_arb"):
-                if d.get("is_slow_arb") and int(d.get("slow_buy_cost", 0)) > 0:
-                    _comp_hdr = f"Comps Slow `{int(d['slow_buy_cost']):,}` (IB `{d['bid']:,}`)"
-                else:
-                    _comp_hdr = f"Comps IB `{d['bid']:,}`"
-                fresh_dips.append(
-                    f"• **{d['name']}** ({d['bucket']}): {_comp_hdr} → Finished Spread `{d.get('finished_spread', 'N/A')}` "
-                    f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}`)\n"
-                    + format_components_multiline(d.get("comp_ib_desc", ""))
-                )
-            else:
-                fresh_dips.append(
-                    f"• **{d['name']}** ({d['bucket']}): Bid `{d['bid']:,}` → Fast `{d['fast_sell']:,}` / Greedy `{d['greedy_sell']:,}` "
-                    f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}` | Reb {d['reb_rate']*100:.0f}%)"
-                )
-            alert_state[key] = now_ts
-    if fresh_dips:
-        discord_chunks.append("🔥 **RS3 High-Ticket Dip & Arb Sniper**\n" + "\n".join(fresh_dips))
-
-    _flash_sent = 0
-    for fa in flash_alerts:
-        if str(fa[3]).strip().lower() in active_offer_names:
-            continue
-        if _flash_sent >= 3:
-            break
-        _flash_sent += 1
-        key = f"flash:{fa[3]}"
-        if now_ts - int(alert_state.get(key, 0)) >= 5400:
-            discord_chunks.append(f"⚡ **RS3 Flash Dump Sniper (3M+)**\n• **{fa[3]}**: {fa[5]}")
-            alert_state[key] = now_ts
+        key = f"arb:{d['id']}"
+        net_v_p = float(d.get("net_fast", 0))
+        if can_send_push_alert(alert_state, now_ts, now_utc, key, metric_val=net_v_p, cooldown_sec=push_cd, daily_cap=push_cap):
+            fresh_arbs.append(
+                f"• **{d['name']}** (`IS-SAFE INSTANT ARB`): Comps IB `{d['bid']:,}` → Finished `{d.get('finished_spread', 'N/A')}` "
+                f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}`)\n"
+                + format_components_multiline(d.get("comp_ib_desc", ""))
+            )
+            record_push_alert(alert_state, now_ts, now_utc, key, metric_val=net_v_p)
+    if fresh_arbs:
+        discord_chunks.append("⚡ **A+ INSTANT ARB (IS-Safe ≥5M)**\n" + "\n".join(fresh_arbs))
 
     # Full RS3 GE Brief posts silently on every run (auto-chunked, ALL qualifying plays — no [:6] cap);
     # 90-min deduplication cooldown applies only to urgent dip/arb & flash-dump pings above.
@@ -4751,197 +4960,128 @@ def main() -> None:
                 )
                 alert_state[dkey] = now_ts
 
-        # v4.1.0: Multi-Board Silent Sticky Suite (Top 5 of EVERY category: HOT, DIPS, ARBs, RECIPES, DECANTS — zero truncation!)
-        ao_tag = f" | **Active Filtered:** `{len(active_offer_names)}`" if active_offer_names else ""
-        telemetry_desc = (
-            f"🟢 **Updated:** `{now_cst}` | **Scanned:** `{len(mapping):,}` items (`{fresh_2h_count:,}` fresh <2h){ao_tag}\n"
-            f"**Window:** {verdict} | `{wknd_tag}` | **6h Self-Grade:** `{grade_wr_s}` | **Turnover:** `{turnover_count}/5` | **Proof Gate:** `{real_count}/20` ({real_wr*100:.0f}% WR)"
-        )
-
-        def _build_section_fields(
-            items_list: List[Tuple[int, int, str, str]],
-            base_title: str,
-            top_n: int = 5,
-            extra_suffix: str = "",
-        ) -> List[Dict[str, Any]]:
-            if not items_list:
-                return []
-            top_slice = items_list[:top_n]
-            hdr_first = f"{base_title} (Top {len(top_slice)} of {len(items_list)}{extra_suffix})"
-            out_flds: List[Dict[str, Any]] = []
-            blk_idx = 1
-
-            def _emit(val_s: str, is_cont: bool = False) -> None:
-                nonlocal blk_idx
-                if blk_idx == 1:
-                    fnm = hdr_first
-                elif is_cont:
-                    fnm = f"{base_title} (cont.)"
-                else:
-                    fnm = f"{base_title} ({blk_idx})"
-                out_flds.append({"name": fnm, "value": val_s, "inline": False})
-                blk_idx += 1
-
-            _board_n2id = {str(info.get("name", "")).strip().lower(): int(k_id) for k_id, info in mapping.items() if info.get("name")}
-            cur_lines: List[str] = []
-            for _, _, _, _raw_item_txt in top_slice:
-                item_txt = _link_bold_items_in_text(_raw_item_txt, _board_n2id)
-                if len(item_txt) > 1010:
-                    if cur_lines:
-                        _emit("\n".join(cur_lines))
-                        cur_lines = []
-                    sub_lines: List[str] = []
-                    first_p = True
-                    for ln in item_txt.split("\n"):
-                        if sub_lines and len("\n".join(sub_lines + [ln])) > 1010:
-                            _emit("\n".join(sub_lines), is_cont=(not first_p))
-                            sub_lines = [ln]
-                            first_p = False
-                        else:
-                            sub_lines.append(ln)
-                    if sub_lines:
-                        _emit("\n".join(sub_lines), is_cont=(not first_p))
-                    continue
-                cand = "\n".join(cur_lines + [item_txt])
-                if cur_lines and len(cand) > 990:
-                    _emit("\n".join(cur_lines))
-                    cur_lines = [item_txt]
-                else:
-                    cur_lines.append(item_txt)
-            if cur_lines:
-                ftr_s = _best_odds_footer(top_slice)
-                joined = "\n".join(cur_lines)
-                if ftr_s and len(joined) + len(ftr_s) + 1 <= 1015:
-                    _emit(joined + "\n" + ftr_s)
-                else:
-                    _emit(joined)
-                    if ftr_s:
-                        _emit(ftr_s, is_cont=True)
-            elif out_flds:
-                ftr_s = _best_odds_footer(top_slice)
-                if ftr_s:
-                    if len(out_flds[-1]["value"]) + len(ftr_s) + 1 <= 1015:
-                        out_flds[-1]["value"] += "\n" + ftr_s
-                    else:
-                        _emit(ftr_s, is_cont=True)
-            return out_flds
-
-        sticky_footer = "Sticky bottom boards (silent auto-refresh) | Top 5 per category | limit-2 headroom | Bond excluded | Urgent pings buzz separately"
-        boards_to_post: List[Dict[str, Any]] = []
-
-        # Board 1: Market Flips (Top 5) + Fresh Dips & Swings (Top 5)
-        b1_fields: List[Dict[str, Any]] = []
-        b1_fields.extend(_build_section_fields(flip_items, "⚡ HOT RIGHT NOW — Active & Swing Flips", top_n=5))
-        b1_fields.extend(_build_section_fields(dip_items, "🔥 FRESH DIPS & OVERNIGHT SWINGS", top_n=5))
-        if not b1_fields:
-            b1_fields.append({"name": "📋 Status", "value": "No qualifying flips or dips right now — hold cash.", "inline": False})
-        boards_to_post.append({
-            "title": f"📋 LIVE BOARD (1/4) — Flips & Dips — RS3 GE Engine v{VERSION}",
-            "description": telemetry_desc,
-            "fields": b1_fields,
-            "footer_text": sticky_footer,
-            "color": 0x2ECC71,
-        })
-
-        board_ts_desc = f"🟢 **Updated:** `{now_cst}`"
-
-        # Board 2: ARBs — Sets & Assembly (Top 5)
-        if arb_items:
-            boards_to_post.append({
-                "title": f"🧩 LIVE BOARD (2/4) — Top 5 ARBs (Sets & Assembly)",
-                "description": board_ts_desc,
-                "fields": _build_section_fields(arb_items, "🧩 BEST ARBs (Sets & Assembly)", top_n=5),
-                "footer_text": sticky_footer,
-                "color": 0x3498DB,
-            })
-
-        # Board 3: Recipes & Crafts (Top 5)
-        if recipe_items:
-            boards_to_post.append({
-                "title": f"⚗️ LIVE BOARD (3/4) — Top 5 Recipes & Crafts",
-                "description": board_ts_desc,
-                "fields": _build_section_fields(recipe_items, "⚗️ BEST RECIPES & CRAFTS", top_n=5),
-                "footer_text": sticky_footer,
-                "color": 0x9B59B6,
-            })
-
-        # v4.1.4: Unified, reasoned evaluator for EVERY GE slot (shared with Watchdog + F2P-aware empty recs)
-        _n2id_slots = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
-        _main_recs: List[str] = []
-        _f2p_recs: List[str] = []
-        _seen_rec_nms: set = set()
-        for _cand_pool, _cand_lbl in ((arb_items, "ARB"), (dec_items, "Decant"), (dip_items, "Dip"), (flip_items, "Flip")):
-            for _w_c, _n_c, _nm_c, _ in sorted(_cand_pool[:5], key=lambda x: (x[0], x[1]), reverse=True):
-                _nm_clean = str(_nm_c).strip()
-                if _nm_clean.lower() in _seen_rec_nms or _nm_clean.lower() in active_offer_names:
-                    continue
-                _seen_rec_nms.add(_nm_clean.lower())
-                _rec_str = f"**{_nm_clean}** ({_cand_lbl} · ~{_w_c}% Win · +{fmt_gp(_n_c)})"
-                _main_recs.append(_rec_str)
-                _cid = _n2id_slots.get(_nm_clean.lower(), 0)
-                if _cid and mapping.get(_cid, {}).get("members") is False:
-                    _f2p_recs.append(_rec_str)
-        slot_action_lines = build_all_slots_action_lines(
-            active_offer_rows, mapping, latest, now_ts, main_recs=_main_recs, f2p_recs=_f2p_recs
-        )
+        # v5.0.0: Single Compact Mobile Action Desk (Replaces 4 Giant Boards — auto-deletes old boards 2-4!)
         bank_inv_rows = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
-        bank_sell_lines, _ = build_bank_inventory_sell_lines(
+        bag_stats = summarize_bank_bags(bank_inv_rows, mapping, latest)
+        bank_sell_lines, bank_profit_lines = build_bank_inventory_sell_lines(
             bank_inv_rows, mapping, latest, now_ts, active_offer_names=active_offer_names, max_items=5
         )
+        # Push alert for fresh Bag Exit Ready triggers (IB < 60m old, >= 1M net)
+        if bank_profit_lines:
+            fresh_bag_pushes: List[str] = []
+            for _bln in bank_profit_lines[:2]:
+                if "stale IB (>60m)" in _bln:
+                    continue
+                _bkey = "bag:" + hashlib.md5(re.sub(r"⏱️[^)]*", "", _bln).encode("utf-8")).hexdigest()[:10]
+                if can_send_push_alert(alert_state, now_ts, now_utc, _bkey, metric_val=1.0, cooldown_sec=push_cd, daily_cap=push_cap):
+                    fresh_bag_pushes.append(_bln)
+                    record_push_alert(alert_state, now_ts, now_utc, _bkey, metric_val=1.0)
+            if fresh_bag_pushes:
+                discord_chunks.append("🎒 **BAG EXIT READY — List From Bank/Backpack Now**\n" + "\n".join(fresh_bag_pushes))
 
-        # Board 4: Decants (Top 5 | Max Guild) + My GE Slots Action Plan + Quick Key Legend
-        b4_fields: List[Dict[str, Any]] = []
-        b4_fields.extend(_build_section_fields(dec_items, "🧪 TOP DECANTS", top_n=5, extra_suffix=" | Max Guild"))
-        # Pack slot_action_lines safely into <= 990-char Discord fields
-        _slot_cur: List[str] = []
-        _slot_blk = 1
-        for _sl in slot_action_lines:
-            if _slot_cur and len("\n".join(_slot_cur + [_sl])) > 990:
-                b4_fields.append({
-                    "name": "📊 MY GE SLOTS — Live Action Plan" if _slot_blk == 1 else f"📊 MY GE SLOTS ({_slot_blk})",
-                    "value": "\n".join(_slot_cur),
-                    "inline": False,
-                })
-                _slot_cur = [_sl]
-                _slot_blk += 1
-            else:
-                _slot_cur.append(_sl)
-        if _slot_cur:
-            b4_fields.append({
-                "name": "📊 MY GE SLOTS — Live Action Plan" if _slot_blk == 1 else f"📊 MY GE SLOTS ({_slot_blk})",
-                "value": "\n".join(_slot_cur),
+        _board_n2id = {str(info.get("name", "")).strip().lower(): int(k_id) for k_id, info in mapping.items() if info.get("name")}
+
+        # Lane 1: Best Tier-1 INSTANT ARB (IS-Safe, <15m) from arb_items + recipe_items + dec_items
+        top3_lines: List[str] = []
+        _main_recs: List[str] = []
+        _f2p_recs: List[str] = []
+        _all_arbs = sorted(arb_items + recipe_items + dec_items, key=lambda x: (x[0], x[1]), reverse=True)
+        _inst_arbs = [x for x in _all_arbs if x[0] >= 85] or _all_arbs
+        if _inst_arbs:
+            _w1, _n1, _nm1, _txt1 = _inst_arbs[0]
+            _l1 = _link_bold_items_in_text(_txt1, _board_n2id)
+            if len(_l1) > 460:
+                _l1 = _l1[:457] + "..."
+            top3_lines.append(f"1️⃣ **⚡ INSTANT ARB (<15m)**\n{_l1}")
+            _main_recs.append(f"**{_nm1}** (Instant Arb · +{fmt_gp(_n1)})")
+        else:
+            top3_lines.append("1️⃣ **⚡ INSTANT ARB (<15m)** — None qualifying right now.")
+
+        # Lane 2: Best High-Velocity FAST FLIP (Consumables >= 100/d vol)
+        _hv_flips: List[Tuple[int, int, str, str]] = []
+        for _fr in fast_rows + swing_rows:
+            if _fr[3] == "HOLD":
+                continue
+            _fnm = str(_fr[2]).strip()
+            if _fnm.lower() in active_offer_names:
+                continue
+            _fid = _board_n2id.get(_fnm.lower(), 0)
+            _fvol = resolve_daily_vol(_fid, volumes, None, h1) if _fid else 0
+            if _fvol < 100:
+                continue
+            _fnet = int(parse_num(_fr[8], 0))
+            _froi = str(_fr[9])
+            _fbuy = int(parse_num(_fr[4], 0))
+            _fsell = int(parse_num(_fr[5], 0))
+            _fqty = int(parse_num(_fr[6], 0))
+            _fln = (
+                f"• **{wiki_item_link(_fnm, _fid)}** (`{_fqty:,}×` · Vol `{fmt_daily_vol(_fvol)}`)\n"
+                f"  · Buy `{_fbuy:,}` → Sell `{_fsell:,}` | Est **+{fmt_gp(_fnet)}** ({_froi})"
+            )
+            _hv_flips.append((_fvol, _fnet, _fnm, _fln))
+        _hv_flips.sort(key=lambda x: x[1], reverse=True)
+        if _hv_flips:
+            _, _n2, _nm2, _txt2 = _hv_flips[0]
+            top3_lines.append(f"2️⃣ **🔄 FAST FLIP (100+/d Consumable)**\n{_txt2}")
+            _main_recs.append(f"**{_nm2}** (Fast Flip · +{fmt_gp(_n2)})")
+            _fid2 = _board_n2id.get(_nm2.lower(), 0)
+            if _fid2 and mapping.get(_fid2, {}).get("members") is False:
+                _f2p_recs.append(f"**{_nm2}** (Fast Flip · +{fmt_gp(_n2)})")
+        else:
+            top3_lines.append("2️⃣ **🔄 FAST FLIP (100+/d Consumable)** — None qualifying right now.")
+
+        # Lane 3: Best Clean DIP SWING (12-48h, Vol >= 30/d, 30d >= -2%, not blacklisted)
+        _clean_dips = sorted(dip_items, key=lambda x: (x[0], x[1]), reverse=True)
+        if _clean_dips:
+            _w3, _n3, _nm3, _txt3 = _clean_dips[0]
+            _l3 = _link_bold_items_in_text(_txt3, _board_n2id)
+            if len(_l3) > 320:
+                _l3 = _l3[:317] + "..."
+            top3_lines.append(f"3️⃣ **🎯 DIP SWING (12–48h)**\n{_l3}")
+            _main_recs.append(f"**{_nm3}** (Dip Swing · +{fmt_gp(_n3)})")
+        else:
+            top3_lines.append("3️⃣ **🎯 DIP SWING (12–48h)** — No clean non-falling-knife dip right now (hold cash).")
+
+        slot_action_lines = build_all_slots_action_lines(
+            active_offer_rows, mapping, latest, now_ts,
+            main_recs=_main_recs, f2p_recs=_f2p_recs, cfg=cfg, compact_action_only=True,
+        )
+
+        bag_hdr = (
+            f"🎒 **Unsold Bags:** `{bag_stats['bag_count']}` items (`~{fmt_gp(bag_stats['known_cost_gp'])}` known cost)"
+            if bag_stats["bag_count"] > 0 else "🎒 **Unsold Bags:** `0` tracked"
+        )
+        telemetry_desc = (
+            f"🟢 **Updated:** `{now_cst}` | **Window:** {verdict}\n"
+            f"{bag_hdr} | **Realized Net:** `{'+' if real_net >= 0 else ''}{fmt_gp(real_net)}`"
+        )
+
+        desk_fields: List[Dict[str, Any]] = [
+            {
+                "name": "⚡ DO THIS NOW (Your Slots)",
+                "value": "\n".join(slot_action_lines)[:1015] or "✅ All slots on track — no action needed.",
                 "inline": False,
-            })
-        if bank_sell_lines:
-            _b_txt = "\n".join(bank_sell_lines)[:1015]
-            b4_fields.append({
-                "name": "🎒 BANK & BACKPACK — Ready to List",
-                "value": _b_txt,
+            },
+            {
+                "name": "💰 TOP 3 PLAYS RIGHT NOW",
+                "value": "\n\n".join(top3_lines)[:1015],
                 "inline": False,
-            })
-        b4_fields.append({
-            "name": "📖 How to Read %s & Tags",
-            "value": (
-                "• **~Win%**: Est. odds the flip fills & profits (rebound + vol + trend)\n"
-                "• **Dep%**: Dependability (`90%+` = repeats steadily; `<30%` = fluke spike)\n"
-                "• **30dPos%**: Price in 30d range (`0%` = 30d low, `50%` = mid, `100%` = 30d high)\n"
-                "• **Reb%**: Past dips that bounced back to median within 7d | **30d +/-%**: 30d trend\n"
-                "• **X× lim/d**: Full 4h buy limits traded/day (`<1×` slow, `>5×` fast) | **⚡ ACTIVE** (≤4h) vs **🌙 OVERNIGHT** (>4h) vs **🧪 PROBE** (thin)"
-            ),
-            "inline": False,
-        })
-        boards_to_post.append({
-            "title": f"🧪 LIVE BOARD (4/4) — Top 5 Decants, My GE Slots & Legend",
-            "description": board_ts_desc,
-            "fields": b4_fields,
+            },
+            {
+                "name": "🎒 BAG EXIT TRIGGERS (Bank & Backpack)",
+                "value": "\n".join(bank_sell_lines)[:1015],
+                "inline": False,
+            },
+        ]
+
+        sticky_footer = "v5.0.0 Mobile Action Desk (silent auto-refresh) | 12h/5-day push cap | 30% max concentration | Bond excluded"
+        boards_to_post: List[Dict[str, Any]] = [{
+            "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
+            "description": telemetry_desc,
+            "fields": desk_fields,
             "footer_text": sticky_footer,
-            "color": 0x1ABC9C,
-        })
-
-        # Re-number board titles cleanly if any section had 0 qualifying items
-        _tot_b = len(boards_to_post)
-        for _bi, _b in enumerate(boards_to_post, 1):
-            _b["title"] = re.sub(r"\(\d+/4\)", f"({_bi}/{_tot_b})", _b["title"])
+            "color": 0x2ECC71,
+        }]
 
         old_board_ids = prev_state.get("live_board_message_ids") or []
         if not old_board_ids and prev_state.get("live_board_message_id"):
@@ -4951,11 +5091,10 @@ def main() -> None:
             live_board_ids = upsert_live_board_messages(webhook, boards_to_post, existing_msg_ids=old_board_ids)
         live_board_id = live_board_ids[0] if live_board_ids else None
         alert_state["last_periodic_brief_ts"] = now_ts
-        # v4.1.4: Upgrade any pending 'Active Offer Action Required' ping to include ALL slots + empty recs
         if slot_action_lines:
             for _ci, _ch in enumerate(discord_chunks):
-                if _ch.startswith("🔔 **RS3 Active Offer Action Required"):
-                    discord_chunks[_ci] = "🔔 **RS3 Active Offer Action Required — All Slots Evaluated**\n" + "\n".join(slot_action_lines)
+                if _ch.startswith("🔔 **ACTION REQUIRED"):
+                    discord_chunks[_ci] = "🔔 **ACTION REQUIRED — Your Active GE Slots**\n" + "\n".join(slot_action_lines)
     else:
         prev_state = load_json(LAST_RUN_STATE_PATH, {})
         live_board_id = prev_state.get("live_board_message_id")
