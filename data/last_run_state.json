@@ -1,32 +1,32 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 20:25 UTC",
+  "last_run_utc": "2026-12-28 20:48 UTC",
   "roster_count": 239,
-  "urgent_dips": 8,
-  "live_board_message_id": "1587204823466643599",
+  "urgent_dips": 7,
+  "live_board_message_id": "1587210679612342283",
   "live_board_message_ids": [
-    "1587204823466643599"
+    "1587210679612342283"
   ],
   "top_price_sigs": {
-    "Malevolent cuirass": {
-      "sig": "35354823:46926000",
-      "since": 1798489055
+    "Grace of the elves": {
+      "sig": "40068599:42510600",
+      "since": 1798490908
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "12074147:18315000",
-      "since": 1798489512
-    },
-    "Anima Core legs of Zaros": {
-      "sig": "7573828:8242931",
-      "since": 1798489055
+      "sig": "12172896:19119728",
+      "since": 1798490908
     },
     "Armadyl godsword": {
       "sig": "3664998:4470155",
       "since": 1798489055
     },
-    "Malevolent greaves": {
-      "sig": "23569882:27653803",
-      "since": 1798489055
+    "Heart of the Warrior": {
+      "sig": "12059999:15347990",
+      "since": 1798490908
+    },
+    "Deathwarden robe top (tier 90)": {
+      "sig": "3634079:4088609",
+      "since": 1798490908
     }
   }
 }
