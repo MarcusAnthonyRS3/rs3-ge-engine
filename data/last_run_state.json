@@ -1,11 +1,11 @@
 {
   "version": "5.0.0",
-  "last_run_utc": "2026-12-28 03:31 UTC",
+  "last_run_utc": "2026-12-28 03:47 UTC",
   "roster_count": 239,
   "urgent_dips": 7,
-  "live_board_message_id": "1586949597417308343",
+  "live_board_message_id": "1586953654391414795",
   "live_board_message_ids": [
-    "1586949597417308343"
+    "1586953654391414795"
   ],
   "top_price_sigs": {
     "Brooch of the Gods": {
@@ -16,10 +16,6 @@
       "sig": "3153150:3516195",
       "since": 1798414826
     },
-    "Starbloom cloth": {
-      "sig": "38720:41267",
-      "since": 1798420353
-    },
     "Anima Core helm of Zaros": {
       "sig": "7005497:8514000",
       "since": 1798426632
@@ -27,6 +23,10 @@
     "Deathwarden robe top (tier 90)": {
       "sig": "3634079:4086015",
       "since": 1798426993
+    },
+    "Sirenic chaps": {
+      "sig": "1967804:4950000",
+      "since": 1798429628
     }
   }
 }
