@@ -1,16 +1,16 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 11:17 UTC",
+  "last_run_utc": "2026-12-28 12:09 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1587066917246599181",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587080068411170921",
   "live_board_message_ids": [
-    "1587066917246599181"
+    "1587080068411170921"
   ],
   "top_price_sigs": {
-    "Anima Core body of Zamorak": {
-      "sig": "5308330:6633000",
-      "since": 1798456631
+    "Robes of subjugation set (Pack)": {
+      "sig": "12423103:18163741",
+      "since": 1798459765
     },
     "Heart of the Warrior": {
       "sig": "12012000:15347990",
@@ -24,9 +24,9 @@
       "sig": "115130:128737",
       "since": 1798453766
     },
-    "Deathwarden robe top (tier 90)": {
-      "sig": "3634079:4086015",
-      "since": 1798456631
+    "Small crate (classic components)": {
+      "sig": "2913911:3146990",
+      "since": 1798459765
     }
   }
 }
