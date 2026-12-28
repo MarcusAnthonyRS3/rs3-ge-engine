@@ -1,24 +1,16 @@
 {
-  "version": "4.1.9",
-  "last_run_utc": "2026-12-28 02:57 UTC",
+  "version": "5.0.0",
+  "last_run_utc": "2026-12-28 03:03 UTC",
   "roster_count": 239,
-  "urgent_dips": 19,
-  "live_board_message_id": "1586941261808537832",
+  "urgent_dips": 8,
+  "live_board_message_id": "1586942606125043855",
   "live_board_message_ids": [
-    "1586941261808537832",
-    "1586941264828440597",
-    "1586941267978223689",
-    "1586941270520238171",
-    "1586941273602916556"
+    "1586942606125043855"
   ],
   "top_price_sigs": {
     "Brooch of the Gods": {
       "sig": "60060000:83896308",
       "since": 1798409529
-    },
-    "Reprisal ability codex": {
-      "sig": "23046578:49005000",
-      "since": 1798389943
     },
     "Immaculate alloy bar": {
       "sig": "3153150:3516195",
@@ -31,6 +23,10 @@
     "Anima Core helm of Zaros": {
       "sig": "7005497:8514000",
       "since": 1798426632
+    },
+    "Deathwarden robe top (tier 90)": {
+      "sig": "3634079:4086015",
+      "since": 1798426993
     }
   }
 }
