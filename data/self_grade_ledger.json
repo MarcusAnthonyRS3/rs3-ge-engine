@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798472113,
+  "last_snap_ts": 1798481008,
   "pending": [
     {
       "id": "28465",
@@ -35,7 +35,7 @@
       "sell": 1601163,
       "ts": 1798463009,
       "min_low": 1250000,
-      "max_high": 1640181
+      "max_high": 1726507
     },
     {
       "id": "29448",
@@ -52,7 +52,7 @@
       "buy": 455820,
       "sell": 504869,
       "ts": 1798463009,
-      "min_low": 413151,
+      "min_low": 409501,
       "max_high": 500000
     },
     {
@@ -61,7 +61,7 @@
       "buy": 6100,
       "sell": 6901,
       "ts": 1798463009,
-      "min_low": 6001,
+      "min_low": 5000,
       "max_high": 7000
     },
     {
@@ -71,7 +71,7 @@
       "sell": 817,
       "ts": 1798463009,
       "min_low": 700,
-      "max_high": 1399
+      "max_high": 1400
     },
     {
       "id": "28465",
@@ -88,7 +88,7 @@
       "buy": 818,
       "sell": 887,
       "ts": 1798463009,
-      "min_low": 808,
+      "min_low": 797,
       "max_high": 895
     },
     {
@@ -98,7 +98,7 @@
       "sell": 1601163,
       "ts": 1798463009,
       "min_low": 1250000,
-      "max_high": 1640181
+      "max_high": 1726507
     },
     {
       "id": "29448",
@@ -115,7 +115,7 @@
       "buy": 455820,
       "sell": 504869,
       "ts": 1798463009,
-      "min_low": 413151,
+      "min_low": 409501,
       "max_high": 500000
     },
     {
@@ -124,7 +124,7 @@
       "buy": 6100,
       "sell": 6901,
       "ts": 1798463009,
-      "min_low": 6001,
+      "min_low": 5000,
       "max_high": 7000
     },
     {
@@ -134,7 +134,7 @@
       "sell": 817,
       "ts": 1798463009,
       "min_low": 700,
-      "max_high": 1399
+      "max_high": 1400
     },
     {
       "id": "857",
@@ -179,7 +179,7 @@
       "sell": 3146990,
       "ts": 1798463009,
       "min_low": 2911000,
-      "max_high": 3174621
+      "max_high": 3186810
     },
     {
       "id": "51858",
@@ -205,7 +205,7 @@
       "buy": 42452194,
       "sell": 42545248,
       "ts": 1798463009,
-      "min_low": 42763290,
+      "min_low": 42000000,
       "max_high": 42974998
     },
     {
@@ -251,7 +251,7 @@
       "sell": 1601163,
       "ts": 1798472113,
       "min_low": 1250000,
-      "max_high": 1640181
+      "max_high": 1726507
     },
     {
       "id": "53060",
@@ -305,7 +305,7 @@
       "sell": 2950,
       "ts": 1798472113,
       "min_low": 2454,
-      "max_high": 2999
+      "max_high": 3000
     },
     {
       "id": "53060",
@@ -332,7 +332,7 @@
       "sell": 1601163,
       "ts": 1798472113,
       "min_low": 1250000,
-      "max_high": 1640181
+      "max_high": 1726507
     },
     {
       "id": "47715",
@@ -367,8 +367,8 @@
       "buy": 817,
       "sell": 918,
       "ts": 1798472113,
-      "min_low": 805,
-      "max_high": 960
+      "min_low": 803,
+      "max_high": 961
     },
     {
       "id": "53",
@@ -431,7 +431,7 @@
       "sell": 3146990,
       "ts": 1798472113,
       "min_low": 2911000,
-      "max_high": 3174621
+      "max_high": 3186810
     },
     {
       "id": "44548",
@@ -439,7 +439,7 @@
       "buy": 42452193,
       "sell": 42065099,
       "ts": 1798472113,
-      "min_low": 42763290,
+      "min_low": 42000000,
       "max_high": 42974998
     },
     {
@@ -486,6 +486,222 @@
       "ts": 1798472113,
       "min_low": 8251000,
       "max_high": 8436535
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4314775,
+      "sell": 4832983,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "45991",
+      "name": "Glorious bar",
+      "buy": 5892200,
+      "sell": 6165800,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63396",
+      "name": "Elder rune arrowheads",
+      "buy": 293,
+      "sell": 367,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32843",
+      "name": "Crystal flask",
+      "buy": 5140,
+      "sell": 6260,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1631",
+      "name": "Uncut dragonstone",
+      "buy": 5287,
+      "sell": 5546,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "245",
+      "name": "Wine of Zamorak",
+      "buy": 746,
+      "sell": 918,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42251",
+      "name": "Sailfish",
+      "buy": 2183,
+      "sell": 2421,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36814",
+      "name": "Mimic kill token",
+      "buy": 225848,
+      "sell": 247316,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4314775,
+      "sell": 4832983,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42251",
+      "name": "Sailfish",
+      "buy": 2183,
+      "sell": 2421,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63396",
+      "name": "Elder rune arrowheads",
+      "buy": 293,
+      "sell": 367,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32843",
+      "name": "Crystal flask",
+      "buy": 5140,
+      "sell": 6260,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "245",
+      "name": "Wine of Zamorak",
+      "buy": 746,
+      "sell": 918,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 463,
+      "sell": 531,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29324",
+      "name": "Incandescent energy",
+      "buy": 100,
+      "sell": 125,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55338",
+      "name": "Bone rune",
+      "buy": 339,
+      "sell": 368,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5314572,
+      "sell": 6434998,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12012000,
+      "sell": 15347990,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55426",
+      "name": "Deathwarden robe top (tier 90)",
+      "buy": 3634079,
+      "sell": 4088609,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146990,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1014721,
+      "sell": 1851300,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59344",
+      "name": "Mask of Tumeken's resplendence",
+      "buy": 188180028,
+      "sell": 201990566,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20135",
+      "name": "Torva full helm",
+      "buy": 19532626,
+      "sell": 22305657,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37021",
+      "name": "Crest of Sliske",
+      "buy": 8082444,
+      "sell": 8930711,
+      "ts": 1798481008,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

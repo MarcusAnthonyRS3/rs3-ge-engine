@@ -1,32 +1,32 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 17:18 UTC",
+  "last_run_utc": "2026-12-28 18:03 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1587157865381109822",
+  "urgent_dips": 4,
+  "live_board_message_id": "1587169150235844814",
   "live_board_message_ids": [
-    "1587157865381109822"
+    "1587169150235844814"
   ],
   "top_price_sigs": {
-    "Anima Core body of Zamorak": {
-      "sig": "5314572:7876440",
-      "since": 1798478311
-    },
-    "Anima Core body of Sliske": {
-      "sig": "8567634:9900000",
-      "since": 1798478311
-    },
     "Robes of subjugation set (Pack)": {
-      "sig": "12079459:17818267",
-      "since": 1798478311
+      "sig": "12252850:17820000",
+      "since": 1798481008
+    },
+    "Anima Core body of Zamorak": {
+      "sig": "5314572:6434998",
+      "since": 1798481008
+    },
+    "Divine charge (Incandescent energy)": {
+      "sig": "31575:63967",
+      "since": 1798481008
     },
     "Armadyl armour set (Pack)": {
-      "sig": "13399197:17433900",
-      "since": 1798478311
+      "sig": "14108334:17839744",
+      "since": 1798481008
     },
-    "Anima Core body of Seren": {
-      "sig": "8991220:10105108",
-      "since": 1798478311
+    "Heart of the Warrior": {
+      "sig": "12012000:15347990",
+      "since": 1798481008
     }
   }
 }
