@@ -1,4 +1,11 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798436335,2026-12-28 05:38 UTC,HIGH_TICKET_DIP,Immaculate alloy bar,P2P,"Bid 3,153,150 -> Fast 3,489,904 / Greedy 3,622,297 | Qty 59 | Net +15.75M (8.5%) | Vol 396/d | Reb 100%"
+1798436335,2026-12-28 05:38 UTC,HIGH_TICKET_DIP,Weapon poison++ (4),P2P,"Bid 26,026 -> Fast 28,555 / Greedy 34,477 | Qty 2043 | Net +4.00M (7.5%) | Vol 13.6k/d | Reb 100%"
+1798436335,2026-12-28 05:38 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,147,898 / Greedy 3,291,145 | Qty 23 | Net +3.93M (5.9%) | Vol 155/d | Reb 100%"
+1798436335,2026-12-28 05:38 UTC,HIGH_TICKET_DIP,Binding contract (blood reaver),P2P,"Bid 60,445 -> Fast 70,369 / Greedy 78,235 | Qty 517 | Net +4.40M (14.1%) | Vol 3,448/d | Reb 100%"
+1798436335,2026-12-28 05:38 UTC,HIGH_TICKET_DIP,Deathwarden robe top (tier 90),P2P,"Bid 3,634,079 -> Fast 4,086,015 / Greedy 4,950,000 | Qty 27 | Net +10.00M (10.2%) | Vol 180/d | Reb 100%"
+1798436335,2026-12-28 05:38 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,014,665 (1x Dormant Anima Core body@IB `119k` / IS `117k` *(save 2k slow)* (Vol `240/d` · Lim `10` · `24.0x lim/d` · ⏱️ 2m) + 1x Crest of Zaros@IB `6.90M` / IS `6.66M` *(save 241k slow)* (Vol `274/d` · Lim `10` · `27.4x lim/d` · ⏱️ 14m)) -> Finished Spread IS 8,211,256 / IB 8,162,363 ⚠️inv | Qty 10 | Net +9.04M (12.9%) | Vol 164/d"
+1798436335,2026-12-28 05:38 UTC,OFFER_UNDERCUT,Alchemical hydrix,P2P,"[Main 7] Undercut at IB `77,000,000` (yours `80,464,174` | ⏱️ 4m). ⚠️ Chasing to `76,999,999` drops below break-even `77,290,173` (-0.4%) — **HOLD**."
 1798435734,2026-12-28 05:28 UTC,HIGH_TICKET_DIP,Immaculate alloy bar,P2P,"Bid 3,153,150 -> Fast 3,489,904 / Greedy 3,622,297 | Qty 59 | Net +15.75M (8.5%) | Vol 396/d | Reb 100%"
 1798435734,2026-12-28 05:28 UTC,HIGH_TICKET_DIP,Weapon poison++ (4),P2P,"Bid 26,026 -> Fast 28,555 / Greedy 34,477 | Qty 2043 | Net +4.00M (7.5%) | Vol 13.6k/d | Reb 100%"
 1798435734,2026-12-28 05:28 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,147,898 / Greedy 3,291,145 | Qty 23 | Net +3.93M (5.9%) | Vol 155/d | Reb 100%"
@@ -92,10 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798426993,2026-12-28 03:03 UTC,OFFER_CANCEL_BUY,Staff of Armadyl's fractured shaft,P2P,[Main 2] Unfilled 18.5h (>6h limit | Vol 4/d) — cancel & redeploy slot
 1798426993,2026-12-28 03:03 UTC,OFFER_CANCEL_BUY,Brooch of the Gods,P2P,[Main 3] Unfilled 6.6h (>6h limit | Vol 35/d) — cancel & redeploy slot
 1798426993,2026-12-28 03:03 UTC,OFFER_CANCEL_BUY,Reprisal ability codex,P2P,[Main 4] Unfilled 6.7h (>6h limit | Vol 6/d) — cancel & redeploy slot
-1798426993,2026-12-28 03:03 UTC,OFFER_UNDERCUT,Enhanced nightmare gauntlets,P2P,"[Main 5] Undercut at IB `37,650,000` (yours `37,749,978` | ⏱️ 1.0h). Edit Sell → `37,649,999` | New Net **7.64M** (+26.1%)"
-1798426993,2026-12-28 03:03 UTC,OFFER_CANCEL_BUY,Reaper necklace,P2P,[Main 8] Unfilled 6.6h (>6h limit | Vol 32/d) — cancel & redeploy slot
-1798426632,2026-12-28 02:57 UTC,HIGH_TICKET_DIP,Reprisal ability codex,P2P,"Bid 23,046,578 -> Fast 49,005,000 / Greedy 53,933,838 | Qty 1 | Net +24.98M (108.4%) | Vol 6/d | Reb 100%"
-1798426632,2026-12-28 02:57 UTC,HIGH_TICKET_DIP,Brooch of the Gods,P2P,"Bid 60,060,000 -> Fast 83,896,308 / Greedy 85,434,030 | Qty 2 | Net +44.32M (36.9%) | Vol 35/d | Reb 80%"
-1798426632,2026-12-28 02:57 UTC,HIGH_TICKET_DIP,Orb of the Cywir elders,P2P,"Bid 7,007,000 -> Fast 9,096,355 / Greedy 9,871,999 | Qty 2 | Net +3.81M (27.2%) | Vol 71/d | Reb 50%"
-1798426632,2026-12-28 02:57 UTC,HIGH_TICKET_DIP,Dracolich vambraces,P2P,"Bid 15,082,235 -> Fast 23,586,603 / Greedy 27,225,000 | Qty 1 | Net +8.03M (53.3%) | Vol 10/d | Reb 100%"
-1798426632,2026-12-28 02:57 UTC,HIGH_TICKET_DIP,Torva platebody,P2P,"Bid 55,911,093 -> Fast 59,956,953 / Greedy 61,936,363 | Qty 2 | Net +5.69M (5.1%) | Vol 31/d | Reb 78%"

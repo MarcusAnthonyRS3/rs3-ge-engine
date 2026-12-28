@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798428660,
+  "last_snap_ts": 1798436335,
   "pending": [
     {
       "id": "37070",
@@ -16,7 +16,7 @@
       "buy": 522064,
       "sell": 573563,
       "ts": 1798420353,
-      "min_low": 515627,
+      "min_low": 503478,
       "max_high": 580000
     },
     {
@@ -88,7 +88,7 @@
       "buy": 522064,
       "sell": 573563,
       "ts": 1798420353,
-      "min_low": 515627,
+      "min_low": 503478,
       "max_high": 580000
     },
     {
@@ -214,7 +214,7 @@
       "buy": 53306366,
       "sell": 59956953,
       "ts": 1798420353,
-      "min_low": 54931039,
+      "min_low": 53253113,
       "max_high": 55500000
     },
     {
@@ -323,7 +323,7 @@
       "sell": 6292,
       "ts": 1798428660,
       "min_low": 4869,
-      "max_high": 6450
+      "max_high": 6467
     },
     {
       "id": "50694",
@@ -386,7 +386,7 @@
       "sell": 6292,
       "ts": 1798428660,
       "min_low": 4869,
-      "max_high": 6450
+      "max_high": 6467
     },
     {
       "id": "50694",
@@ -531,6 +531,267 @@
       "ts": 1798428660,
       "min_low": 12500000,
       "max_high": 13500000
+    },
+    {
+      "id": "48926",
+      "name": "Bottled dinosaur roar",
+      "buy": 5229,
+      "sell": 7026,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42954",
+      "name": "Onyx dust",
+      "buy": 8275,
+      "sell": 9564,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "10117",
+      "name": "Polar kebbit fur",
+      "buy": 9907,
+      "sell": 11881,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "105",
+      "name": "Kwuarm potion (unfinished)",
+      "buy": 3619,
+      "sell": 4550,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2247,
+      "sell": 2632,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50690",
+      "name": "Dragon metal",
+      "buy": 2579,
+      "sell": 3309,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11232",
+      "name": "Dragon dart tip",
+      "buy": 2635,
+      "sell": 2957,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4245287,
+      "sell": 4607583,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "10117",
+      "name": "Polar kebbit fur",
+      "buy": 9907,
+      "sell": 11881,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "105",
+      "name": "Kwuarm potion (unfinished)",
+      "buy": 3619,
+      "sell": 4550,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2247,
+      "sell": 2632,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50690",
+      "name": "Dragon metal",
+      "buy": 2579,
+      "sell": 3309,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42954",
+      "name": "Onyx dust",
+      "buy": 8275,
+      "sell": 9564,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11232",
+      "name": "Dragon dart tip",
+      "buy": 2635,
+      "sell": 2957,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60764",
+      "name": "Raw giant chinchompa meat",
+      "buy": 311083,
+      "sell": 336787,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9342",
+      "name": "Onyx bolts",
+      "buy": 3264,
+      "sell": 4183,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7014665,
+      "sell": 8080739,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28611",
+      "name": "Tectonic robe top",
+      "buy": 24159480,
+      "sell": 26363902,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 993480,
+      "sell": 1473120,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "45988",
+      "name": "Immaculate alloy bar",
+      "buy": 3153150,
+      "sell": 3489904,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55426",
+      "name": "Deathwarden robe top (tier 90)",
+      "buy": 3634079,
+      "sell": 4086015,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3147898,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49405",
+      "name": "Binding contract (blood reaver)",
+      "buy": 60445,
+      "sell": 70369,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "25501",
+      "name": "Weapon poison++ (4)",
+      "buy": 26026,
+      "sell": 28555,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29860",
+      "name": "Sirenic chaps",
+      "buy": 1986960,
+      "sell": 16335000,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44548",
+      "name": "Grace of the elves",
+      "buy": 40361919,
+      "sell": 42545249,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 997616,
+      "sell": 1611225,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50465",
+      "name": "Essence of Finality amulet",
+      "buy": 141142004,
+      "sell": 158928953,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37021",
+      "name": "Crest of Sliske",
+      "buy": 8070953,
+      "sell": 8930711,
+      "ts": 1798436335,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

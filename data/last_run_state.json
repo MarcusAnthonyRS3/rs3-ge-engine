@@ -1,24 +1,24 @@
 {
   "version": "5.1.1",
-  "last_run_utc": "2026-12-28 05:28 UTC",
+  "last_run_utc": "2026-12-28 05:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1586979260743163936",
+  "urgent_dips": 6,
+  "live_board_message_id": "1586981781624725507",
   "live_board_message_ids": [
-    "1586979260743163936"
+    "1586981781624725507"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
       "sig": "7014665:8080739",
       "since": 1798434704
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "12544555:19119728",
-      "since": 1798435734
-    },
     "Armadyl armour set (Pack)": {
-      "sig": "13724987:18258570",
-      "since": 1798435734
+      "sig": "13802703:18258570",
+      "since": 1798436335
+    },
+    "Tectonic robe top": {
+      "sig": "24159480:26363902",
+      "since": 1798436335
     },
     "Sirenic mask": {
       "sig": "993480:1473120",
