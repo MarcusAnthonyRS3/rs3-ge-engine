@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798420353,
+  "last_snap_ts": 1798428660,
   "pending": [
     {
       "id": "40324",
@@ -62,7 +62,7 @@
       "sell": 3001,
       "ts": 1798409529,
       "min_low": 2505,
-      "max_high": 3061
+      "max_high": 3199
     },
     {
       "id": "163",
@@ -125,7 +125,7 @@
       "sell": 3001,
       "ts": 1798409529,
       "min_low": 2505,
-      "max_high": 3061
+      "max_high": 3199
     },
     {
       "id": "163",
@@ -540,6 +540,267 @@
       "ts": 1798420353,
       "min_low": 6044000,
       "max_high": 7556000
+    },
+    {
+      "id": "39812",
+      "name": "Luck of the Dwarves",
+      "buy": 37444299,
+      "sell": 40998699,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31867",
+      "name": "Hydrix bolt tips",
+      "buy": 2573,
+      "sell": 3105,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58502",
+      "name": "Eternal magic staff (saturated)",
+      "buy": 3261955,
+      "sell": 3714244,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1601",
+      "name": "Diamond",
+      "buy": 441,
+      "sell": 554,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 11858,
+      "sell": 13017,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 5027,
+      "sell": 6292,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50694",
+      "name": "Orgone",
+      "buy": 5920,
+      "sell": 6883,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15241",
+      "name": "Hand cannon",
+      "buy": 2129000,
+      "sell": 2280999,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "39812",
+      "name": "Luck of the Dwarves",
+      "buy": 37444299,
+      "sell": 40998699,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31867",
+      "name": "Hydrix bolt tips",
+      "buy": 2573,
+      "sell": 3105,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58502",
+      "name": "Eternal magic staff (saturated)",
+      "buy": 3261955,
+      "sell": 3714244,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 11858,
+      "sell": 13017,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 5027,
+      "sell": 6292,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50694",
+      "name": "Orgone",
+      "buy": 5920,
+      "sell": 6883,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15241",
+      "name": "Hand cannon",
+      "buy": 2129000,
+      "sell": 2280999,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 460,
+      "sell": 537,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50462",
+      "name": "Brooch of the Gods",
+      "buy": 60060000,
+      "sell": 83896308,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "45988",
+      "name": "Immaculate alloy bar",
+      "buy": 3153150,
+      "sell": 3516195,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59001",
+      "name": "Starbloom cloth",
+      "buy": 38720,
+      "sell": 41267,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37034",
+      "name": "Anima Core helm of Zaros",
+      "buy": 7005497,
+      "sell": 8514000,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55426",
+      "name": "Deathwarden robe top (tier 90)",
+      "buy": 3634079,
+      "sell": 4086015,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3147898,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 983902,
+      "sell": 1473120,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57128",
+      "name": "Shard of Genesis Essence",
+      "buy": 590106014,
+      "sell": 653670814,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28256",
+      "name": "Wine of Saradomin",
+      "buy": 45669,
+      "sell": 60262,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52057",
+      "name": "Dark Sliver of Leng",
+      "buy": 573712701,
+      "sell": 623208880,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63876",
+      "name": "Nightblood ring",
+      "buy": 46688669,
+      "sell": 73969776,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55480",
+      "name": "Omni guard",
+      "buy": 211303630,
+      "sell": 255424879,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35769",
+      "name": "Scrimshaw of sacrifice (inactive)",
+      "buy": 10842321,
+      "sell": 12087276,
+      "ts": 1798428660,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
