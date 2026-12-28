@@ -1,28 +1,28 @@
 {
   "version": "5.1.1",
-  "last_run_utc": "2026-12-28 05:47 UTC",
+  "last_run_utc": "2026-12-28 06:50 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1586983886066417667",
+  "urgent_dips": 11,
+  "live_board_message_id": "1586999897264226378",
   "live_board_message_ids": [
-    "1586983886066417667"
+    "1586999897264226378"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
-      "sig": "7014665:8080739",
-      "since": 1798434704
+      "sig": "7198863:8080739",
+      "since": 1798440654
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "12777732:18258570",
-      "since": 1798436837
+    "Robes of subjugation set (Pack)": {
+      "sig": "12178202:18810000",
+      "since": 1798440654
     },
-    "Tectonic robe top": {
-      "sig": "24159480:26363902",
-      "since": 1798436335
+    "Anima Core body of Zamorak": {
+      "sig": "5302087:6633000",
+      "since": 1798440654
     },
     "Sirenic mask": {
-      "sig": "993480:1473120",
-      "since": 1798434704
+      "sig": "991930:1473120",
+      "since": 1798440654
     },
     "Immaculate alloy bar": {
       "sig": "3153150:3489904",
