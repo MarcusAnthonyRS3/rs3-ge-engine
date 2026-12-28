@@ -1,24 +1,24 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 19:27 UTC",
+  "last_run_utc": "2026-12-28 19:36 UTC",
   "roster_count": 239,
   "urgent_dips": 6,
-  "live_board_message_id": "1587190356431208459",
+  "live_board_message_id": "1587192572101529842",
   "live_board_message_ids": [
-    "1587190356431208459"
+    "1587192572101529842"
   ],
   "top_price_sigs": {
     "Grace of the elves": {
-      "sig": "40068599:42545248",
-      "since": 1798485454
+      "sig": "40068595:42510600",
+      "since": 1798486592
     },
     "Anima Core helm of Sliske": {
       "sig": "8671731:10394998",
       "since": 1798485454
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "11859754:18163741",
-      "since": 1798486065
+      "sig": "11938079:18163741",
+      "since": 1798486592
     },
     "Anima Core body of Sliske": {
       "sig": "8567634:9701998",
