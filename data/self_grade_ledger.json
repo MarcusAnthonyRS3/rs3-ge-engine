@@ -1,267 +1,6 @@
 {
-  "last_snap_ts": 1798443744,
+  "last_snap_ts": 1798453766,
   "pending": [
-    {
-      "id": "39812",
-      "name": "Luck of the Dwarves",
-      "buy": 37444299,
-      "sell": 40998699,
-      "ts": 1798428660,
-      "min_low": 36413191,
-      "max_high": 41442998
-    },
-    {
-      "id": "31867",
-      "name": "Hydrix bolt tips",
-      "buy": 2573,
-      "sell": 3105,
-      "ts": 1798428660,
-      "min_low": 2703,
-      "max_high": 3210
-    },
-    {
-      "id": "58502",
-      "name": "Eternal magic staff (saturated)",
-      "buy": 3261955,
-      "sell": 3714244,
-      "ts": 1798428660,
-      "min_low": 3205420,
-      "max_high": 3900000
-    },
-    {
-      "id": "1601",
-      "name": "Diamond",
-      "buy": 441,
-      "sell": 554,
-      "ts": 1798428660,
-      "min_low": 428,
-      "max_high": 580
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 11858,
-      "sell": 13017,
-      "ts": 1798428660,
-      "min_low": 11548,
-      "max_high": 13429
-    },
-    {
-      "id": "49416",
-      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
-      "buy": 5027,
-      "sell": 6292,
-      "ts": 1798428660,
-      "min_low": 4831,
-      "max_high": 6467
-    },
-    {
-      "id": "50694",
-      "name": "Orgone",
-      "buy": 5920,
-      "sell": 6883,
-      "ts": 1798428660,
-      "min_low": 4901,
-      "max_high": 7014
-    },
-    {
-      "id": "15241",
-      "name": "Hand cannon",
-      "buy": 2129000,
-      "sell": 2280999,
-      "ts": 1798428660,
-      "min_low": 2110001,
-      "max_high": 2420654
-    },
-    {
-      "id": "39812",
-      "name": "Luck of the Dwarves",
-      "buy": 37444299,
-      "sell": 40998699,
-      "ts": 1798428660,
-      "min_low": 36413191,
-      "max_high": 41442998
-    },
-    {
-      "id": "31867",
-      "name": "Hydrix bolt tips",
-      "buy": 2573,
-      "sell": 3105,
-      "ts": 1798428660,
-      "min_low": 2703,
-      "max_high": 3210
-    },
-    {
-      "id": "58502",
-      "name": "Eternal magic staff (saturated)",
-      "buy": 3261955,
-      "sell": 3714244,
-      "ts": 1798428660,
-      "min_low": 3205420,
-      "max_high": 3900000
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 11858,
-      "sell": 13017,
-      "ts": 1798428660,
-      "min_low": 11548,
-      "max_high": 13429
-    },
-    {
-      "id": "49416",
-      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
-      "buy": 5027,
-      "sell": 6292,
-      "ts": 1798428660,
-      "min_low": 4831,
-      "max_high": 6467
-    },
-    {
-      "id": "50694",
-      "name": "Orgone",
-      "buy": 5920,
-      "sell": 6883,
-      "ts": 1798428660,
-      "min_low": 4901,
-      "max_high": 7014
-    },
-    {
-      "id": "15241",
-      "name": "Hand cannon",
-      "buy": 2129000,
-      "sell": 2280999,
-      "ts": 1798428660,
-      "min_low": 2110001,
-      "max_high": 2420654
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 460,
-      "sell": 537,
-      "ts": 1798428660,
-      "min_low": 451,
-      "max_high": 546
-    },
-    {
-      "id": "50462",
-      "name": "Brooch of the Gods",
-      "buy": 60060000,
-      "sell": 83896308,
-      "ts": 1798428660,
-      "min_low": 60000000,
-      "max_high": 78999999
-    },
-    {
-      "id": "45988",
-      "name": "Immaculate alloy bar",
-      "buy": 3153150,
-      "sell": 3516195,
-      "ts": 1798428660,
-      "min_low": 3150000,
-      "max_high": 3421756
-    },
-    {
-      "id": "59001",
-      "name": "Starbloom cloth",
-      "buy": 38720,
-      "sell": 41267,
-      "ts": 1798428660,
-      "min_low": 38682,
-      "max_high": 40704
-    },
-    {
-      "id": "37034",
-      "name": "Anima Core helm of Zaros",
-      "buy": 7005497,
-      "sell": 8514000,
-      "ts": 1798428660,
-      "min_low": 8000000,
-      "max_high": 8600000
-    },
-    {
-      "id": "55426",
-      "name": "Deathwarden robe top (tier 90)",
-      "buy": 3634079,
-      "sell": 4086015,
-      "ts": 1798428660,
-      "min_low": 3617415,
-      "max_high": 5884224
-    },
-    {
-      "id": "50164",
-      "name": "Small crate (classic components)",
-      "buy": 2913911,
-      "sell": 3147898,
-      "ts": 1798428660,
-      "min_low": 2911000,
-      "max_high": 3199000
-    },
-    {
-      "id": "29854",
-      "name": "Sirenic mask",
-      "buy": 983902,
-      "sell": 1473120,
-      "ts": 1798428660,
-      "min_low": 1446309,
-      "max_high": 1488000
-    },
-    {
-      "id": "57128",
-      "name": "Shard of Genesis Essence",
-      "buy": 590106014,
-      "sell": 653670814,
-      "ts": 1798428660,
-      "min_low": 699820111,
-      "max_high": 735000000
-    },
-    {
-      "id": "28256",
-      "name": "Wine of Saradomin",
-      "buy": 45669,
-      "sell": 60262,
-      "ts": 1798428660,
-      "min_low": 50240,
-      "max_high": 54989
-    },
-    {
-      "id": "52057",
-      "name": "Dark Sliver of Leng",
-      "buy": 573712701,
-      "sell": 623208880,
-      "ts": 1798428660,
-      "min_low": 645000000,
-      "max_high": 691836740
-    },
-    {
-      "id": "63876",
-      "name": "Nightblood ring",
-      "buy": 46688669,
-      "sell": 73969776,
-      "ts": 1798428660,
-      "min_low": 65000000,
-      "max_high": 79897000
-    },
-    {
-      "id": "55480",
-      "name": "Omni guard",
-      "buy": 211303630,
-      "sell": 255424879,
-      "ts": 1798428660,
-      "min_low": 269655005,
-      "max_high": 300000000
-    },
-    {
-      "id": "35769",
-      "name": "Scrimshaw of sacrifice (inactive)",
-      "buy": 10842321,
-      "sell": 12087276,
-      "ts": 1798428660,
-      "min_low": 12460000,
-      "max_high": 13600000
-    },
     {
       "id": "48926",
       "name": "Bottled dinosaur roar",
@@ -313,7 +52,7 @@
       "buy": 2579,
       "sell": 3309,
       "ts": 1798436335,
-      "min_low": 2488,
+      "min_low": 2487,
       "max_high": 3400
     },
     {
@@ -367,7 +106,7 @@
       "buy": 2579,
       "sell": 3309,
       "ts": 1798436335,
-      "min_low": 2488,
+      "min_low": 2487,
       "max_high": 3400
     },
     {
@@ -412,7 +151,7 @@
       "buy": 7014665,
       "sell": 8080739,
       "ts": 1798436335,
-      "min_low": 8211256,
+      "min_low": 6570500,
       "max_high": 8276174
     },
     {
@@ -503,7 +242,7 @@
       "sell": 1611225,
       "ts": 1798436335,
       "min_low": 862000,
-      "max_high": 1823314
+      "max_high": 1910904
     },
     {
       "id": "50465",
@@ -547,7 +286,7 @@
       "buy": 6076767,
       "sell": 6690909,
       "ts": 1798443744,
-      "min_low": 5233891,
+      "min_low": 5233890,
       "max_high": 6767676
     },
     {
@@ -575,7 +314,7 @@
       "sell": 4720,
       "ts": 1798443744,
       "min_low": 4000,
-      "max_high": 4879
+      "max_high": 4999
     },
     {
       "id": "52497",
@@ -610,7 +349,7 @@
       "buy": 6076767,
       "sell": 6690909,
       "ts": 1798443744,
-      "min_low": 5233891,
+      "min_low": 5233890,
       "max_high": 6767676
     },
     {
@@ -629,7 +368,7 @@
       "sell": 4720,
       "ts": 1798443744,
       "min_low": 4000,
-      "max_high": 4879
+      "max_high": 4999
     },
     {
       "id": "52497",
@@ -737,7 +476,7 @@
       "sell": 128737,
       "ts": 1798443744,
       "min_low": 114361,
-      "max_high": 121678
+      "max_high": 121995
     },
     {
       "id": "50164",
@@ -792,6 +531,213 @@
       "ts": 1798443744,
       "min_low": 141001003,
       "max_high": 147000000
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1289018,
+      "sell": 1601163,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6685",
+      "name": "Saradomin brew (4)",
+      "buy": 3356,
+      "sell": 3809,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "41811",
+      "name": "Tower skipping ticket",
+      "buy": 997900,
+      "sell": 1053100,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48674",
+      "name": "Extra fine sand",
+      "buy": 2443,
+      "sell": 2938,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1289018,
+      "sell": 1601163,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6685",
+      "name": "Saradomin brew (4)",
+      "buy": 3356,
+      "sell": 3809,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 12968,
+      "sell": 14948,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43357",
+      "name": "Torn grimoire page",
+      "buy": 2727912,
+      "sell": 2911212,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36380",
+      "name": "Fishing accumulator",
+      "buy": 226052,
+      "sell": 291784,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 409338,
+      "sell": 443505,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63346",
+      "name": "Necronium bolts (unf)",
+      "buy": 141,
+      "sell": 193,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48674",
+      "name": "Extra fine sand",
+      "buy": 2443,
+      "sell": 2938,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11694",
+      "name": "Armadyl godsword",
+      "buy": 3709854,
+      "sell": 4603500,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28227",
+      "name": "Super Saradomin brew flask (6)",
+      "buy": 115130,
+      "sell": 128737,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "45988",
+      "name": "Immaculate alloy bar",
+      "buy": 3153150,
+      "sell": 3489904,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146990,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21622",
+      "name": "Morchella mushroom",
+      "buy": 5506,
+      "sell": 8098,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7615668,
+      "sell": 8118000,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7577594,
+      "sell": 8080738,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50465",
+      "name": "Essence of Finality amulet",
+      "buy": 141153014,
+      "sell": 158799971,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 5029763,
+      "sell": 5743332,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20135",
+      "name": "Torva full helm",
+      "buy": 18018000,
+      "sell": 22305657,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37021",
+      "name": "Crest of Sliske",
+      "buy": 8075174,
+      "sell": 8930711,
+      "ts": 1798453766,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
@@ -846,6 +792,7 @@
       0
     ],
     "50462": [
+      0,
       0,
       0,
       0,
@@ -933,9 +880,12 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "55339": [
+      1,
       1,
       1,
       1,
@@ -971,6 +921,7 @@
       0
     ],
     "37034": [
+      0,
       0,
       0,
       0
@@ -1069,6 +1020,8 @@
     ],
     "50694": [
       1,
+      1,
+      1,
       1
     ],
     "50169": [
@@ -1159,6 +1112,7 @@
     ],
     "50164": [
       1,
+      1,
       1
     ],
     "59925": [
@@ -1210,6 +1164,7 @@
     "59001": [
       0,
       0,
+      0,
       0
     ],
     "37075": [
@@ -1217,6 +1172,8 @@
       1
     ],
     "58502": [
+      1,
+      1,
       1
     ],
     "40310": [
@@ -1228,6 +1185,8 @@
       0
     ],
     "49416": [
+      1,
+      1,
       1,
       1
     ],
@@ -1321,10 +1280,48 @@
       1
     ],
     "45988": [
+      0,
       0
     ],
     "55426": [
+      1,
       1
+    ],
+    "39812": [
+      1,
+      1
+    ],
+    "31867": [
+      0,
+      0
+    ],
+    "1601": [
+      1
+    ],
+    "15241": [
+      1,
+      1
+    ],
+    "29854": [
+      0
+    ],
+    "57128": [
+      0
+    ],
+    "28256": [
+      0
+    ],
+    "52057": [
+      0
+    ],
+    "63876": [
+      0
+    ],
+    "55480": [
+      0
+    ],
+    "35769": [
+      0
     ]
   }
 }
