@@ -1,32 +1,32 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 22:21 UTC",
+  "last_run_utc": "2026-12-28 23:02 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587234166259449957",
+  "urgent_dips": 4,
+  "live_board_message_id": "1587244356597719235",
   "live_board_message_ids": [
-    "1587234166259449957"
+    "1587244356597719235"
   ],
   "top_price_sigs": {
-    "Anima Core body of Seren": {
-      "sig": "8127357:10890000",
-      "since": 1798496505
-    },
     "Zamorak godsword": {
-      "sig": "1014721:1782000",
-      "since": 1798496505
+      "sig": "1014723:1782000",
+      "since": 1798498933
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "11866540:17463600",
-      "since": 1798496505
-    },
-    "Divine charge (Incandescent energy)": {
-      "sig": "35175:66087",
-      "since": 1798496505
+    "Anima Core body of Seren": {
+      "sig": "8991220:10890000",
+      "since": 1798498933
     },
     "Saradomin godsword": {
-      "sig": "1357278:1707750",
-      "since": 1798496505
+      "sig": "1357280:1707750",
+      "since": 1798498933
+    },
+    "Armadyl godsword": {
+      "sig": "4058354:4653000",
+      "since": 1798498933
+    },
+    "Heart of the Warrior": {
+      "sig": "12059999:15574857",
+      "since": 1798498933
     }
   }
 }
