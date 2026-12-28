@@ -7,7 +7,7 @@
   "flash:Adrenaline crystal": 1798261033,
   "flash:Aggression potion (4)": 1798261033,
   "flash:Banite stone spirit": 1798261033,
-  "last_periodic_brief_ts": 1798440680,
+  "last_periodic_brief_ts": 1798441184,
   "flash:Acadia frame": 1798261962,
   "flash:Adamant dart tip": 1798261962,
   "dip:20139": 1798426632,
@@ -245,5 +245,92 @@
       "metric": 1.0
     }
   },
-  "wd:b4cca0456e18": 1798427842
+  "wd:b4cca0456e18": 1798427842,
+  "buy_limit_initialized": true,
+  "buy_limit_events": [
+    {
+      "name": "anima core body of zaros",
+      "qty": 4,
+      "ts": 1798434360
+    },
+    {
+      "name": "immaculate alloy bar",
+      "qty": 60,
+      "ts": 1798434360
+    },
+    {
+      "name": "extreme magic (3)",
+      "qty": 7495,
+      "ts": 1798436220
+    },
+    {
+      "name": "polar kebbit fur",
+      "qty": 5703,
+      "ts": 1798434360
+    },
+    {
+      "name": "enhanced nightmare gauntlets",
+      "qty": 1,
+      "ts": 1798427520
+    },
+    {
+      "name": "cryptbloom boots",
+      "qty": 1,
+      "ts": 1798430400
+    },
+    {
+      "name": "essence of finality amulet",
+      "qty": 1,
+      "ts": 1798434360
+    },
+    {
+      "name": "anima core helm of zaros",
+      "qty": 1,
+      "ts": 1798434360
+    },
+    {
+      "name": "cryptbloom boots",
+      "qty": 1,
+      "ts": 1798434360
+    },
+    {
+      "name": "robes of subjugation set",
+      "qty": 1,
+      "ts": 1798440420
+    },
+    {
+      "name": "anima core body of zaros",
+      "qty": 1,
+      "ts": 1798440420
+    }
+  ],
+  "buy_limit_seen_keys": [
+    "rt:1:royal dragon leather:400:534,000",
+    "rt:5:red chinchompa:6496:279,328",
+    "rt:16:cryptbloom boots:1:4,677,814",
+    "rt:14:red chinchompa:10505:1,082,015",
+    "rt:4:wine of saradomin:201:3,125,349",
+    "rt:19:cryptbloom boots:1:4,677,814",
+    "ao:Main 5:enhanced nightmare gauntlets:1:1798427520",
+    "rt:9:red chinchompa:22458:696,198",
+    "rt:20:robes of subjugation set:1:5,438,445",
+    "rt:8:dragon arrowheads:5797:805,783",
+    "rt:10:zamorak godsword:1:1,031,539",
+    "rt:7:vibrant energy:24998:4,174,666",
+    "rt:17:essence of finality amulet:1:6,921,645",
+    "rt:13:white santa hat:1:782,001",
+    "ao:Main 2:immaculate alloy bar:60:1798434360",
+    "rt:11:ancient scale:252:11,668,608",
+    "rt:2:grimy toadflax:59:55,519",
+    "rt:21:anima core body of zaros:1:984,451",
+    "rt:18:anima core helm of zaros:1:571,988",
+    "rt:12:zamorak godsword:8:10,079,416",
+    "ao:Main 3:extreme magic (3):7495:1798436220",
+    "rt:3:super defence (4):1321:1,566,706",
+    "ao:Main 1:anima core body of zaros:4:1798434360",
+    "rt:6:white berries:255:1,185,750",
+    "rt:15:alchemical hydrix:1:1,541,273",
+    "ao:Main 4:polar kebbit fur:5703:1798434360",
+    "rt:0:super magic potion (4):56:319,592"
+  ]
 }
