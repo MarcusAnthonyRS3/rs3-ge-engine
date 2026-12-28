@@ -1,20 +1,16 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 07:46 UTC",
+  "last_run_utc": "2026-12-28 07:57 UTC",
   "roster_count": 239,
-  "urgent_dips": 10,
-  "live_board_message_id": "1587013857438867579",
+  "urgent_dips": 8,
+  "live_board_message_id": "1587016669836873770",
   "live_board_message_ids": [
-    "1587013857438867579"
+    "1587016669836873770"
   ],
   "top_price_sigs": {
-    "Ring of death": {
-      "sig": "27757431:32669969",
-      "since": 1798443971
-    },
-    "Armadyl godsword": {
-      "sig": "3632131:4653000",
-      "since": 1798443108
+    "Armadyl armour set (Pack)": {
+      "sig": "13687582:18216000",
+      "since": 1798444653
     },
     "Anima Core helm of Zamorak": {
       "sig": "5418669:6632998",
@@ -24,9 +20,13 @@
       "sig": "7688090:8167498",
       "since": 1798443108
     },
-    "Sirenic mask": {
-      "sig": "1005357:1473120",
-      "since": 1798443971
+    "Heart of the Warrior": {
+      "sig": "12012000:15216003",
+      "since": 1798444653
+    },
+    "Immaculate alloy bar": {
+      "sig": "3153150:3489904",
+      "since": 1798444653
     }
   }
 }
