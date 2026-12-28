@@ -1,33 +1,36 @@
 #!/usr/bin/env python3
 """
-OSRS Quant Strategy Lab — v1.0.0 (Zero-Risk Data Collection & Hedged Paper-Trading Engine)
-=========================================================================================
+OSRS Quant Strategy Lab — v1.1.0 (Full-Spectrum Zero-Risk Data Collection & ML Dataset Engine)
+==============================================================================================
 Runs silently every 15 minutes on GitHub Actions against the live OSRS Wiki Real-Time
 Prices API (/api/v1/osrs) + OSRS News RSS feed.
 
 Core Design (grounded in post-May-2025 2% GE tax empirical studies):
   1. Exact OSRS GE Tax: 2% floored per item, hard-capped at 5,000,000 GP (at 250M+),
      0 GP tax on items < 50 GP, Bond (13190) hard-excluded.
-  2. 7 Hedged Strategy Lanes tested in parallel every 15 minutes:
+  2. 12 Hedged Strategy & Control Lanes tested in parallel every run:
        - SUB50_TAXFREE          : <50 GP tax-exempt high-volume items
-       - TRACK_4H_FLIP          : 2.5%-15% ROI, active 5m/1h two-sided liquidity,
-                                  rolling item track-record weighted
-       - BOT_DUMP_REBOUND       : High-vol drops -6% to -25% below 24h VWAP (non-nerf)
+       - TRACK_4H_FLIP          : 50 GP-250M, 2.5%-15% spread, two-sided liquidity,
+                                  true rolling 20-trade item track-record weighted
+       - BOT_DUMP_REBOUND       : High-vol drops -6% to -25% below 24h VWAP (non-nerf, >=50 GP)
        - PVM_SWING_USUAL        : 1M-250M PvM gear at usual bid (A/B control)
        - PVM_SWING_LOWBALL_1PCT : Same PvM gear at -1% bid (adverse-selection A/B)
        - PVM_SWING_LOWBALL_3PCT : Same PvM gear at -3% bid (adverse-selection A/B)
        - TAXCAP_MEGA_250M       : 250M-2.147B+ mega-rares & raids gear (5M tax cap)
-       - DECANT_ARB_FREE        : Free Bob Barter (1)/(2)/(3) -> (4) potion decants
-       - ASSEMBLE_UNPACK_ARB    : Godswords, Zenyte, DT2 rings, Set Pack & Unpack
-  3. Strict Pessimistic Fill Simulator (no instant-fill fantasies):
+       - DECANT_ARB_FREE        : Dynamic Bob Barter (1)/(2)/(3) -> (4) potion decants
+       - ZAHUR_UNF_ARB          : Dynamic Zahur instant unfinished potions (herb + vial + 200 GP)
+       - HIGH_ALCH_ARB          : Dynamic High Alch floor arbs (0% GE tax on alch exit)
+       - ASSEMBLE_UNPACK_ARB    : 56 verified Godsword, Zenyte, Boots, High-Ticket PvM,
+                                  Zulrah Scale Dismantle, & 17 Armour/Cannon Set Pack/Unpack arbs
+       - EXPLORATION_RANDOM     : Unbiased random liquid control sample (5/run) for ML training
+  3. Strict Pessimistic Multi-Leg Fill Simulator (v1.1.0 fixes):
        - Buy fills ONLY on subsequent 5m avgLowPrice <= bid with volume (or newer latest low)
-       - Sell fills ONLY after buy filled on subsequent 5m avgHighPrice >= target with volume
-       - Tracks 4h post-fill adverse selection & max drawdown
+       - Sell fills NEVER trigger on the same tick as buy fill (strictly subsequent run)
+       - Multi-leg arbs grade buy/sell fills against live component leg sums & per-leg tax
+       - Rolling 20-trade item track record uses a true sliding window (zero 1.0 drift)
        - A/B grades 3 exit rules (HOLD_TARGET, STEPDOWN_6H, STOPLOSS_4PCT) & 3 entry
          timeouts (2h, 4h, 12h) across 4 simulated bankrolls (25M, 100M, 500M, 2B)
-  4. High-Alch Floor, Jagex GE Item-Sink Backstop, & News/Wednesday-Update Catalyst tags.
-  5. 100% isolated under data_osrs/ (never touches RS3 engine files) and 100% silent unless
-     OSRS_DISCORD_WEBHOOK env var is explicitly set for a Sunday 8 PM CST scorecard digest.
+  4. 100% isolated under data_osrs/ and 100% schema-compatible with v1.0.0 CSVs.
 """
 
 from __future__ import annotations
@@ -37,9 +40,9 @@ import datetime as dt
 import json
 import math
 import os
+import random
 import re
 import time
-import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -47,12 +50,12 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 OSRS_API_BASE = "https://prices.runescape.wiki/api/v1/osrs"
 OSRS_NEWS_RSS = "https://secure.runescape.com/m=news/latest_news.rss?oldschool=true"
 USER_AGENT = (
     os.environ.get("OSRS_USER_AGENT")
-    or "OSRS-Quant-Strategy-Lab/1.0 (https://github.com/MarcusAnthonyRS3/rs3-ge-engine)"
+    or "OSRS-Quant-Strategy-Lab/1.1 (https://github.com/MarcusAnthonyRS3/rs3-ge-engine)"
 )
 CST_TZ = ZoneInfo("America/Chicago")
 
@@ -73,9 +76,11 @@ LATEST_OPPS_CSV = ROOT_DIR / "osrs_latest_opportunities.csv"
 BOND_ITEM_ID = 13190
 NATURE_RUNE_ID = 561
 TAX_CAP_GP = 5_000_000
+ZAHUR_FEE_GP = 200
 BANKROLLS = [25_000_000, 100_000_000, 500_000_000, 2_000_000_000]
-MAX_PENDING_TRADES = 600
-MAX_NEW_PER_LANE_PER_RUN = 5
+MAX_PENDING_TRADES = 1200
+MAX_NEW_PER_LANE_PER_RUN = 8
+MAX_EXPLORATION_PER_RUN = 5
 
 # Curated Jagex OSRS GE Tax Item-Sink watchlist (high-value uniques backed by GE deletion)
 GE_ITEM_SINK_NAMES = {
@@ -85,7 +90,7 @@ GE_ITEM_SINK_NAMES = {
     "ancestral hat", "ancestral robe top", "ancestral robe bottom",
     "masori mask", "masori body", "masori chaps",
     "inquisitor's great helm", "inquisitor's hauberk", "inquisitor's plateskirt",
-    "inquisitor's mace", "harmoniSed orb", "harmonised orb", "eldritch orb", "volatile orb",
+    "inquisitor's mace", "harmonised orb", "eldritch orb", "volatile orb",
     "nightmare staff", "justiciar faceguard", "justiciar chestguard", "justiciar legguards",
     "bandos chestplate", "bandos tassets", "bandos boots",
     "armadyl helmet", "armadyl chestplate", "armadyl chainskirt",
@@ -103,24 +108,40 @@ GE_ITEM_SINK_NAMES = {
     "zenyte shard", "spectral spirit shield", "arcane spirit shield",
 }
 
-# Curated multi-leg OSRS assembly & set pack/unpack recipes (all names lowercase for mapping)
-# Format: (label, direction, finished_name, [(component_name, qty), ...])
+# Curated multi-leg OSRS assembly, dismantle, & set pack/unpack recipes (all names verified lowercase)
+# Format: (label, direction, primary_name, [(other_name, qty), ...])
+# - ASSEMBLE / PACK : buy [(other_name, qty), ...] -> sell 1x primary_name
+# - UNPACK          : buy 1x primary_name -> sell [(other_name, qty), ...]
+# - DISMANTLE       : buy 1x primary_name -> sell [(other_name, qty), ...]
 OSRS_ARB_RECIPES: List[Tuple[str, str, str, List[Tuple[str, int]]]] = [
-    # Godswords
+    # Godswords (4)
     ("Armadyl godsword (Assemble)", "ASSEMBLE", "armadyl godsword", [("godsword blade", 1), ("armadyl hilt", 1)]),
     ("Bandos godsword (Assemble)", "ASSEMBLE", "bandos godsword", [("godsword blade", 1), ("bandos hilt", 1)]),
     ("Saradomin godsword (Assemble)", "ASSEMBLE", "saradomin godsword", [("godsword blade", 1), ("saradomin hilt", 1)]),
     ("Zamorak godsword (Assemble)", "ASSEMBLE", "zamorak godsword", [("godsword blade", 1), ("zamorak hilt", 1)]),
-    # Zenyte jewelry
+    # Zenyte jewelry (4)
     ("Amulet of torture (Craft)", "ASSEMBLE", "amulet of torture", [("zenyte", 1), ("onyx amulet", 1)]),
     ("Necklace of anguish (Craft)", "ASSEMBLE", "necklace of anguish", [("zenyte", 1), ("onyx necklace", 1)]),
     ("Tormented bracelet (Craft)", "ASSEMBLE", "tormented bracelet", [("zenyte", 1), ("onyx bracelet", 1)]),
     ("Ring of suffering (Craft)", "ASSEMBLE", "ring of suffering", [("zenyte", 1), ("onyx ring", 1)]),
-    # Boots
+    # Cerberus Boots (3)
     ("Primordial boots (Assemble)", "ASSEMBLE", "primordial boots", [("primordial crystal", 1), ("dragon boots", 1)]),
     ("Pegasian boots (Assemble)", "ASSEMBLE", "pegasian boots", [("pegasian crystal", 1), ("ranger boots", 1)]),
     ("Eternal boots (Assemble)", "ASSEMBLE", "eternal boots", [("eternal crystal", 1), ("infinity boots", 1)]),
-    # Armour Sets (Pack & Unpack tested separately!)
+    # High-Ticket PvM Assemblies (6)
+    ("Dragon hunter lance (Assemble)", "ASSEMBLE", "dragon hunter lance", [("hydra's claw", 1), ("zamorakian hasta", 1)]),
+    ("Kodai wand (Assemble)", "ASSEMBLE", "kodai wand", [("kodai insignia", 1), ("master wand", 1)]),
+    ("Zaryte crossbow (Assemble)", "ASSEMBLE", "zaryte crossbow", [("nihil horn", 1), ("armadyl crossbow", 1), ("nihil shard", 250)]),
+    ("Venator bow (Assemble)", "ASSEMBLE", "venator bow (uncharged)", [("venator shard", 5)]),
+    ("Voidwaker (Assemble)", "ASSEMBLE", "voidwaker", [("voidwaker blade", 1), ("voidwaker gem", 1), ("voidwaker hilt", 1)]),
+    ("Saturated heart (Imbue)", "ASSEMBLE", "saturated heart", [("imbued heart", 1), ("ancient essence", 150000)]),
+    # Zulrah Scale Dismantles — zero-skill instant 20,000 scales (5)
+    ("Tanzanite fang -> 20k Scales", "DISMANTLE", "tanzanite fang", [("zulrah's scales", 20000)]),
+    ("Magic fang -> 20k Scales", "DISMANTLE", "magic fang", [("zulrah's scales", 20000)]),
+    ("Serpentine visage -> 20k Scales", "DISMANTLE", "serpentine visage", [("zulrah's scales", 20000)]),
+    ("Toxic blowpipe (empty) -> 20k Scales", "DISMANTLE", "toxic blowpipe (empty)", [("zulrah's scales", 20000)]),
+    ("Serpentine helm -> 20k Scales", "DISMANTLE", "serpentine helm (uncharged)", [("zulrah's scales", 20000)]),
+    # Armour & Utility Sets — Pack & Unpack tested separately (17 sets x 2 = 34)
     ("Dharok's armour set (Pack)", "PACK", "dharok's armour set", [
         ("dharok's helm", 1), ("dharok's platebody", 1), ("dharok's platelegs", 1), ("dharok's greataxe", 1)
     ]),
@@ -138,6 +159,24 @@ OSRS_ARB_RECIPES: List[Tuple[str, str, str, List[Tuple[str, int]]]] = [
     ]),
     ("Karil's armour set (Unpack)", "UNPACK", "karil's armour set", [
         ("karil's coif", 1), ("karil's leathertop", 1), ("karil's leatherskirt", 1), ("karil's crossbow", 1)
+    ]),
+    ("Guthan's armour set (Pack)", "PACK", "guthan's armour set", [
+        ("guthan's helm", 1), ("guthan's platebody", 1), ("guthan's chainskirt", 1), ("guthan's warspear", 1)
+    ]),
+    ("Guthan's armour set (Unpack)", "UNPACK", "guthan's armour set", [
+        ("guthan's helm", 1), ("guthan's platebody", 1), ("guthan's chainskirt", 1), ("guthan's warspear", 1)
+    ]),
+    ("Verac's armour set (Pack)", "PACK", "verac's armour set", [
+        ("verac's helm", 1), ("verac's brassard", 1), ("verac's plateskirt", 1), ("verac's flail", 1)
+    ]),
+    ("Verac's armour set (Unpack)", "UNPACK", "verac's armour set", [
+        ("verac's helm", 1), ("verac's brassard", 1), ("verac's plateskirt", 1), ("verac's flail", 1)
+    ]),
+    ("Torag's armour set (Pack)", "PACK", "torag's armour set", [
+        ("torag's helm", 1), ("torag's platebody", 1), ("torag's platelegs", 1), ("torag's hammers", 1)
+    ]),
+    ("Torag's armour set (Unpack)", "UNPACK", "torag's armour set", [
+        ("torag's helm", 1), ("torag's platebody", 1), ("torag's platelegs", 1), ("torag's hammers", 1)
     ]),
     ("Blood moon armour set (Pack)", "PACK", "blood moon armour set", [
         ("blood moon helm", 1), ("blood moon chestplate", 1), ("blood moon tassets", 1), ("dual macuahuitl", 1)
@@ -169,6 +208,62 @@ OSRS_ARB_RECIPES: List[Tuple[str, str, str, List[Tuple[str, int]]]] = [
     ("Ancestral robes set (Unpack)", "UNPACK", "ancestral robes set", [
         ("ancestral hat", 1), ("ancestral robe top", 1), ("ancestral robe bottom", 1)
     ]),
+    ("Torva armour set (Pack)", "PACK", "torva armour set", [
+        ("torva full helm", 1), ("torva platebody", 1), ("torva platelegs", 1)
+    ]),
+    ("Torva armour set (Unpack)", "UNPACK", "torva armour set", [
+        ("torva full helm", 1), ("torva platebody", 1), ("torva platelegs", 1)
+    ]),
+    ("Masori armour set (f) (Pack)", "PACK", "masori armour set (f)", [
+        ("masori mask (f)", 1), ("masori body (f)", 1), ("masori chaps (f)", 1)
+    ]),
+    ("Masori armour set (f) (Unpack)", "UNPACK", "masori armour set (f)", [
+        ("masori mask (f)", 1), ("masori body (f)", 1), ("masori chaps (f)", 1)
+    ]),
+    ("Virtus armour set (Pack)", "PACK", "virtus armour set", [
+        ("virtus mask", 1), ("virtus robe top", 1), ("virtus robe bottom", 1)
+    ]),
+    ("Virtus armour set (Unpack)", "UNPACK", "virtus armour set", [
+        ("virtus mask", 1), ("virtus robe top", 1), ("virtus robe bottom", 1)
+    ]),
+    ("Inquisitor's armour set (Pack)", "PACK", "inquisitor's armour set", [
+        ("inquisitor's great helm", 1), ("inquisitor's hauberk", 1), ("inquisitor's plateskirt", 1)
+    ]),
+    ("Inquisitor's armour set (Unpack)", "UNPACK", "inquisitor's armour set", [
+        ("inquisitor's great helm", 1), ("inquisitor's hauberk", 1), ("inquisitor's plateskirt", 1)
+    ]),
+    ("Obsidian armour set (Pack)", "PACK", "obsidian armour set", [
+        ("obsidian helmet", 1), ("obsidian platebody", 1), ("obsidian platelegs", 1)
+    ]),
+    ("Obsidian armour set (Unpack)", "UNPACK", "obsidian armour set", [
+        ("obsidian helmet", 1), ("obsidian platebody", 1), ("obsidian platelegs", 1)
+    ]),
+    ("Dwarf cannon set (Pack)", "PACK", "dwarf cannon set", [
+        ("cannon base", 1), ("cannon stand", 1), ("cannon barrels", 1), ("cannon furnace", 1)
+    ]),
+    ("Dwarf cannon set (Unpack)", "UNPACK", "dwarf cannon set", [
+        ("cannon base", 1), ("cannon stand", 1), ("cannon barrels", 1), ("cannon furnace", 1)
+    ]),
+]
+
+# Zahur instant unfinished potion mapping: (unf_name_lower, clean_herb_lower, vial_name_lower)
+ZAHUR_UNF_RECIPES: List[Tuple[str, str, str]] = [
+    ("guam potion (unf)", "guam leaf", "vial of water"),
+    ("marrentill potion (unf)", "marrentill", "vial of water"),
+    ("tarromin potion (unf)", "tarromin", "vial of water"),
+    ("harralander potion (unf)", "harralander", "vial of water"),
+    ("ranarr potion (unf)", "ranarr weed", "vial of water"),
+    ("toadflax potion (unf)", "toadflax", "vial of water"),
+    ("irit potion (unf)", "irit leaf", "vial of water"),
+    ("avantoe potion (unf)", "avantoe", "vial of water"),
+    ("kwuarm potion (unf)", "kwuarm", "vial of water"),
+    ("snapdragon potion (unf)", "snapdragon", "vial of water"),
+    ("cadantine potion (unf)", "cadantine", "vial of water"),
+    ("lantadyme potion (unf)", "lantadyme", "vial of water"),
+    ("dwarf weed potion (unf)", "dwarf weed", "vial of water"),
+    ("torstol potion (unf)", "torstol", "vial of water"),
+    ("huasca potion (unf)", "huasca", "vial of water"),
+    ("cadantine blood potion (unf)", "cadantine", "vial of blood"),
 ]
 
 PAPER_TRADES_HEADERS = [
@@ -216,22 +311,24 @@ def load_json(path: Path, default: Any) -> Any:
     if not path.exists():
         return default
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        with path.open("r", encoding="utf-8") as f:
+            return json.load(f)
     except Exception:
         return default
 
 
 def save_json(path: Path, obj: Any) -> None:
-    path.write_text(json.dumps(obj, separators=(",", ":")), encoding="utf-8")
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(obj, f, separators=(",", ":"))
 
 
 def append_csv_rows(path: Path, headers: List[str], rows: List[List[Any]]) -> None:
     if not rows:
         return
-    exists = path.exists() and path.stat().st_size > 0
+    need_header = not path.exists() or path.stat().st_size == 0
     with path.open("a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        if not exists:
+        if need_header:
             w.writerow(headers)
         w.writerows(rows)
 
@@ -245,7 +342,7 @@ def write_csv(path: Path, headers: List[str], rows: List[List[Any]]) -> None:
 
 def make_session() -> requests.Session:
     s = requests.Session()
-    s.headers.update({"User-Agent": USER_AGENT, "Accept-Encoding": "gzip, deflate"})
+    s.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
     return s
 
 
@@ -259,100 +356,141 @@ def fetch_json(session: requests.Session, url: str, timeout: int = 25) -> Any:
             if attempt == 2:
                 raise
             time.sleep(1.5 * (attempt + 1))
-    return None
+    return {}
 
 
 def fetch_osrs_news(session: requests.Session, now_ts: int) -> Tuple[str, List[str]]:
-    """Fetch OSRS News RSS (cached 60m) and return (news_tag, recent_titles_lower)."""
-    cache = load_json(NEWS_CACHE_PATH, {"ts": 0, "tag": "NONE", "titles": []})
-    if now_ts - int(cache.get("ts", 0)) < 3600 and cache.get("titles") is not None:
+    """Fetch OSRS news RSS (cached 6h) to detect Wednesday updates / nerf / buff / boss catalysts."""
+    cache = load_json(NEWS_CACHE_PATH, {})
+    if cache and (now_ts - int(cache.get("ts", 0))) < 6 * 3600:
         return str(cache.get("tag", "NONE")), list(cache.get("titles", []))
+
     titles: List[str] = []
     tag = "NONE"
     try:
         r = session.get(OSRS_NEWS_RSS, timeout=15)
-        if r.ok:
-            root = ET.fromstring(r.content)
+        if r.status_code == 200 and r.text.strip():
+            root = ET.fromstring(r.text)
             for item in root.findall(".//item")[:8]:
                 t = (item.findtext("title") or "").strip()
                 if t:
                     titles.append(t.lower())
             joined = " | ".join(titles[:3])
-            if any(k in joined for k in ("poll", "blog", "dev blog", "gazette", "beta")):
-                tag = "DEV_POLL_BLOG"
-            elif any(k in joined for k in ("update", "rebalance", "nerf", "buff", "patch", "boss", "raid")):
-                tag = "GAME_UPDATE"
-            elif dt.datetime.fromtimestamp(now_ts, tz=dt.timezone.utc).weekday() == 2:
-                tag = "WEDNESDAY_UPDATE"
+            if any(k in joined for k in ("balance", "rebalance", "nerf", "buff", "changes", "tweaks")):
+                tag = "BALANCE_NEWS"
+            elif any(k in joined for k in ("raid", "boss", "quest", "varlamore", "sailing", "delve", "update")):
+                tag = "CONTENT_NEWS"
+            elif any(k in joined for k in ("poll", "blog", "gazette")):
+                tag = "POLL_BLOG"
     except Exception:
         pass
+
     save_json(NEWS_CACHE_PATH, {"ts": now_ts, "tag": tag, "titles": titles})
     return tag, titles
 
 
 def update_active_5m_bars(now_ts: int, m5: Dict[str, Any]) -> Dict[str, int]:
-    """Maintain a rolling 4-hour (16-run / 48-bar proxy) count of active two-sided 5m bars per item."""
-    hist = load_json(ACTIVE_5M_BARS_PATH, {"runs": []})
-    runs: List[Dict[str, Any]] = [r for r in hist.get("runs", []) if now_ts - int(r.get("ts", 0)) <= 4 * 3600]
-    active_ids = [
-        iid for iid, row in m5.items()
-        if (row.get("highPriceVolume") or 0) > 0 and (row.get("lowPriceVolume") or 0) > 0
-    ]
+    """Maintain rolling 4h window of how many 5m runs each item had two-sided prints."""
+    state = load_json(ACTIVE_5M_BARS_PATH, {"runs": []})
+    runs: List[Dict[str, Any]] = state.get("runs", [])
+    cutoff = now_ts - 4 * 3600
+    runs = [r for r in runs if int(r.get("ts", 0)) >= cutoff]
+
+    active_ids: List[str] = []
+    for sid, row in m5.items():
+        if (row.get("highPriceVolume") or 0) > 0 and (row.get("lowPriceVolume") or 0) > 0:
+            active_ids.append(sid)
     runs.append({"ts": now_ts, "ids": active_ids})
-    # Keep last 48 snapshots max
-    runs = runs[-48:]
-    save_json(ACTIVE_5M_BARS_PATH, {"runs": runs})
+    save_json(ACTIVE_5M_BARS_PATH, {"runs": runs[-20:]})
+
     counts: Dict[str, int] = {}
     for r in runs:
-        for iid in r.get("ids", []):
-            counts[iid] = counts.get(iid, 0) + 1
+        for sid in r.get("ids", []):
+            counts[sid] = counts.get(sid, 0) + 1
     return counts
 
 
 def compute_regime(latest: Dict[str, Any], h24: Dict[str, Any], now_ts: int) -> Dict[str, Any]:
-    """Compute OSRS market breadth, median spread %, and freshness."""
+    """Classify overall OSRS GE regime from breadth, median spread, and feed freshness."""
     fresh_15m = 0
     below_24h = 0
-    total_checked = 0
+    compared = 0
     spreads: List[float] = []
-    for iid, lt in latest.items():
+
+    for sid, lt in latest.items():
         hi = lt.get("high") or 0
         lo = lt.get("low") or 0
         ht = lt.get("highTime") or 0
         ltm = lt.get("lowTime") or 0
-        if hi > 0 and lo > 0 and (now_ts - max(ht, ltm)) <= 900:
+        if max(ht, ltm) >= now_ts - 900:
             fresh_15m += 1
-        d24 = h24.get(iid, {})
-        vol24 = (d24.get("highPriceVolume") or 0) + (d24.get("lowPriceVolume") or 0)
-        if vol24 < 50 or hi <= 0 or lo <= 0:
-            continue
-        mid = (hi + lo) / 2.0
-        avg24 = ((d24.get("avgHighPrice") or hi) + (d24.get("avgLowPrice") or lo)) / 2.0
-        if avg24 > 0:
-            total_checked += 1
-            if mid < avg24:
-                below_24h += 1
-        if lo > 0 and hi >= lo:
-            sp = (hi - lo) / lo * 100.0
-            if sp <= 40.0:
-                spreads.append(sp)
-    breadth = round(below_24h / max(1, total_checked) * 100.0, 1)
+        if hi > 0 and lo > 0 and hi >= lo:
+            r24 = h24.get(sid)
+            if r24:
+                v24 = (r24.get("highPriceVolume") or 0) + (r24.get("lowPriceVolume") or 0)
+                avg24_h = r24.get("avgHighPrice") or 0
+                avg24_l = r24.get("avgLowPrice") or 0
+                if v24 >= 100 and avg24_h > 0 and avg24_l > 0:
+                    mid_now = (hi + lo) / 2.0
+                    mid_24 = (avg24_h + avg24_l) / 2.0
+                    compared += 1
+                    if mid_now < mid_24:
+                        below_24h += 1
+                    sp = (hi - lo) / lo * 100.0
+                    if 0.0 <= sp <= 50.0:
+                        spreads.append(sp)
+
+    breadth = round((below_24h / compared * 100.0), 1) if compared > 0 else 50.0
     spreads.sort()
-    med_sp = round(spreads[len(spreads) // 2], 2) if spreads else 0.0
-    if fresh_15m < 100:
+    med_spread = round(spreads[len(spreads) // 2], 2) if spreads else 0.0
+
+    if fresh_15m < 250:
         regime = "FEED_STALE"
-    elif breadth >= 65.0:
-        regime = "RED_DUMP"
-    elif breadth <= 35.0:
-        regime = "GREEN_PUMP"
+    elif breadth >= 68.0:
+        regime = "BROAD_SELLOFF"
+    elif breadth <= 32.0:
+        regime = "BROAD_RALLY"
+    elif med_spread >= 5.5:
+        regime = "WIDE_VOLATILITY"
     else:
         regime = "NORMAL_CHOP"
+
     return {
         "regime": regime,
-        "breadth_below_24h_pct": breadth,
-        "median_spread_pct": med_sp,
         "fresh_15m_items": fresh_15m,
+        "breadth_below_24h_pct": breadth,
+        "median_spread_pct": med_spread,
     }
+
+
+def get_item_prior_wr(track_rec: Dict[str, Any], sid: str) -> Tuple[float, int]:
+    """Read true rolling 20-trade win rate (backward-compatible with v1.0.0 {wins, total})."""
+    tr = track_rec.get(sid)
+    if not tr:
+        return 0.5, 0
+    recent = tr.get("recent")
+    if isinstance(recent, list):
+        n = len(recent)
+        return (round(sum(int(x) for x in recent) / n, 3), n) if n >= 2 else (0.5, n)
+    tot = int(tr.get("total", 0))
+    wins = int(tr.get("wins", 0))
+    return (round(wins / tot, 3), tot) if tot >= 2 else (0.5, tot)
+
+
+def record_item_outcome(track_rec: Dict[str, Any], sid: str, is_win: bool) -> None:
+    """Append binary win/loss to a true sliding 20-trade window (never drifts to 1.0)."""
+    tr = track_rec.get(sid)
+    if isinstance(tr, dict) and isinstance(tr.get("recent"), list):
+        recent = [int(x) for x in tr["recent"]]
+    elif isinstance(tr, dict) and int(tr.get("total", 0)) > 0:
+        tot = min(20, int(tr.get("total", 0)))
+        wins = min(tot, int(tr.get("wins", 0)))
+        recent = [1] * wins + [0] * (tot - wins)
+    else:
+        recent = []
+    recent.append(1 if is_win else 0)
+    recent = recent[-20:]
+    track_rec[sid] = {"recent": recent, "wins": sum(recent), "total": len(recent)}
 
 
 def extract_item_features(
@@ -408,8 +546,7 @@ def extract_item_features(
     is_sink = name_l in GE_ITEM_SINK_NAMES
     news_hit = any(name_l in t for t in news_titles) if len(name_l) >= 5 else False
 
-    tr = track_rec.get(sid, {"wins": 0, "total": 0})
-    prior_wr = round(tr["wins"] / tr["total"], 3) if tr.get("total", 0) >= 2 else 0.5
+    prior_wr, prior_n = get_item_prior_wr(track_rec, sid)
 
     return {
         "id": iid,
@@ -430,13 +567,14 @@ def extract_item_features(
         "ofi_5m": ofi_5m,
         "ofi_1h": ofi_1h,
         "vwap_dist_pct": vwap_dist_pct,
+        "highalch": highalch,
         "alch_floor": alch_floor,
         "alch_dist_pct": alch_dist_pct,
         "active_bars": int(active_bars.get(sid, 0)),
         "is_sink": is_sink,
         "news_hit": news_hit,
         "prior_wr": prior_wr,
-        "prior_n": int(tr.get("total", 0)),
+        "prior_n": prior_n,
     }
 
 
@@ -446,32 +584,39 @@ def make_candidate(
     bid: int,
     sell: int,
     est_hold_h: float,
-    arb_meta: Optional[Dict[str, Any]] = None,
+    arb_legs: Optional[Dict[str, Any]] = None,
+    override_net_unit: Optional[int] = None,
+    allow_negative: bool = False,
 ) -> Optional[Dict[str, Any]]:
-    if bid <= 0 or sell <= bid:
+    if bid <= 0 or sell <= 0:
         return None
-    net_unit = net_sell_price(sell, f["id"]) - bid
-    if net_unit <= 0:
+    if override_net_unit is not None:
+        net_u = int(override_net_unit)
+    elif arb_legs and arb_legs.get("alch_exit"):
+        net_u = sell - bid  # 0% GE tax on High Alch
+    else:
+        net_u = net_sell_price(sell, f["id"]) - bid
+
+    if not allow_negative and net_u <= 0:
         return None
-    roi_pct = round(net_unit / bid * 100.0, 2)
+    roi_pct = round(net_u / bid * 100.0, 2)
     qty_100m = calc_effective_qty(bid, f["limit"], 100_000_000, f["vol_24h"])
     qty_2b = calc_effective_qty(bid, f["limit"], 2_000_000_000, f["vol_24h"])
     if qty_100m <= 0 and (lane != "TAXCAP_MEGA_250M" or qty_2b <= 0):
         return None
-    net_100m = net_unit * qty_100m
-    rank_net = net_100m if qty_100m > 0 else net_unit * qty_2b
-    gp_slot_hr = round(rank_net / max(0.5, est_hold_h), 0)
+    net_100m = net_u * qty_100m
+    gp_slot_hr = round(net_100m / max(0.5, est_hold_h), 0)
     return {
         "lane": lane,
         "id": f["id"],
         "name": f["name"],
         "bid": int(bid),
         "sell": int(sell),
-        "net_unit": int(net_unit),
+        "net_unit": int(net_u),
         "roi_pct": roi_pct,
         "limit": f["limit"],
         "qty_100m": qty_100m,
-        "net_100m": int(net_100m),
+        "net_100m": net_100m,
         "gp_slot_hr": gp_slot_hr,
         "vol_24h": f["vol_24h"],
         "vol_1h": f["vol_1h"],
@@ -485,13 +630,11 @@ def make_candidate(
         "is_sink": f["is_sink"],
         "news_hit": f["news_hit"],
         "prior_wr": f["prior_wr"],
-        "arb_meta": arb_meta,
+        "arb_legs": arb_legs,
     }
 
 
-def scan_decant_arbs(
-    feats_by_name: Dict[str, Dict[str, Any]],
-) -> List[Dict[str, Any]]:
+def scan_decant_arbs(feats_by_name: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Dynamically find free Bob Barter (1)/(2)/(3) -> (4) OSRS potion decant arbs."""
     out: List[Dict[str, Any]] = []
     pot4_re = re.compile(r"^(.+)\(4\)$")
@@ -504,20 +647,24 @@ def scan_decant_arbs(
             src = feats_by_name.get(f"{base}({dose})")
             if not src or src["vol_24h"] < 200:
                 continue
-            # Need 4/dose vials of (dose) to make 1 vial of (4)
             ratio = 4.0 / dose
-            # Pessimistic component entry: buy source at mid/IB (avg1_h or hi), sell (4) at lo/avg1_l
             comp_cost_pess = int(math.ceil(src["hi"] * ratio))
             sell_4_pess = f4["avg1_h"] if f4["avg1_h"] > 0 else f4["hi"]
             if sell_4_pess <= comp_cost_pess:
                 continue
+            arb_legs = {
+                "buy": [[src["id"], ratio]],
+                "sell": [[f4["id"], 1.0]],
+                "npc_fee": 0,
+                "alch_exit": False,
+            }
             cand = make_candidate(
                 "DECANT_ARB_FREE",
                 f4,
                 bid=comp_cost_pess,
                 sell=sell_4_pess,
                 est_hold_h=1.5,
-                arb_meta={"src_id": src["id"], "src_name": src["name"], "dose": dose, "ratio": ratio},
+                arb_legs=arb_legs,
             )
             if cand and cand["net_100m"] >= 150_000 and cand["roi_pct"] <= 35.0:
                 cand["name"] = f"{src['name']} -> {f4['name']}"
@@ -526,16 +673,80 @@ def scan_decant_arbs(
     return out[:MAX_NEW_PER_LANE_PER_RUN]
 
 
-def scan_assemble_unpack_arbs(
-    feats_by_name: Dict[str, Dict[str, Any]],
-) -> List[Dict[str, Any]]:
-    """Evaluate curated Godsword, Zenyte, Boots, and Set Pack/Unpack arbs with pessimistic slippage."""
+def scan_zahur_unf_arbs(feats_by_name: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Dynamically scan Zahur instant unfinished potions (clean herb + vial + 200 GP -> unf)."""
+    out: List[Dict[str, Any]] = []
+    for unf_name, herb_name, vial_name in ZAHUR_UNF_RECIPES:
+        unf = feats_by_name.get(unf_name)
+        herb = feats_by_name.get(herb_name)
+        vial = feats_by_name.get(vial_name)
+        if not unf or not herb or not vial:
+            continue
+        if unf["vol_24h"] < 500 or herb["vol_24h"] < 500:
+            continue
+        comp_cost = herb["hi"] + vial["hi"] + ZAHUR_FEE_GP
+        sell_px = unf["avg1_h"] if unf["avg1_h"] > 0 else unf["hi"]
+        if net_sell_price(sell_px, unf["id"]) <= comp_cost:
+            continue
+        arb_legs = {
+            "buy": [[herb["id"], 1.0], [vial["id"], 1.0]],
+            "sell": [[unf["id"], 1.0]],
+            "npc_fee": ZAHUR_FEE_GP,
+            "alch_exit": False,
+        }
+        cand = make_candidate(
+            "ZAHUR_UNF_ARB",
+            unf,
+            bid=comp_cost,
+            sell=sell_px,
+            est_hold_h=1.5,
+            arb_legs=arb_legs,
+        )
+        if cand and cand["net_100m"] >= 100_000 and cand["roi_pct"] <= 35.0:
+            cand["name"] = f"Zahur: {herb['name']} -> {unf['name']}"
+            out.append(cand)
+    out.sort(key=lambda x: x["gp_slot_hr"], reverse=True)
+    return out[:MAX_NEW_PER_LANE_PER_RUN]
+
+
+def scan_high_alch_arbs(feats: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Dynamically find liquid items trading below High Alch - Nature Rune (0% GE tax on alch)."""
+    out: List[Dict[str, Any]] = []
+    for f in feats:
+        if f["alch_floor"] < 500 or f["vol_24h"] < 100 or f["lo"] <= 0:
+            continue
+        net_u = f["alch_floor"] - f["lo"]
+        if net_u < 150:
+            continue
+        arb_legs = {
+            "buy": [[f["id"], 1.0]],
+            "sell": [],
+            "npc_fee": 0,
+            "alch_exit": True,
+        }
+        cand = make_candidate(
+            "HIGH_ALCH_ARB",
+            f,
+            bid=f["lo"],
+            sell=f["alch_floor"],
+            est_hold_h=2.0,
+            arb_legs=arb_legs,
+            override_net_unit=net_u,
+        )
+        if cand and cand["net_100m"] >= 50_000 and cand["roi_pct"] <= 40.0:
+            out.append(cand)
+    out.sort(key=lambda x: x["gp_slot_hr"], reverse=True)
+    return out[:MAX_NEW_PER_LANE_PER_RUN]
+
+
+def scan_assemble_unpack_arbs(feats_by_name: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Evaluate 56 verified Godsword, Zenyte, Boots, PvM, Zulrah Dismantle, & Set Pack/Unpack arbs."""
     out: List[Dict[str, Any]] = []
     for label, direction, fin_name, comps in OSRS_ARB_RECIPES:
         fin = feats_by_name.get(fin_name)
         if not fin or fin["vol_24h"] < 5:
             continue
-        comp_feats = []
+        comp_feats: List[Tuple[Dict[str, Any], int]] = []
         ok = True
         for cname, cqty in comps:
             cf = feats_by_name.get(cname)
@@ -547,25 +758,45 @@ def scan_assemble_unpack_arbs(
             continue
 
         if direction in ("ASSEMBLE", "PACK"):
-            # Pessimistic: buy components at IB (hi), sell finished at IB (hi)
             cost = sum(cf["hi"] * cqty for cf, cqty in comp_feats)
             sell = fin["hi"]
-            cand = make_candidate("ASSEMBLE_UNPACK_ARB", fin, bid=cost, sell=sell, est_hold_h=2.0)
+            arb_legs = {
+                "buy": [[cf["id"], float(cqty)] for cf, cqty in comp_feats],
+                "sell": [[fin["id"], 1.0]],
+                "npc_fee": 0,
+                "alch_exit": False,
+            }
+            cand = make_candidate(
+                "ASSEMBLE_UNPACK_ARB",
+                fin,
+                bid=cost,
+                sell=sell,
+                est_hold_h=2.0,
+                arb_legs=arb_legs,
+            )
         else:
-            # UNPACK: buy finished set at IB (hi), sell each component at IB (hi) paying tax per piece
+            # UNPACK or DISMANTLE: buy 1x primary at IB, sell components paying per-item OSRS tax
             cost = fin["hi"]
             gross_comps = sum(cf["hi"] * cqty for cf, cqty in comp_feats)
             net_comps = sum(net_sell_price(cf["hi"], cf["id"]) * cqty for cf, cqty in comp_feats)
             if net_comps <= cost:
                 continue
-            # Represent unpack via equivalent finished-tax-adjusted sell price
-            cand = make_candidate("ASSEMBLE_UNPACK_ARB", fin, bid=cost, sell=gross_comps, est_hold_h=2.5)
-            if cand:
-                cand["net_unit"] = int(net_comps - cost)
-                cand["roi_pct"] = round(cand["net_unit"] / cost * 100.0, 2)
-                cand["net_100m"] = cand["net_unit"] * cand["qty_100m"]
-                cand["gp_slot_hr"] = round(cand["net_100m"] / 2.5, 0)
-        if cand and cand["net_100m"] >= 200_000 and cand["roi_pct"] <= 35.0:
+            arb_legs = {
+                "buy": [[fin["id"], 1.0]],
+                "sell": [[cf["id"], float(cqty)] for cf, cqty in comp_feats],
+                "npc_fee": 0,
+                "alch_exit": False,
+            }
+            cand = make_candidate(
+                "ASSEMBLE_UNPACK_ARB",
+                fin,
+                bid=cost,
+                sell=gross_comps,
+                est_hold_h=2.5,
+                arb_legs=arb_legs,
+                override_net_unit=int(net_comps - cost),
+            )
+        if cand and cand["net_100m"] >= 150_000 and cand["roi_pct"] <= 35.0:
             cand["name"] = label
             out.append(cand)
     out.sort(key=lambda x: x["gp_slot_hr"], reverse=True)
@@ -575,6 +806,7 @@ def scan_assemble_unpack_arbs(
 def scan_all_lanes(
     feats: List[Dict[str, Any]],
     feats_by_name: Dict[str, Dict[str, Any]],
+    now_ts: int,
 ) -> List[Dict[str, Any]]:
     lanes: Dict[str, List[Dict[str, Any]]] = {
         "SUB50_TAXFREE": [],
@@ -596,20 +828,18 @@ def scan_all_lanes(
             if c and c["net_100m"] >= 50_000:
                 lanes["SUB50_TAXFREE"].append(c)
 
-        # 2. TRACK_4H_FLIP: 2.5%-15% spread, two-sided recent activity, track-record weighted
-        if 100 <= lo < 250_000_000 and v24 >= 200 and v1 >= 10 and 2.5 <= spread_pct <= 15.0:
-            # Prefer items with >= 2 active 5m bars (builds up to 6+ over 4h) and decent prior WR
+        # 2. TRACK_4H_FLIP: 50 GP - 250M (closes 50-99 GP dead-zone), 2.5%-15% spread
+        if 50 <= lo < 250_000_000 and v24 >= 200 and v1 >= 10 and 2.5 <= spread_pct <= 15.0:
             if f["prior_wr"] >= 0.40:
                 bid = f["avg1_l"] if f["avg1_l"] > 0 else lo
                 sell = f["avg1_h"] if f["avg1_h"] > 0 else hi
                 c = make_candidate("TRACK_4H_FLIP", f, bid=bid, sell=sell, est_hold_h=4.0)
                 if c and 0.5 <= c["roi_pct"] <= 15.0 and c["net_100m"] >= 150_000:
-                    # Weight score by rolling item track record
                     c["_rank_score"] = c["gp_slot_hr"] * (0.5 + f["prior_wr"])
                     lanes["TRACK_4H_FLIP"].append(c)
 
-        # 3. BOT_DUMP_REBOUND: -6% to -25% below 24h VWAP, high vol, NOT a news nerf
-        if lo >= 100 and v24 >= 500 and -25.0 <= f["vwap_dist_pct"] <= -6.0 and not f["news_hit"]:
+        # 3. BOT_DUMP_REBOUND: >=50 GP, -6% to -25% below 24h VWAP, high vol, NOT a news nerf
+        if lo >= 50 and v24 >= 500 and -25.0 <= f["vwap_dist_pct"] <= -6.0 and not f["news_hit"]:
             target = max(hi, int(round(f["vwap_24h"] * 0.985)))
             c = make_candidate("BOT_DUMP_REBOUND", f, bid=lo, sell=target, est_hold_h=8.0)
             if c and c["roi_pct"] >= 3.0 and c["net_100m"] >= 200_000:
@@ -629,7 +859,6 @@ def scan_all_lanes(
         if lo >= 250_000_000 and v24 >= 4 and hi > lo:
             c_mega = make_candidate("TAXCAP_MEGA_250M", f, bid=lo, sell=hi, est_hold_h=18.0)
             if c_mega and c_mega["net_unit"] >= 2_000_000:
-                # Size against 2B bankroll for ranking mega-rares
                 c_mega["_rank_score"] = c_mega["net_unit"] / 18.0
                 lanes["TAXCAP_MEGA_250M"].append(c_mega)
 
@@ -651,8 +880,64 @@ def scan_all_lanes(
                     selected.append(ab_c)
 
     selected.extend(scan_decant_arbs(feats_by_name))
+    selected.extend(scan_zahur_unf_arbs(feats_by_name))
+    selected.extend(scan_high_alch_arbs(feats))
     selected.extend(scan_assemble_unpack_arbs(feats_by_name))
+
+    # 12. EXPLORATION_RANDOM: unbiased control sample outside top picks so ML avoids selection bias
+    picked_ids = {c["id"] for c in selected}
+    pool = [
+        f for f in feats
+        if f["id"] not in picked_ids and f["lo"] >= 50 and f["hi"] > f["lo"] and f["vol_24h"] >= 50
+    ]
+    rng = random.Random(now_ts)
+    rng.shuffle(pool)
+    exp_added = 0
+    for f in pool:
+        if exp_added >= MAX_EXPLORATION_PER_RUN:
+            break
+        ec = make_candidate("EXPLORATION_RANDOM", f, bid=f["lo"], sell=f["hi"], est_hold_h=4.0, allow_negative=True)
+        if ec:
+            selected.append(ec)
+            exp_added += 1
+
     return selected
+
+
+def _eval_leg_prices(
+    legs: List[List[Any]],
+    latest: Dict[str, Any],
+    m5: Dict[str, Any],
+    h1: Dict[str, Any],
+    side: str,
+    after_ts: int,
+) -> Tuple[int, int, bool]:
+    """Evaluate aggregate live gross/net price across multi-leg arb components.
+
+    Returns (gross_sum, net_sum_after_tax, has_fresh_print_after_ts).
+    """
+    gross_sum = 0.0
+    net_sum = 0.0
+    all_fresh = True
+    for leg_id, leg_qty in legs:
+        sid = str(int(leg_id))
+        qty_f = float(leg_qty)
+        lt = latest.get(sid, {})
+        r5 = m5.get(sid, {})
+        r1 = h1.get(sid, {})
+        if side == "buy":
+            px = int(r5.get("avgLowPrice") or lt.get("low") or r1.get("avgLowPrice") or 0)
+            fresh = (int(r5.get("lowPriceVolume") or 0) > 0) or (int(lt.get("lowTime") or 0) > after_ts)
+        else:
+            px = int(r5.get("avgHighPrice") or lt.get("high") or r1.get("avgHighPrice") or 0)
+            fresh = (int(r5.get("highPriceVolume") or 0) > 0) or (int(lt.get("highTime") or 0) > after_ts)
+        if px <= 0:
+            return 0, 0, False
+        gross_sum += px * qty_f
+        net_sum += net_sell_price(px, int(leg_id)) * qty_f
+        if not fresh:
+            all_fresh = False
+    return int(round(gross_sum)), int(round(net_sum)), all_fresh
 
 
 def update_and_grade_trades(
@@ -677,13 +962,13 @@ def update_and_grade_trades(
         lt = latest.get(sid, {})
         r5 = m5.get(sid, {})
         r1 = h1.get(sid, {})
+        arb_legs = rec.get("arb_legs")
 
         age_h = (now_ts - int(rec["entry_ts"])) / 3600.0
         bid = int(rec["bid"])
         sell_t = int(rec["sell"])
         qty = int(rec["qty_100m"])
 
-        # Current pessimistic market observations strictly AFTER entry_ts
         m5_lo = int(r5.get("avgLowPrice") or 0)
         m5_lv = int(r5.get("lowPriceVolume") or 0)
         m5_hi = int(r5.get("avgHighPrice") or 0)
@@ -695,70 +980,129 @@ def update_and_grade_trades(
         cur_lo = m5_lo or lt_lo or int(r1.get("avgLowPrice") or 0)
         cur_hi = m5_hi or lt_hi or int(r1.get("avgHighPrice") or 0)
 
-        # 1. Pessimistic BUY fill check (must occur strictly after entry_ts with real trade)
+        # For multi-leg arbs, evaluate live buy-leg & sell-leg composite prices
+        is_multi_leg = bool(arb_legs and arb_legs.get("buy") and not arb_legs.get("alch_exit"))
+        is_alch_exit = bool(arb_legs and arb_legs.get("alch_exit"))
+        leg_buy_gross = 0
+        leg_sell_gross = 0
+        leg_sell_net = 0
+        leg_buy_fresh = False
+        leg_sell_fresh = False
+        if is_multi_leg:
+            npc_fee = int(arb_legs.get("npc_fee") or 0)
+            b_gross, _, leg_buy_fresh = _eval_leg_prices(
+                arb_legs["buy"], latest, m5, h1, "buy", int(rec["entry_ts"])
+            )
+            leg_buy_gross = b_gross + npc_fee if b_gross > 0 else 0
+            if rec.get("buy_filled"):
+                leg_sell_gross, leg_sell_net, leg_sell_fresh = _eval_leg_prices(
+                    arb_legs["sell"], latest, m5, h1, "sell", int(rec["buy_fill_ts"])
+                )
+            else:
+                leg_sell_gross, leg_sell_net, leg_sell_fresh = _eval_leg_prices(
+                    arb_legs["sell"], latest, m5, h1, "sell", int(rec["entry_ts"])
+                )
+
+        # 1. Pessimistic BUY fill check (must occur strictly after entry_ts)
+        buy_filled_this_tick = False
         if not rec.get("buy_filled"):
-            buy_hit_5m = m5_lo > 0 and m5_lo <= bid and m5_lv >= max(1, int(qty * 0.05))
-            buy_hit_lt = lt_lo > 0 and lt_lo <= bid and lt_ltm > int(rec["entry_ts"])
-            if buy_hit_5m or buy_hit_lt:
+            if is_multi_leg:
+                buy_hit = leg_buy_gross > 0 and leg_buy_gross <= bid and leg_buy_fresh and now_ts > int(rec["entry_ts"])
+            else:
+                buy_hit_5m = m5_lo > 0 and m5_lo <= bid and m5_lv >= max(1, int(qty * 0.05)) and now_ts > int(rec["entry_ts"])
+                buy_hit_lt = lt_lo > 0 and lt_lo <= bid and lt_ltm > int(rec["entry_ts"])
+                buy_hit = buy_hit_5m or buy_hit_lt
+            if buy_hit:
                 rec["buy_filled"] = True
                 rec["buy_fill_ts"] = now_ts
                 rec["buy_fill_h"] = round(age_h, 2)
                 rec["fill_2h"] = 1 if age_h <= 2.0 else 0
                 rec["fill_4h"] = 1 if age_h <= 4.0 else 0
                 rec["fill_12h"] = 1 if age_h <= 12.0 else 0
-                rec["min_lo_post"] = cur_lo if cur_lo > 0 else bid
+                obs_lo = leg_buy_gross if (is_multi_leg and leg_buy_gross > 0) else (cur_lo if cur_lo > 0 else bid)
+                rec["min_lo_post"] = obs_lo
+                buy_filled_this_tick = True
 
-        # 2. If buy filled, advance adverse selection + 3 parallel exit strategies
-        if rec.get("buy_filled"):
+        # 2. If buy filled on a PRIOR tick, advance adverse selection + 3 parallel exit strategies
+        #    (Fix #1: NEVER allow sell exit on the exact same tick the buy filled!)
+        if rec.get("buy_filled") and not buy_filled_this_tick:
             post_h = (now_ts - int(rec["buy_fill_ts"])) / 3600.0
-            if cur_lo > 0:
-                rec["min_lo_post"] = min(int(rec.get("min_lo_post") or cur_lo), cur_lo)
+            obs_lo = leg_buy_gross if (is_multi_leg and leg_buy_gross > 0) else cur_lo
+            obs_hi = leg_sell_gross if (is_multi_leg and leg_sell_gross > 0) else cur_hi
+            if obs_lo > 0:
+                rec["min_lo_post"] = min(int(rec.get("min_lo_post") or obs_lo), obs_lo)
 
             # 4h post-fill adverse selection check
             if post_h >= 4.0 and not rec.get("adverse_checked"):
                 rec["adverse_checked"] = True
-                p4 = cur_lo if cur_lo > 0 else bid
+                p4 = obs_lo if obs_lo > 0 else bid
                 rec["price_4h_post"] = p4
                 rec["adverse_4h"] = 1 if p4 < bid else 0
 
             # Exit A: HOLD_TARGET
             if not rec.get("hold_exited"):
-                sell_hit_5m = m5_hi > 0 and m5_hi >= sell_t and m5_hv >= max(1, int(qty * 0.05))
-                sell_hit_lt = lt_hi > 0 and lt_hi >= sell_t and lt_htm > int(rec["buy_fill_ts"])
-                if sell_hit_5m or sell_hit_lt:
+                if is_alch_exit:
+                    # High Alch converts immediately once buy is filled (0% GE tax)
                     rec["hold_exited"] = True
                     rec["hold_sell_hit"] = 1
                     rec["hold_exit_price"] = sell_t
+                    rec["hold_exit_net"] = sell_t
                     rec["hold_total_h"] = round(age_h, 2)
+                elif is_multi_leg:
+                    if leg_sell_gross > 0 and leg_sell_gross >= sell_t and leg_sell_fresh:
+                        rec["hold_exited"] = True
+                        rec["hold_sell_hit"] = 1
+                        rec["hold_exit_price"] = sell_t
+                        rec["hold_exit_net"] = leg_sell_net
+                        rec["hold_total_h"] = round(age_h, 2)
+                else:
+                    sell_hit_5m = m5_hi > 0 and m5_hi >= sell_t and m5_hv >= max(1, int(qty * 0.05))
+                    sell_hit_lt = lt_hi > 0 and lt_hi >= sell_t and lt_htm > int(rec["buy_fill_ts"])
+                    if sell_hit_5m or sell_hit_lt:
+                        rec["hold_exited"] = True
+                        rec["hold_sell_hit"] = 1
+                        rec["hold_exit_price"] = sell_t
+                        rec["hold_total_h"] = round(age_h, 2)
 
-            # Exit B: STEPDOWN_6H (if unsold 6h post-fill, step target down to live 1h high or BE+0.5%)
+            # Exit B: STEPDOWN_6H
             if not rec.get("step6h_exited"):
                 if rec.get("hold_exited") and post_h < 6.0:
                     rec["step6h_exited"] = True
                     rec["step6h_exit_price"] = rec["hold_exit_price"]
+                    if "hold_exit_net" in rec:
+                        rec["step6h_exit_net"] = rec["hold_exit_net"]
                     rec["step6h_total_h"] = rec["hold_total_h"]
                 elif post_h >= 6.0:
                     be_plus = int(math.ceil(bid * 1.026))
-                    step_t = min(sell_t, max(be_plus, int(r1.get("avgHighPrice") or cur_hi or be_plus)))
-                    if cur_hi > 0 and cur_hi >= step_t and lt_htm > int(rec["buy_fill_ts"]):
+                    ref_hi = obs_hi if is_multi_leg else (int(r1.get("avgHighPrice") or cur_hi or be_plus))
+                    step_t = min(sell_t, max(be_plus, ref_hi))
+                    if is_multi_leg:
+                        hit_step = leg_sell_gross > 0 and leg_sell_gross >= step_t and leg_sell_fresh
+                    else:
+                        hit_step = cur_hi > 0 and cur_hi >= step_t and lt_htm > int(rec["buy_fill_ts"])
+                    if hit_step:
                         rec["step6h_exited"] = True
                         rec["step6h_exit_price"] = step_t
+                        if is_multi_leg:
+                            rec["step6h_exit_net"] = leg_sell_net
                         rec["step6h_total_h"] = round(age_h, 2)
 
-            # Exit C: STOPLOSS_4PCT (hard -4% stop at live low)
+            # Exit C: STOPLOSS_4PCT
             if not rec.get("stop4_exited"):
                 if rec.get("hold_exited"):
                     rec["stop4_exited"] = True
                     rec["stop4_exit_price"] = rec["hold_exit_price"]
+                    if "hold_exit_net" in rec:
+                        rec["stop4_exit_net"] = rec["hold_exit_net"]
                     rec["stop4_total_h"] = rec["hold_total_h"]
-                elif cur_lo > 0 and cur_lo <= int(bid * 0.96):
+                elif obs_lo > 0 and obs_lo <= int(bid * 0.96):
                     rec["stop4_exited"] = True
-                    rec["stop4_exit_price"] = cur_lo
+                    rec["stop4_exit_price"] = obs_lo
+                    if is_multi_leg and leg_sell_net > 0:
+                        rec["stop4_exit_net"] = leg_sell_net
                     rec["stop4_total_h"] = round(age_h, 2)
 
-        # 3. Graduation conditions:
-        #    - Unfilled after 12h -> graduate as unfilled
-        #    - Filled & all 3 exits done & adverse_4h checked (or >= 48h old) -> graduate
+        # 3. Graduation conditions
         should_grad = (
             (not rec.get("buy_filled") and age_h >= 12.0)
             or age_h >= 48.0
@@ -773,7 +1117,7 @@ def update_and_grade_trades(
 
         if should_grad:
             iid = int(rec["id"])
-            mtm_exit = cur_lo if cur_lo > 0 else bid
+            mtm_exit = (leg_sell_gross if (is_multi_leg and leg_sell_gross > 0) else (cur_lo if cur_lo > 0 else bid))
             if rec.get("buy_filled"):
                 h_px = int(rec.get("hold_exit_price") or mtm_exit)
                 h_hrs = float(rec.get("hold_total_h") or max(0.5, round(age_h, 2)))
@@ -782,9 +1126,19 @@ def update_and_grade_trades(
                 sl_px = int(rec.get("stop4_exit_price") or mtm_exit)
                 sl_hrs = float(rec.get("stop4_total_h") or max(0.5, round(age_h, 2)))
 
-                h_net_u = net_sell_price(h_px, iid) - bid
-                s_net_u = net_sell_price(s_px, iid) - bid
-                sl_net_u = net_sell_price(sl_px, iid) - bid
+                if is_alch_exit:
+                    h_net_u = h_px - bid
+                    s_net_u = s_px - bid
+                    sl_net_u = sl_px - bid
+                elif is_multi_leg:
+                    mtm_net = leg_sell_net if leg_sell_net > 0 else net_sell_price(mtm_exit, iid)
+                    h_net_u = int(rec.get("hold_exit_net") or mtm_net) - bid
+                    s_net_u = int(rec.get("step6h_exit_net") or mtm_net) - bid
+                    sl_net_u = int(rec.get("stop4_exit_net") or mtm_net) - bid
+                else:
+                    h_net_u = net_sell_price(h_px, iid) - bid
+                    s_net_u = net_sell_price(s_px, iid) - bid
+                    sl_net_u = net_sell_price(sl_px, iid) - bid
 
                 h_net_100 = h_net_u * qty
                 s_net_100 = s_net_u * qty
@@ -796,12 +1150,8 @@ def update_and_grade_trades(
 
                 dd_pct = round((int(rec.get("min_lo_post") or bid) - bid) / bid * 100.0, 2)
 
-                # Update rolling item track record (last 10 trades per item)
-                tr = track_rec.get(sid, {"wins": 0, "total": 0})
-                tr["total"] = min(20, int(tr.get("total", 0)) + 1)
-                if h_net_u > 0:
-                    tr["wins"] = min(tr["total"], int(tr.get("wins", 0)) + 1)
-                track_rec[sid] = tr
+                # Fix #2: True sliding 20-trade rolling item track record
+                record_item_outcome(track_rec, sid, h_net_u > 0)
             else:
                 h_px = s_px = sl_px = 0
                 h_hrs = s_hrs = sl_hrs = round(age_h, 2)
@@ -827,18 +1177,18 @@ def update_and_grade_trades(
         else:
             still_pending.append(rec)
 
-    # 4. Enqueue new candidates (dedup by lane+id if already pending < 2h)
-    active_keys = {(r["lane"], r["id"]) for r in still_pending if (now_ts - int(r["entry_ts"])) < 2 * 3600}
+    # 4. Enqueue new candidates (dedup by lane+name if already pending < 2h)
+    active_keys = {(r["lane"], r["name"]) for r in still_pending if (now_ts - int(r["entry_ts"])) < 2 * 3600}
     cst_now = now_utc.astimezone(CST_TZ)
     added = 0
     for c in new_cands:
         if len(still_pending) >= MAX_PENDING_TRADES:
             break
-        key = (c["lane"], c["id"])
+        key = (c["lane"], c["name"])
         if key in active_keys:
             continue
         active_keys.add(key)
-        still_pending.append({
+        entry_rec: Dict[str, Any] = {
             "entry_ts": now_ts,
             "entry_utc": now_str,
             "cst_hour": cst_now.hour,
@@ -865,7 +1215,10 @@ def update_and_grade_trades(
             "news_hit": c["news_hit"],
             "prior_wr": c["prior_wr"],
             "buy_filled": False,
-        })
+        }
+        if c.get("arb_legs"):
+            entry_rec["arb_legs"] = c["arb_legs"]
+        still_pending.append(entry_rec)
         added += 1
 
     append_csv_rows(PAPER_TRADES_CSV, PAPER_TRADES_HEADERS, graduated_rows)
@@ -932,9 +1285,9 @@ def maybe_post_sunday_digest(now_utc: dt.datetime, scorecard: List[List[Any]], p
     week_key = cst.strftime("%Y-W%W")
     if cst.weekday() != 6 or cst.hour < 20 or state.get("last_sunday_digest") == week_key:
         return
-    lines = [f"📊 **OSRS Strategy Lab — Weekly Silent Scorecard ({cst.strftime('%Y-%m-%d %I:%M %p %Z')})**"]
+    lines = [f"📊 **OSRS Strategy Lab v{VERSION} — Weekly Silent Scorecard ({cst.strftime('%Y-%m-%d %I:%M %p %Z')})**"]
     lines.append(f"Pending paper trades: `{pending_cnt}` | Ranked by Hold GP/Slot-Hr (`100M` bankroll):")
-    for r in scorecard[:8]:
+    for r in scorecard[:10]:
         lines.append(
             f"• `{r[0]}`: `{r[1]}` calls | Fill `{r[2]}%` | WR `{r[5]}%` | Adv4h `{r[4]}%` | "
             f"Hold `{int(r[6]):,}`/hr | Step6h `{int(r[8]):,}`/hr | Stop4% `{int(r[9]):,}`/hr"
@@ -976,14 +1329,13 @@ def main() -> None:
 
     new_cands: List[Dict[str, Any]] = []
     if regime_info["regime"] != "FEED_STALE":
-        new_cands = scan_all_lanes(feats, feats_by_name)
+        new_cands = scan_all_lanes(feats, feats_by_name, now_ts)
 
     stats = update_and_grade_trades(
         now_ts, now_utc, now_str, regime_info["regime"], news_tag, new_cands, latest, m5, h1
     )
     scorecard = rebuild_scorecard()
 
-    # Log regime snapshot
     append_csv_rows(
         REGIME_LOG_CSV,
         ["Run_UTC", "Version", "Regime", "Breadth_Below_24h_Pct", "Median_Spread_Pct", "Fresh_15m_Items", "News_Tag", "New_Signals", "Pending_Trades", "Graduated_Trades"],
@@ -994,7 +1346,6 @@ def main() -> None:
         ]],
     )
 
-    # Snapshot current top opportunities across all lanes
     opp_headers = [
         "Run_UTC", "Lane", "Item_Name", "Item_ID", "Bid", "Sell_Target",
         "Net_Per_Item", "Net_ROI_Pct", "Qty_100M", "Est_Net_100M", "Est_GP_SlotHr_100M",
