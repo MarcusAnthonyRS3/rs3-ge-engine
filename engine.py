@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.1.1"
+VERSION = "5.1.2"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -5488,18 +5488,71 @@ def main() -> None:
             lane3_val = _safe_truncate_md(_link_bold_items_in_text(_txt3, _board_n2id), 1000)
             _main_recs.append(f"**{_nm3}** (Dip Swing · +{fmt_gp(_n3)})")
 
+        # Dedicated Full-Market F2P Alt Lane (runs BEFORE slot_action_lines so F2P 1-3 always get live F2P plays)
+        _f2p_seen = set(active_offer_names)
+        if len(_f2p_recs) < 3:
+            _f2p_cands: List[Tuple[int, str, str]] = []
+            _f2p_bl = load_self_grade_blacklist(min_samples=3, max_wr=0.35)
+            for _fiid, _finfo in mapping.items():
+                if _fiid == 29492 or _fiid in _f2p_bl or _finfo.get("members") is not False:
+                    continue
+                _fnm = str(_finfo.get("name", "")).strip()
+                if not _fnm or _fnm.lower() in _f2p_seen:
+                    continue
+                _flr = latest.get(str(_fiid), {})
+                _fhi = int(_flr.get("high") or 0)
+                _flo = int(_flr.get("low") or 0)
+                _fht = int(_flr.get("highTime") or 0)
+                _flt = int(_flr.get("lowTime") or 0)
+                if _fhi <= _flo or _flo < 50:
+                    continue
+                if max(now_ts - _fht, now_ts - _flt) > 7200:
+                    continue
+                _fvol = resolve_daily_vol(_fiid, volumes, None, h1)
+                if _fvol < 100:
+                    continue
+                if is_single_print_spike(_flr, h1.get(str(_fiid), {})):
+                    continue
+                _fbuy = _flo + 1
+                _fsell = max(_fbuy + 1, _fhi - 1)
+                _ftax = rs3_ge_tax(_fsell, _fiid)
+                _fnet_ea = _fsell - _ftax - _fbuy
+                if _fnet_ea <= 0:
+                    continue
+                _froi = _fnet_ea / float(_fbuy)
+                if _froi < 0.02 or _froi > 0.60:
+                    continue
+                _flim = int(_finfo.get("limit") or 100)
+                _fcap_qty = max(1, int(350_000_000 // max(1, _fbuy)))
+                _fqty = min(effective_buy_limit(_flim), max(1, int(_fvol * 0.20)), _fcap_qty)
+                _ftot_net = _fnet_ea * _fqty
+                if _ftot_net < 200_000:
+                    continue
+                _f2p_cands.append((
+                    _ftot_net,
+                    _fnm.lower(),
+                    f"**{_fnm}** (F2P Flip · `{_fqty:,}×` · Buy `{_fbuy:,}` → `{_fsell:,}` · +{fmt_gp(_ftot_net)} / {_froi*100:.1f}%)",
+                ))
+            _f2p_cands.sort(key=lambda x: x[0], reverse=True)
+            for _fnet_tot, _flk, _frec in _f2p_cands:
+                if _flk not in _f2p_seen:
+                    _f2p_seen.add(_flk)
+                    _f2p_recs.append(_frec)
+                    if len(_f2p_recs) >= 3:
+                        break
+        if len(_f2p_recs) < 3:
+            for _cr in cat_rows:
+                _cnm = str(_cr[2]).strip()
+                if str(_cr[3]).strip().upper() == "F2P" and _cnm.lower() not in _f2p_seen:
+                    _f2p_seen.add(_cnm.lower())
+                    _f2p_recs.append(f"**{_cnm}** (F2P Flip · Buy `{int(parse_num(_cr[4],0)):,}` → `{int(parse_num(_cr[5],0)):,}` · +{fmt_gp(int(parse_num(_cr[8],0)))})")
+                    if len(_f2p_recs) >= 3:
+                        break
+
         slot_action_lines = build_all_slots_action_lines(
             active_offer_rows, mapping, latest, now_ts,
             main_recs=_main_recs, f2p_recs=_f2p_recs, cfg=cfg, compact_action_only=True,
         )
-
-        # Dedicated F2P Alt Lane (if no F2P rec yet, pick top liquid F2P item from fast/swing/category scanner)
-        if not _f2p_recs:
-            for _cr in cat_rows:
-                if str(_cr[3]).strip().upper() == "F2P" and str(_cr[2]).strip().lower() not in active_offer_names:
-                    _f2p_recs.append(f"**{_cr[2]}** (F2P Flip · Buy `{int(parse_num(_cr[4],0)):,}` → `{int(parse_num(_cr[5],0)):,}` · +{fmt_gp(int(parse_num(_cr[8],0)))})")
-                    if len(_f2p_recs) >= 2:
-                        break
 
         # v5.1.0 Multi-Horizon Outcome Tracker + Shadow-Grader (logs active & blocked calls to call_outcomes.csv)
         _out_snaps: List[Dict[str, Any]] = []
@@ -5593,7 +5646,7 @@ def main() -> None:
             },
         ]
 
-        sticky_footer = "v5.1.1 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
+        sticky_footer = "v5.1.2 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
         boards_to_post: List[Dict[str, Any]] = [{
             "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
             "description": telemetry_desc,
