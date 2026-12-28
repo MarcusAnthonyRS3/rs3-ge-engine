@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798489055,
+  "last_snap_ts": 1798496505,
   "pending": [
     {
       "id": "26295",
@@ -61,7 +61,7 @@
       "buy": 2183,
       "sell": 2421,
       "ts": 1798481008,
-      "min_low": 2154,
+      "min_low": 2000,
       "max_high": 2450
     },
     {
@@ -88,7 +88,7 @@
       "buy": 2183,
       "sell": 2421,
       "ts": 1798481008,
-      "min_low": 2154,
+      "min_low": 2000,
       "max_high": 2450
     },
     {
@@ -124,7 +124,7 @@
       "buy": 463,
       "sell": 531,
       "ts": 1798481008,
-      "min_low": 455,
+      "min_low": 451,
       "max_high": 545
     },
     {
@@ -268,7 +268,7 @@
       "buy": 1790,
       "sell": 1977,
       "ts": 1798489055,
-      "min_low": 1730,
+      "min_low": 1728,
       "max_high": 2000
     },
     {
@@ -331,7 +331,7 @@
       "buy": 1790,
       "sell": 1977,
       "ts": 1798489055,
-      "min_low": 1730,
+      "min_low": 1728,
       "max_high": 2000
     },
     {
@@ -385,7 +385,7 @@
       "buy": 3664998,
       "sell": 4470155,
       "ts": 1798489055,
-      "min_low": 4225010,
+      "min_low": 4200000,
       "max_high": 4752957
     },
     {
@@ -431,7 +431,7 @@
       "sell": 70369,
       "ts": 1798489055,
       "min_low": 61250,
-      "max_high": 78486
+      "max_high": 83288
     },
     {
       "id": "21622",
@@ -476,7 +476,241 @@
       "sell": 2870999,
       "ts": 1798489055,
       "min_low": 501000,
-      "max_high": 2969913
+      "max_high": 2993218
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 888,
+      "sell": 1036,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 459,
+      "sell": 531,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2483",
+      "name": "Lantadyme potion (unfinished)",
+      "buy": 2744,
+      "sell": 3148,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1755,
+      "sell": 1973,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1180,
+      "sell": 1380,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 427992,
+      "sell": 491934,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4235121,
+      "sell": 4606454,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42267",
+      "name": "Blue blubber jellyfish",
+      "buy": 4654,
+      "sell": 5042,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 888,
+      "sell": 1036,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 459,
+      "sell": 531,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2483",
+      "name": "Lantadyme potion (unfinished)",
+      "buy": 2744,
+      "sell": 3148,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1755,
+      "sell": 1973,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1180,
+      "sell": 1380,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 427992,
+      "sell": 491934,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4235121,
+      "sell": 4606454,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42267",
+      "name": "Blue blubber jellyfish",
+      "buy": 4654,
+      "sell": 5042,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37055",
+      "name": "Anima Core body of Seren",
+      "buy": 8127357,
+      "sell": 10890000,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1014721,
+      "sell": 1782000,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11698",
+      "name": "Saradomin godsword",
+      "buy": 1357278,
+      "sell": 1707750,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12059999,
+      "sell": 15574857,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146721,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50465",
+      "name": "Essence of Finality amulet",
+      "buy": 141876851,
+      "sell": 145103310,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44548",
+      "name": "Grace of the elves",
+      "buy": 40068593,
+      "sell": 42545248,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50462",
+      "name": "Brooch of the gods",
+      "buy": 76338920,
+      "sell": 78209969,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31872",
+      "name": "Reaper necklace",
+      "buy": 32002290,
+      "sell": 32967000,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29860",
+      "name": "Sirenic chaps",
+      "buy": 1996640,
+      "sell": 2963285,
+      "ts": 1798496505,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
