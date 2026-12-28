@@ -1,31 +1,31 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 18:54 UTC",
+  "last_run_utc": "2026-12-28 19:17 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587181966556659848",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587187806143512691",
   "live_board_message_ids": [
-    "1587181966556659848"
+    "1587187806143512691"
   ],
   "top_price_sigs": {
-    "Armadyl godsword": {
-      "sig": "3552980:4705427",
-      "since": 1798484060
+    "Grace of the elves": {
+      "sig": "40068599:42545248",
+      "since": 1798485454
     },
-    "Anima Core body of Seren": {
-      "sig": "8984978:10676729",
-      "since": 1798483325
+    "Anima Core helm of Sliske": {
+      "sig": "8671731:10394998",
+      "since": 1798485454
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "12492503:17641800",
-      "since": 1798484060
+      "sig": "11423698:17820000",
+      "since": 1798485454
+    },
+    "Armadyl godsword": {
+      "sig": "3793339:4705427",
+      "since": 1798485454
     },
     "Saradomin godsword": {
       "sig": "1374998:1732500",
-      "since": 1798484060
-    },
-    "Heart of the Warrior": {
-      "sig": "12059999:15347990",
       "since": 1798484060
     }
   }
