@@ -1,36 +1,36 @@
 {
   "version": "4.1.9",
-  "last_run_utc": "2026-12-27 23:40 UTC",
+  "last_run_utc": "2026-12-28 00:10 UTC",
   "roster_count": 239,
-  "urgent_dips": 20,
-  "live_board_message_id": "1586891582819410042",
+  "urgent_dips": 16,
+  "live_board_message_id": "1586899146835624038",
   "live_board_message_ids": [
-    "1586891582819410042",
-    "1586891585570996377",
-    "1586891588003438594",
-    "1586891590469685409",
-    "1586891593154040022"
+    "1586899146835624038",
+    "1586899149025190031",
+    "1586899151147376713",
+    "1586899153093525564",
+    "1586899155492675647"
   ],
   "top_price_sigs": {
     "Brooch of the Gods": {
       "sig": "60060000:83896308",
       "since": 1798409529
     },
-    "Super Saradomin brew flask (6)": {
-      "sig": "113473:128737",
-      "since": 1798414826
-    },
     "Reprisal ability codex": {
       "sig": "23046578:49005000",
       "since": 1798389943
     },
     "Anima Core helm of Sliske": {
-      "sig": "8393835:13859986",
-      "since": 1798413188
+      "sig": "8545980:13859986",
+      "since": 1798416633
     },
     "Immaculate alloy bar": {
       "sig": "3153150:3516195",
       "since": 1798414826
+    },
+    "Deathwarden robe top (tier 90)": {
+      "sig": "3634079:4086015",
+      "since": 1798416633
     }
   }
 }
