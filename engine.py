@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.2"
+VERSION = "5.2.3"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -2818,17 +2818,19 @@ def build_high_ticket_radar(
     # Comprehensive Conversion & Arbitrage Engine (Assembly, Sets, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine, Unf)
     conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, volumes=volumes)
     for cp in conv_plays:
+        # v5.2.3: Instant-buy components only (no slow-bid component ARBs)
         _u_inst = int(cp.get("inst_net_unit", 0))
-        _u_slow = int(cp.get("slow_net_unit", 0))
-        _u_best = max(_u_inst, _u_slow)
         _is_floor_ok = bool(cp.get("is_floor_safe", False))
-        _qual_unit = (_u_best >= 500_000 and cp["slow_roi"] >= 0.025) or (_is_floor_ok and _u_inst >= 300_000 and cp["inst_roi"] >= 0.10)
+        _qual_unit = (cp.get("inst_cost_unit", 0) > 0) and (
+            (_u_inst >= 500_000 and cp["inst_roi"] >= 0.025)
+            or (_is_floor_ok and _u_inst >= 300_000 and cp["inst_roi"] >= 0.10)
+        )
         if _qual_unit:
             is_thin = bool(cp.get("thin_spread", False))
             is_floor_ok = _is_floor_ok
             is_inst = (not is_thin) and is_floor_ok and _u_inst >= 300_000 and cp["inst_roi"] >= 0.02
-            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else ("🧩 SLOW-SELL ARB" if _u_inst >= 500_000 else cp["signal"]))
-            comp_ib_unit = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
+            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else "🧩 SLOW-SELL ARB")
+            comp_ib_unit = cp["inst_cost_unit"]
             row = [
                 now_str,
                 sig,
@@ -2839,8 +2841,8 @@ def build_high_ticket_radar(
                 cp["sell_greedy_unit"],
                 cp["qty"],
                 comp_ib_unit * cp["qty"],
-                cp["inst_net_total"] if is_inst else cp["slow_net_total"],
-                f"{(cp['inst_roi'] if is_inst else cp['slow_roi'])*100:.2f}%",
+                cp["inst_net_total"],
+                f"{cp['inst_roi']*100:.2f}%",
                 cp["greedy_net_total"],
                 "N/A",
                 "N/A",
@@ -2848,7 +2850,7 @@ def build_high_ticket_radar(
                 fmt_daily_vol(cp.get("daily_vol", 0)),
                 cp["notes"],
             ]
-            base_arb_net = cp["inst_net_total"] if is_inst else cp["slow_net_total"]
+            base_arb_net = cp["inst_net_total"]
             arb_conf = 1.0 if (is_inst and cp.get("is_floor_safe", False)) else (0.80 if is_inst else 0.60)
             rows.append((0 if is_inst else 1, -(base_arb_net * arb_conf), row))
             if is_inst and cp["inst_net_total"] >= 5_000_000:
@@ -3032,7 +3034,7 @@ def evaluate_all_conversions(
         slow_net_u = fast_after_tax - slow_cost_u
         inst_net_u = fast_after_tax - inst_cost_u if inst_cost_u > 0 else -1
         greedy_net_u = greedy_after_tax - slow_cost_u
-        if slow_net_u <= 0 and not filter_item_lower:
+        if (inst_cost_u <= 0 or inst_net_u <= 0) and not filter_item_lower:
             return
 
         out_dvol = 0
@@ -3104,10 +3106,8 @@ def evaluate_all_conversions(
         play_tip = ""
         if is_floor_safe:
             play_tip = "Play: 💡 IB all comps & insta-dump at IS for instant locked profit"
-        elif inst_cost_u > 0 and slow_cost_u > 0 and (inst_cost_u - slow_cost_u) >= 500_000:
-            play_tip = f"Play: 💡 Slow-buy highest-spread comp(s) to save {fmt_gp(inst_cost_u - slow_cost_u)}/set, IB tight pieces"
         else:
-            play_tip = "Play: 💡 IB comps & slow-sell finished @ IB (check volume before scaling)"
+            play_tip = "Play: 💡 IB all comps & slow-sell finished @ IB (check volume before scaling)"
         save_per_set = max(0, inst_cost_u - slow_cost_u) if (inst_cost_u > 0 and slow_cost_u > 0) else 0
         if inst_cost_u > 0 and slow_cost_u > 0:
             tot_summary = f"Tot {fmt_gp(inst_cost_u)}, Slow-Buy Tot {fmt_gp(slow_cost_u)} — save {fmt_gp(save_per_set)}/set"
@@ -3440,7 +3440,7 @@ def evaluate_all_conversions(
             finished_low_u=dlo * dust_mult, finished_high_u=dhi * dust_mult,
         )
 
-    plays.sort(key=lambda x: -x["slow_net_total"])
+    plays.sort(key=lambda x: -x["inst_net_unit"])
     return plays
 
 
@@ -3848,6 +3848,7 @@ def scan_decant_arb(
         slow_net = (gross_hi - slow_cap) if slow_cap > 0 else -1
         slow_roi = (slow_net / float(slow_cap)) if slow_cap > 0 else -1.0
 
+        # v5.2.3: Instant-buy components only (no slow-bid decant ARBs)
         is_instant = (inst_net >= 250_000 and inst_roi >= 0.025)
         if is_instant:
             mode_tag = "⚡ INSTANT [IS-SAFE]" if floor_safe else "🧩 SLOW-SELL"
@@ -3856,20 +3857,13 @@ def scan_decant_arb(
             use_net = inst_net
             use_roi = inst_roi
             rank_score = inst_net * (1.30 if floor_safe else 0.90)
-        elif slow_net >= 500_000 and slow_roi >= 0.04:
-            mode_tag = "🐢 SLOW BID"
-            use_buy = buy_in_slow
-            use_cap = slow_cap
-            use_net = slow_net
-            use_roi = slow_roi
-            rank_score = slow_net * 0.55
-        elif filter_item_lower and max(inst_net, slow_net) > 0:
-            mode_tag = "⚡ INSTANT" if inst_net > 0 else "🐢 SLOW BID"
-            use_buy = buy_in_ib if inst_net > 0 else buy_in_slow
-            use_cap = inst_cap if inst_net > 0 else slow_cap
-            use_net = inst_net if inst_net > 0 else slow_net
-            use_roi = inst_roi if inst_net > 0 else slow_roi
-            rank_score = use_net
+        elif filter_item_lower and inst_net > 0:
+            mode_tag = "⚡ INSTANT [IS-SAFE]" if floor_safe else "🧩 SLOW-SELL"
+            use_buy = buy_in_ib
+            use_cap = inst_cap
+            use_net = inst_net
+            use_roi = inst_roi
+            rank_score = inst_net
         else:
             return
 
@@ -6082,37 +6076,36 @@ def main() -> None:
             _dfval = _safe_truncate_md(_link_bold_items_in_text(_dtxt, _board_n2id), 1000)
             _dec_fields.append({"name": _dfname, "value": _dfval, "inline": False})
 
-        sticky_footer = "v5.2.2 Quant Action Desk + Per-Unit ARB Menu + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
-        boards_to_post: List[Dict[str, Any]] = [
-            {
-                "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
-                "description": telemetry_desc,
-                "fields": desk_fields,
-                "footer_text": sticky_footer,
-                "color": 0x2ECC71,
-            },
-        ]
-        boards_to_post.extend(_pack_fields_into_boards(
-            base_title=f"⚡ ARB MENU: SETS, ASSEMBLY & DUST ({len(_arb_menu_cands)} live | {now_cst})",
-            base_desc="Ranked by **per-1-item/set** net GP with full component prices & spreads (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
-            fields_list=_arb_fields,
-            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
-            color_hex=0xF1C40F,
-        ))
+        sticky_footer = "v5.2.3 Quant Action Desk (Bottom-First) + IB-Only ARB Menu + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
-            base_desc="Step-by-step vial & flask decant plays ranked by net GP (Flask decanting unlocked via As a First Resort).",
+            base_desc="Instant-buy components only — step-by-step vial & flask decant plays ranked by net GP (Flask decanting unlocked via As a First Resort).",
             fields_list=_dec_fields,
             footer_txt="Auto-updated every run | 2% RS3 GE tax included",
             color_hex=0x9B59B6,
         ))
+        boards_to_post.extend(_pack_fields_into_boards(
+            base_title=f"⚡ ARB MENU: SETS, ASSEMBLY & DUST ({len(_arb_menu_cands)} live | {now_cst})",
+            base_desc="Instant-buy components only — ranked by **per-1-item/set** net GP with full component prices & spreads (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
+            fields_list=_arb_fields,
+            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
+            color_hex=0xF1C40F,
+        ))
+        boards_to_post.append({
+            "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
+            "description": telemetry_desc,
+            "fields": desk_fields,
+            "footer_text": sticky_footer,
+            "color": 0x2ECC71,
+        })
         old_board_ids = prev_state.get("live_board_message_ids") or []
         if not old_board_ids and prev_state.get("live_board_message_id"):
             old_board_ids = [prev_state.get("live_board_message_id")]
         live_board_ids = old_board_ids
         if webhook:
             live_board_ids = upsert_live_board_messages(webhook, boards_to_post, existing_msg_ids=old_board_ids)
-        live_board_id = live_board_ids[0] if live_board_ids else None
+        live_board_id = live_board_ids[-1] if live_board_ids else None
         alert_state["last_periodic_brief_ts"] = now_ts
         if slot_action_lines:
             for _ci, _ch in enumerate(discord_chunks):
