@@ -1,15 +1,15 @@
 {
   "version": "5.2.1",
-  "last_run_utc": "2026-12-29 02:56 UTC",
+  "last_run_utc": "2026-12-29 03:01 UTC",
   "roster_count": 239,
   "urgent_dips": 8,
-  "live_board_message_id": "1587303205270978632",
+  "live_board_message_id": "1587304647222231071",
   "live_board_message_ids": [
-    "1587303205270978632",
-    "1587303207644827759",
-    "1587303209901236286",
-    "1587303212166422592",
-    "1587303214523486251"
+    "1587304647222231071",
+    "1587304649676034200",
+    "1587304652528033793",
+    "1587304656525070479",
+    "1587304661122158846"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
@@ -17,8 +17,8 @@
       "since": 1798512802
     },
     "Anima Core legs of Zaros": {
-      "sig": "7608403:9206010",
-      "since": 1798512802
+      "sig": "7608403:9206007",
+      "since": 1798513310
     },
     "Robes of subjugation set (Pack)": {
       "sig": "11794876:19119728",
