@@ -1,36 +1,36 @@
 {
   "version": "5.2.5",
-  "last_run_utc": "2026-12-29 14:36 UTC",
+  "last_run_utc": "2026-12-29 15:28 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587479509400027339",
+  "urgent_dips": 8,
+  "live_board_message_id": "1587492628793135108",
   "live_board_message_ids": [
-    "1587479500285808651",
-    "1587479502479687920",
-    "1587479505042153543",
-    "1587479507219255308",
-    "1587479509400027339"
+    "1587492618017833123",
+    "1587492620320505993",
+    "1587492623256658044",
+    "1587492626213376011",
+    "1587492628793135108"
   ],
   "top_price_sigs": {
+    "Grace of the elves": {
+      "sig": "39502006:41342400",
+      "since": 1798558125
+    },
     "Robes of subjugation set (Pack)": {
-      "sig": "12331939:18037800",
-      "since": 1798554988
+      "sig": "12331939:17820000",
+      "since": 1798558125
+    },
+    "Armadyl armour set (Pack)": {
+      "sig": "13191644:17572500",
+      "since": 1798558125
     },
     "Powerburst of sorcery (4)": {
       "sig": "50750:85941",
       "since": 1798543089
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "14326930:17820000",
-      "since": 1798554988
-    },
-    "Heart of the Warrior": {
-      "sig": "12059999:15347990",
-      "since": 1798525423
-    },
-    "Small crate (classic components)": {
-      "sig": "2913911:3145472",
-      "since": 1798545861
+    "Zamorak godsword": {
+      "sig": "1018642:1707750",
+      "since": 1798558125
     }
   }
 }
