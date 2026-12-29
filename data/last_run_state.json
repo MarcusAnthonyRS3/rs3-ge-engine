@@ -1,15 +1,15 @@
 {
-  "version": "5.2.4",
-  "last_run_utc": "2026-12-29 08:26 UTC",
+  "version": "5.2.5",
+  "last_run_utc": "2026-12-29 08:34 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587386260786389083",
+  "urgent_dips": 3,
+  "live_board_message_id": "1587388456345010219",
   "live_board_message_ids": [
-    "1587386249897975830",
-    "1587386252829659137",
-    "1587386255350566933",
-    "1587386258068602943",
-    "1587386260786389083"
+    "1587388446958157895",
+    "1587388449176944663",
+    "1587388451748315290",
+    "1587388453987815448",
+    "1587388456345010219"
   ],
   "top_price_sigs": {
     "Sirenic mask": {
@@ -17,20 +17,20 @@
       "since": 1798530900
     },
     "Dragonkin bones": {
-      "sig": "9263:11369",
-      "since": 1798532764
+      "sig": "9272:11369",
+      "since": 1798533290
     },
     "Heart of the Warrior": {
       "sig": "12059999:15347990",
       "since": 1798525423
     },
-    "Small crate (classic components)": {
-      "sig": "2913911:3146132",
-      "since": 1798525889
-    },
     "Spirit attraction potion (4)": {
       "sig": "103442:113686",
       "since": 1798531290
+    },
+    "Anima Core helm of Zaros": {
+      "sig": "7536588:8910000",
+      "since": 1798533290
     }
   }
 }
