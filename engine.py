@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.4"
+VERSION = "5.2.5"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -5851,52 +5851,76 @@ def main() -> None:
                     break
         lane3_val = _safe_truncate_md("\n".join(_lane3_parts), 1000) if _lane3_parts else "No clean non-falling-knife dip or 50M+ flip right now (hold cash)."
 
-        # Dedicated Full-Market F2P Alt Lane (runs BEFORE slot_action_lines so F2P 1-3 always get live F2P plays)
+        # Dedicated Full-Market F2P Alt Lane (v5.2.5: also scans 10M+ big-margin F2P items down to 8/d vol)
         _f2p_seen = set(blocked_buy_names)
-        if len(_f2p_recs) < 3:
-            _f2p_cands: List[Tuple[int, str, str]] = []
-            _f2p_bl = load_self_grade_blacklist(min_samples=3, max_wr=0.35)
-            for _fiid, _finfo in mapping.items():
-                if _fiid == 29492 or _fiid in _f2p_bl or _finfo.get("members") is not False:
+        _f2p_cands: List[Tuple[int, str, str]] = []
+        _f2p_ht_seen = {x[2].lower() for x in ht_flip_items}
+        _f2p_bl = load_self_grade_blacklist(min_samples=3, max_wr=0.35)
+        for _fiid, _finfo in mapping.items():
+            if _fiid == 29492 or _fiid in _f2p_bl or _finfo.get("members") is not False:
+                continue
+            _fnm = str(_finfo.get("name", "")).strip()
+            if not _fnm or _fnm.lower() in _f2p_seen:
+                continue
+            _flr = latest.get(str(_fiid), {})
+            _fhi = int(_flr.get("high") or 0)
+            _flo = int(_flr.get("low") or 0)
+            _fht = int(_flr.get("highTime") or 0)
+            _flt = int(_flr.get("lowTime") or 0)
+            if _fhi <= _flo or _flo < 50:
+                continue
+            _fage = max(now_ts - _fht, now_ts - _flt)
+            _is_f2p_ht = (_flo >= 10_000_000)
+            if _fage > (21600 if _is_f2p_ht else 7200):
+                continue
+            _fvol = resolve_daily_vol(_fiid, volumes, None, h1)
+            if _fvol < (8 if _is_f2p_ht else 100):
+                continue
+            if is_single_print_spike(_flr, h1.get(str(_fiid), {})):
+                continue
+            _fbuy = _flo + 1
+            _fsell = max(_fbuy + 1, _fhi - 1)
+            _ftax = rs3_ge_tax(_fsell, _fiid)
+            _fnet_ea = _fsell - _ftax - _fbuy
+            if _fnet_ea <= 0:
+                continue
+            _froi = _fnet_ea / float(_fbuy)
+            if _froi < (0.03 if _is_f2p_ht else 0.02) or _froi > 0.60:
+                continue
+            _flim = int(_finfo.get("limit") or 2)
+            _fcap_qty = max(1, int(350_000_000 // max(1, _fbuy))) if _fbuy <= 350_000_000 else 0
+            if _is_f2p_ht:
+                if _fnet_ea >= 1_500_000 and _fnm.lower() not in _f2p_ht_seen:
+                    _f2p_ht_seen.add(_fnm.lower())
+                    _fht_qty = max(1, min(effective_buy_limit(_flim), max(1, int(_fvol * 0.25))))
+                    _fht_tot = _fnet_ea * _fht_qty
+                    _f_lv = " · 🐢 Low Vol" if _fvol < 25 else ""
+                    _f_win = 74 if _fvol >= 25 else 64
+                    _f_age_s = fmt_price_age(_flr, now_ts)
+                    _f_line = (
+                        f"• **{_fnm}** (`🆓 F2P HIGH-TICKET` | **~{_f_win}% Win**{_f_lv}): "
+                        f"Bid `{_fbuy:,}` → Sell `{_fsell:,}` | ×{_fht_qty} | **+{fmt_gp(_fnet_ea)}/ea** (**+{fmt_gp(_fht_tot)}** tot, {_froi*100:.1f}%)\n"
+                        f"  · ⏱️ {_f_age_s} | Vol `{fmt_daily_vol(_fvol)}` | Lim `{_flim}`"
+                    )
+                    ht_flip_items.append((_f_win, _fnet_ea, _fnm, _f_line))
+                if _fcap_qty <= 0 or _fnet_ea < 1_500_000:
                     continue
-                _fnm = str(_finfo.get("name", "")).strip()
-                if not _fnm or _fnm.lower() in _f2p_seen:
+                _fqty = min(effective_buy_limit(_flim), max(1, int(_fvol * 0.25)), _fcap_qty)
+            else:
+                if _fcap_qty <= 0:
                     continue
-                _flr = latest.get(str(_fiid), {})
-                _fhi = int(_flr.get("high") or 0)
-                _flo = int(_flr.get("low") or 0)
-                _fht = int(_flr.get("highTime") or 0)
-                _flt = int(_flr.get("lowTime") or 0)
-                if _fhi <= _flo or _flo < 50:
-                    continue
-                if max(now_ts - _fht, now_ts - _flt) > 7200:
-                    continue
-                _fvol = resolve_daily_vol(_fiid, volumes, None, h1)
-                if _fvol < 100:
-                    continue
-                if is_single_print_spike(_flr, h1.get(str(_fiid), {})):
-                    continue
-                _fbuy = _flo + 1
-                _fsell = max(_fbuy + 1, _fhi - 1)
-                _ftax = rs3_ge_tax(_fsell, _fiid)
-                _fnet_ea = _fsell - _ftax - _fbuy
-                if _fnet_ea <= 0:
-                    continue
-                _froi = _fnet_ea / float(_fbuy)
-                if _froi < 0.02 or _froi > 0.60:
-                    continue
-                _flim = int(_finfo.get("limit") or 100)
-                _fcap_qty = max(1, int(350_000_000 // max(1, _fbuy)))
                 _fqty = min(effective_buy_limit(_flim), max(1, int(_fvol * 0.20)), _fcap_qty)
-                _ftot_net = _fnet_ea * _fqty
-                if _ftot_net < 200_000:
-                    continue
-                _f2p_cands.append((
-                    _ftot_net,
-                    _fnm.lower(),
-                    f"**{_fnm}** (F2P Flip · `{_fqty:,}×` · Buy `{_fbuy:,}` → `{_fsell:,}` · +{fmt_gp(_ftot_net)} / {_froi*100:.1f}%)",
-                ))
-            _f2p_cands.sort(key=lambda x: x[0], reverse=True)
+            _ftot_net = _fnet_ea * _fqty
+            if _ftot_net < 200_000:
+                continue
+            _ftag = "🆓 F2P High-Ticket" if _is_f2p_ht else "F2P Flip"
+            _f2p_cands.append((
+                _ftot_net,
+                _fnm.lower(),
+                f"**{_fnm}** ({_ftag} · `{_fqty:,}×` · Buy `{_fbuy:,}` → `{_fsell:,}` · +{fmt_gp(_ftot_net)} / {_froi*100:.1f}%)",
+            ))
+        _f2p_cands.sort(key=lambda x: x[0], reverse=True)
+        if len(_f2p_recs) < 3:
             for _fnet_tot, _flk, _frec in _f2p_cands:
                 if _flk not in _f2p_seen:
                     _f2p_seen.add(_flk)
@@ -6116,7 +6140,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.2.4 Quant Action Desk (Bottom-First) + 50M+ Flip Menu + IB-Only ARBs | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        sticky_footer = "v5.2.5 Quant Action Desk (Bottom-First) + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV | 6h/24h/48h learning"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
@@ -6133,8 +6157,8 @@ def main() -> None:
             color_hex=0xF1C40F,
         ))
         boards_to_post.extend(_pack_fields_into_boards(
-            base_title=f"💎 HIGH-TICKET FLIP MENU: 50M+ GEAR & CODICES ({len(_ht_sorted)} live | {now_cst})",
-            base_desc="Non-falling-knife 50M+ items with live spreads ≥ 3M/ea & ≥ 3% ROI (allows lower vol down to 8/d — flagged **🐢 Low Vol** when <25/d).",
+            base_title=f"💎 HIGH-TICKET FLIP MENU: 50M+ P2P & 10M+ 🆓 F2P ({len(_ht_sorted)} live | {now_cst})",
+            base_desc="Non-falling-knife 50M+ P2P gear/codices & 10M+ **🆓 F2P** high-margin items (allows lower vol down to 8/d — flagged **🐢 Low Vol** when <25/d).",
             fields_list=_ht_fields,
             footer_txt="Auto-updated every run | 2% RS3 GE tax included",
             color_hex=0x3498DB,
