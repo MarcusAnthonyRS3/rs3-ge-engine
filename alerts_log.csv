@@ -1,4 +1,21 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798554988,2026-12-29 14:36 UTC,HIGH_TICKET_DIP,Greater Sonic Wave ability codex,P2P,"Bid 2,091,032 -> Fast 6,443,958 / Greedy 7,886,189 | Qty 2 | Net +8.45M (202.0%) | Vol 48/d | Reb 100%"
+1798554988,2026-12-29 14:36 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,059,999 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
+1798554988,2026-12-29 14:36 UTC,HIGH_TICKET_DIP,Powerburst of sorcery (4),P2P,"Bid 50,750 -> Fast 85,941 / Greedy 96,094 | Qty 768 | Net +25.71M (66.0%) | Vol 5,125/d | Reb 78%"
+1798554988,2026-12-29 14:36 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,145,472 / Greedy 3,267,939 | Qty 24 | Net +4.05M (5.8%) | Vol 161/d | Reb 100%"
+1798554988,2026-12-29 14:36 UTC,ARB_ALERT,Robes of subjugation set (Pack) (⚡ INSTANT ARB),P2P,"Comps IB 12,331,939 (1x Hood of subjugation@IB `2.28M` / IS `2.00M` *(save 278k slow)* (Vol `253/d` · Lim `1` · `253x lim/d` · ⏱️ 4m) + 1x Garb of subjugation@IB `2.31M` / IS `1.80M` *(save 508k slow)* (Vol `270/d` · Lim `1` · `270x lim/d` · ⏱️ 12m) + 1x Gown of subjugation@IB `2.40M` / IS `2.27M` *(save 126k slow)* (Vol `276/d` · Lim `1` · `276x lim/d` · ⏱️ 17m) + 1x Boots of subjugation@IB `2.40M` / IS `2.30M` *(save 98k slow)* (Vol `233/d` · Lim `1` · `233x lim/d` · ⏱️ 18m) + 1x Gloves of subjugation@IB `2.40M` / IS `2.21M` *(save 193k slow)* (Vol `238/d` · Lim `1` · `238x lim/d` · ⏱️ 9m) + 1x Ward of subjugation@IB `548k` / IS `500k` *(save 48k slow)* (Vol `347/d` · Lim `1` · `347x lim/d` · ⏱️ 3m)) -> Finished Spread IS 18,347,214 / IB 18,220,000 ⚠️inv | Qty 1 | Net +5.35M (43.3%) | Vol 61/d"
+1798554990,2026-12-29 14:36 UTC,FLASH_DUMP,Elite tectonic repair patch,P2P,"Dropped -29.3% vs 1h avg | Est Exit 2,750,000 (IB 2,750,000) | Low 1,568,282 (1h avg 2,217,804) | Est +11.27M (~10 fill of 98 lim) | Vol 190/d"
+1798554990,2026-12-29 14:36 UTC,FLASH_DUMP,Extreme strength (3),P2P,"Dropped -61.0% vs 1h avg | Est Exit 11,500 (IB 11,500) | Low 4,500 (1h avg 11,538) | Est +3.38M (~499 fill of 2,498 lim) | Vol 51.1k/d"
+1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Heart of the Warrior,P2P,[Main 1] Unfilled 7.2h (>6h limit | Vol 32/d) — cancel & redeploy slot
+1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Potion flask,P2P,[Main 2] Unfilled 7.2h (>6h limit | Vol 181.5k/d) — cancel & redeploy slot
+1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Extra fine sand,P2P,[Main 3] Unfilled 6.1h (>6h limit | Vol 469.8k/d) — cancel & redeploy slot
+1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Ghostly essence,P2P,[Main 4] Unfilled 7.2h (>6h limit | Vol 320.1k/d) — cancel & redeploy slot
+1798554988,2026-12-29 14:36 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `8,300,000` (yours `8,899,000` | ⏱️ 29m). Edit Sell → `8,299,999` | New Net **4.59M** (+6.7%)"
+1798554988,2026-12-29 14:36 UTC,OFFER_PRICE_DROPPING,Anima core legs of Zaros,P2P,"[Main 5] Price dropping (-18.3% below your 7,623,636 cost | Live IS 6,226,000 / IB 8,300,000 | Vol 142/d) — hold or cut losses?"
+1798554988,2026-12-29 14:36 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 6] Undercut at IB `25,999` (yours `26,099` | ⏱️ 11m). Edit Sell → `25,998`"
+1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Dragonkin bones,P2P,[Main 7] Unfilled 6.1h (>6h limit | Vol 293.8k/d) — cancel & redeploy slot
+1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Eternal magic wood spirit,F2P,[F2P 1] Unfilled 7.8h (>6h limit | Vol 120.2k/d) — cancel & redeploy slot
+1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Luminite,F2P,[F2P 3] Unfilled 7.8h (>6h limit | Vol 751.0k/d) — cancel & redeploy slot
 1798552402,2026-12-29 13:53 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,059,999 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
 1798552402,2026-12-29 13:53 UTC,HIGH_TICKET_DIP,Powerburst of sorcery (4),P2P,"Bid 50,750 -> Fast 85,941 / Greedy 96,094 | Qty 768 | Net +25.71M (66.0%) | Vol 5,125/d | Reb 78%"
 1798552402,2026-12-29 13:53 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,145,472 / Greedy 3,267,939 | Qty 24 | Net +4.05M (5.8%) | Vol 161/d | Reb 100%"
@@ -82,20 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798533290,2026-12-29 08:34 UTC,HIGH_TICKET_DIP,Spirit attraction potion (4),P2P,"Bid 103,442 -> Fast 113,686 / Greedy 118,795 | Qty 790 | Net +6.30M (7.7%) | Vol 5,268/d | Reb 100%"
 1798533292,2026-12-29 08:34 UTC,FLASH_DUMP,Zamorak mjolnir,P2P,"Dropped -25.6% vs 1h avg | Est Exit 487,998 (IB 487,998) | Low 289,000 (1h avg 388,498) | Est +3.60M (~19 fill of 98 lim) | Vol 9,500/d"
 1798533290,2026-12-29 08:34 UTC,OFFER_OUTBID,Potion flask,P2P,"[Main 2] Outbid at IS `14,872` (yours `14,687` | ⏱️ 7m). Edit Buy → `14,873` | Est Net **5.32M** (+4.8% vs IB `15,899`)"
-1798533290,2026-12-29 08:34 UTC,OFFER_UNDERCUT,Alchemical hydrix dust,P2P,"[Main 8] Undercut at IB `7,682,222` (yours `7,684,000` | ⏱️ 22m). ⚠️ Chasing to `7,682,221` drops below break-even `7,729,018` (-0.6%) — **HOLD**."
-1798533290,2026-12-29 08:34 UTC,OFFER_OUTBID,Luminite,F2P,"[F2P 3] Outbid at IS `1,896` (yours `1,787` | ⏱️ 6m). ⚠️ Chasing to `1,897` leaves only +3.3% (<4% floor) — **HOLD / CANCEL**."
-1798532764,2026-12-29 08:26 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,059,999 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
-1798532764,2026-12-29 08:26 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,146,132 / Greedy 3,271,071 | Qty 24 | Net +4.06M (5.8%) | Vol 161/d | Reb 100%"
-1798532764,2026-12-29 08:26 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 9,263 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +18.79M (20.3%) | Vol 293.8k/d | Reb 100%"
-1798532764,2026-12-29 08:26 UTC,HIGH_TICKET_DIP,Spirit attraction potion (4),P2P,"Bid 103,442 -> Fast 113,686 / Greedy 118,795 | Qty 790 | Net +6.30M (7.7%) | Vol 5,268/d | Reb 100%"
-1798532768,2026-12-29 08:26 UTC,FLASH_DUMP,Zamorak mjolnir,P2P,"Dropped -25.6% vs 1h avg | Est Exit 487,998 (IB 487,998) | Low 289,000 (1h avg 388,498) | Est +3.60M (~19 fill of 98 lim) | Vol 9,500/d"
-1798532764,2026-12-29 08:26 UTC,OFFER_OUTBID,Potion flask,P2P,"[Main 2] Outbid at IS `14,872` (yours `14,687` | ⏱️ 6m). Edit Buy → `14,873` | Est Net **5.32M** (+4.8% vs IB `15,899`)"
-1798532764,2026-12-29 08:26 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `8,599,998` (yours `8,999,999` | ⏱️ 3m). Edit Sell → `8,599,997` | New Net **8.04M** (+10.6%)"
-1798532764,2026-12-29 08:26 UTC,OFFER_UNDERCUT,Alchemical hydrix dust,P2P,"[Main 8] Undercut at IB `7,682,222` (yours `7,684,000` | ⏱️ 13m). ⚠️ Chasing to `7,682,221` drops below break-even `7,729,018` (-0.6%) — **HOLD**."
-1798532764,2026-12-29 08:26 UTC,OFFER_OUTBID,Luminite,F2P,"[F2P 3] Outbid at IS `1,896` (yours `1,787` | ⏱️ 8m). ⚠️ Chasing to `1,897` leaves only +3.3% (<4% floor) — **HOLD / CANCEL**."
-1798531937,2026-12-29 08:12 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,059,999 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
-1798531937,2026-12-29 08:12 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,146,132 / Greedy 3,271,071 | Qty 24 | Net +4.06M (5.8%) | Vol 161/d | Reb 100%"
-1798531937,2026-12-29 08:12 UTC,HIGH_TICKET_DIP,Spirit attraction potion (4),P2P,"Bid 103,442 -> Fast 113,686 / Greedy 118,795 | Qty 790 | Net +6.30M (7.7%) | Vol 5,268/d | Reb 100%"
-1798531939,2026-12-29 08:12 UTC,FLASH_DUMP,Zamorak mjolnir,P2P,"Dropped -25.6% vs 1h avg | Est Exit 487,998 (IB 487,998) | Low 289,000 (1h avg 388,498) | Est +3.60M (~19 fill of 98 lim) | Vol 9,500/d"
-1798531937,2026-12-29 08:12 UTC,OFFER_OUTBID,Potion flask,P2P,"[Main 2] Outbid at IS `15,610` (yours `14,687` | ⏱️ 5m). ⚠️ Chasing to `15,611` leaves only -0.2% (<4% floor) — **HOLD / CANCEL**."
-1798531937,2026-12-29 08:12 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `8,900,000` (yours `8,999,999` | ⏱️ 14m). Edit Sell → `8,899,999` | New Net **10.98M** (+14.4%)"

@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798545861,
+  "last_snap_ts": 1798554988,
   "pending": [
     {
       "id": "43357",
@@ -26,7 +26,7 @@
       "sell": 74401,
       "ts": 1798536682,
       "min_low": 69004,
-      "max_high": 73210
+      "max_high": 74338
     },
     {
       "id": "43357",
@@ -62,7 +62,7 @@
       "sell": 74401,
       "ts": 1798536682,
       "min_low": 69004,
-      "max_high": 73210
+      "max_high": 74338
     },
     {
       "id": "55339",
@@ -134,7 +134,7 @@
       "sell": 113686,
       "ts": 1798536682,
       "min_low": 103339,
-      "max_high": 118947
+      "max_high": 119900
     },
     {
       "id": "39812",
@@ -179,7 +179,7 @@
       "sell": 70475,
       "ts": 1798536682,
       "min_low": 69004,
-      "max_high": 73210
+      "max_high": 74338
     },
     {
       "id": "60572",
@@ -205,7 +205,7 @@
       "buy": 139555144,
       "sell": 155072032,
       "ts": 1798536682,
-      "min_low": 152900771,
+      "min_low": 151450435,
       "max_high": 162038835
     },
     {
@@ -332,7 +332,7 @@
       "sell": 113776,
       "ts": 1798545861,
       "min_low": 103340,
-      "max_high": 118947
+      "max_high": 119900
     },
     {
       "id": "37040",
@@ -394,7 +394,7 @@
       "buy": 139555144,
       "sell": 155072032,
       "ts": 1798545861,
-      "min_low": 152900771,
+      "min_low": 151450435,
       "max_high": 162038835
     },
     {
@@ -414,6 +414,267 @@
       "ts": 1798545861,
       "min_low": 380500000,
       "max_high": 408000000
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 363600,
+      "sell": 472401,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15241",
+      "name": "Hand cannon",
+      "buy": 2103899,
+      "sell": 2367096,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1345000,
+      "sell": 1705000,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 954,
+      "sell": 1016,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49470",
+      "name": "Quintessence",
+      "buy": 2680,
+      "sell": 3507,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59172",
+      "name": "Exquisite mining urn (no rune)",
+      "buy": 32207,
+      "sell": 36467,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1615",
+      "name": "Dragonstone",
+      "buy": 3128,
+      "sell": 3450,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2363",
+      "name": "Rune bar",
+      "buy": 4730,
+      "sell": 4970,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 363600,
+      "sell": 472401,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15241",
+      "name": "Hand cannon",
+      "buy": 2103899,
+      "sell": 2367096,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 954,
+      "sell": 1016,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1345000,
+      "sell": 1705000,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49470",
+      "name": "Quintessence",
+      "buy": 2680,
+      "sell": 3507,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59172",
+      "name": "Exquisite mining urn (no rune)",
+      "buy": 32207,
+      "sell": 36467,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1615",
+      "name": "Dragonstone",
+      "buy": 3128,
+      "sell": 3450,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6687",
+      "name": "Saradomin brew (3)",
+      "buy": 2522,
+      "sell": 3051,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49063",
+      "name": "Powerburst of sorcery (4)",
+      "buy": 50750,
+      "sell": 85941,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12059999,
+      "sell": 15347990,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3145472,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2091032,
+      "sell": 6443958,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37034",
+      "name": "Anima Core helm of Zaros",
+      "buy": 7610854,
+      "sell": 9009000,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53365",
+      "name": "Enchantment of agony",
+      "buy": 67527347,
+      "sell": 79724983,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46038",
+      "name": "Trimmed masterwork melee helm",
+      "buy": 83749664,
+      "sell": 95523517,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47930",
+      "name": "Double Escape codex",
+      "buy": 85190652,
+      "sell": 106545615,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43393",
+      "name": "Greater Barge ability codex",
+      "buy": 117031514,
+      "sell": 123799163,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60572",
+      "name": "Masterwork ranged chaps",
+      "buy": 201112558,
+      "sell": 212764084,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57158",
+      "name": "Ode to Deceit",
+      "buy": 139555144,
+      "sell": 155072032,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57162",
+      "name": "Roar of Awakening",
+      "buy": 156392442,
+      "sell": 167817006,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52931",
+      "name": "Abyssal scourge",
+      "buy": 52778335,
+      "sell": 56846646,
+      "ts": 1798554988,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

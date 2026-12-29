@@ -1,24 +1,28 @@
 {
   "version": "5.2.5",
-  "last_run_utc": "2026-12-29 13:53 UTC",
+  "last_run_utc": "2026-12-29 14:36 UTC",
   "roster_count": 239,
-  "urgent_dips": 3,
-  "live_board_message_id": "1587468612770201661",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587479509400027339",
   "live_board_message_ids": [
-    "1587468603341541591",
-    "1587468606063775787",
-    "1587468608169320612",
-    "1587468610668855347",
-    "1587468612770201661"
+    "1587479500285808651",
+    "1587479502479687920",
+    "1587479505042153543",
+    "1587479507219255308",
+    "1587479509400027339"
   ],
   "top_price_sigs": {
+    "Robes of subjugation set (Pack)": {
+      "sig": "12331939:18037800",
+      "since": 1798554988
+    },
     "Powerburst of sorcery (4)": {
       "sig": "50750:85941",
       "since": 1798543089
     },
     "Armadyl armour set (Pack)": {
-      "sig": "14082032:17820000",
-      "since": 1798552402
+      "sig": "14326930:17820000",
+      "since": 1798554988
     },
     "Heart of the Warrior": {
       "sig": "12059999:15347990",
@@ -27,10 +31,6 @@
     "Small crate (classic components)": {
       "sig": "2913911:3145472",
       "since": 1798545861
-    },
-    "Infinity top": {
-      "sig": "73709213:142394979",
-      "since": 1798552402
     }
   }
 }
