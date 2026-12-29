@@ -9779,7 +9779,10 @@
       "max_high": 76375,
       "buy_hit": true,
       "sell_hit": false,
-      "buy_hit_h": 0.92
+      "buy_hit_h": 0.92,
+      "chk_6h": true,
+      "buy_6h": 1,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -9806,7 +9809,10 @@
       "min_low": 1013325,
       "max_high": 1500000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -9833,7 +9839,10 @@
       "min_low": 1081930,
       "max_high": 1869505,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -9860,152 +9869,10 @@
       "min_low": 3039975,
       "max_high": 4416064,
       "buy_hit": false,
-      "sell_hit": false
-    },
-    {
-      "ts": 1798545861,
-      "snap_utc": "2026-12-29 12:04 UTC",
-      "cst_hour": 6,
-      "dow": "Tue",
-      "regime": "RISK_OFF_DUMP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
-      "name": "Heart of the Warrior",
-      "id": 51461,
-      "bid": 12059999,
-      "sell": 15347990,
-      "vol": 32,
-      "slope_30d": 159.3,
-      "ofi_1h": 0.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 11924128,
-      "roi_pct": 24.72,
-      "min_low": 12059999,
-      "max_high": 17848000,
-      "buy_hit": true,
-      "sell_hit": true,
-      "buy_hit_h": 0.92,
-      "sell_hit_h": 3.41
-    },
-    {
-      "ts": 1798545861,
-      "snap_utc": "2026-12-29 12:04 UTC",
-      "cst_hour": 6,
-      "dow": "Tue",
-      "regime": "RISK_OFF_DUMP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "SKILLING_MATS",
-      "name": "Small crate (classic components)",
-      "id": 50164,
-      "bid": 2913911,
-      "sell": 3145472,
-      "vol": 161,
-      "slope_30d": -2.6,
-      "ofi_1h": 0.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4047648,
-      "roi_pct": 5.79,
-      "min_low": 2911000,
-      "max_high": 3199000,
-      "buy_hit": true,
-      "sell_hit": true,
-      "buy_hit_h": 0.92,
-      "sell_hit_h": 0.92
-    },
-    {
-      "ts": 1798545861,
-      "snap_utc": "2026-12-29 12:04 UTC",
-      "cst_hour": 6,
-      "dow": "Tue",
-      "regime": "RISK_OFF_DUMP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "CONSUMABLES",
-      "name": "Spirit attraction potion (4)",
-      "id": 50859,
-      "bid": 103443,
-      "sell": 113776,
-      "vol": 5268,
-      "slope_30d": 4.9,
-      "ofi_1h": 0.769,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 6365820,
-      "roi_pct": 7.79,
-      "min_low": 103340,
-      "max_high": 119900,
-      "buy_hit": true,
-      "sell_hit": true,
-      "buy_hit_h": 0.92,
-      "sell_hit_h": 0.92
-    },
-    {
-      "ts": 1798545861,
-      "snap_utc": "2026-12-29 12:04 UTC",
-      "cst_hour": 6,
-      "dow": "Tue",
-      "regime": "RISK_OFF_DUMP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "INSTANT_ARB",
-      "sector": "SKILLING_MATS",
-      "name": "Anima Core legs of Zaros",
-      "id": 37040,
-      "bid": 7444146,
-      "sell": 8165520,
-      "vol": 142,
-      "slope_30d": 0.0,
-      "ofi_1h": 0.6,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 5580640,
-      "roi_pct": 7.5,
-      "min_low": 6226000,
-      "max_high": 8450000,
-      "buy_hit": true,
-      "sell_hit": true,
-      "buy_hit_h": 0.92,
-      "sell_hit_h": 0.92
-    },
-    {
-      "ts": 1798545861,
-      "snap_utc": "2026-12-29 12:04 UTC",
-      "cst_hour": 6,
-      "dow": "Tue",
-      "regime": "RISK_OFF_DUMP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "INSTANT_ARB",
-      "sector": "PVM_GEAR",
-      "name": "Sirenic chaps",
-      "id": 29860,
-      "bid": 2026650,
-      "sell": 2963285,
-      "vol": 48,
-      "slope_30d": 0.0,
-      "ofi_1h": 0.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 2632110,
-      "roi_pct": 43.29,
-      "min_low": 501000,
-      "max_high": 2993218,
-      "buy_hit": true,
-      "sell_hit": true,
-      "buy_hit_h": 0.92,
-      "sell_hit_h": 0.92
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10033,7 +9900,10 @@
       "max_high": 92799997,
       "buy_hit": true,
       "sell_hit": false,
-      "buy_hit_h": 0.92
+      "buy_hit_h": 0.92,
+      "chk_6h": true,
+      "buy_6h": 1,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10060,7 +9930,10 @@
       "min_low": 85190652,
       "max_high": 104923691,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10087,7 +9960,10 @@
       "min_low": 67527347,
       "max_high": 88000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10114,7 +9990,10 @@
       "min_low": 135557542,
       "max_high": 159400000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10141,7 +10020,10 @@
       "min_low": 201112558,
       "max_high": 244000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10168,7 +10050,10 @@
       "min_low": 139555144,
       "max_high": 162038835,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10195,7 +10080,10 @@
       "min_low": 190247504,
       "max_high": 300978104,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10222,7 +10110,10 @@
       "min_low": 319525625,
       "max_high": 408000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10249,7 +10140,10 @@
       "min_low": 112617470,
       "max_high": 144994000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10276,7 +10170,10 @@
       "min_low": 382000600,
       "max_high": 424443999,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10303,7 +10200,10 @@
       "min_low": 126947511,
       "max_high": 161200000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10330,7 +10230,10 @@
       "min_low": 66446077,
       "max_high": 145888888,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10357,7 +10260,10 @@
       "min_low": 172023594,
       "max_high": 194398998,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10384,7 +10290,10 @@
       "min_low": 142244684,
       "max_high": 167777777,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10411,7 +10320,10 @@
       "min_low": 114929780,
       "max_high": 185742420,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10438,7 +10350,10 @@
       "min_low": 85934114,
       "max_high": 158000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10465,7 +10380,10 @@
       "min_low": 63804623,
       "max_high": 103065190,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10492,7 +10410,10 @@
       "min_low": 107290001,
       "max_high": 127022538,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10519,7 +10440,10 @@
       "min_low": 573712701,
       "max_high": 660000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10546,7 +10470,10 @@
       "min_low": 128403,
       "max_high": 144799,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798545861,
@@ -10573,7 +10500,10 @@
       "min_low": 1458084,
       "max_high": 1760000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798554988,
