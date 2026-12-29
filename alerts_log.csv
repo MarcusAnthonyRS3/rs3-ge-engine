@@ -1,4 +1,11 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798566793,2026-12-29 17:53 UTC,HIGH_TICKET_DIP,Greater Sonic Wave ability codex,P2P,"Bid 2,091,032 -> Fast 6,475,043 / Greedy 7,912,191 | Qty 2 | Net +8.51M (203.5%) | Vol 48/d | Reb 100%"
+1798566793,2026-12-29 17:53 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,060,002 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
+1798566793,2026-12-29 17:53 UTC,HIGH_TICKET_DIP,Powerburst of sorcery (4),P2P,"Bid 50,750 -> Fast 85,607 / Greedy 96,094 | Qty 768 | Net +25.46M (65.3%) | Vol 5,125/d | Reb 70%"
+1798566793,2026-12-29 17:53 UTC,HIGH_TICKET_DIP,Zamorakian essence,P2P,"Bid 1,646,783 -> Fast 2,152,636 / Greedy 2,816,396 | Qty 37 | Net +17.12M (28.1%) | Vol 251/d | Reb 85%"
+1798566793,2026-12-29 17:53 UTC,HIGH_TICKET_DIP,Demonic essence,P2P,"Bid 2,502,500 -> Fast 2,958,577 / Greedy 2,970,000 | Qty 21 | Net +8.34M (15.9%) | Vol 140/d | Reb 100%"
+1798566793,2026-12-29 17:53 UTC,ARB_ALERT,Robes of subjugation set (Pack) (⚡ INSTANT ARB),P2P,"Comps IB 12,331,939 (1x Hood of subjugation@IB `2.28M` / IS `2.18M` *(save 99k slow)* (Vol `253/d` · Lim `1` · `253x lim/d` · ⏱️ 6m) + 1x Garb of subjugation@IB `2.31M` / IS `1.80M` *(save 508k slow)* (Vol `270/d` · Lim `1` · `270x lim/d` · ⏱️ 5m) + 1x Gown of subjugation@IB `2.40M` / IS `2.36M` *(save 41k slow)* (Vol `276/d` · Lim `1` · `276x lim/d` · ⏱️ 15m) + 1x Boots of subjugation@IB `2.40M` / IS `2.27M` *(save 125k slow)* (Vol `233/d` · Lim `1` · `233x lim/d` · ⏱️ 15m) + 1x Gloves of subjugation@IB `2.40M` / IS `2.23M` *(save 165k slow)* (Vol `238/d` · Lim `1` · `238x lim/d` · ⏱️ 15m) + 1x Ward of subjugation@IB `548k` / IS `546k` *(save 2k slow)* (Vol `347/d` · Lim `1` · `347x lim/d` · ⏱️ 5m)) -> Finished Spread IS 18,347,214 / IB 18,000,000 ⚠️inv | Qty 1 | Net +5.13M (41.6%) | Vol 61/d"
+1798566793,2026-12-29 17:53 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `8,000,000` (yours `8,599,000` | ⏱️ 5m). Chasing to `7,999,999` leaves only +2.8% (<4% floor) — **HOLD**."
 1798566180,2026-12-29 17:43 UTC,HIGH_TICKET_DIP,Greater Sonic Wave ability codex,P2P,"Bid 2,091,032 -> Fast 6,475,043 / Greedy 7,912,191 | Qty 2 | Net +8.51M (203.5%) | Vol 48/d | Reb 100%"
 1798566180,2026-12-29 17:43 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,060,002 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
 1798566180,2026-12-29 17:43 UTC,HIGH_TICKET_DIP,Powerburst of sorcery (4),P2P,"Bid 50,750 -> Fast 85,607 / Greedy 96,094 | Qty 768 | Net +25.46M (65.3%) | Vol 5,125/d | Reb 70%"
@@ -92,10 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798554988,2026-12-29 14:36 UTC,OFFER_CANCEL_BUY,Luminite,F2P,[F2P 3] Unfilled 7.8h (>6h limit | Vol 751.0k/d) — cancel & redeploy slot
 1798552402,2026-12-29 13:53 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,059,999 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
 1798552402,2026-12-29 13:53 UTC,HIGH_TICKET_DIP,Powerburst of sorcery (4),P2P,"Bid 50,750 -> Fast 85,941 / Greedy 96,094 | Qty 768 | Net +25.71M (66.0%) | Vol 5,125/d | Reb 78%"
-1798552402,2026-12-29 13:53 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,145,472 / Greedy 3,267,939 | Qty 24 | Net +4.05M (5.8%) | Vol 161/d | Reb 100%"
-1798552402,2026-12-29 13:53 UTC,OFFER_CANCEL_BUY,Heart of the Warrior,P2P,[Main 1] Unfilled 6.5h (>6h limit | Vol 32/d) — cancel & redeploy slot
-1798552402,2026-12-29 13:53 UTC,OFFER_CANCEL_BUY,Potion flask,P2P,[Main 2] Unfilled 6.5h (>6h limit | Vol 181.5k/d) — cancel & redeploy slot
-1798552402,2026-12-29 13:53 UTC,OFFER_OUTBID,Extra fine sand,P2P,"[Main 3] Outbid at IS `2,576` (yours `2,443` | ⏱️ 2m). Edit Buy → `2,577` | Est Net **7.26M** (+14.1% vs IB `3,000`)"
-1798552402,2026-12-29 13:53 UTC,OFFER_CANCEL_BUY,Ghostly essence,P2P,[Main 4] Unfilled 6.5h (>6h limit | Vol 320.1k/d) — cancel & redeploy slot
-1798552402,2026-12-29 13:53 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `8,450,000` (yours `8,899,000` | ⏱️ 11m). Edit Sell → `8,449,999` | New Net **5.92M** (+8.6%)"
-1798552402,2026-12-29 13:53 UTC,OFFER_PRICE_DROPPING,Anima core legs of Zaros,P2P,"[Main 5] Price dropping (-18.3% below your 7,623,636 cost | Live IS 6,226,000 / IB 8,450,000 | Vol 142/d) — hold or cut losses?"
