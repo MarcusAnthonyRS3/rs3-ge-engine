@@ -1,36 +1,36 @@
 {
   "version": "5.2.6",
-  "last_run_utc": "2026-12-29 22:57 UTC",
+  "last_run_utc": "2026-12-29 23:24 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587605545030914161",
+  "urgent_dips": 9,
+  "live_board_message_id": "1587612375681474723",
   "live_board_message_ids": [
-    "1587605533253435443",
-    "1587605535581282467",
-    "1587605537950797995",
-    "1587605540702519420",
-    "1587605545030914161"
+    "1587612364440608789",
+    "1587612366835810316",
+    "1587612369952182283",
+    "1587612372762239071",
+    "1587612375681474723"
   ],
   "top_price_sigs": {
     "Malevolent greaves": {
       "sig": "24221896:32175000",
       "since": 1798585047
     },
-    "Elite Dracolich chaps": {
-      "sig": "260260007:278141893",
-      "since": 1798580811
+    "Tectonic robe bottom": {
+      "sig": "16941720:21285000",
+      "since": 1798586671
+    },
+    "Anima Core helm of Zaros": {
+      "sig": "7607966:8315998",
+      "since": 1798586671
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "12282946:17275500",
-      "since": 1798585047
+      "sig": "12066788:17275500",
+      "since": 1798586671
     },
-    "Sirenic mask": {
-      "sig": "1019300:1485000",
-      "since": 1798585047
-    },
-    "Heart of the Warrior": {
-      "sig": "12060002:15347990",
-      "since": 1798585047
+    "Ring of stone": {
+      "sig": "1072086:2473020",
+      "since": 1798586671
     }
   }
 }
