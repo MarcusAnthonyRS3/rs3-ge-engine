@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798536682,
+  "last_snap_ts": 1798545861,
   "pending": [
     {
       "id": "32341",
@@ -7,7 +7,7 @@
       "buy": 3011,
       "sell": 3802,
       "ts": 1798528236,
-      "min_low": 2337,
+      "min_low": 2228,
       "max_high": 3900
     },
     {
@@ -79,7 +79,7 @@
       "buy": 3011,
       "sell": 3802,
       "ts": 1798528236,
-      "min_low": 2337,
+      "min_low": 2228,
       "max_high": 3900
     },
     {
@@ -223,7 +223,7 @@
       "buy": 2638779,
       "sell": 2859242,
       "ts": 1798536682,
-      "min_low": 2800000,
+      "min_low": 2750000,
       "max_high": 3030000
     },
     {
@@ -250,7 +250,7 @@
       "buy": 2638779,
       "sell": 2859242,
       "ts": 1798536682,
-      "min_low": 2800000,
+      "min_low": 2750000,
       "max_high": 3030000
     },
     {
@@ -368,7 +368,7 @@
       "sell": 86570,
       "ts": 1798536682,
       "min_low": 50700,
-      "max_high": 63000
+      "max_high": 74519
     },
     {
       "id": "47930",
@@ -439,8 +439,197 @@
       "buy": 83820882,
       "sell": 104488628,
       "ts": 1798536682,
-      "min_low": 110820000,
+      "min_low": 110441787,
       "max_high": 125377556
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 458,
+      "sell": 522,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53093",
+      "name": "Sharp shell shard",
+      "buy": 630,
+      "sell": 705,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 458,
+      "sell": 522,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 454,
+      "sell": 521,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53093",
+      "name": "Sharp shell shard",
+      "buy": 630,
+      "sell": 705,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48211",
+      "name": "Clean arbuck",
+      "buy": 5128,
+      "sell": 6344,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28445",
+      "name": "Ascension Keystone",
+      "buy": 121301,
+      "sell": 131701,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49063",
+      "name": "Powerburst of sorcery (4)",
+      "buy": 50750,
+      "sell": 85941,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 1013325,
+      "sell": 1485000,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12059999,
+      "sell": 15347990,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3145472,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50859",
+      "name": "Spirit attraction potion (4)",
+      "buy": 103443,
+      "sell": 113776,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7444146,
+      "sell": 8165520,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46038",
+      "name": "Trimmed masterwork melee helm",
+      "buy": 83749664,
+      "sell": 95523517,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47930",
+      "name": "Double Escape codex",
+      "buy": 85190652,
+      "sell": 106545615,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53365",
+      "name": "Enchantment of agony",
+      "buy": 67527347,
+      "sell": 79724983,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59354",
+      "name": "Devourer's Guard",
+      "buy": 135557542,
+      "sell": 149970970,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60572",
+      "name": "Masterwork ranged chaps",
+      "buy": 201112558,
+      "sell": 212764084,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57158",
+      "name": "Ode to Deceit",
+      "buy": 139555144,
+      "sell": 155072032,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43161",
+      "name": "Elite sirenic chaps",
+      "buy": 190247504,
+      "sell": 291058590,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60115",
+      "name": "Festive aurora Santa hat",
+      "buy": 319525625,
+      "sell": 370468717,
+      "ts": 1798545861,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
