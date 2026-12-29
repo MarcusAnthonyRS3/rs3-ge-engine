@@ -1,13 +1,13 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2026-12-29 12:59 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1070000,9415,3389400,23725800,2696400000,1 Lim (100) | 1h Vol 130
-2026-12-29 12:59 UTC,1x Alchemiser mk. II (15/hr),Medium plated orikalkum salvage,"High Alch (75,000, 0% tax)",68718,5697,2050920,14356440,173169360,"1 Lim (25,000) | 1h Vol 238"
-2026-12-29 12:59 UTC,1x Alchemiser mk. II (15/hr),Large spiky orikalkum salvage,"High Alch (100,000, 0% tax)",93958,5457,1964520,13751640,236774160,"1 Lim (25,000) | 1h Vol 68"
-2026-12-29 12:59 UTC,1x Alchemiser mk. II (15/hr),Small spiky orikalkum salvage,"High Alch (50,000, 0% tax)",44146,5269,1896840,13277880,111247920,"1 Lim (25,000) | 1h Vol 975"
-2026-12-29 12:59 UTC,1x Alchemiser mk. II (15/hr),Small bladed orikalkum salvage,"High Alch (50,000, 0% tax)",44266,5149,1853640,12975480,111550320,"1 Lim (25,000) | 1h Vol 178"
-2026-12-29 12:59 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2290,538.0,1549440,10846080,59540000,2 mats/DA; very liquid Arch material
-2026-12-29 12:59 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2388,522.0,1503360,10523520,62088000,2 mats/DA; very liquid Arch material
-2026-12-29 12:59 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2325,485.0,1396800,9777600,60450000,Arch triple-dip + bonus Living components
-2026-12-29 12:59 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2360,427.0,1229760,8608320,61360000,Arch triple-dip candidate
-2026-12-29 12:59 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2200,397.0,1143360,8003520,57200000,Self-funds Padded parts for Large crates
-2026-12-29 12:59 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2334,391.0,1126080,7882560,60684000,Arch triple-dip candidate
-2026-12-29 12:59 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2980,171.0,492480,3447360,77480000,Conservative eff junk; verify 0% junk in-game
+2026-12-29 13:53 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1070000,9415,3389400,23725800,2696400000,1 Lim (100) | 1h Vol 72
+2026-12-29 13:53 UTC,1x Alchemiser mk. II (15/hr),Large blunt orikalkum salvage,"High Alch (100,000, 0% tax)",92511,6904,2485440,17398080,233127720,"1 Lim (25,000) | 1h Vol 831"
+2026-12-29 13:53 UTC,1x Alchemiser mk. II (15/hr),Tiny blunt orikalkum salvage,"High Alch (25,000, 0% tax)",18759,5656,2036160,14253120,47272680,"1 Lim (25,000) | 1h Vol 57"
+2026-12-29 13:53 UTC,1x Alchemiser mk. II (15/hr),Large spiky orikalkum salvage,"High Alch (100,000, 0% tax)",93958,5457,1964520,13751640,236774160,"1 Lim (25,000) | 1h Vol 59"
+2026-12-29 13:53 UTC,1x Alchemiser mk. II (15/hr),Small bladed orikalkum salvage,"High Alch (50,000, 0% tax)",44266,5149,1853640,12975480,111550320,"1 Lim (25,000) | 1h Vol 130"
+2026-12-29 13:53 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2290,538.0,1549440,10846080,59540000,2 mats/DA; very liquid Arch material
+2026-12-29 13:53 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2388,522.0,1503360,10523520,62088000,2 mats/DA; very liquid Arch material
+2026-12-29 13:53 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2325,485.0,1396800,9777600,60450000,Arch triple-dip + bonus Living components
+2026-12-29 13:53 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2200,397.0,1143360,8003520,57200000,Self-funds Padded parts for Large crates
+2026-12-29 13:53 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2334,391.0,1126080,7882560,60684000,Arch triple-dip candidate
+2026-12-29 13:53 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2399,388.0,1117440,7822080,62374000,Arch triple-dip candidate
+2026-12-29 13:53 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,3000,151.0,434880,3044160,78000000,Conservative eff junk; verify 0% junk in-game
