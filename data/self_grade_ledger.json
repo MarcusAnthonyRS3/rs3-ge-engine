@@ -1,267 +1,6 @@
 {
-  "last_snap_ts": 1798505034,
+  "last_snap_ts": 1798512802,
   "pending": [
-    {
-      "id": "48926",
-      "name": "Bottled dinosaur roar",
-      "buy": 4942,
-      "sell": 5893,
-      "ts": 1798489055,
-      "min_low": 2555,
-      "max_high": 6999
-    },
-    {
-      "id": "26295",
-      "name": "Scrimshaw of vampyrism",
-      "buy": 4200676,
-      "sell": 4820305,
-      "ts": 1798489055,
-      "min_low": 4123223,
-      "max_high": 4897758
-    },
-    {
-      "id": "32341",
-      "name": "Ghostly essence",
-      "buy": 2284,
-      "sell": 3099,
-      "ts": 1798489055,
-      "min_low": 2177,
-      "max_high": 3800
-    },
-    {
-      "id": "49480",
-      "name": "Vulcanised rubber",
-      "buy": 6855,
-      "sell": 8035,
-      "ts": 1798489055,
-      "min_low": 6704,
-      "max_high": 8197
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 11648,
-      "sell": 12756,
-      "ts": 1798489055,
-      "min_low": 11510,
-      "max_high": 13107
-    },
-    {
-      "id": "44820",
-      "name": "Luminite",
-      "buy": 1790,
-      "sell": 1977,
-      "ts": 1798489055,
-      "min_low": 1728,
-      "max_high": 2000
-    },
-    {
-      "id": "33507",
-      "name": "Costume skipping ticket",
-      "buy": 219115,
-      "sell": 237677,
-      "ts": 1798489055,
-      "min_low": 144100,
-      "max_high": 239997
-    },
-    {
-      "id": "53055",
-      "name": "Ful arrow",
-      "buy": 1271,
-      "sell": 1404,
-      "ts": 1798489055,
-      "min_low": 1084,
-      "max_high": 1420
-    },
-    {
-      "id": "26295",
-      "name": "Scrimshaw of vampyrism",
-      "buy": 4200676,
-      "sell": 4820305,
-      "ts": 1798489055,
-      "min_low": 4123223,
-      "max_high": 4897758
-    },
-    {
-      "id": "32341",
-      "name": "Ghostly essence",
-      "buy": 2284,
-      "sell": 3099,
-      "ts": 1798489055,
-      "min_low": 2177,
-      "max_high": 3800
-    },
-    {
-      "id": "49480",
-      "name": "Vulcanised rubber",
-      "buy": 6855,
-      "sell": 8035,
-      "ts": 1798489055,
-      "min_low": 6704,
-      "max_high": 8197
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 11648,
-      "sell": 12756,
-      "ts": 1798489055,
-      "min_low": 11510,
-      "max_high": 13107
-    },
-    {
-      "id": "44820",
-      "name": "Luminite",
-      "buy": 1790,
-      "sell": 1977,
-      "ts": 1798489055,
-      "min_low": 1728,
-      "max_high": 2000
-    },
-    {
-      "id": "33507",
-      "name": "Costume skipping ticket",
-      "buy": 219115,
-      "sell": 237677,
-      "ts": 1798489055,
-      "min_low": 144100,
-      "max_high": 239997
-    },
-    {
-      "id": "48926",
-      "name": "Bottled dinosaur roar",
-      "buy": 4942,
-      "sell": 5893,
-      "ts": 1798489055,
-      "min_low": 2555,
-      "max_high": 6999
-    },
-    {
-      "id": "53055",
-      "name": "Ful arrow",
-      "buy": 1271,
-      "sell": 1404,
-      "ts": 1798489055,
-      "min_low": 1084,
-      "max_high": 1420
-    },
-    {
-      "id": "30008",
-      "name": "Malevolent cuirass",
-      "buy": 35354823,
-      "sell": 46926000,
-      "ts": 1798489055,
-      "min_low": 34000000,
-      "max_high": 47400000
-    },
-    {
-      "id": "37040",
-      "name": "Anima Core legs of Zaros",
-      "buy": 7573828,
-      "sell": 8242931,
-      "ts": 1798489055,
-      "min_low": 6227001,
-      "max_high": 9299997
-    },
-    {
-      "id": "11694",
-      "name": "Armadyl godsword",
-      "buy": 3664998,
-      "sell": 4470155,
-      "ts": 1798489055,
-      "min_low": 4200000,
-      "max_high": 4752957
-    },
-    {
-      "id": "30011",
-      "name": "Malevolent greaves",
-      "buy": 23569882,
-      "sell": 27653803,
-      "ts": 1798489055,
-      "min_low": 28498144,
-      "max_high": 29999999
-    },
-    {
-      "id": "51461",
-      "name": "Heart of the Warrior",
-      "buy": 12059999,
-      "sell": 15347990,
-      "ts": 1798489055,
-      "min_low": 12001000,
-      "max_high": 17849815
-    },
-    {
-      "id": "55426",
-      "name": "Deathwarden robe top (tier 90)",
-      "buy": 3634079,
-      "sell": 4088609,
-      "ts": 1798489055,
-      "min_low": 3617415,
-      "max_high": 5884224
-    },
-    {
-      "id": "50164",
-      "name": "Small crate (classic components)",
-      "buy": 2913911,
-      "sell": 3146990,
-      "ts": 1798489055,
-      "min_low": 2911000,
-      "max_high": 3172999
-    },
-    {
-      "id": "49405",
-      "name": "Binding contract (blood reaver)",
-      "buy": 60445,
-      "sell": 70369,
-      "ts": 1798489055,
-      "min_low": 61250,
-      "max_high": 83288
-    },
-    {
-      "id": "21622",
-      "name": "Morchella mushroom",
-      "buy": 5506,
-      "sell": 8098,
-      "ts": 1798489055,
-      "min_low": 501,
-      "max_high": 8132
-    },
-    {
-      "id": "11700",
-      "name": "Zamorak godsword",
-      "buy": 1014721,
-      "sell": 1797204,
-      "ts": 1798489055,
-      "min_low": 862000,
-      "max_high": 1882666
-    },
-    {
-      "id": "37037",
-      "name": "Anima Core body of Zaros",
-      "buy": 7583993,
-      "sell": 8078285,
-      "ts": 1798489055,
-      "min_low": 6570500,
-      "max_high": 8159884
-    },
-    {
-      "id": "29857",
-      "name": "Sirenic hauberk",
-      "buy": 2924988,
-      "sell": 4355999,
-      "ts": 1798489055,
-      "min_low": 3392524,
-      "max_high": 4405354
-    },
-    {
-      "id": "29860",
-      "name": "Sirenic chaps",
-      "buy": 1949992,
-      "sell": 2870999,
-      "ts": 1798489055,
-      "min_low": 501000,
-      "max_high": 2993218
-    },
     {
       "id": "566",
       "name": "Soul rune",
@@ -449,7 +188,7 @@
       "sell": 3146721,
       "ts": 1798496505,
       "min_low": 2911000,
-      "max_high": 3172999
+      "max_high": 3174621
     },
     {
       "id": "50465",
@@ -457,7 +196,7 @@
       "buy": 141876851,
       "sell": 145103310,
       "ts": 1798496505,
-      "min_low": 141050000,
+      "min_low": 140000020,
       "max_high": 146569000
     },
     {
@@ -539,7 +278,7 @@
       "sell": 1141,
       "ts": 1798505034,
       "min_low": 964,
-      "max_high": 1216
+      "max_high": 1280
     },
     {
       "id": "58998",
@@ -611,7 +350,7 @@
       "sell": 1141,
       "ts": 1798505034,
       "min_low": 964,
-      "max_high": 1216
+      "max_high": 1280
     },
     {
       "id": "26295",
@@ -701,7 +440,241 @@
       "sell": 201872167,
       "ts": 1798505034,
       "min_low": 194600000,
-      "max_high": 203327971
+      "max_high": 205300000
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1181,
+      "sell": 1394,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54848",
+      "name": "Willow frame",
+      "buy": 53549,
+      "sell": 59284,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52299",
+      "name": "Deathspore arrows",
+      "buy": 1028,
+      "sell": 1255,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "383",
+      "name": "Raw shark",
+      "buy": 340,
+      "sell": 460,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54452",
+      "name": "Wooden frame",
+      "buy": 33182,
+      "sell": 41910,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1617",
+      "name": "Uncut diamond",
+      "buy": 893,
+      "sell": 1009,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11716",
+      "name": "Zamorakian spear",
+      "buy": 1238556,
+      "sell": 1547010,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15329",
+      "name": "Super prayer (3)",
+      "buy": 13042,
+      "sell": 15671,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1181,
+      "sell": 1394,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54848",
+      "name": "Willow frame",
+      "buy": 53549,
+      "sell": 59284,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52299",
+      "name": "Deathspore arrows",
+      "buy": 1028,
+      "sell": 1255,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1513",
+      "name": "Magic logs",
+      "buy": 745,
+      "sell": 817,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "383",
+      "name": "Raw shark",
+      "buy": 340,
+      "sell": 460,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54452",
+      "name": "Wooden frame",
+      "buy": 33182,
+      "sell": 41910,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1617",
+      "name": "Uncut diamond",
+      "buy": 893,
+      "sell": 1009,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15329",
+      "name": "Super prayer (3)",
+      "buy": 13042,
+      "sell": 15671,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7608403,
+      "sell": 9206010,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37055",
+      "name": "Anima Core body of Seren",
+      "buy": 8995712,
+      "sell": 10890000,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 4004005,
+      "sell": 5743332,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12059999,
+      "sell": 15574857,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146721,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2102124,
+      "sell": 6443958,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50465",
+      "name": "Essence of Finality amulet",
+      "buy": 140119276,
+      "sell": 145103310,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31872",
+      "name": "Reaper necklace",
+      "buy": 32374894,
+      "sell": 32967000,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7588485,
+      "sell": 8019000,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 1010855,
+      "sell": 1437502,
+      "ts": 1798512802,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
@@ -809,6 +782,7 @@
       1,
       1,
       1,
+      1,
       1
     ],
     "43393": [
@@ -850,6 +824,8 @@
       1
     ],
     "48075": [
+      1,
+      1,
       1,
       1,
       1,
@@ -946,6 +922,7 @@
       0,
       0,
       1,
+      1,
       1
     ],
     "37049": [
@@ -1019,6 +996,8 @@
     ],
     "49480": [
       1,
+      1,
+      1,
       1
     ],
     "55601": [
@@ -1042,9 +1021,11 @@
       1
     ],
     "30008": [
-      0
+      0,
+      1
     ],
     "11694": [
+      0,
       0,
       0,
       0,
@@ -1079,6 +1060,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "40995": [
@@ -1098,9 +1081,11 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "50164": [
+      1,
       1,
       1,
       1,
@@ -1317,6 +1302,7 @@
       1,
       1,
       1,
+      1,
       1
     ],
     "39812": [
@@ -1359,7 +1345,9 @@
       0
     ],
     "48926": [
-      0
+      0,
+      1,
+      1
     ],
     "10117": [
       1,
@@ -1376,13 +1364,17 @@
     "26295": [
       1,
       1,
+      1,
+      1,
       1
     ],
     "37037": [
       1,
+      1,
       1
     ],
     "49405": [
+      0,
       0,
       0
     ],
@@ -1391,6 +1383,7 @@
       1
     ],
     "29860": [
+      1,
       1
     ],
     "44548": [
@@ -1466,6 +1459,7 @@
     ],
     "21622": [
       0,
+      1,
       1
     ],
     "43358": [
@@ -1535,6 +1529,21 @@
       1
     ],
     "59344": [
+      0
+    ],
+    "32341": [
+      1,
+      1
+    ],
+    "44820": [
+      1,
+      1
+    ],
+    "53055": [
+      1,
+      1
+    ],
+    "29857": [
       0
     ]
   }
