@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.1.3"
+VERSION = "5.2.0"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1702,8 +1702,8 @@ def update_4h_buy_limit_locks(
         "brooch of the gods": 2,
     }
 
-    events: List[Dict[str, Any]] = list(alert_state.get("buy_limit_events", []))
-    seen_keys: set = set(alert_state.get("buy_limit_seen_keys", []))
+    events: List[Dict[str, Any]] = list(alert_state.get("buy_limit_events") or [])
+    seen_keys: set = set(alert_state.get("buy_limit_seen_keys") or [])
 
     # Prune events older than 4 hours (14,400s)
     events = [e for e in events if (now_ts - int(e.get("ts", 0))) < 14400]
@@ -1757,7 +1757,16 @@ def update_4h_buy_limit_locks(
             nm = str(e.get("name", ""))
             qty_4h[nm] = qty_4h.get(nm, 0) + int(e.get("qty", 0))
 
+    earliest_ts_4h: Dict[str, int] = {}
+    for e in events:
+        ets = int(e.get("ts", 0))
+        if (now_ts - ets) < 14400:
+            nm = str(e.get("name", ""))
+            if nm not in earliest_ts_4h or ets < earliest_ts_4h[nm]:
+                earliest_ts_4h[nm] = ets
+
     locked: set = set()
+    unlock_ts_map: Dict[str, int] = {}
     for nm, qsum in qty_4h.items():
         lim = bottleneck_limits.get(nm, n2lim.get(nm, 0))
         if lim <= 0:
@@ -1765,6 +1774,10 @@ def update_4h_buy_limit_locks(
         eff_lim = effective_buy_limit(lim) if lim >= 10 else lim
         if qsum >= max(1, eff_lim):
             locked.add(nm)
+            unlock_ts_map[nm] = earliest_ts_4h.get(nm, now_ts) + 14400
+
+    alert_state["buy_limit_locks"] = sorted(locked)
+    alert_state["buy_limit_unlock_ts"] = unlock_ts_map
     return locked
 
 
@@ -4738,18 +4751,133 @@ def build_all_slots_action_lines(
     return out
 
 
+def _optimize_held_potion_exit(
+    item_name: str,
+    qty: int,
+    avg_cost: int,
+    n2id: Dict[str, int],
+    latest: Dict[str, Any],
+    flask_cost_gp: int,
+    volumes: Optional[Dict[str, int]] = None,
+    h1: Optional[Dict[str, Any]] = None,
+) -> Optional[Dict[str, Any]]:
+    """Compare all tradeable exits for a held potion: As-Is vs Vial (3)/(4) vs Flask (6).
+    Returns dict with best_name, best_id, best_sell, best_net_per_dose, as_is_net_per_dose,
+    total_net_gp, total_gain_vs_asis, mode ('AS_IS' | 'VIAL_DECANT' | 'FLASK_DECANT'), out_qty, vol_d.
+    """
+    m_vial = re.match(r"^(.+?)\s*\(([1-4])\)$", item_name.strip())
+    m_flask = re.match(r"^(.+?)\s+flask\s*\(([1-6])\)$", item_name.strip(), flags=re.IGNORECASE)
+    if not m_vial and not m_flask:
+        return None
+
+    if m_vial:
+        base = m_vial.group(1).strip()
+        cur_doses = int(m_vial.group(2))
+        is_currently_flask = False
+    else:
+        base = m_flask.group(1).strip()
+        cur_doses = int(m_flask.group(2))
+        is_currently_flask = True
+
+    total_doses = qty * cur_doses
+    if total_doses < 3:
+        return None
+
+    # Candidate target forms: always check as-is; if vial, check (3), (4), and flask (6)
+    base_no_pot = re.sub(r"\s+potion$", "", base, flags=re.IGNORECASE).strip()
+    cand_specs: List[Tuple[str, int, str]] = [(item_name.strip(), cur_doses, "AS_IS")]
+    if not is_currently_flask:
+        for d in (3, 4):
+            if d != cur_doses:
+                cand_specs.append((f"{base} ({d})", d, "VIAL_DECANT"))
+        # Flask (6) candidates (Extreme potions have untradeable flasks, so n2id lookup naturally filters them)
+        for f_name in (f"{base_no_pot} flask (6)", f"{base} flask (6)"):
+            if f_name.lower() in n2id:
+                cand_specs.append((f_name, 6, "FLASK_DECANT"))
+                break
+
+    cost_per_dose = (avg_cost / float(cur_doses)) if avg_cost > 0 else 0.0
+    evaluated: List[Dict[str, Any]] = []
+    seen_cands: set = set()
+
+    for cname, cdoses, cmode in cand_specs:
+        ckey = cname.lower()
+        if ckey in seen_cands:
+            continue
+        seen_cands.add(ckey)
+        cid = n2id.get(ckey, 0)
+        if not cid:
+            continue
+        lr = latest.get(str(cid), {})
+        hi = int(lr.get("high") or 0)
+        if hi <= 0:
+            continue
+        sell_p = max(1, hi - 1)
+        tax_u = rs3_ge_tax(sell_p, cid)
+        net_u = sell_p - tax_u
+        extra_cost_u = flask_cost_gp if cmode == "FLASK_DECANT" else 0
+        net_after_flask = net_u - extra_cost_u
+        net_per_dose = net_after_flask / float(cdoses)
+        out_qty = total_doses // cdoses
+        if out_qty <= 0:
+            continue
+        vol_d = resolve_daily_vol(cid, volumes or {}, None, h1 or {}) if (volumes or h1) else 0
+        # Profit over known cost basis (if known), else gross net value
+        if cost_per_dose > 0:
+            tot_net = int((net_per_dose - cost_per_dose) * out_qty * cdoses)
+            tot_cost = int(cost_per_dose * out_qty * cdoses) + (extra_cost_u * out_qty)
+            roi = tot_net / float(max(1, tot_cost))
+        else:
+            tot_net = int(net_after_flask * out_qty)
+            roi = 0.0
+        evaluated.append({
+            "name": cname,
+            "id": cid,
+            "doses": cdoses,
+            "mode": cmode,
+            "sell": sell_p,
+            "out_qty": out_qty,
+            "net_per_dose": net_per_dose,
+            "total_net_gp": tot_net,
+            "roi": roi,
+            "vol_d": vol_d,
+            "lr": lr,
+        })
+
+    if not evaluated:
+        return None
+
+    as_is = next((x for x in evaluated if x["mode"] == "AS_IS"), evaluated[0])
+    # Filter out ultra-illiquid decant targets (< 50/d) when volumes are known
+    viable = [x for x in evaluated if x["mode"] == "AS_IS" or x["vol_d"] == 0 or x["vol_d"] >= 50]
+    best = max(viable or evaluated, key=lambda x: x["net_per_dose"])
+    gain_vs_asis = int((best["net_per_dose"] - as_is["net_per_dose"]) * total_doses)
+    return {
+        "best": best,
+        "as_is": as_is,
+        "gain_vs_asis": gain_vs_asis,
+        "total_doses": total_doses,
+    }
+
+
 def build_bank_inventory_sell_lines(
     bank_rows: List[Dict[str, str]],
     mapping: Dict[int, Dict[str, Any]],
     latest: Dict[str, Any],
     now_ts: int,
     active_offer_names: Optional[set] = None,
-    max_items: int = 5,
+    max_items: int = 8,
+    active_offer_rows: Optional[List[Dict[str, str]]] = None,
+    volumes: Optional[Dict[str, int]] = None,
+    h1: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[str], List[str]]:
-    """Scan Bank_Inventory CSV (Sell_Eligible=YES) for trapped GP ready to list on GE.
+    """Scan Bank_Inventory AND active GE slots for optimal exit paths:
+    - Regular items: sell as-is when above break-even.
+    - Held potions (Bank/Backpack/GE): 3-way check (As-Is vs Vial (3)/(4) vs Flask (6)).
+    - Alchemical hydrix (Bank/Backpack/GE): Whole vs 10x Alchemical hydrix dust.
     Returns (all_display_lines, profit_ready_lines).
     """
-    if not bank_rows:
+    if not bank_rows and not active_offer_rows:
         return (
             ["ℹ️ Set GitHub Secret `BANK_INVENTORY_CSV_URL` to track bank & backpack sell timing."],
             [],
@@ -4757,16 +4885,25 @@ def build_bank_inventory_sell_lines(
     active_set = active_offer_names or set()
     n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
     profit_hits: List[Tuple[int, str]] = []
-    liquid_hits: List[Tuple[int, str]] = []
+    seen_opt_keys: set = set()
 
-    for row in bank_rows:
+    # Determine effective Potion flask cost (prefer Ammon's held Potion flask Avg_Cost_GP, fallback live IB)
+    flask_id = n2id.get("potion flask", 23191)
+    flask_cost_gp = int((latest.get(str(flask_id), {}) or {}).get("high") or 15000)
+    for _r in bank_rows or []:
+        if str(_r.get("Item_Name", "")).strip().lower() == "potion flask" and str(_r.get("Status", "")).strip().upper() != "SOLD":
+            _fc = int(parse_num(_r.get("Avg_Cost_GP"), 0))
+            if _fc > 0:
+                flask_cost_gp = _fc
+                break
+
+    # 1. Scan Bank_Inventory rows (Sell_Eligible=YES, not SOLD)
+    for row in bank_rows or []:
         elig = str(row.get("Sell_Eligible", "")).strip().upper()
         st = str(row.get("Status", "")).strip().upper()
         nm = str(row.get("Item_Name", "")).strip()
         tab = str(row.get("Tab", "Bank")).strip() or "Bank"
         if elig != "YES" or st == "SOLD" or not nm or nm.startswith("["):
-            continue
-        if nm.lower() in active_set:
             continue
         qty = int(parse_num(row.get("Qty"), 0))
         if qty <= 0:
@@ -4775,18 +4912,43 @@ def build_bank_inventory_sell_lines(
         sid = n2id.get(nm.lower(), 0)
         if not sid:
             continue
+
+        # Special Check A: Potion 3-way exit optimizer (runs even if cost is unknown when decant beats as-is)
+        pot_opt = _optimize_held_potion_exit(nm, qty, avg_cost, n2id, latest, flask_cost_gp, volumes=volumes, h1=h1)
+        if pot_opt is not None:
+            best = pot_opt["best"]
+            as_is = pot_opt["as_is"]
+            gain = pot_opt["gain_vs_asis"]
+            age_s = fmt_price_age(best["lr"], now_ts)
+            ib_age_sec = price_age_seconds(best["lr"], now_ts)
+            stale_warn = " ⚠️ *stale IB*" if ib_age_sec > 3600 else ""
+            if best["mode"] != "AS_IS" and gain >= 150_000 and best["net_per_dose"] > as_is["net_per_dose"] * 1.04:
+                # Decanting beats selling as-is!
+                if avg_cost <= 0 or best["total_net_gp"] > 0:
+                    tag = "🧪 **DECANT→FLASK**" if best["mode"] == "FLASK_DECANT" else "🧪 **DECANT→VIAL**"
+                    extra = f" (Net **+{fmt_gp(best['total_net_gp'])}** · **+{fmt_gp(gain)}** vs as-is" if avg_cost > 0 else f" (**+{fmt_gp(gain)}** extra vs as-is"
+                    line = (
+                        f"• {tag} ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → `{best['out_qty']:,}×` "
+                        f"**{wiki_item_link(best['name'], best['id'])}** @ `{best['sell']:,}`"
+                        f"{extra} · {age_s}){stale_warn}"
+                    )
+                    profit_hits.append((max(gain, best["total_net_gp"] if avg_cost > 0 else gain), line))
+                    seen_opt_keys.add(nm.lower())
+                    continue
+
+        if nm.lower() in active_set:
+            continue
+
         lr = latest.get(str(sid), {})
         l_ib = int(lr.get("high") or 0)
-        l_is = int(lr.get("low") or 0)
         if l_ib <= 0:
             continue
         age_s = fmt_price_age(lr, now_ts)
         sell_target = max(1, l_ib - 1)
         tax_u = rs3_ge_tax(sell_target, sid)
-        gross_val = sell_target * qty
-
         ib_age_sec = price_age_seconds(lr, now_ts)
         stale_warn = " ⚠️ *stale IB (>60m) — check 1 first*" if ib_age_sec > 3600 else ""
+
         if avg_cost > 0:
             be = rs3_breakeven_sell(avg_cost, sid)
             net_tot = (sell_target - tax_u - avg_cost) * qty
@@ -4798,13 +4960,64 @@ def build_bank_inventory_sell_lines(
                 )
                 profit_hits.append((net_tot, line))
 
+    # 2. Scan Active GE Offers for conversion/decant upgrades (e.g., Alchemical hydrix -> 10x dust, active potion buys)
+    dust_id = n2id.get("alchemical hydrix dust", 50459)
+    hydrix_id = n2id.get("alchemical hydrix", 50457)
+    for ao in active_offer_rows or []:
+        st = str(ao.get("Status", "")).strip().upper()
+        nm = str(ao.get("Item_Name", "")).strip()
+        slot = str(ao.get("Slot", "GE")).strip()
+        if st not in ("OPEN_BUY", "OPEN_SELL") or not nm:
+            continue
+        qty = int(parse_num(ao.get("Qty"), 0))
+        if qty <= 0:
+            continue
+        bought_at = int(parse_num(ao.get("Bought_At"), 0)) or int(parse_num(ao.get("Offer_Price"), 0))
+
+        # Check Alchemical hydrix -> 10x dust conversion on open sells
+        if nm.lower() == "alchemical hydrix" and st == "OPEN_SELL" and dust_id:
+            dlr = latest.get(str(dust_id), {})
+            hlr = latest.get(str(hydrix_id), {})
+            d_hi = int(dlr.get("high") or 0)
+            h_hi = int(hlr.get("high") or 0)
+            if d_hi > 0 and h_hi > 0:
+                d_sell = max(1, d_hi - 1)
+                d_net_10 = (d_sell - rs3_ge_tax(d_sell, dust_id)) * 10
+                h_sell = max(1, h_hi - 1)
+                h_net_1 = h_sell - rs3_ge_tax(h_sell, hydrix_id)
+                diff_ea = d_net_10 - h_net_1
+                if diff_ea >= 500_000:
+                    profit_ea = d_net_10 - bought_at if bought_at > 0 else diff_ea
+                    line = (
+                        f"• 💎 **GRIND→DUST** ({slot}) **{wiki_item_link(nm, hydrix_id)}** → `10×` "
+                        f"**{wiki_item_link('Alchemical hydrix dust', dust_id)}** @ `{d_sell:,}` "
+                        f"(Net `{fmt_gp(d_net_10)}`/ea vs whole `{fmt_gp(h_net_1)}` · **+{fmt_gp(diff_ea)}/ea** better)"
+                    )
+                    profit_hits.append((diff_ea * qty, line))
+
+        # Check active potion slots for better decant exit
+        if nm.lower() not in seen_opt_keys:
+            pot_opt = _optimize_held_potion_exit(nm, qty, bought_at, n2id, latest, flask_cost_gp, volumes=volumes, h1=h1)
+            if pot_opt is not None:
+                best = pot_opt["best"]
+                as_is = pot_opt["as_is"]
+                gain = pot_opt["gain_vs_asis"]
+                if best["mode"] != "AS_IS" and gain >= 500_000 and best["net_per_dose"] > as_is["net_per_dose"] * 1.05:
+                    tag = "🧪 **PLAN→FLASK**" if best["mode"] == "FLASK_DECANT" else "🧪 **PLAN→VIAL**"
+                    line = (
+                        f"• {tag} ({slot}) `{qty:,}×` **{wiki_item_link(nm, n2id.get(nm.lower(), 0))}** → "
+                        f"`{best['out_qty']:,}×` **{wiki_item_link(best['name'], best['id'])}** @ `{best['sell']:,}` "
+                        f"(Est **+{fmt_gp(best['total_net_gp'])}** · **+{fmt_gp(gain)}** vs as-is)"
+                    )
+                    profit_hits.append((gain, line))
+                    seen_opt_keys.add(nm.lower())
+
     profit_hits.sort(key=lambda x: x[0], reverse=True)
     profit_lines = [ln for _, ln in profit_hits[:max_items]]
     combined = list(profit_lines)
     if not combined:
-        combined = ["✅ No bank/backpack bags currently above break-even."]
+        combined = ["✅ No bank/backpack bags or decant upgrades firing right now."]
     return combined, profit_lines
-
 
 def _watchdog_action_signature(slot_lines: List[str]) -> Tuple[str, bool]:
     """Build a stable fingerprint of slot actions (ignoring price-age timers) and whether any real action is needed."""
@@ -5536,7 +5749,9 @@ def main() -> None:
         bank_inv_rows = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
         bag_stats = summarize_bank_bags(bank_inv_rows, mapping, latest)
         bank_sell_lines, bank_profit_lines = build_bank_inventory_sell_lines(
-            bank_inv_rows, mapping, latest, now_ts, active_offer_names=active_offer_names, max_items=5
+            bank_inv_rows, mapping, latest, now_ts,
+            active_offer_names=active_offer_names, max_items=7,
+            active_offer_rows=active_offer_rows, volumes=volumes, h1=h1,
         )
         # Push alert for fresh Bag Exit Ready triggers (IB < 60m old, >= 1M net)
         if bank_profit_lines:
@@ -5763,14 +5978,78 @@ def main() -> None:
             },
         ]
 
-        sticky_footer = "v5.1.3 Quant Action Desk (full-value sizing) | OFI+Z+Floor+EV | 6h/24h/48h shadow-learning | 12h/5-day push cap"
-        boards_to_post: List[Dict[str, Any]] = [{
-            "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
-            "description": telemetry_desc,
-            "fields": desk_fields,
-            "footer_text": sticky_footer,
-            "color": 0x2ECC71,
-        }]
+        # v5.2.0: Build Always-On Full Arbitrage Menu (Board 2) so Ammon can crank out all live ARBs anytime
+        _repeatable_priority = {
+            "robes of subjugation set",
+            "bandos armour set",
+            "armadyl armour set",
+            "zamorak godsword",
+            "armadyl godsword",
+            "saradomin godsword",
+            "bandos godsword",
+        }
+        _unlock_ts_map = alert_state.get("buy_limit_unlock_ts") or {}
+        _arb_menu_lines: List[str] = []
+        _arb_menu_cands: List[Tuple[int, int, int, str]] = []  # (is_priority_ready, win_pct, net_gp, compact_line)
+        for _aw, _an, _anm, _atxt in (arb_items + recipe_items):
+            _anorm = _norm_ge_item_name(_anm)
+            _is_prio = any(_pk in _anorm for _pk in _repeatable_priority)
+            _is_locked = _anorm in buy_limit_locked_names
+            _badge = ""
+            if _is_prio and not _is_locked:
+                _badge = "🔥 **READY** · "
+            elif _is_locked:
+                _rem_s = max(0, int(_unlock_ts_map.get(_anorm, now_ts + 3600)) - now_ts)
+                _badge = f"⏳ `{_rem_s // 3600}h {(_rem_s % 3600) // 60}m` · "
+            # Extract first line summary cleanly
+            _first_ln = _atxt.split("\n")[0].lstrip("• ").strip()
+            _compact_ln = f"• {_badge}{_link_bold_items_in_text(_first_ln, _board_n2id)} → **+{fmt_gp(_an)}**"
+            _arb_menu_cands.append((1 if (_is_prio and not _is_locked) else 0, _aw, _an, _compact_ln))
+
+        _arb_menu_cands.sort(key=lambda x: (x[0], x[2], x[1]), reverse=True)
+        _arb_menu_lines = [x[3] for x in _arb_menu_cands[:10]]
+
+        # Also list any locked repeatable priority arbs so Ammon sees their exact 4h reset countdown
+        for _pk in sorted(_repeatable_priority):
+            if _pk in buy_limit_locked_names and not any(_pk in _ln.lower() for _ln in _arb_menu_lines):
+                _rem_s = max(0, int(_unlock_ts_map.get(_pk, now_ts + 3600)) - now_ts)
+                _arb_menu_lines.append(f"• ⏳ **{_pk.title()}** — 4h limit resets in ~`{_rem_s // 3600}h {(_rem_s % 3600) // 60}m`")
+
+        _dec_menu_lines: List[str] = []
+        for _dw, _dn, _dnm, _dtxt in sorted(dec_items, key=lambda x: x[1], reverse=True)[:8]:
+            _d_first = _dtxt.split("\n")[0].lstrip("• ").strip()
+            _dec_menu_lines.append(f"• {_link_bold_items_in_text(_d_first, _board_n2id)}")
+
+        arb_board_fields: List[Dict[str, Any]] = [
+            {
+                "name": f"⚡ SET / ASSEMBLY / GODSWORD / DUST ARBs ({len(_arb_menu_cands)} live)",
+                "value": _safe_truncate_md("\n".join(_arb_menu_lines), 1000) or "No qualifying set/assembly/dust ARBs right now.",
+                "inline": False,
+            },
+            {
+                "name": f"🧪 POTION & FLASK DECANT ARBs ({len(dec_items)} live ≥ 500k)",
+                "value": _safe_truncate_md("\n".join(_dec_menu_lines), 1000) or "No qualifying decant ARBs ≥ 500k right now.",
+                "inline": False,
+            },
+        ]
+
+        sticky_footer = "v5.2.0 Quant Action Desk + Full ARB Menu + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        boards_to_post: List[Dict[str, Any]] = [
+            {
+                "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
+                "description": telemetry_desc,
+                "fields": desk_fields,
+                "footer_text": sticky_footer,
+                "color": 0x2ECC71,
+            },
+            {
+                "title": f"⚡ ARBITRAGE MENU — Crank Out Anytime ({now_cst})",
+                "description": "All live profitable ARBs ranked by net GP (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
+                "fields": arb_board_fields,
+                "footer_text": "Auto-updated every run | Flask decanting unlocked (As a First Resort) | 2% RS3 GE tax included",
+                "color": 0xF1C40F,
+            },
+        ]
 
         old_board_ids = prev_state.get("live_board_message_ids") or []
         if not old_board_ids and prev_state.get("live_board_message_id"):
