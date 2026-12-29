@@ -1,12 +1,15 @@
 {
-  "version": "5.2.0",
-  "last_run_utc": "2026-12-29 02:53 UTC",
+  "version": "5.2.1",
+  "last_run_utc": "2026-12-29 02:56 UTC",
   "roster_count": 239,
   "urgent_dips": 8,
-  "live_board_message_id": "1587302510086066458",
+  "live_board_message_id": "1587303205270978632",
   "live_board_message_ids": [
-    "1587302510086066458",
-    "1587302512673685535"
+    "1587303205270978632",
+    "1587303207644827759",
+    "1587303209901236286",
+    "1587303212166422592",
+    "1587303214523486251"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
@@ -18,8 +21,8 @@
       "since": 1798512802
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "11922876:19119728",
-      "since": 1798512802
+      "sig": "11794876:19119728",
+      "since": 1798512967
     },
     "Anima Core body of Seren": {
       "sig": "8995712:10890000",
