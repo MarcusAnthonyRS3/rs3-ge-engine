@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798554988,
+  "last_snap_ts": 1798564372,
   "pending": [
     {
       "id": "55339",
@@ -8,7 +8,7 @@
       "sell": 522,
       "ts": 1798545861,
       "min_low": 419,
-      "max_high": 529
+      "max_high": 535
     },
     {
       "id": "53093",
@@ -26,7 +26,7 @@
       "sell": 522,
       "ts": 1798545861,
       "min_low": 419,
-      "max_high": 529
+      "max_high": 535
     },
     {
       "id": "55340",
@@ -71,7 +71,7 @@
       "sell": 85941,
       "ts": 1798545861,
       "min_low": 50700,
-      "max_high": 76373
+      "max_high": 76375
     },
     {
       "id": "29854",
@@ -223,7 +223,7 @@
       "buy": 954,
       "sell": 1016,
       "ts": 1798554988,
-      "min_low": 901,
+      "min_low": 853,
       "max_high": 1036
     },
     {
@@ -259,7 +259,7 @@
       "buy": 4730,
       "sell": 4970,
       "ts": 1798554988,
-      "min_low": 4700,
+      "min_low": 4666,
       "max_high": 5003
     },
     {
@@ -286,7 +286,7 @@
       "buy": 954,
       "sell": 1016,
       "ts": 1798554988,
-      "min_low": 901,
+      "min_low": 853,
       "max_high": 1036
     },
     {
@@ -341,7 +341,7 @@
       "sell": 85941,
       "ts": 1798554988,
       "min_low": 50700,
-      "max_high": 76373
+      "max_high": 76375
     },
     {
       "id": "51461",
@@ -450,6 +450,267 @@
       "ts": 1798554988,
       "min_low": 75960607,
       "max_high": 87933896
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 430,
+      "sell": 524,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "563",
+      "name": "Law rune",
+      "buy": 331,
+      "sell": 384,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9075",
+      "name": "Astral rune",
+      "buy": 367,
+      "sell": 426,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "163",
+      "name": "Super defence (3)",
+      "buy": 3896,
+      "sell": 5067,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "239",
+      "name": "White berries",
+      "buy": 2121,
+      "sell": 2903,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 486,
+      "sell": 533,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2363",
+      "name": "Rune bar",
+      "buy": 4739,
+      "sell": 4971,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29448",
+      "name": "Guthix rest flask (6)",
+      "buy": 27933,
+      "sell": 38161,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 430,
+      "sell": 524,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "163",
+      "name": "Super defence (3)",
+      "buy": 3896,
+      "sell": 5067,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9075",
+      "name": "Astral rune",
+      "buy": 367,
+      "sell": 426,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "239",
+      "name": "White berries",
+      "buy": 2121,
+      "sell": 2903,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "563",
+      "name": "Law rune",
+      "buy": 331,
+      "sell": 384,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29448",
+      "name": "Guthix rest flask (6)",
+      "buy": 27933,
+      "sell": 38161,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "564",
+      "name": "Cosmic rune",
+      "buy": 160,
+      "sell": 201,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40838",
+      "name": "Decorated farming urn (no rune)",
+      "buy": 12057,
+      "sell": 14674,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 917566,
+      "sell": 1485000,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49063",
+      "name": "Powerburst of sorcery (4)",
+      "buy": 50750,
+      "sell": 85607,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12060002,
+      "sell": 15347990,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60791",
+      "name": "Black chinchompa",
+      "buy": 1358,
+      "sell": 2027,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57442",
+      "name": "Demonic essence",
+      "buy": 2502500,
+      "sell": 2958577,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37032",
+      "name": "Zamorakian essence",
+      "buy": 1646783,
+      "sell": 2152636,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2091032,
+      "sell": 6475043,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29860",
+      "name": "Sirenic chaps",
+      "buy": 1835132,
+      "sell": 2920500,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46038",
+      "name": "Trimmed masterwork melee helm",
+      "buy": 83749664,
+      "sell": 95325339,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60572",
+      "name": "Masterwork ranged chaps",
+      "buy": 201101334,
+      "sell": 212813501,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59921",
+      "name": "Varanus's Mercy",
+      "buy": 222060176,
+      "sell": 244058609,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43393",
+      "name": "Greater Barge ability codex",
+      "buy": 117031514,
+      "sell": 123799163,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43161",
+      "name": "Elite sirenic chaps",
+      "buy": 190247504,
+      "sell": 291494584,
+      "ts": 1798564372,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
