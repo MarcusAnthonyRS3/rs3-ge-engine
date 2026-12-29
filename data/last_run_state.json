@@ -1,27 +1,19 @@
 {
   "version": "5.2.2",
-  "last_run_utc": "2026-12-29 06:33 UTC",
+  "last_run_utc": "2026-12-29 06:50 UTC",
   "roster_count": 239,
   "urgent_dips": 4,
-  "live_board_message_id": "1587357797878599701",
+  "live_board_message_id": "1587362075410436117",
   "live_board_message_ids": [
-    "1587357797878599701",
-    "1587357799804047464",
-    "1587357802458910894",
-    "1587357804815982645"
+    "1587362075410436117",
+    "1587362077759111180",
+    "1587362080166514831",
+    "1587362082595278869"
   ],
   "top_price_sigs": {
-    "Robes of subjugation set (Pack)": {
-      "sig": "11814898:19119727",
-      "since": 1798525889
-    },
-    "Zamorak godsword": {
-      "sig": "1014721:1781995",
-      "since": 1798525423
-    },
-    "Sirenic mask": {
-      "sig": "994601:1485000",
-      "since": 1798525889
+    "Brooch of the gods": {
+      "sig": "74073405:78209009",
+      "since": 1798527005
     },
     "Heart of the Warrior": {
       "sig": "12059999:15347990",
@@ -30,6 +22,14 @@
     "Small crate (classic components)": {
       "sig": "2913911:3146132",
       "since": 1798525889
+    },
+    "Spirit attraction potion (4)": {
+      "sig": "103442:113686",
+      "since": 1798527005
+    },
+    "Essence of Finality amulet": {
+      "sig": "139369276:145103310",
+      "since": 1798527005
     }
   }
 }
