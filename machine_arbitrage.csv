@@ -1,13 +1,14 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2026-12-29 03:01 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1070000,9415,3389400,23725800,2696400000,1 Lim (100) | 1h Vol 207
-2026-12-29 03:01 UTC,1x Alchemiser mk. II (15/hr),Large blunt orikalkum salvage,"High Alch (100,000, 0% tax)",92511,6904,2485440,17398080,233127720,"1 Lim (25,000) | 1h Vol 28"
-2026-12-29 03:01 UTC,1x Alchemiser mk. II (15/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17653,5762,2074320,14520240,44485560,1 Lim (100) | 1h Vol 45
-2026-12-29 03:01 UTC,1x Alchemiser mk. II (15/hr),Medium plated orikalkum salvage,"High Alch (75,000, 0% tax)",68718,5697,2050920,14356440,173169360,"1 Lim (25,000) | 1h Vol 411"
-2026-12-29 03:01 UTC,1x Alchemiser mk. II (15/hr),Tiny blunt orikalkum salvage,"High Alch (25,000, 0% tax)",18759,5656,2036160,14253120,47272680,"1 Lim (25,000) | 1h Vol 174"
-2026-12-29 03:01 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2291,537.0,1546560,10825920,59566000,2 mats/DA; very liquid Arch material
-2026-12-29 03:01 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2388,522.0,1503360,10523520,62088000,2 mats/DA; very liquid Arch material
-2026-12-29 03:01 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2325,485.0,1396800,9777600,60450000,Arch triple-dip + bonus Living components
-2026-12-29 03:01 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2720,431.0,1241280,8688960,70720000,Conservative eff junk; verify 0% junk in-game
-2026-12-29 03:01 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2200,397.0,1143360,8003520,57200000,Self-funds Padded parts for Large crates
-2026-12-29 03:01 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2335,390.0,1123200,7862400,60710000,Arch triple-dip candidate
-2026-12-29 03:01 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2520,267.0,768960,5382720,65520000,Arch triple-dip candidate
+2026-12-29 03:43 UTC,1x Alchemiser mk. II (15/hr),Large blunt orikalkum salvage,"High Alch (100,000, 0% tax)",92511,6904,2485440,17398080,233127720,"1 Lim (25,000) | 1h Vol 28"
+2026-12-29 03:43 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1072769,6646,2392560,16747920,2703377880,1 Lim (100) | 1h Vol 207
+2026-12-29 03:43 UTC,1x Alchemiser mk. II (15/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17653,5762,2074320,14520240,44485560,1 Lim (100) | 1h Vol 45
+2026-12-29 03:43 UTC,1x Alchemiser mk. II (15/hr),Medium plated orikalkum salvage,"High Alch (75,000, 0% tax)",68718,5697,2050920,14356440,173169360,"1 Lim (25,000) | 1h Vol 411"
+2026-12-29 03:43 UTC,1x Alchemiser mk. II (15/hr),Tiny blunt orikalkum salvage,"High Alch (25,000, 0% tax)",18759,5656,2036160,14253120,47272680,"1 Lim (25,000) | 1h Vol 174"
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2291,537.0,1546560,10825920,59566000,2 mats/DA; very liquid Arch material
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2388,522.0,1503360,10523520,62088000,2 mats/DA; very liquid Arch material
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2325,485.0,1396800,9777600,60450000,Arch triple-dip + bonus Living components
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2720,431.0,1241280,8688960,70720000,Conservative eff junk; verify 0% junk in-game
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2200,397.0,1143360,8003520,57200000,Self-funds Padded parts for Large crates
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2335,390.0,1123200,7862400,60710000,Arch triple-dip candidate
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2520,267.0,768960,5382720,65520000,Arch triple-dip candidate
+2026-12-29 03:43 UTC,2x Auto Disassembler mk. II,Goldrune,Historic+Classic+EmptyChg,2682,221.0,636480,4455360,69732000,Arch triple-dip candidate

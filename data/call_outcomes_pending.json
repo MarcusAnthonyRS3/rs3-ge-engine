@@ -6943,10 +6943,11 @@
       "est_net_gp": 8425910,
       "roi_pct": 200.41,
       "min_low": 2100024,
-      "max_high": 5000000,
+      "max_high": 7930849,
       "buy_hit": true,
-      "sell_hit": false,
-      "buy_hit_h": 0.62
+      "sell_hit": true,
+      "buy_hit_h": 0.62,
+      "sell_hit_h": 1.46
     },
     {
       "ts": 1798510565,
