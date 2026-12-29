@@ -1,240 +1,6 @@
 {
-  "last_snap_ts": 1798512802,
+  "last_snap_ts": 1798520617,
   "pending": [
-    {
-      "id": "566",
-      "name": "Soul rune",
-      "buy": 888,
-      "sell": 1036,
-      "ts": 1798496505,
-      "min_low": 850,
-      "max_high": 1050
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 459,
-      "sell": 531,
-      "ts": 1798496505,
-      "min_low": 451,
-      "max_high": 539
-    },
-    {
-      "id": "2483",
-      "name": "Lantadyme potion (unfinished)",
-      "buy": 2744,
-      "sell": 3148,
-      "ts": 1798496505,
-      "min_low": 2671,
-      "max_high": 3198
-    },
-    {
-      "id": "44820",
-      "name": "Luminite",
-      "buy": 1755,
-      "sell": 1973,
-      "ts": 1798496505,
-      "min_low": 1729,
-      "max_high": 2000
-    },
-    {
-      "id": "53055",
-      "name": "Ful arrow",
-      "buy": 1180,
-      "sell": 1380,
-      "ts": 1798496505,
-      "min_low": 1084,
-      "max_high": 1420
-    },
-    {
-      "id": "6764",
-      "name": "Zamorak mjolnir",
-      "buy": 427992,
-      "sell": 491934,
-      "ts": 1798496505,
-      "min_low": 417777,
-      "max_high": 499926
-    },
-    {
-      "id": "26295",
-      "name": "Scrimshaw of vampyrism",
-      "buy": 4235121,
-      "sell": 4606454,
-      "ts": 1798496505,
-      "min_low": 4188705,
-      "max_high": 4897758
-    },
-    {
-      "id": "42267",
-      "name": "Blue blubber jellyfish",
-      "buy": 4654,
-      "sell": 5042,
-      "ts": 1798496505,
-      "min_low": 4200,
-      "max_high": 5098
-    },
-    {
-      "id": "566",
-      "name": "Soul rune",
-      "buy": 888,
-      "sell": 1036,
-      "ts": 1798496505,
-      "min_low": 850,
-      "max_high": 1050
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 459,
-      "sell": 531,
-      "ts": 1798496505,
-      "min_low": 451,
-      "max_high": 539
-    },
-    {
-      "id": "2483",
-      "name": "Lantadyme potion (unfinished)",
-      "buy": 2744,
-      "sell": 3148,
-      "ts": 1798496505,
-      "min_low": 2671,
-      "max_high": 3198
-    },
-    {
-      "id": "44820",
-      "name": "Luminite",
-      "buy": 1755,
-      "sell": 1973,
-      "ts": 1798496505,
-      "min_low": 1729,
-      "max_high": 2000
-    },
-    {
-      "id": "53055",
-      "name": "Ful arrow",
-      "buy": 1180,
-      "sell": 1380,
-      "ts": 1798496505,
-      "min_low": 1084,
-      "max_high": 1420
-    },
-    {
-      "id": "6764",
-      "name": "Zamorak mjolnir",
-      "buy": 427992,
-      "sell": 491934,
-      "ts": 1798496505,
-      "min_low": 417777,
-      "max_high": 499926
-    },
-    {
-      "id": "26295",
-      "name": "Scrimshaw of vampyrism",
-      "buy": 4235121,
-      "sell": 4606454,
-      "ts": 1798496505,
-      "min_low": 4188705,
-      "max_high": 4897758
-    },
-    {
-      "id": "42267",
-      "name": "Blue blubber jellyfish",
-      "buy": 4654,
-      "sell": 5042,
-      "ts": 1798496505,
-      "min_low": 4200,
-      "max_high": 5098
-    },
-    {
-      "id": "37055",
-      "name": "Anima Core body of Seren",
-      "buy": 8127357,
-      "sell": 10890000,
-      "ts": 1798496505,
-      "min_low": 10301445,
-      "max_high": 11000000
-    },
-    {
-      "id": "11700",
-      "name": "Zamorak godsword",
-      "buy": 1014721,
-      "sell": 1782000,
-      "ts": 1798496505,
-      "min_low": 1267730,
-      "max_high": 1800000
-    },
-    {
-      "id": "11698",
-      "name": "Saradomin godsword",
-      "buy": 1357278,
-      "sell": 1707750,
-      "ts": 1798496505,
-      "min_low": 1550000,
-      "max_high": 1750000
-    },
-    {
-      "id": "51461",
-      "name": "Heart of the Warrior",
-      "buy": 12059999,
-      "sell": 15574857,
-      "ts": 1798496505,
-      "min_low": 12001000,
-      "max_high": 17849815
-    },
-    {
-      "id": "50164",
-      "name": "Small crate (classic components)",
-      "buy": 2913911,
-      "sell": 3146721,
-      "ts": 1798496505,
-      "min_low": 2911000,
-      "max_high": 3174621
-    },
-    {
-      "id": "50465",
-      "name": "Essence of Finality amulet",
-      "buy": 141876851,
-      "sell": 145103310,
-      "ts": 1798496505,
-      "min_low": 140000020,
-      "max_high": 146569000
-    },
-    {
-      "id": "44548",
-      "name": "Grace of the elves",
-      "buy": 40068593,
-      "sell": 42545248,
-      "ts": 1798496505,
-      "min_low": 40615000,
-      "max_high": 42967998
-    },
-    {
-      "id": "50462",
-      "name": "Brooch of the gods",
-      "buy": 76338920,
-      "sell": 78209969,
-      "ts": 1798496505,
-      "min_low": 76018523,
-      "max_high": 78999969
-    },
-    {
-      "id": "31872",
-      "name": "Reaper necklace",
-      "buy": 32002290,
-      "sell": 32967000,
-      "ts": 1798496505,
-      "min_low": 33248000,
-      "max_high": 33300000
-    },
-    {
-      "id": "29860",
-      "name": "Sirenic chaps",
-      "buy": 1996640,
-      "sell": 2963285,
-      "ts": 1798496505,
-      "min_low": 501000,
-      "max_high": 2993218
-    },
     {
       "id": "33507",
       "name": "Costume skipping ticket",
@@ -251,7 +17,7 @@
       "sell": 1044084,
       "ts": 1798505034,
       "min_low": 956000,
-      "max_high": 1050045
+      "max_high": 1055000
     },
     {
       "id": "49416",
@@ -269,7 +35,7 @@
       "sell": 983,
       "ts": 1798505034,
       "min_low": 877,
-      "max_high": 1040
+      "max_high": 1058
     },
     {
       "id": "1747",
@@ -304,7 +70,7 @@
       "buy": 4458775,
       "sell": 4848983,
       "ts": 1798505034,
-      "min_low": 4410000,
+      "min_low": 4188706,
       "max_high": 4897758
     },
     {
@@ -358,7 +124,7 @@
       "buy": 4458775,
       "sell": 4848983,
       "ts": 1798505034,
-      "min_low": 4410000,
+      "min_low": 4188706,
       "max_high": 4897758
     },
     {
@@ -377,7 +143,7 @@
       "sell": 4843,
       "ts": 1798505034,
       "min_low": 4156,
-      "max_high": 4900
+      "max_high": 5000
     },
     {
       "id": "11700",
@@ -475,7 +241,7 @@
       "buy": 340,
       "sell": 460,
       "ts": 1798512802,
-      "min_low": 325,
+      "min_low": 249,
       "max_high": 475
     },
     {
@@ -494,7 +260,7 @@
       "sell": 1009,
       "ts": 1798512802,
       "min_low": 879,
-      "max_high": 1023
+      "max_high": 1050
     },
     {
       "id": "11716",
@@ -512,7 +278,7 @@
       "sell": 15671,
       "ts": 1798512802,
       "min_low": 12714,
-      "max_high": 15999
+      "max_high": 16999
     },
     {
       "id": "53055",
@@ -548,7 +314,7 @@
       "sell": 817,
       "ts": 1798512802,
       "min_low": 737,
-      "max_high": 825
+      "max_high": 827
     },
     {
       "id": "383",
@@ -556,7 +322,7 @@
       "buy": 340,
       "sell": 460,
       "ts": 1798512802,
-      "min_low": 325,
+      "min_low": 249,
       "max_high": 475
     },
     {
@@ -575,7 +341,7 @@
       "sell": 1009,
       "ts": 1798512802,
       "min_low": 879,
-      "max_high": 1023
+      "max_high": 1050
     },
     {
       "id": "15329",
@@ -584,7 +350,7 @@
       "sell": 15671,
       "ts": 1798512802,
       "min_low": 12714,
-      "max_high": 15999
+      "max_high": 16999
     },
     {
       "id": "37040",
@@ -601,7 +367,7 @@
       "buy": 8995712,
       "sell": 10890000,
       "ts": 1798512802,
-      "min_low": 10301445,
+      "min_low": 8854337,
       "max_high": 11000000
     },
     {
@@ -638,7 +404,7 @@
       "sell": 6443958,
       "ts": 1798512802,
       "min_low": 2100024,
-      "max_high": 7930849
+      "max_high": 8180000
     },
     {
       "id": "50465",
@@ -655,7 +421,7 @@
       "buy": 32374894,
       "sell": 32967000,
       "ts": 1798512802,
-      "min_low": 33248000,
+      "min_low": 28008000,
       "max_high": 33300000
     },
     {
@@ -675,6 +441,222 @@
       "ts": 1798512802,
       "min_low": 1446309,
       "max_high": 1452023
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 437,
+      "sell": 539,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30027",
+      "name": "Malevolent energy",
+      "buy": 720799,
+      "sell": 807199,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4259611,
+      "sell": 4826853,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58250",
+      "name": "Eternal magic logs",
+      "buy": 7355,
+      "sell": 7795,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "23191",
+      "name": "Potion flask",
+      "buy": 14189,
+      "sell": 15710,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "255",
+      "name": "Clean harralander",
+      "buy": 2734,
+      "sell": 3006,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1779,
+      "sell": 1938,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49482",
+      "name": "Warforged bronze",
+      "buy": 4217,
+      "sell": 4689,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30027",
+      "name": "Malevolent energy",
+      "buy": 720799,
+      "sell": 807199,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 437,
+      "sell": 539,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4259611,
+      "sell": 4826853,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "23191",
+      "name": "Potion flask",
+      "buy": 14189,
+      "sell": 15710,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "255",
+      "name": "Clean harralander",
+      "buy": 2734,
+      "sell": 3006,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1779,
+      "sell": 1938,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49482",
+      "name": "Warforged bronze",
+      "buy": 4217,
+      "sell": 4689,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 187327,
+      "sell": 204345,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30011",
+      "name": "Malevolent greaves",
+      "buy": 23812310,
+      "sell": 32175000,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50462",
+      "name": "Brooch of the gods",
+      "buy": 74063900,
+      "sell": 77220000,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7665640,
+      "sell": 8761500,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12059999,
+      "sell": 15347990,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146132,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50859",
+      "name": "Spirit attraction potion (4)",
+      "buy": 103442,
+      "sell": 113686,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50465",
+      "name": "Essence of Finality amulet",
+      "buy": 139419276,
+      "sell": 145103310,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30005",
+      "name": "Malevolent helm",
+      "buy": 11906155,
+      "sell": 13122666,
+      "ts": 1798520617,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
@@ -737,7 +719,8 @@
       0,
       0,
       0,
-      0
+      0,
+      1
     ],
     "50457": [
       0,
@@ -783,7 +766,8 @@
       1,
       1,
       1,
-      1
+      1,
+      0
     ],
     "43393": [
       0,
@@ -835,6 +819,8 @@
       1
     ],
     "55339": [
+      1,
+      1,
       1,
       1,
       1,
@@ -939,6 +925,7 @@
       0
     ],
     "11698": [
+      0,
       0,
       0,
       0,
@@ -1366,6 +1353,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "37037": [
@@ -1384,19 +1373,22 @@
     ],
     "29860": [
       1,
+      1,
       1
     ],
     "44548": [
       1,
       1,
-      1
+      1,
+      0
     ],
     "50465": [
       0,
       0,
       0,
       0,
-      0
+      0,
+      1
     ],
     "37021": [
       0,
@@ -1537,14 +1529,40 @@
     ],
     "44820": [
       1,
+      1,
+      1,
       1
     ],
     "53055": [
+      1,
+      1,
       1,
       1
     ],
     "29857": [
       0
+    ],
+    "566": [
+      1,
+      1
+    ],
+    "2483": [
+      1,
+      1
+    ],
+    "6764": [
+      1,
+      1
+    ],
+    "42267": [
+      1,
+      1
+    ],
+    "37055": [
+      0
+    ],
+    "31872": [
+      1
     ]
   }
 }

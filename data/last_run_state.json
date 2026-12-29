@@ -1,35 +1,35 @@
 {
   "version": "5.2.2",
-  "last_run_utc": "2026-12-29 03:49 UTC",
+  "last_run_utc": "2026-12-29 05:03 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1587316749030658231",
+  "urgent_dips": 8,
+  "live_board_message_id": "1587335323161989364",
   "live_board_message_ids": [
-    "1587316749030658231",
-    "1587316751518142636",
-    "1587316753518825608",
-    "1587316756442255462"
+    "1587335323161989364",
+    "1587335325515120764",
+    "1587335327876648971",
+    "1587335331034832988"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
-      "sig": "72800920:77503280",
-      "since": 1798515809
+      "sig": "73300000:77503140",
+      "since": 1798520617
+    },
+    "Malevolent greaves": {
+      "sig": "23812310:32175000",
+      "since": 1798520617
+    },
+    "Brooch of the gods": {
+      "sig": "74063900:77220000",
+      "since": 1798520617
     },
     "Anima Core legs of Zaros": {
-      "sig": "7662773:8811000",
-      "since": 1798515809
+      "sig": "7665640:8761500",
+      "since": 1798520617
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "12046359:18163741",
-      "since": 1798516195
-    },
-    "Zamorak godsword": {
-      "sig": "1014721:1781995",
-      "since": 1798515809
-    },
-    "Ancient elven ritual shard": {
-      "sig": "4004005:5743332",
-      "since": 1798516195
+      "sig": "12464601:19119728",
+      "since": 1798520617
     }
   }
 }
