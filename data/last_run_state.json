@@ -1,19 +1,27 @@
 {
-  "version": "5.2.2",
-  "last_run_utc": "2026-12-29 06:50 UTC",
+  "version": "5.2.3",
+  "last_run_utc": "2026-12-29 07:10 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587362075410436117",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587367257397526600",
   "live_board_message_ids": [
-    "1587362075410436117",
-    "1587362077759111180",
-    "1587362080166514831",
-    "1587362082595278869"
+    "1587367249956577397",
+    "1587367252318097420",
+    "1587367254805319721",
+    "1587367257397526600"
   ],
   "top_price_sigs": {
     "Brooch of the gods": {
-      "sig": "74073405:78209009",
-      "since": 1798527005
+      "sig": "74123405:78209009",
+      "since": 1798528236
+    },
+    "Anima Core legs of Zaros": {
+      "sig": "7467033:8909999",
+      "since": 1798528236
+    },
+    "Sirenic mask": {
+      "sig": "994601:1485000",
+      "since": 1798528236
     },
     "Heart of the Warrior": {
       "sig": "12059999:15347990",
@@ -22,14 +30,6 @@
     "Small crate (classic components)": {
       "sig": "2913911:3146132",
       "since": 1798525889
-    },
-    "Spirit attraction potion (4)": {
-      "sig": "103442:113686",
-      "since": 1798527005
-    },
-    "Essence of Finality amulet": {
-      "sig": "139369276:145103310",
-      "since": 1798527005
     }
   }
 }

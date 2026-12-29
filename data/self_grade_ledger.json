@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798520617,
+  "last_snap_ts": 1798528236,
   "pending": [
     {
       "id": "53055",
@@ -259,7 +259,7 @@
       "buy": 4259611,
       "sell": 4826853,
       "ts": 1798520617,
-      "min_low": 4188706,
+      "min_low": 4188705,
       "max_high": 4897758
     },
     {
@@ -331,7 +331,7 @@
       "buy": 4259611,
       "sell": 4826853,
       "ts": 1798520617,
-      "min_low": 4188706,
+      "min_low": 4188705,
       "max_high": 4897758
     },
     {
@@ -450,6 +450,222 @@
       "ts": 1798520617,
       "min_low": 2001000,
       "max_high": 13255219
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 3011,
+      "sell": 3802,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50831",
+      "name": "Spirit attraction flask (6)",
+      "buy": 176335,
+      "sell": 196216,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21630",
+      "name": "Prayer renewal (4)",
+      "buy": 12399,
+      "sell": 15600,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54852",
+      "name": "Acadia frame",
+      "buy": 46519,
+      "sell": 58494,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1808,
+      "sell": 1979,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1179,
+      "sell": 1376,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29322",
+      "name": "Radiant energy",
+      "buy": 227,
+      "sell": 275,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49478",
+      "name": "Mark of the Kyzaj",
+      "buy": 2360,
+      "sell": 2929,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 3011,
+      "sell": 3802,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50831",
+      "name": "Spirit attraction flask (6)",
+      "buy": 176335,
+      "sell": 196216,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21630",
+      "name": "Prayer renewal (4)",
+      "buy": 12399,
+      "sell": 15600,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54852",
+      "name": "Acadia frame",
+      "buy": 46519,
+      "sell": 58494,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44820",
+      "name": "Luminite",
+      "buy": 1808,
+      "sell": 1979,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1179,
+      "sell": 1376,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29322",
+      "name": "Radiant energy",
+      "buy": 227,
+      "sell": 275,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49478",
+      "name": "Mark of the Kyzaj",
+      "buy": 2360,
+      "sell": 2929,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50462",
+      "name": "Brooch of the gods",
+      "buy": 74123405,
+      "sell": 78209009,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7467033,
+      "sell": 8909999,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 994601,
+      "sell": 1485000,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12059999,
+      "sell": 15347990,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3146132,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50859",
+      "name": "Spirit attraction potion (4)",
+      "buy": 103442,
+      "sell": 113686,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49063",
+      "name": "Powerburst of sorcery (4)",
+      "buy": 50750,
+      "sell": 86570,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 66181,
+      "sell": 70475,
+      "ts": 1798528236,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
