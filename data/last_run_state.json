@@ -1,28 +1,24 @@
 {
   "version": "5.2.5",
-  "last_run_utc": "2026-12-29 18:04 UTC",
+  "last_run_utc": "2026-12-29 18:32 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1587531790334173405",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587538919086489642",
   "live_board_message_ids": [
-    "1587531780758438085",
-    "1587531783195599029",
-    "1587531785561047142",
-    "1587531788018913371",
-    "1587531790334173405"
+    "1587538909435396208",
+    "1587538911377490145",
+    "1587538913726308547",
+    "1587538916624564417",
+    "1587538919086489642"
   ],
   "top_price_sigs": {
     "Robes of subjugation set (Pack)": {
-      "sig": "12106747:17820000",
-      "since": 1798567462
+      "sig": "11872885:18067500",
+      "since": 1798569164
     },
-    "Powerburst of sorcery (4)": {
-      "sig": "50750:85607",
-      "since": 1798564372
-    },
-    "Ancient elven ritual shard": {
-      "sig": "4004005:5743332",
-      "since": 1798567462
+    "Zamorak godsword": {
+      "sig": "1019723:1782000",
+      "since": 1798569164
     },
     "Heart of the Warrior": {
       "sig": "12060002:15347990",
@@ -31,6 +27,10 @@
     "Demonic essence": {
       "sig": "2502500:2958577",
       "since": 1798566793
+    },
+    "Zamorakian essence": {
+      "sig": "1646783:2152636",
+      "since": 1798569164
     }
   }
 }
