@@ -1,36 +1,36 @@
 {
   "version": "5.2.5",
-  "last_run_utc": "2026-12-29 21:46 UTC",
+  "last_run_utc": "2026-12-29 22:23 UTC",
   "roster_count": 239,
   "urgent_dips": 5,
-  "live_board_message_id": "1587587781935501599",
+  "live_board_message_id": "1587596950902014024",
   "live_board_message_ids": [
-    "1587587772892586249",
-    "1587587774998126606",
-    "1587587777669759128",
-    "1587587779678703708",
-    "1587587781935501599"
+    "1587596939552100547",
+    "1587596942639108177",
+    "1587596945260810272",
+    "1587596948205084777",
+    "1587596950902014024"
   ],
   "top_price_sigs": {
-    "Robes of subjugation set (Pack)": {
-      "sig": "12359684:17709120",
-      "since": 1798578597
-    },
     "Elite Dracolich chaps": {
       "sig": "260260007:278141893",
       "since": 1798580811
     },
-    "Ancient elven ritual shard": {
-      "sig": "4004005:5743332",
-      "since": 1798572671
+    "Robes of subjugation set (Pack)": {
+      "sig": "11873774:17709120",
+      "since": 1798582996
     },
-    "Heart of the Warrior": {
-      "sig": "12060002:15347990",
-      "since": 1798580811
+    "Ring of stone": {
+      "sig": "1082138:2473020",
+      "since": 1798582996
     },
-    "Zamorakian essence": {
-      "sig": "1646783:2152636",
-      "since": 1798580811
+    "Bandos armour set (Pack)": {
+      "sig": "2166297:5445000",
+      "since": 1798582996
+    },
+    "Sirenic mask": {
+      "sig": "1019300:1485000",
+      "since": 1798582996
     }
   }
 }
