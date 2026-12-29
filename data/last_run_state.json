@@ -1,32 +1,32 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-29 00:46 UTC",
+  "last_run_utc": "2026-12-29 02:16 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1587270468816076934",
+  "urgent_dips": 8,
+  "live_board_message_id": "1587293261553336361",
   "live_board_message_ids": [
-    "1587270468816076934"
+    "1587293261553336361"
   ],
   "top_price_sigs": {
-    "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
-      "sig": "74000000:77408100",
-      "since": 1798505034
+    "Anima Core legs of Zaros": {
+      "sig": "7589770:9206997",
+      "since": 1798510565
     },
-    "Zamorak godsword": {
-      "sig": "989734:1781995",
-      "since": 1798505034
+    "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
+      "sig": "74000000:77220000",
+      "since": 1798510565
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "11539164:19119728",
-      "since": 1798505164
+      "sig": "12312481:19119728",
+      "since": 1798510565
     },
-    "Armadyl godsword": {
-      "sig": "4092998:4705427",
-      "since": 1798505034
+    "Zamorak godsword": {
+      "sig": "1014721:1621976",
+      "since": 1798510565
     },
-    "Heart of the Warrior": {
-      "sig": "12059999:15574857",
-      "since": 1798505034
+    "Anima Core body of Seren": {
+      "sig": "8991220:10395000",
+      "since": 1798510565
     }
   }
 }

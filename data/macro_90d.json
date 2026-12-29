@@ -1,5 +1,5 @@
 {
-  "updated_ts": 1798426632,
+  "updated_ts": 1798510565,
   "items": {
     "6731": {
       "price_now": 7210374.0,
@@ -1348,6 +1348,231 @@
       "median_90d": 161175707.0,
       "slope_30d": -0.1883,
       "slope_90d": -0.3096,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "105": {
+      "price_now": 3812.0,
+      "median_30d": 4239.0,
+      "median_90d": 5562.0,
+      "slope_30d": -0.2432,
+      "slope_90d": -0.3671,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "10348": {
+      "price_now": 284360073.0,
+      "median_30d": 284360073.0,
+      "median_90d": 333026442.0,
+      "slope_30d": -0.1461,
+      "slope_90d": -0.2594,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "13337": {
+      "price_now": 979071.0,
+      "median_30d": 979071.0,
+      "median_90d": 1054722.0,
+      "slope_30d": -0.2098,
+      "slope_90d": 0.0692,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "13902": {
+      "price_now": 41520874.0,
+      "median_30d": 42213953.0,
+      "median_90d": 43566170.0,
+      "slope_30d": -0.0164,
+      "slope_90d": -0.3293,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "19317": {
+      "price_now": 220709560.0,
+      "median_30d": 220709560.0,
+      "median_90d": 220709560.0,
+      "slope_30d": 0.0,
+      "slope_90d": 0.0,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "21630": {
+      "price_now": 17799.0,
+      "median_30d": 17799.0,
+      "median_90d": 21085.5,
+      "slope_30d": -0.1513,
+      "slope_90d": -0.138,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "31855": {
+      "price_now": 36378696.0,
+      "median_30d": 36378696.0,
+      "median_90d": 36378696.0,
+      "slope_30d": -0.0058,
+      "slope_90d": 0.0341,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "31878": {
+      "price_now": 39632509.0,
+      "median_30d": 39632509.0,
+      "median_90d": 37742945.0,
+      "slope_30d": -0.0262,
+      "slope_90d": 0.0559,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "32272": {
+      "price_now": 1740294.0,
+      "median_30d": 1740294.0,
+      "median_90d": 1725669.0,
+      "slope_30d": 0.0325,
+      "slope_90d": -0.093,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "33298": {
+      "price_now": 8349775476.0,
+      "median_30d": 8349775476.0,
+      "median_90d": 8869101051.5,
+      "slope_30d": -0.0465,
+      "slope_90d": -0.047,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "33506": {
+      "price_now": 391444.0,
+      "median_30d": 391444.0,
+      "median_90d": 464273.5,
+      "slope_30d": -0.1912,
+      "slope_90d": -0.2531,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "36274": {
+      "price_now": 8113946369.0,
+      "median_30d": 8823629727.0,
+      "median_90d": 9127126725.0,
+      "slope_30d": -0.1211,
+      "slope_90d": -0.1095,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "36814": {
+      "price_now": 311034.0,
+      "median_30d": 311034.0,
+      "median_90d": 170583.0,
+      "slope_30d": 0.5794,
+      "slope_90d": 0.5129,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "39579": {
+      "price_now": 19063283.0,
+      "median_30d": 20394369.0,
+      "median_90d": 35360900.0,
+      "slope_30d": -0.414,
+      "slope_90d": -0.5524,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "42770": {
+      "price_now": 31553351.0,
+      "median_30d": 31553351.0,
+      "median_90d": 36211069.0,
+      "slope_30d": -0.0569,
+      "slope_90d": -0.5405,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "43169": {
+      "price_now": 85767389.0,
+      "median_30d": 85767389.0,
+      "median_90d": 93533792.0,
+      "slope_30d": -0.0166,
+      "slope_90d": -0.2732,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "43358": {
+      "price_now": 5904068.0,
+      "median_30d": 5904068.0,
+      "median_90d": 5909429.0,
+      "slope_30d": 0.0369,
+      "slope_90d": -0.0102,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "45356": {
+      "price_now": 2083472.0,
+      "median_30d": 1940418.0,
+      "median_90d": 2083472.0,
+      "slope_30d": 0.0737,
+      "slope_90d": -0.0109,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "46032": {
+      "price_now": 8782791.0,
+      "median_30d": 8782791.0,
+      "median_90d": 8015809.0,
+      "slope_30d": 0.0,
+      "slope_90d": 0.0986,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "46034": {
+      "price_now": 13565930.0,
+      "median_30d": 13565930.0,
+      "median_90d": 15771559.0,
+      "slope_30d": -0.1398,
+      "slope_90d": -0.183,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "46038": {
+      "price_now": 99874708.0,
+      "median_30d": 99874708.0,
+      "median_90d": 81833651.0,
+      "slope_30d": 0.0445,
+      "slope_90d": 0.3969,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "46048": {
+      "price_now": 48716562.0,
+      "median_30d": 48716562.0,
+      "median_90d": 43723713.0,
+      "slope_30d": 0.0319,
+      "slope_90d": 0.4633,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "48487": {
+      "price_now": 2677258.0,
+      "median_30d": 2846103.0,
+      "median_90d": 2596582.0,
+      "slope_30d": -0.0593,
+      "slope_90d": 0.0311,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "48682": {
+      "price_now": 270228.0,
+      "median_30d": 270228.0,
+      "median_90d": 228055.0,
+      "slope_30d": 0.1849,
+      "slope_90d": 0.1849,
+      "avg_daily_vol_30d": 0.0,
+      "source": "jagex_itemdb"
+    },
+    "49063": {
+      "price_now": 91222.0,
+      "median_30d": 91222.0,
+      "median_90d": 83899.5,
+      "slope_30d": 0.0423,
+      "slope_90d": 0.0158,
       "avg_daily_vol_30d": 0.0,
       "source": "jagex_itemdb"
     }
