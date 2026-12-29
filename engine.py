@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.3"
+VERSION = "5.2.4"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -2722,9 +2722,20 @@ def build_high_ticket_radar(
         fl_dist_pct = round(((semi_bid - fl_gp) / float(fl_gp)) * 100.0, 1) if (fl_gp > 0 and semi_bid > 0) else None
         high_vel_bounce_override = (avg_vol >= 50 and reb_rate >= 0.90 and sg_ban is None and slope_30d >= -0.08)
         falling_knife = ((slope_30d < max_30d_drop) and not high_vel_bounce_override) or (slope_90d < max_90d_drop)
-        low_vol = (avg_vol < min_daily_vol)
+        # v5.2.4: Allow lower daily vol (down to 8/d) on 50M+ high-value items with strong live margins
+        eff_min_vol = 8.0 if (semi_bid >= 50_000_000 and net_gp_fast >= 5_000_000 and net_roi_fast >= 0.03) else min_daily_vol
+        low_vol = (avg_vol < eff_min_vol)
         in_dip_zone = (live_low > 0 and p10_low > 0 and live_low <= p10_low * 1.02)
         near_dip = (live_low > 0 and p10_low > 0 and live_low <= p10_low * 1.05)
+        live_spread_net_ea = (live_high - rs3_ge_tax(live_high, iid) - live_low) if (live_low > 0 and live_high > live_low) else 0
+        live_spread_roi = (live_spread_net_ea / float(live_low)) if live_low > 0 else 0.0
+        is_ht_spread_flip = (
+            semi_bid >= 50_000_000
+            and live_spread_net_ea >= 3_000_000
+            and live_spread_roi >= 0.025
+            and net_gp_fast >= min_net_gp
+            and net_roi_fast >= 0.03
+        )
 
         if sg_ban is not None:
             signal = f"⛔ SELF-GRADE BAN ({sg_ban[0]}/{sg_ban[1]})"
@@ -2757,6 +2768,9 @@ def build_high_ticket_radar(
             })
         elif (wknd_active or near_dip) and net_gp_fast >= min_net_gp and net_roi_fast >= min_net_roi:
             signal = "🎯 FISH BID" + (" [WKND]" if wknd_active else "")
+            rank_tier = 1
+        elif is_ht_spread_flip:
+            signal = "💎 HIGH-TICKET FLIP" + (" [LOW VOL]" if avg_vol < min_daily_vol else "")
             rank_tier = 1
         elif net_gp_fast >= min_net_gp and net_roi_fast >= min_net_roi:
             signal = "👀 WATCH"
@@ -5457,6 +5471,7 @@ def main() -> None:
             return f"🎯 **Highest-Odds Pick:** **{b_name}** (~{b_win}% Est. Success | +{fmt_gp(b_net)})"
 
         dip_items: List[Tuple[int, int, str, str]] = []
+        ht_flip_items: List[Tuple[int, int, str, str]] = []
         arb_items: List[Tuple[int, int, str, str]] = []
         recipe_items: List[Tuple[int, int, str, str]] = []
         for r in all_qual:
@@ -5559,11 +5574,18 @@ def main() -> None:
                 lim_t = next((t for t in n_toks if "lim/d" in t), "")
                 meta_bits = " | ".join(x for x in [h_tag, slot_hr_t, score_t, dep_t, pos_t, age_t] if x)
                 vol_display = f"Vol `{r[15]}`" + (f" ({lim_t})" if lim_t else "")
+                _ht_qty = max(1, int(parse_num(r[7], 1)))
+                _ht_bid = int(parse_num(r[4], 0))
+                _ht_net_ea = int(net_v // _ht_qty)
+                _low_vol_badge = " · 🐢 Low Vol" if dvol_n < 25 else ""
                 line = (
-                    f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**): Bid `{r[4]:,}` → Fast `{r[5]:,}` / Greedy `{r[6]:,}` | ×{r[7]} | **+{fmt_gp(net_v)}** ({r[10]})\n"
+                    f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win**{_low_vol_badge}): Bid `{_ht_bid:,}` → Fast `{int(parse_num(r[5], 0)):,}` / Greedy `{int(parse_num(r[6], 0)):,}` | ×{_ht_qty} | **+{fmt_gp(_ht_net_ea)}/ea** (**+{fmt_gp(net_v)}** tot, {r[10]})\n"
                     f"  · {meta_bits} | {vol_display} | Reb {r[13]} | 30d {r[14]}"
                 )
-                dip_items.append((win_pct, net_v, str(r[3]), line))
+                if _ht_bid >= 50_000_000:
+                    ht_flip_items.append((win_pct, _ht_net_ea, str(r[3]), line))
+                if not str(r[1]).startswith("💎"):
+                    dip_items.append((win_pct, net_v, str(r[3]), line))
 
         flip_items: List[Tuple[int, int, str, str]] = []
         seen_flip_names: set = set()
@@ -5811,13 +5833,23 @@ def main() -> None:
             if _fid2 and mapping.get(_fid2, {}).get("members") is False:
                 _f2p_recs.append(f"**{_nm2}** (Fast Flip · +{fmt_gp(_n2)})")
 
-        # Lane 3: Best Clean DIP SWING (12-48h, Vol >= 30/d, 30d >= -2%, not blacklisted)
+        # Lane 3: Best Clean DIP SWING + Best 50M+ HIGH-TICKET FLIP
         _clean_dips = sorted(dip_items, key=lambda x: (x[0], x[1]), reverse=True)
-        lane3_val = "No clean non-falling-knife dip right now (hold cash)."
+        _clean_ht = sorted(ht_flip_items, key=lambda x: (x[1], x[0]), reverse=True)
+        _lane3_parts: List[str] = []
+        _lane3_seen: set = set()
         if _clean_dips:
             _w3, _n3, _nm3, _txt3 = _clean_dips[0]
-            lane3_val = _safe_truncate_md(_link_bold_items_in_text(_txt3, _board_n2id), 1000)
+            _lane3_parts.append(_link_bold_items_in_text(_txt3, _board_n2id))
+            _lane3_seen.add(_nm3.lower())
             _main_recs.append(f"**{_nm3}** (Dip Swing · +{fmt_gp(_n3)})")
+        if _clean_ht:
+            for _wh, _nh, _nmh, _txth in _clean_ht:
+                if _nmh.lower() not in _lane3_seen:
+                    _lane3_parts.append(_link_bold_items_in_text(_txth, _board_n2id))
+                    _main_recs.append(f"**{_nmh}** (50M+ Flip · +{fmt_gp(_nh)}/ea)")
+                    break
+        lane3_val = _safe_truncate_md("\n".join(_lane3_parts), 1000) if _lane3_parts else "No clean non-falling-knife dip or 50M+ flip right now (hold cash)."
 
         # Dedicated Full-Market F2P Alt Lane (runs BEFORE slot_action_lines so F2P 1-3 always get live F2P plays)
         _f2p_seen = set(blocked_buy_names)
@@ -5966,7 +5998,7 @@ def main() -> None:
                 "inline": False,
             },
             {
-                "name": "3️⃣ 🎯 DIP SWING (12–48h)",
+                "name": "3️⃣ 🎯 DIP SWING & 50M+ FLIP",
                 "value": lane3_val,
                 "inline": False,
             },
@@ -6076,7 +6108,15 @@ def main() -> None:
             _dfval = _safe_truncate_md(_link_bold_items_in_text(_dtxt, _board_n2id), 1000)
             _dec_fields.append({"name": _dfname, "value": _dfval, "inline": False})
 
-        sticky_footer = "v5.2.3 Quant Action Desk (Bottom-First) + IB-Only ARB Menu + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        # 3) High-Ticket 50M+ Spread Flips & Dips (non-falling-knife, vol >= 8/d)
+        _ht_sorted = sorted(ht_flip_items, key=lambda x: (x[1], x[0]), reverse=True)
+        _ht_fields: List[Dict[str, Any]] = []
+        for _hw, _hn, _hnm, _htxt in _ht_sorted[:10]:
+            _hfname = f"💎 {_hnm} (+{fmt_gp(_hn)}/ea | ~{_hw}% Win)"[:250]
+            _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
+            _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
+
+        sticky_footer = "v5.2.4 Quant Action Desk (Bottom-First) + 50M+ Flip Menu + IB-Only ARBs | OFI+Z+Floor+EV | 6h/24h/48h learning"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
@@ -6091,6 +6131,13 @@ def main() -> None:
             fields_list=_arb_fields,
             footer_txt="Auto-updated every run | 2% RS3 GE tax included",
             color_hex=0xF1C40F,
+        ))
+        boards_to_post.extend(_pack_fields_into_boards(
+            base_title=f"💎 HIGH-TICKET FLIP MENU: 50M+ GEAR & CODICES ({len(_ht_sorted)} live | {now_cst})",
+            base_desc="Non-falling-knife 50M+ items with live spreads ≥ 3M/ea & ≥ 3% ROI (allows lower vol down to 8/d — flagged **🐢 Low Vol** when <25/d).",
+            fields_list=_ht_fields,
+            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
+            color_hex=0x3498DB,
         ))
         boards_to_post.append({
             "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
