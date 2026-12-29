@@ -1,36 +1,36 @@
 {
   "version": "5.2.5",
-  "last_run_utc": "2026-12-29 10:29 UTC",
+  "last_run_utc": "2026-12-29 11:18 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587417341665214536",
+  "urgent_dips": 7,
+  "live_board_message_id": "1587429566841102460",
   "live_board_message_ids": [
-    "1587417332785877124",
-    "1587417335004668106",
-    "1587417337252810764",
-    "1587417339484307580",
-    "1587417341665214536"
+    "1587429557688868935",
+    "1587429560423547033",
+    "1587429562206265526",
+    "1587429564693610677",
+    "1587429566841102460"
   ],
   "top_price_sigs": {
     "Robes of subjugation set (Pack)": {
-      "sig": "12305018:18334800",
-      "since": 1798540178
+      "sig": "11968124:18407181",
+      "since": 1798543089
     },
-    "Sirenic mask": {
-      "sig": "1009056:1485000",
-      "since": 1798540178
+    "Tectonic robe top": {
+      "sig": "23410026:26363915",
+      "since": 1798543089
     },
-    "Catalyst aura token": {
-      "sig": "55055003:68705659",
-      "since": 1798540178
+    "Zamorak godsword": {
+      "sig": "994728:1782000",
+      "since": 1798543089
+    },
+    "Powerburst of sorcery (4)": {
+      "sig": "50750:85941",
+      "since": 1798543089
     },
     "Heart of the Warrior": {
       "sig": "12059999:15347990",
       "since": 1798525423
-    },
-    "Small crate (classic components)": {
-      "sig": "2913911:3146132",
-      "since": 1798533718
     }
   }
 }
