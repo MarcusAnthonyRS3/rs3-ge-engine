@@ -1,36 +1,35 @@
 {
   "version": "5.2.2",
-  "last_run_utc": "2026-12-29 05:08 UTC",
+  "last_run_utc": "2026-12-29 06:23 UTC",
   "roster_count": 239,
-  "urgent_dips": 8,
-  "live_board_message_id": "1587336582690508964",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587355456530030696",
   "live_board_message_ids": [
-    "1587336582690508964",
-    "1587336585006026865",
-    "1587336587782393898",
-    "1587336589858574429",
-    "1587336592027295879"
+    "1587355456530030696",
+    "1587355460002914346",
+    "1587355462792388801",
+    "1587355466688897055"
   ],
   "top_price_sigs": {
-    "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
-      "sig": "73300000:77503140",
-      "since": 1798520617
-    },
-    "Malevolent greaves": {
-      "sig": "23812310:32175000",
-      "since": 1798520617
-    },
-    "Brooch of the gods": {
-      "sig": "74063900:77220000",
-      "since": 1798520617
-    },
-    "Anima Core legs of Zaros": {
-      "sig": "7665640:8761500",
-      "since": 1798520617
-    },
     "Robes of subjugation set (Pack)": {
-      "sig": "12554000:19119728",
-      "since": 1798520922
+      "sig": "11941336:19119727",
+      "since": 1798525423
+    },
+    "Zamorak godsword": {
+      "sig": "1014721:1781995",
+      "since": 1798525423
+    },
+    "Armadyl armour set (Pack)": {
+      "sig": "14101411:17839744",
+      "since": 1798525423
+    },
+    "Heart of the Warrior": {
+      "sig": "12059999:15347990",
+      "since": 1798525423
+    },
+    "Ancient elven ritual shard": {
+      "sig": "4004005:5743332",
+      "since": 1798525423
     }
   }
 }
