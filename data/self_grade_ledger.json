@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798572671,
+  "last_snap_ts": 1798580811,
   "pending": [
     {
       "id": "55339",
@@ -250,7 +250,7 @@
       "buy": 117031514,
       "sell": 123799163,
       "ts": 1798564372,
-      "min_low": 121500001,
+      "min_low": 121110999,
       "max_high": 128499999
     },
     {
@@ -269,7 +269,7 @@
       "sell": 4689034,
       "ts": 1798572671,
       "min_low": 4123223,
-      "max_high": 4698585
+      "max_high": 4750000
     },
     {
       "id": "48675",
@@ -322,7 +322,7 @@
       "buy": 5796,
       "sell": 6867,
       "ts": 1798572671,
-      "min_low": 4812,
+      "min_low": 4250,
       "max_high": 7000
     },
     {
@@ -332,7 +332,7 @@
       "sell": 4689034,
       "ts": 1798572671,
       "min_low": 4123223,
-      "max_high": 4698585
+      "max_high": 4750000
     },
     {
       "id": "48675",
@@ -448,7 +448,7 @@
       "buy": 263564019,
       "sell": 278141893,
       "ts": 1798572671,
-      "min_low": 265123124,
+      "min_low": 260000007,
       "max_high": 278635816
     },
     {
@@ -502,7 +502,7 @@
       "buy": 139555144,
       "sell": 154891624,
       "ts": 1798572671,
-      "min_low": 146251000,
+      "min_low": 140000001,
       "max_high": 154987554
     },
     {
@@ -513,6 +513,276 @@
       "ts": 1798572671,
       "min_low": 467000000,
       "max_high": 494999995
+    },
+    {
+      "id": "48682",
+      "name": "Primal starter",
+      "buy": 467958,
+      "sell": 514218,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4173,
+      "sell": 5527,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "8011",
+      "name": "Ardougne teleport (item)",
+      "buy": 12556,
+      "sell": 15262,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50167",
+      "name": "Large crate (timeworn components)",
+      "buy": 1565600,
+      "sell": 1738400,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2699,
+      "sell": 2966,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 342105,
+      "sell": 382939,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28627",
+      "name": "Tectonic energy",
+      "buy": 535700,
+      "sell": 565300,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44824",
+      "name": "Drakolith",
+      "buy": 3368,
+      "sell": 3651,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48682",
+      "name": "Primal starter",
+      "buy": 467958,
+      "sell": 514218,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4173,
+      "sell": 5527,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "8011",
+      "name": "Ardougne teleport (item)",
+      "buy": 12556,
+      "sell": 15262,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50167",
+      "name": "Large crate (timeworn components)",
+      "buy": 1565600,
+      "sell": 1738400,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2699,
+      "sell": 2966,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 342105,
+      "sell": 382939,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50803",
+      "name": "Timeworn tincture",
+      "buy": 25689,
+      "sell": 31210,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 12288,
+      "sell": 15357,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56132",
+      "name": "Elite Dracolich chaps",
+      "buy": 260260007,
+      "sell": 278141893,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 4004005,
+      "sell": 5743332,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12060002,
+      "sell": 15347990,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37032",
+      "name": "Zamorakian essence",
+      "buy": 1646783,
+      "sell": 2152636,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50162",
+      "name": "Small crate (historic components)",
+      "buy": 862305,
+      "sell": 936533,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59354",
+      "name": "Devourer's Guard",
+      "buy": 135557542,
+      "sell": 149970970,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43393",
+      "name": "Greater Barge ability codex",
+      "buy": 117031514,
+      "sell": 123799163,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43161",
+      "name": "Elite sirenic chaps",
+      "buy": 190247504,
+      "sell": 291494584,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52053",
+      "name": "Dark Shard of Leng",
+      "buy": 569209040,
+      "sell": 613801624,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59346",
+      "name": "Robe bottom of Tumeken's resplendence",
+      "buy": 418581811,
+      "sell": 464580309,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60551",
+      "name": "Masterwork ranged boots",
+      "buy": 66870299,
+      "sell": 74315593,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52931",
+      "name": "Abyssal scourge",
+      "buy": 52850978,
+      "sell": 56880886,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57185",
+      "name": "Zephyrium ore",
+      "buy": 11806,
+      "sell": 12756,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43391",
+      "name": "Greater Flurry ability codex",
+      "buy": 112617470,
+      "sell": 127942485,
+      "ts": 1798580811,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

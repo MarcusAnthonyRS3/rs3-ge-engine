@@ -1,4 +1,12 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798580811,2026-12-29 21:46 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,060,002 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
+1798580811,2026-12-29 21:46 UTC,HIGH_TICKET_DIP,Elite Dracolich chaps,P2P,"Bid 260,260,007 -> Fast 278,141,893 / Greedy 294,705,098 | Qty 4 | Net +49.28M (4.7%) | Vol 33/d | Reb 100%"
+1798580811,2026-12-29 21:46 UTC,HIGH_TICKET_DIP,Ancient elven ritual shard,P2P,"Bid 4,004,005 -> Fast 5,743,332 / Greedy 6,142,435 | Qty 8 | Net +13.00M (40.6%) | Vol 68/d | Reb 100%"
+1798580811,2026-12-29 21:46 UTC,HIGH_TICKET_DIP,Zamorakian essence,P2P,"Bid 1,646,783 -> Fast 2,152,636 / Greedy 2,816,396 | Qty 37 | Net +17.12M (28.1%) | Vol 251/d | Reb 85%"
+1798580811,2026-12-29 21:46 UTC,HIGH_TICKET_DIP,Small crate (historic components),P2P,"Bid 862,305 -> Fast 936,533 / Greedy 1,049,071 | Qty 56 | Net +3.11M (6.4%) | Vol 374/d | Reb 100%"
+1798580813,2026-12-29 21:46 UTC,FLASH_DUMP,Chocolate dust,F2P,"Dropped -85.4% vs 1h avg | Est Exit 1,980 (IB 1,980) | Low 290 (1h avg 1,987) | Est +3.14M (~1,902 fill of 9,998 lim) | Vol 15.4k/d"
+1798580811,2026-12-29 21:46 UTC,OFFER_UNDERCUT,Enhanced nightmare gauntlets,P2P,"[Main 1] Undercut at IB `31,438,253` (yours `33,000,000` | ⏱️ 19m). Edit Sell → `31,438,252`"
+1798580811,2026-12-29 21:46 UTC,OFFER_OUTBID,Berserker ring,P2P,"[Main 4] Outbid at IS `5,615,307` (yours `4,950,000` | ⏱️ 15m). Edit Buy → `5,615,308`"
 1798578597,2026-12-29 21:09 UTC,HIGH_TICKET_DIP,Greater Sonic Wave ability codex,P2P,"Bid 2,091,032 -> Fast 6,475,043 / Greedy 7,912,191 | Qty 2 | Net +8.51M (203.5%) | Vol 48/d | Reb 100%"
 1798578597,2026-12-29 21:09 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,060,002 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
 1798578597,2026-12-29 21:09 UTC,HIGH_TICKET_DIP,Ancient elven ritual shard,P2P,"Bid 4,004,005 -> Fast 5,743,332 / Greedy 6,142,435 | Qty 8 | Net +13.00M (40.6%) | Vol 68/d | Reb 100%"
@@ -91,11 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798565416,2026-12-29 17:30 UTC,OFFER_CANCEL_BUY,Luminite,F2P,[F2P 3] Unfilled 10.7h (>6h limit | Vol 751.0k/d) — cancel & redeploy slot
 1798564372,2026-12-29 17:12 UTC,HIGH_TICKET_DIP,Greater Sonic Wave ability codex,P2P,"Bid 2,091,032 -> Fast 6,475,043 / Greedy 7,912,191 | Qty 2 | Net +8.51M (203.5%) | Vol 48/d | Reb 100%"
 1798564372,2026-12-29 17:12 UTC,HIGH_TICKET_DIP,Heart of the Warrior,P2P,"Bid 12,060,002 -> Fast 15,347,990 / Greedy 21,482,010 | Qty 4 | Net +11.92M (24.7%) | Vol 32/d | Reb 100%"
-1798564372,2026-12-29 17:12 UTC,HIGH_TICKET_DIP,Zamorakian essence,P2P,"Bid 1,646,783 -> Fast 2,152,636 / Greedy 2,816,396 | Qty 37 | Net +17.12M (28.1%) | Vol 251/d | Reb 85%"
-1798564372,2026-12-29 17:12 UTC,HIGH_TICKET_DIP,Powerburst of sorcery (4),P2P,"Bid 50,750 -> Fast 85,607 / Greedy 96,094 | Qty 768 | Net +25.46M (65.3%) | Vol 5,125/d | Reb 70%"
-1798564372,2026-12-29 17:12 UTC,HIGH_TICKET_DIP,Black chinchompa,P2P,"Bid 1,358 -> Fast 2,027 / Greedy 2,607 | Qty 16557 | Net +10.41M (46.3%) | Vol 110.4k/d | Reb 100%"
-1798564372,2026-12-29 17:12 UTC,HIGH_TICKET_DIP,Demonic essence,P2P,"Bid 2,502,500 -> Fast 2,958,577 / Greedy 2,970,000 | Qty 21 | Net +8.34M (15.9%) | Vol 140/d | Reb 100%"
-1798564372,2026-12-29 17:12 UTC,ARB_ALERT,Robes of subjugation set (Pack) (⚡ INSTANT ARB),P2P,"Comps IB 11,958,687 (1x Hood of subjugation@IB `2.28M` / IS `2.18M` *(save 99k slow)* (Vol `253/d` · Lim `1` · `253x lim/d` · ⏱️ 3m) + 1x Garb of subjugation@IB `2.31M` / IS `1.80M` *(save 508k slow)* (Vol `270/d` · Lim `1` · `270x lim/d` · ⏱️ 2m) + 1x Gown of subjugation@IB `2.25M` / IS `2.00M` *(save 246k slow)* (Vol `276/d` · Lim `1` · `276x lim/d` · ⏱️ 3m) + 1x Boots of subjugation@IB `2.40M` / IS `2.39M` *(save 13k slow)* (Vol `233/d` · Lim `1` · `233x lim/d` · ⏱️ 2m) + 1x Gloves of subjugation@IB `2.18M` / IS `1.45M` *(save 726k slow)* (Vol `238/d` · Lim `1` · `238x lim/d` · ⏱️ 2m) + 1x Ward of subjugation@IB `548k` / IS `415k` *(save 132k slow)* (Vol `347/d` · Lim `1` · `347x lim/d` · ⏱️ 1m)) -> Finished Spread IS 18,347,214 / IB 17,663,457 ⚠️inv | Qty 1 | Net +5.18M (43.3%) | Vol 61/d"
-1798564372,2026-12-29 17:12 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 1] Undercut at IB `17,663,457` (yours `17,949,000` | ⏱️ 22m). Edit Sell → `17,663,456` | New Net **4.98M** (+40.4%)"
-1798564372,2026-12-29 17:12 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `7,500,000` (yours `8,599,000` | ⏱️ 33m). ⚠️ Chasing to `7,499,999` drops below break-even `7,779,221` (-3.6%) — **HOLD**."
-1798564372,2026-12-29 17:12 UTC,OFFER_CANCEL_BUY,Eternal magic wood spirit,F2P,[F2P 1] Unfilled 10.4h (>6h limit | Vol 120.2k/d) — cancel & redeploy slot

@@ -1,36 +1,36 @@
 {
   "version": "5.2.5",
-  "last_run_utc": "2026-12-29 21:09 UTC",
+  "last_run_utc": "2026-12-29 21:46 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1587578480751673485",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587587781935501599",
   "live_board_message_ids": [
-    "1587578467937951897",
-    "1587578470307733627",
-    "1587578473851916331",
-    "1587578476595257460",
-    "1587578480751673485"
+    "1587587772892586249",
+    "1587587774998126606",
+    "1587587777669759128",
+    "1587587779678703708",
+    "1587587781935501599"
   ],
   "top_price_sigs": {
-    "Anima Core helm of Zaros": {
-      "sig": "7610854:9147596",
-      "since": 1798578447
-    },
     "Robes of subjugation set (Pack)": {
       "sig": "12359684:17709120",
       "since": 1798578597
     },
-    "Zamorak godsword": {
-      "sig": "1017806:1782000",
-      "since": 1798578447
-    },
-    "Sirenic mask": {
-      "sig": "1013326:1485000",
-      "since": 1798578447
+    "Elite Dracolich chaps": {
+      "sig": "260260007:278141893",
+      "since": 1798580811
     },
     "Ancient elven ritual shard": {
       "sig": "4004005:5743332",
       "since": 1798572671
+    },
+    "Heart of the Warrior": {
+      "sig": "12060002:15347990",
+      "since": 1798580811
+    },
+    "Zamorakian essence": {
+      "sig": "1646783:2152636",
+      "since": 1798580811
     }
   }
 }
