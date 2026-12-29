@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798564372,
+  "last_snap_ts": 1798572671,
   "pending": [
     {
       "id": "6764",
@@ -7,7 +7,7 @@
       "buy": 363600,
       "sell": 472401,
       "ts": 1798554988,
-      "min_low": 350001,
+      "min_low": 289000,
       "max_high": 486000
     },
     {
@@ -71,7 +71,7 @@
       "sell": 4970,
       "ts": 1798554988,
       "min_low": 4666,
-      "max_high": 5003
+      "max_high": 5115
     },
     {
       "id": "6764",
@@ -79,7 +79,7 @@
       "buy": 363600,
       "sell": 472401,
       "ts": 1798554988,
-      "min_low": 350001,
+      "min_low": 289000,
       "max_high": 486000
     },
     {
@@ -196,7 +196,7 @@
       "buy": 67527347,
       "sell": 79724983,
       "ts": 1798554988,
-      "min_low": 83800000,
+      "min_low": 82630172,
       "max_high": 88000000
     },
     {
@@ -215,7 +215,7 @@
       "sell": 106545615,
       "ts": 1798554988,
       "min_low": 87702000,
-      "max_high": 104923691
+      "max_high": 110169875
     },
     {
       "id": "43393",
@@ -241,7 +241,7 @@
       "buy": 139555144,
       "sell": 155072032,
       "ts": 1798554988,
-      "min_low": 148111222,
+      "min_low": 147502000,
       "max_high": 161769417
     },
     {
@@ -323,7 +323,7 @@
       "sell": 4971,
       "ts": 1798564372,
       "min_low": 4666,
-      "max_high": 5003
+      "max_high": 5115
     },
     {
       "id": "29448",
@@ -458,7 +458,7 @@
       "sell": 2152636,
       "ts": 1798564372,
       "min_low": 1641000,
-      "max_high": 2225000
+      "max_high": 2225966
     },
     {
       "id": "54725",
@@ -522,6 +522,258 @@
       "ts": 1798564372,
       "min_low": 285008100,
       "max_high": 300000000
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4186090,
+      "sell": 4689034,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48675",
+      "name": "Blessed sand",
+      "buy": 4370,
+      "sell": 4930,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 4595,
+      "sell": 6019,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 712068,
+      "sell": 752613,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4156,
+      "sell": 5378,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15317",
+      "name": "Extreme defence (3)",
+      "buy": 8255,
+      "sell": 10142,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21621",
+      "name": "Fellstalk seed",
+      "buy": 5796,
+      "sell": 6867,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4186090,
+      "sell": 4689034,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48675",
+      "name": "Blessed sand",
+      "buy": 4370,
+      "sell": 4930,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 4595,
+      "sell": 6019,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 2005,
+      "sell": 2411,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4156,
+      "sell": 5378,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1149,
+      "sell": 1302,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "440",
+      "name": "Iron ore",
+      "buy": 441,
+      "sell": 484,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15317",
+      "name": "Extreme defence (3)",
+      "buy": 8255,
+      "sell": 10142,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 4004005,
+      "sell": 5743332,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12060002,
+      "sell": 15347990,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57442",
+      "name": "Demonic essence",
+      "buy": 2502500,
+      "sell": 2958577,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37032",
+      "name": "Zamorakian essence",
+      "buy": 1646783,
+      "sell": 2152636,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2091032,
+      "sell": 6475043,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56132",
+      "name": "Elite Dracolich chaps",
+      "buy": 263564019,
+      "sell": 278141893,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47930",
+      "name": "Double Escape codex",
+      "buy": 85190652,
+      "sell": 106545615,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52057",
+      "name": "Dark Sliver of Leng",
+      "buy": 573712701,
+      "sell": 629369862,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43161",
+      "name": "Elite sirenic chaps",
+      "buy": 190247504,
+      "sell": 291494584,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60572",
+      "name": "Masterwork ranged chaps",
+      "buy": 201101334,
+      "sell": 212813501,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59921",
+      "name": "Varanus's Mercy",
+      "buy": 222060176,
+      "sell": 244058609,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57158",
+      "name": "Ode to Deceit",
+      "buy": 139555144,
+      "sell": 154891624,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59346",
+      "name": "Robe bottom of Tumeken's resplendence",
+      "buy": 418581811,
+      "sell": 464580309,
+      "ts": 1798572671,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
