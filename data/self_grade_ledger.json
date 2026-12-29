@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798580811,
+  "last_snap_ts": 1798588611,
   "pending": [
     {
       "id": "26295",
@@ -53,7 +53,7 @@
       "sell": 10142,
       "ts": 1798572671,
       "min_low": 8004,
-      "max_high": 10000
+      "max_high": 10377
     },
     {
       "id": "21621",
@@ -134,7 +134,7 @@
       "sell": 10142,
       "ts": 1798572671,
       "min_low": 8004,
-      "max_high": 10000
+      "max_high": 10377
     },
     {
       "id": "43358",
@@ -143,7 +143,7 @@
       "sell": 5743332,
       "ts": 1798572671,
       "min_low": 4000005,
-      "max_high": 5926582
+      "max_high": 6180000
     },
     {
       "id": "51461",
@@ -304,7 +304,7 @@
       "buy": 342105,
       "sell": 382939,
       "ts": 1798580811,
-      "min_low": 336955,
+      "min_low": 336000,
       "max_high": 390000
     },
     {
@@ -376,7 +376,7 @@
       "buy": 342105,
       "sell": 382939,
       "ts": 1798580811,
-      "min_low": 336955,
+      "min_low": 336000,
       "max_high": 390000
     },
     {
@@ -413,7 +413,7 @@
       "sell": 5743332,
       "ts": 1798580811,
       "min_low": 4000005,
-      "max_high": 5926582
+      "max_high": 6180000
     },
     {
       "id": "51461",
@@ -522,6 +522,267 @@
       "ts": 1798580811,
       "min_low": 131867728,
       "max_high": 141954127
+    },
+    {
+      "id": "48675",
+      "name": "Blessed sand",
+      "buy": 4345,
+      "sell": 4910,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35754",
+      "name": "Perfect juju fishing flask (6)",
+      "buy": 218685,
+      "sell": 290406,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 441413,
+      "sell": 470508,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 341400,
+      "sell": 384600,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4186090,
+      "sell": 4689027,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 464,
+      "sell": 531,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1617",
+      "name": "Uncut diamond",
+      "buy": 975,
+      "sell": 1102,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2448",
+      "name": "Super antipoison (4)",
+      "buy": 5162,
+      "sell": 6352,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48675",
+      "name": "Blessed sand",
+      "buy": 4345,
+      "sell": 4910,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35754",
+      "name": "Perfect juju fishing flask (6)",
+      "buy": 218685,
+      "sell": 290406,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 441413,
+      "sell": 470508,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40310",
+      "name": "Key to the Crossing",
+      "buy": 341400,
+      "sell": 384600,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4186090,
+      "sell": 4689027,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 464,
+      "sell": 531,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1617",
+      "name": "Uncut diamond",
+      "buy": 975,
+      "sell": 1102,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2448",
+      "name": "Super antipoison (4)",
+      "buy": 5162,
+      "sell": 6352,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6583",
+      "name": "Ring of stone",
+      "buy": 1023493,
+      "sell": 2473020,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 1019300,
+      "sell": 1485000,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68741071,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12060003,
+      "sell": 15574857,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 4004005,
+      "sell": 5743332,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47282",
+      "name": "Large bladed rune salvage",
+      "buy": 24373,
+      "sell": 26953,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21622",
+      "name": "Morchella mushroom",
+      "buy": 5506,
+      "sell": 8098,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37034",
+      "name": "Anima Core helm of Zaros",
+      "buy": 7607966,
+      "sell": 8315998,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31869",
+      "name": "Ring of death",
+      "buy": 31002005,
+      "sell": 32666729,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52057",
+      "name": "Dark Sliver of Leng",
+      "buy": 573712701,
+      "sell": 630491973,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43393",
+      "name": "Greater Barge ability codex",
+      "buy": 117068834,
+      "sell": 123799163,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59354",
+      "name": "Devourer's Guard",
+      "buy": 135557542,
+      "sell": 150082743,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60115",
+      "name": "Festive aurora Santa hat",
+      "buy": 319515937,
+      "sell": 370468717,
+      "ts": 1798588611,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
