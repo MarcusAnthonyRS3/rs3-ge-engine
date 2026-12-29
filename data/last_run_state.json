@@ -1,24 +1,28 @@
 {
   "version": "5.2.5",
-  "last_run_utc": "2026-12-29 09:31 UTC",
+  "last_run_utc": "2026-12-29 10:29 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587402679850770535",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587417341665214536",
   "live_board_message_ids": [
-    "1587402670992396310",
-    "1587402673093869670",
-    "1587402675002146838",
-    "1587402677350834298",
-    "1587402679850770535"
+    "1587417332785877124",
+    "1587417335004668106",
+    "1587417337252810764",
+    "1587417339484307580",
+    "1587417341665214536"
   ],
   "top_price_sigs": {
-    "Anima Core legs of Zaros": {
-      "sig": "7467033:8513992",
-      "since": 1798536682
-    },
     "Robes of subjugation set (Pack)": {
-      "sig": "12182167:17486822",
-      "since": 1798536682
+      "sig": "12305018:18334800",
+      "since": 1798540178
+    },
+    "Sirenic mask": {
+      "sig": "1009056:1485000",
+      "since": 1798540178
+    },
+    "Catalyst aura token": {
+      "sig": "55055003:68705659",
+      "since": 1798540178
     },
     "Heart of the Warrior": {
       "sig": "12059999:15347990",
@@ -27,10 +31,6 @@
     "Small crate (classic components)": {
       "sig": "2913911:3146132",
       "since": 1798533718
-    },
-    "Spirit attraction potion (4)": {
-      "sig": "103442:113686",
-      "since": 1798531290
     }
   }
 }
