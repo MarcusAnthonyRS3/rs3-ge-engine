@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.1"
+VERSION = "5.2.2"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -2818,11 +2818,16 @@ def build_high_ticket_radar(
     # Comprehensive Conversion & Arbitrage Engine (Assembly, Sets, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine, Unf)
     conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, volumes=volumes)
     for cp in conv_plays:
-        if cp["slow_net_total"] >= min_net_gp and cp["slow_roi"] >= 0.025:
+        _u_inst = int(cp.get("inst_net_unit", 0))
+        _u_slow = int(cp.get("slow_net_unit", 0))
+        _u_best = max(_u_inst, _u_slow)
+        _is_floor_ok = bool(cp.get("is_floor_safe", False))
+        _qual_unit = (_u_best >= 500_000 and cp["slow_roi"] >= 0.025) or (_is_floor_ok and _u_inst >= 300_000 and cp["inst_roi"] >= 0.10)
+        if _qual_unit:
             is_thin = bool(cp.get("thin_spread", False))
-            is_floor_ok = bool(cp.get("is_floor_safe", False))
-            is_inst = (not is_thin) and is_floor_ok and cp["inst_net_total"] >= max(2_000_000, min_net_gp) and cp["inst_roi"] >= 0.02
-            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else ("🧩 SLOW-SELL ARB" if cp["inst_net_total"] >= min_net_gp else cp["signal"]))
+            is_floor_ok = _is_floor_ok
+            is_inst = (not is_thin) and is_floor_ok and _u_inst >= 300_000 and cp["inst_roi"] >= 0.02
+            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else ("🧩 SLOW-SELL ARB" if _u_inst >= 500_000 else cp["signal"]))
             comp_ib_unit = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
             row = [
                 now_str,
@@ -3072,27 +3077,27 @@ def evaluate_all_conversions(
         ib_after_tax = (f_hi - rs3_ge_tax(f_hi, sell_out_id)) if (f_hi > 0 and piece_sells is None) else int(f_hi * 0.98)
         base_cost_u = inst_cost_u if inst_cost_u > 0 else slow_cost_u
         if f_lo > 0 and base_cost_u > 0:
-            q_net_tot = (is_floor_after_tax - base_cost_u) * qty
-            q_roi = (is_floor_after_tax - base_cost_u) / float(base_cost_u)
-            q_sign = "+" if q_net_tot >= 0 else ""
+            q_net_u = is_floor_after_tax - base_cost_u
+            q_roi = q_net_u / float(base_cost_u)
+            q_sign = "+" if q_net_u >= 0 else ""
             q_slow_bit = ""
             if slow_cost_u > 0 and slow_cost_u < base_cost_u:
-                qs_net = (is_floor_after_tax - slow_cost_u) * qty
-                qs_roi = (is_floor_after_tax - slow_cost_u) / float(slow_cost_u)
-                q_slow_bit = f" (Slow-Comps: **{('+' if qs_net >= 0 else '')}{fmt_gp(qs_net)}**, {qs_roi*100:+.1f}%)"
-            quick_tag = f"QuickSell: Dump @ IS `{fmt_gp(f_lo)}`: **{q_sign}{fmt_gp(q_net_tot)}** ({q_roi*100:+.2f}%){q_slow_bit}"
+                qs_net_u = is_floor_after_tax - slow_cost_u
+                qs_roi = qs_net_u / float(slow_cost_u)
+                q_slow_bit = f" (Slow-Comps: **{('+' if qs_net_u >= 0 else '')}{fmt_gp(qs_net_u)}/ea**, {qs_roi*100:+.1f}%)"
+            quick_tag = f"QuickSell: Dump @ IS `{fmt_gp(f_lo)}`: **{q_sign}{fmt_gp(q_net_u)}/ea** ({q_roi*100:+.2f}%){q_slow_bit}"
         else:
             quick_tag = "QuickSell: Dump @ IS `N/A`"
         if f_hi > 0 and base_cost_u > 0:
-            s_net_tot = (ib_after_tax - base_cost_u) * qty
-            s_roi = (ib_after_tax - base_cost_u) / float(base_cost_u)
-            s_sign = "+" if s_net_tot >= 0 else ""
+            s_net_u = ib_after_tax - base_cost_u
+            s_roi = s_net_u / float(base_cost_u)
+            s_sign = "+" if s_net_u >= 0 else ""
             s_slow_bit = ""
             if slow_cost_u > 0 and slow_cost_u < base_cost_u:
-                ss_net = (ib_after_tax - slow_cost_u) * qty
-                ss_roi = (ib_after_tax - slow_cost_u) / float(slow_cost_u)
-                s_slow_bit = f" (Slow-Comps: **{('+' if ss_net >= 0 else '')}{fmt_gp(ss_net)}**, {ss_roi*100:+.1f}%)"
-            slow_tag = f"SlowSell: @ IB `{fmt_gp(f_hi)}`: **{s_sign}{fmt_gp(s_net_tot)}** ({s_roi*100:+.2f}%){s_slow_bit}"
+                ss_net_u = ib_after_tax - slow_cost_u
+                ss_roi = ss_net_u / float(slow_cost_u)
+                s_slow_bit = f" (Slow-Comps: **{('+' if ss_net_u >= 0 else '')}{fmt_gp(ss_net_u)}/ea**, {ss_roi*100:+.1f}%)"
+            slow_tag = f"SlowSell: @ IB `{fmt_gp(f_hi)}`: **{s_sign}{fmt_gp(s_net_u)}/ea** ({s_roi*100:+.2f}%){s_slow_bit}"
         else:
             slow_tag = "SlowSell: @ IB `N/A`"
         # Auto-generate 1-line Play call (identify biggest slow-buy saving component)
@@ -3112,7 +3117,7 @@ def evaluate_all_conversions(
         else:
             comp_tot_tag = f"Comps IB: {part_ib_desc}"
         spread_tag = f"Finished Spread: {finished_spread}" + (" [THIN]" if thin_spread else "")
-        inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u * qty)} ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
+        inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u)}/ea ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
         vol_tag = f"Vol {fmt_daily_vol(out_dvol)}"
         notes = " | ".join(x for x in [comp_tot_tag, spread_tag, quick_tag, slow_tag, play_tip, inst_tag, vol_tag] if x)
         plays.append({
@@ -3156,7 +3161,7 @@ def evaluate_all_conversions(
             continue
         slow_cost = 0
         inst_cost = 0
-        lim_sets = 10
+        lim_sets = 5 if "godsword" in out_name.lower() else 10
         ok = True
         desc_parts_ib = []
         inv_names = [out_name]
@@ -5489,7 +5494,7 @@ def main() -> None:
                 else:
                     win_pct = 64 if dvol_n >= 20 else 56
                 play_part = next((p.replace("Play:", "").strip() for p in note_parts if p.startswith("Play:")), "")
-                line = f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win** | ×{r[7]} | Vol `{r[15]}`)"
+                line = f"• **{r[3]}** (`{r[1]}` | **~{win_pct}% Win** | 4h Lim ×{r[7]} | Vol `{r[15]}`)"
                 if quick_part:
                     line += f"\n  · Quick Sell ({quick_part})"
                 if slow_part:
@@ -5499,24 +5504,24 @@ def main() -> None:
                 line += f"\n  · Finished Spread: `{spread_part}`"
                 if comp_ib_part:
                     line += "\n" + format_components_multiline(comp_ib_part)
-                # Align Highest-Odds Pick profit 1-to-1 with the Quick Sell (instant) or Slow Sell figure on the card
-                disp_net_v = net_v
+                # v5.2.2: Always report & rank non-decant ARBs by PER-1-ITEM/SET net profit (never multiplied by x5/x10)
+                _qty_u = max(1, int(parse_num(r[7], 1)))
+                disp_net_v = int(net_v // _qty_u)
                 try:
                     _comp_cost_u = int(parse_num(r[4], 0))
-                    _qty_u = max(1, int(parse_num(r[7], 1)))
                     _fin_ib_u = 0
                     if " / IB " in spread_part:
                         _ib_tok = spread_part.split(" / IB ")[1].split()[0].strip()
                         _fin_ib_u = int(parse_num(_ib_tok, 0))
-                    if is_inst and is_floor_ok and fin_is_val > 0 and _comp_cost_u > 0:
+                    if _fin_ib_u > 0 and _comp_cost_u > 0:
+                        _s_net_u = _fin_ib_u - int(_fin_ib_u * 0.02) - _comp_cost_u
+                        if _s_net_u > 0:
+                            disp_net_v = _s_net_u
+                    elif is_inst and is_floor_ok and fin_is_val > 0 and _comp_cost_u > 0:
                         _eff_is_u = min(fin_is_val, _fin_ib_u) if _fin_ib_u > 0 else fin_is_val
-                        _q_net = (_eff_is_u - int(_eff_is_u * 0.02) - _comp_cost_u) * _qty_u
-                        if _q_net > 0:
-                            disp_net_v = _q_net
-                    elif _fin_ib_u > 0 and _comp_cost_u > 0:
-                        _s_net = (_fin_ib_u - int(_fin_ib_u * 0.02) - _comp_cost_u) * _qty_u
-                        if _s_net > 0:
-                            disp_net_v = _s_net
+                        _q_net_u = _eff_is_u - int(_eff_is_u * 0.02) - _comp_cost_u
+                        if _q_net_u > 0:
+                            disp_net_v = _q_net_u
                 except Exception:
                     pass
                 if r[2] in recipe_craft_buckets:
@@ -6046,7 +6051,7 @@ def main() -> None:
             elif _is_locked:
                 _rem_s = max(0, int(_unlock_ts_map.get(_anorm, now_ts + 3600)) - now_ts)
                 _prefix = f"⏳ {_rem_s // 3600}h {(_rem_s % 3600) // 60}m · "
-            _fname = f"{_prefix}{_anm} (+{fmt_gp(_an)} | ~{_aw}% Win)"[:250]
+            _fname = f"{_prefix}{_anm} (+{fmt_gp(_an)}/ea | ~{_aw}% Win)"[:250]
             _fval = _safe_truncate_md(_link_bold_items_in_text(_atxt, _board_n2id), 1000)
             _arb_menu_cands.append((1 if (_is_prio and not _is_locked) else 0, _aw, _an, _fname, _fval))
 
@@ -6077,7 +6082,7 @@ def main() -> None:
             _dfval = _safe_truncate_md(_link_bold_items_in_text(_dtxt, _board_n2id), 1000)
             _dec_fields.append({"name": _dfname, "value": _dfval, "inline": False})
 
-        sticky_footer = "v5.2.1 Quant Action Desk + Full-Detail ARB Menus + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        sticky_footer = "v5.2.2 Quant Action Desk + Per-Unit ARB Menu + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
         boards_to_post: List[Dict[str, Any]] = [
             {
                 "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
@@ -6089,7 +6094,7 @@ def main() -> None:
         ]
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"⚡ ARB MENU: SETS, ASSEMBLY & DUST ({len(_arb_menu_cands)} live | {now_cst})",
-            base_desc="Full component prices, spreads & Quick/Slow exits (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
+            base_desc="Ranked by **per-1-item/set** net GP with full component prices & spreads (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
             fields_list=_arb_fields,
             footer_txt="Auto-updated every run | 2% RS3 GE tax included",
             color_hex=0xF1C40F,
