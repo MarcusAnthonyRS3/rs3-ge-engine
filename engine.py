@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.5"
+VERSION = "5.2.6"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -932,9 +932,11 @@ def upsert_watchdog_sticky_embed(
     footer_text: str,
     color: int = 0x2ECC71,
     existing_msg_id: Optional[str] = None,
+    replace_message: bool = False,
 ) -> Optional[str]:
-    """Edit the sticky Watchdog Discord embed in place via PATCH (silent, zero spam).
-    Creates a new silent embed (flags=4096) only if no message exists yet or the old one was deleted (404).
+    """Maintain strictly 1 self-replacing Watchdog Discord embed (silent flags=4096, zero spam).
+    - When replace_message=True (slot actions changed): DELETE old message and POST 1 fresh card at the bottom.
+    - When replace_message=False (unchanged heartbeat): PATCH existing message silently in place.
     """
     if not webhook_url:
         return existing_msg_id
@@ -950,6 +952,22 @@ def upsert_watchdog_sticky_embed(
     }
     if footer_text:
         embed_obj["footer"] = {"text": str(footer_text)[:2048]}
+
+    if existing_msg_id and replace_message:
+        del_req = urllib.request.Request(
+            f"{base_url}/messages/{existing_msg_id}",
+            headers={"User-Agent": USER_AGENT},
+            method="DELETE",
+        )
+        try:
+            with urllib.request.urlopen(del_req, timeout=15) as resp:
+                resp.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                print(f"[WARN] Watchdog DELETE {existing_msg_id} failed ({exc.code}): {exc}")
+        except Exception as exc:
+            print(f"[WARN] Watchdog DELETE {existing_msg_id} error: {exc}")
+        existing_msg_id = None
 
     if existing_msg_id:
         patch_payload = json.dumps({"embeds": [embed_obj]}).encode("utf-8")
@@ -5143,6 +5161,9 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     "inline": False,
                 })
 
+            # Single self-replacing Watchdog (v5.2.6): zero separate spam posts.
+            # Delete + repost 1 fresh silent card when actions change; PATCH in place on unchanged heartbeats.
+            action_changed = bool(cur_sig != prev_sig)
             if webhook:
                 old_wd_mid = str(wd_state.get("watchdog_message_id", "") or "").strip() or None
                 new_wd_mid = upsert_watchdog_sticky_embed(
@@ -5150,37 +5171,18 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     title=f"🛡️ LIVE GE SLOTS WATCHDOG — RS3 GE Engine v{VERSION}",
                     description=hb_line,
                     fields=wd_fields,
-                    footer_text="Sticky live Watchdog (silent 60s in-place edit) | Buzzes separately ONLY when a real action triggers",
+                    footer_text="Single self-replacing Watchdog (v5.2.6) | Replaces itself on change; silent PATCH when unchanged",
                     color=card_color,
                     existing_msg_id=old_wd_mid,
+                    replace_message=bool(old_wd_mid and action_changed),
                 )
                 if new_wd_mid and new_wd_mid != old_wd_mid:
                     wd_state["watchdog_message_id"] = new_wd_mid
                     state_dirty = True
 
-            # Smart buzzing (v5.0.0): ONLY buzz @user on real actionable moves (>=4% ROI, ignore HOLDs)
-            actionable_alerts = [
-                ln for ln in offer_discord
-                if "HOLD — BELOW BREAK-EVEN" not in ln and "HOLD/CANCEL" not in ln and "HOLD — ROI < 4%" not in ln
-            ]
-            new_pings: List[str] = []
-            for line in actionable_alerts:
-                # Strip ticking '⏱️ Xm' age and use deterministic MD5 so Watchdog never re-posts every minute
-                _clean_wd_line = re.sub(r"⏱️[^)|]*", "", line).strip()
-                wkey = "wd:" + hashlib.md5(_clean_wd_line.encode("utf-8")).hexdigest()[:12]
-                if now_ts - int(alert_state.get(wkey, 0)) >= 1800:
-                    new_pings.append(line)
-                    alert_state[wkey] = now_ts
-            if new_pings and webhook and not cfg.get("mute_stop_loss_alerts", False):
-                hdr = f"🚨 **60s Watchdog Action Required — All Slots Evaluated ({now_cst_short})**"
-                body = f"{hdr}\n" + "\n".join(all_wd_lines if all_wd_lines else new_pings)
-                if ping_uid:
-                    body = f"<@{ping_uid}>\n{body}"
-                post_discord(webhook, body)
-                save_json(ALERT_STATE_PATH, alert_state)
             if state_dirty:
                 save_json(WATCHDOG_STATE_PATH, wd_state)
-            print(f"[Watchdog cycle {cycle}] {now_str} | needs_action={needs_action} | new_pings={len(new_pings)} | sticky_id={wd_state.get('watchdog_message_id')}")
+            print(f"[Watchdog cycle {cycle}] {now_str} | needs_action={needs_action} | replaced={bool(action_changed)} | sticky_id={wd_state.get('watchdog_message_id')}")
         else:
             print(f"[Watchdog cycle {cycle}] {now_str} | /latest fetch failed")
 
@@ -6140,7 +6142,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.2.5 Quant Action Desk (Bottom-First) + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        sticky_footer = "v5.2.6 Quant Action Desk (Bottom-First) + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV | 6h/24h/48h learning"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
