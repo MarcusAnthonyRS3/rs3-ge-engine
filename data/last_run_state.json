@@ -1,35 +1,35 @@
 {
   "version": "5.2.2",
-  "last_run_utc": "2026-12-29 06:23 UTC",
+  "last_run_utc": "2026-12-29 06:31 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587355456530030696",
+  "urgent_dips": 4,
+  "live_board_message_id": "1587357411868549272",
   "live_board_message_ids": [
-    "1587355456530030696",
-    "1587355460002914346",
-    "1587355462792388801",
-    "1587355466688897055"
+    "1587357411868549272",
+    "1587357414364028979",
+    "1587357416708767815",
+    "1587357418969497621"
   ],
   "top_price_sigs": {
     "Robes of subjugation set (Pack)": {
-      "sig": "11941336:19119727",
-      "since": 1798525423
+      "sig": "11814898:19119727",
+      "since": 1798525889
     },
     "Zamorak godsword": {
       "sig": "1014721:1781995",
       "since": 1798525423
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "14101411:17839744",
-      "since": 1798525423
+    "Sirenic mask": {
+      "sig": "994601:1485000",
+      "since": 1798525889
     },
     "Heart of the Warrior": {
       "sig": "12059999:15347990",
       "since": 1798525423
     },
-    "Ancient elven ritual shard": {
-      "sig": "4004005:5743332",
-      "since": 1798525423
+    "Small crate (classic components)": {
+      "sig": "2913911:3146132",
+      "since": 1798525889
     }
   }
 }
