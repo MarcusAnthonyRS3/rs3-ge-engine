@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.0"
+VERSION = "5.2.1"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -5978,7 +5978,8 @@ def main() -> None:
             },
         ]
 
-        # v5.2.0: Build Always-On Full Arbitrage Menu (Board 2) so Ammon can crank out all live ARBs anytime
+        # v5.2.1: Build Always-On Full Arbitrage Menus (Board 2: Set/Assembly/Dust + Board 3: Decant)
+        # Each ARB gets its own embed field with FULL component prices, Quick/Slow sell targets & spreads!
         _repeatable_priority = {
             "robes of subjugation set",
             "bandos armour set",
@@ -5989,51 +5990,94 @@ def main() -> None:
             "bandos godsword",
         }
         _unlock_ts_map = alert_state.get("buy_limit_unlock_ts") or {}
-        _arb_menu_lines: List[str] = []
-        _arb_menu_cands: List[Tuple[int, int, int, str]] = []  # (is_priority_ready, win_pct, net_gp, compact_line)
+
+        def _pack_fields_into_boards(
+            base_title: str,
+            base_desc: str,
+            fields_list: List[Dict[str, Any]],
+            footer_txt: str,
+            color_hex: int,
+            max_embed_chars: int = 5400,
+        ) -> List[Dict[str, Any]]:
+            """Split fields safely across 1+ Discord embeds so total embed length never exceeds 6,000 chars."""
+            if not fields_list:
+                return [{
+                    "title": base_title,
+                    "description": base_desc,
+                    "fields": [{"name": "Status", "value": "No qualifying plays right now.", "inline": False}],
+                    "footer_text": footer_txt,
+                    "color": color_hex,
+                }]
+            packed: List[List[Dict[str, Any]]] = []
+            cur_batch: List[Dict[str, Any]] = []
+            cur_len = len(base_title) + len(base_desc) + len(footer_txt) + 40
+            for fld in fields_list:
+                flen = len(fld["name"]) + len(fld["value"]) + 10
+                if cur_batch and (cur_len + flen > max_embed_chars or len(cur_batch) >= 20):
+                    packed.append(cur_batch)
+                    cur_batch = []
+                    cur_len = len(base_title) + len(footer_txt) + 60
+                cur_batch.append(fld)
+                cur_len += flen
+            if cur_batch:
+                packed.append(cur_batch)
+            out_boards: List[Dict[str, Any]] = []
+            tot_p = len(packed)
+            for idx_p, fbatch in enumerate(packed, 1):
+                t_str = base_title if tot_p == 1 else f"{base_title} ({idx_p}/{tot_p})"
+                out_boards.append({
+                    "title": t_str,
+                    "description": base_desc if idx_p == 1 else "",
+                    "fields": fbatch,
+                    "footer_text": footer_txt,
+                    "color": color_hex,
+                })
+            return out_boards
+
+        # 1) Set / Assembly / Godsword / Dust ARBs — full details per item
+        _arb_menu_cands: List[Tuple[int, int, int, str, str]] = []  # (is_prio_ready, win_pct, net_gp, field_name, field_val)
         for _aw, _an, _anm, _atxt in (arb_items + recipe_items):
             _anorm = _norm_ge_item_name(_anm)
             _is_prio = any(_pk in _anorm for _pk in _repeatable_priority)
             _is_locked = _anorm in buy_limit_locked_names
-            _badge = ""
+            _prefix = ""
             if _is_prio and not _is_locked:
-                _badge = "🔥 **READY** · "
+                _prefix = "🔥 READY · "
             elif _is_locked:
                 _rem_s = max(0, int(_unlock_ts_map.get(_anorm, now_ts + 3600)) - now_ts)
-                _badge = f"⏳ `{_rem_s // 3600}h {(_rem_s % 3600) // 60}m` · "
-            # Extract first line summary cleanly
-            _first_ln = _atxt.split("\n")[0].lstrip("• ").strip()
-            _compact_ln = f"• {_badge}{_link_bold_items_in_text(_first_ln, _board_n2id)} → **+{fmt_gp(_an)}**"
-            _arb_menu_cands.append((1 if (_is_prio and not _is_locked) else 0, _aw, _an, _compact_ln))
+                _prefix = f"⏳ {_rem_s // 3600}h {(_rem_s % 3600) // 60}m · "
+            _fname = f"{_prefix}{_anm} (+{fmt_gp(_an)} | ~{_aw}% Win)"[:250]
+            _fval = _safe_truncate_md(_link_bold_items_in_text(_atxt, _board_n2id), 1000)
+            _arb_menu_cands.append((1 if (_is_prio and not _is_locked) else 0, _aw, _an, _fname, _fval))
 
         _arb_menu_cands.sort(key=lambda x: (x[0], x[2], x[1]), reverse=True)
-        _arb_menu_lines = [x[3] for x in _arb_menu_cands[:10]]
-
-        # Also list any locked repeatable priority arbs so Ammon sees their exact 4h reset countdown
-        for _pk in sorted(_repeatable_priority):
-            if _pk in buy_limit_locked_names and not any(_pk in _ln.lower() for _ln in _arb_menu_lines):
-                _rem_s = max(0, int(_unlock_ts_map.get(_pk, now_ts + 3600)) - now_ts)
-                _arb_menu_lines.append(f"• ⏳ **{_pk.title()}** — 4h limit resets in ~`{_rem_s // 3600}h {(_rem_s % 3600) // 60}m`")
-
-        _dec_menu_lines: List[str] = []
-        for _dw, _dn, _dnm, _dtxt in sorted(dec_items, key=lambda x: x[1], reverse=True)[:8]:
-            _d_first = _dtxt.split("\n")[0].lstrip("• ").strip()
-            _dec_menu_lines.append(f"• {_link_bold_items_in_text(_d_first, _board_n2id)}")
-
-        arb_board_fields: List[Dict[str, Any]] = [
-            {
-                "name": f"⚡ SET / ASSEMBLY / GODSWORD / DUST ARBs ({len(_arb_menu_cands)} live)",
-                "value": _safe_truncate_md("\n".join(_arb_menu_lines), 1000) or "No qualifying set/assembly/dust ARBs right now.",
-                "inline": False,
-            },
-            {
-                "name": f"🧪 POTION & FLASK DECANT ARBs ({len(dec_items)} live ≥ 500k)",
-                "value": _safe_truncate_md("\n".join(_dec_menu_lines), 1000) or "No qualifying decant ARBs ≥ 500k right now.",
-                "inline": False,
-            },
+        _arb_fields: List[Dict[str, Any]] = [
+            {"name": x[3], "value": x[4], "inline": False}
+            for x in _arb_menu_cands[:10]
         ]
 
-        sticky_footer = "v5.2.0 Quant Action Desk + Full ARB Menu + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        # Append cooldown notice for any locked repeatable priority arbs not already shown
+        _locked_notes: List[str] = []
+        for _pk in sorted(_repeatable_priority):
+            if _pk in buy_limit_locked_names and not any(_pk in f["name"].lower() for f in _arb_fields):
+                _rem_s = max(0, int(_unlock_ts_map.get(_pk, now_ts + 3600)) - now_ts)
+                _locked_notes.append(f"• ⏳ **{_pk.title()}** — resets in ~`{_rem_s // 3600}h {(_rem_s % 3600) // 60}m`")
+        if _locked_notes:
+            _arb_fields.append({
+                "name": "⏳ On 4-Hour Buy-Limit Cooldown",
+                "value": _safe_truncate_md("\n".join(_locked_notes), 1000),
+                "inline": False,
+            })
+
+        # 2) Potion & Flask Decant ARBs — full step-by-step details per item
+        _dec_sorted = sorted(dec_items, key=lambda x: x[1], reverse=True)
+        _dec_fields: List[Dict[str, Any]] = []
+        for _dw, _dn, _dnm, _dtxt in _dec_sorted[:10]:
+            _dfname = f"🧪 {_dnm} (+{fmt_gp(_dn)} | ~{_dw}% Win)"[:250]
+            _dfval = _safe_truncate_md(_link_bold_items_in_text(_dtxt, _board_n2id), 1000)
+            _dec_fields.append({"name": _dfname, "value": _dfval, "inline": False})
+
+        sticky_footer = "v5.2.1 Quant Action Desk + Full-Detail ARB Menus + Inventory Optimizer | OFI+Z+Floor+EV | 6h/24h/48h learning"
         boards_to_post: List[Dict[str, Any]] = [
             {
                 "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
@@ -6042,15 +6086,21 @@ def main() -> None:
                 "footer_text": sticky_footer,
                 "color": 0x2ECC71,
             },
-            {
-                "title": f"⚡ ARBITRAGE MENU — Crank Out Anytime ({now_cst})",
-                "description": "All live profitable ARBs ranked by net GP (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
-                "fields": arb_board_fields,
-                "footer_text": "Auto-updated every run | Flask decanting unlocked (As a First Resort) | 2% RS3 GE tax included",
-                "color": 0xF1C40F,
-            },
         ]
-
+        boards_to_post.extend(_pack_fields_into_boards(
+            base_title=f"⚡ ARB MENU: SETS, ASSEMBLY & DUST ({len(_arb_menu_cands)} live | {now_cst})",
+            base_desc="Full component prices, spreads & Quick/Slow exits (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
+            fields_list=_arb_fields,
+            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
+            color_hex=0xF1C40F,
+        ))
+        boards_to_post.extend(_pack_fields_into_boards(
+            base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
+            base_desc="Step-by-step vial & flask decant plays ranked by net GP (Flask decanting unlocked via As a First Resort).",
+            fields_list=_dec_fields,
+            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
+            color_hex=0x9B59B6,
+        ))
         old_board_ids = prev_state.get("live_board_message_ids") or []
         if not old_board_ids and prev_state.get("live_board_message_id"):
             old_board_ids = [prev_state.get("live_board_message_id")]
