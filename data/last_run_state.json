@@ -1,15 +1,14 @@
 {
-  "version": "5.2.1",
-  "last_run_utc": "2026-12-29 03:43 UTC",
+  "version": "5.2.2",
+  "last_run_utc": "2026-12-29 03:49 UTC",
   "roster_count": 239,
-  "urgent_dips": 9,
-  "live_board_message_id": "1587315123973001230",
+  "urgent_dips": 7,
+  "live_board_message_id": "1587316749030658231",
   "live_board_message_ids": [
-    "1587315123973001230",
-    "1587315126334136342",
-    "1587315128020504731",
-    "1587315130411253803",
-    "1587315133611245622"
+    "1587316749030658231",
+    "1587316751518142636",
+    "1587316753518825608",
+    "1587316756442255462"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
@@ -20,17 +19,17 @@
       "sig": "7662773:8811000",
       "since": 1798515809
     },
+    "Robes of subjugation set (Pack)": {
+      "sig": "12046359:18163741",
+      "since": 1798516195
+    },
     "Zamorak godsword": {
       "sig": "1014721:1781995",
       "since": 1798515809
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "12156025:18163741",
-      "since": 1798515809
-    },
-    "Armadyl godsword": {
-      "sig": "4058352:4705427",
-      "since": 1798515809
+    "Ancient elven ritual shard": {
+      "sig": "4004005:5743332",
+      "since": 1798516195
     }
   }
 }
