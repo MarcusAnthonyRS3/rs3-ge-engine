@@ -1,32 +1,32 @@
 {
   "version": "5.1.3",
-  "last_run_utc": "2026-12-28 23:46 UTC",
+  "last_run_utc": "2026-12-29 00:43 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587255490608631829",
+  "urgent_dips": 6,
+  "live_board_message_id": "1587269930380820521",
   "live_board_message_ids": [
-    "1587255490608631829"
+    "1587269930380820521"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
-      "sig": "74000000:77467500",
-      "since": 1798501590
+      "sig": "74000000:77408100",
+      "since": 1798505034
     },
     "Zamorak godsword": {
-      "sig": "989734:1782000",
-      "since": 1798501590
+      "sig": "989734:1781995",
+      "since": 1798505034
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "11528513:18018000",
-      "since": 1798501590
+      "sig": "11423683:19119728",
+      "since": 1798505034
     },
     "Armadyl godsword": {
-      "sig": "4058352:4705427",
-      "since": 1798501590
+      "sig": "4092998:4705427",
+      "since": 1798505034
     },
-    "Saradomin godsword": {
-      "sig": "1357278:1707750",
-      "since": 1798501590
+    "Heart of the Warrior": {
+      "sig": "12059999:15574857",
+      "since": 1798505034
     }
   }
 }
