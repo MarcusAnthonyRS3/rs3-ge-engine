@@ -458,16 +458,17 @@
       "floor_dist": "",
       "est_net_gp": 8471430,
       "roi_pct": 4.22,
-      "min_low": 1013803,
+      "min_low": 1010000,
       "max_high": 1199999,
-      "buy_hit": false,
+      "buy_hit": true,
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
       "sell_6h": 0,
       "chk_24h": true,
       "buy_24h": 0,
-      "sell_24h": 0
+      "sell_24h": 0,
+      "buy_hit_h": 35.77
     },
     {
       "ts": 1798432686,
