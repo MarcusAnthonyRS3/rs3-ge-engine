@@ -1,15 +1,15 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 11:53 UTC",
+  "last_run_utc": "2026-12-30 12:06 UTC",
   "roster_count": 239,
   "urgent_dips": 3,
-  "live_board_message_id": "1587800854784774246",
+  "live_board_message_id": "1587804115512328273",
   "live_board_message_ids": [
-    "1587800844278169762",
-    "1587800846647828572",
-    "1587800849394966550",
-    "1587800852280774748",
-    "1587800854784774246"
+    "1587804104636240046",
+    "1587804107475783753",
+    "1587804109560488069",
+    "1587804112685244598",
+    "1587804115512328273"
   ],
   "top_price_sigs": {
     "Sirenic mask": {
@@ -20,17 +20,17 @@
       "sig": "55055003:68852320",
       "since": 1798629828
     },
-    "Greater Sonic Wave ability codex": {
-      "sig": "2502500:6475043",
-      "since": 1798629828
-    },
     "Gnome scarf": {
       "sig": "65065001:74656529",
       "since": 1798630709
     },
-    "Trimmed masterwork melee platelegs": {
-      "sig": "126177749:140089253",
-      "since": 1798630709
+    "Greater Sonic Wave ability codex": {
+      "sig": "2502500:6475043",
+      "since": 1798629828
+    },
+    "Ring of stone": {
+      "sig": "1081893:2473020",
+      "since": 1798632390
     }
   }
 }
