@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798612715,
+  "last_snap_ts": 1798620812,
   "pending": [
     {
       "id": "57127",
@@ -179,7 +179,7 @@
       "sell": 1485000,
       "ts": 1798605242,
       "min_low": 1446309,
-      "max_high": 1300000
+      "max_high": 1452023
     },
     {
       "id": "59849",
@@ -485,7 +485,7 @@
       "sell": 362496530,
       "ts": 1798612715,
       "min_low": 377500001,
-      "max_high": 416599500
+      "max_high": 422999000
     },
     {
       "id": "43391",
@@ -512,7 +512,7 @@
       "sell": 154384959,
       "ts": 1798612715,
       "min_low": 154700000,
-      "max_high": 169999999
+      "max_high": 171799999
     },
     {
       "id": "53384",
@@ -531,6 +531,285 @@
       "ts": 1798612715,
       "min_low": 149476332,
       "max_high": 158000000
+    },
+    {
+      "id": "2357",
+      "name": "Gold bar",
+      "buy": 1675,
+      "sell": 1875,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48966",
+      "name": "Primal fruit pulp",
+      "buy": 1153,
+      "sell": 1570,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52838",
+      "name": "Shimmering honeycomb",
+      "buy": 475620,
+      "sell": 640588,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50688",
+      "name": "Compass rose",
+      "buy": 1468,
+      "sell": 2005,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37963",
+      "name": "Luck potion",
+      "buy": 15400,
+      "sell": 18600,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2353",
+      "name": "Steel bar",
+      "buy": 1211,
+      "sell": 1322,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63381",
+      "name": "Orikalkum arrowheads",
+      "buy": 122,
+      "sell": 156,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49488",
+      "name": "Everlight silvthril",
+      "buy": 8788,
+      "sell": 9596,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48966",
+      "name": "Primal fruit pulp",
+      "buy": 1153,
+      "sell": 1570,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52838",
+      "name": "Shimmering honeycomb",
+      "buy": 475620,
+      "sell": 640588,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2357",
+      "name": "Gold bar",
+      "buy": 1675,
+      "sell": 1875,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50688",
+      "name": "Compass rose",
+      "buy": 1468,
+      "sell": 2005,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37963",
+      "name": "Luck potion",
+      "buy": 15400,
+      "sell": 18600,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1222,
+      "sell": 1398,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54854",
+      "name": "Yew frame",
+      "buy": 36970,
+      "sell": 44730,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 66310,
+      "sell": 73245,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31875",
+      "name": "Amulet of souls",
+      "buy": 30310939,
+      "sell": 32436926,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37046",
+      "name": "Anima Core body of Zamorak",
+      "buy": 5339013,
+      "sell": 6929998,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31869",
+      "name": "Ring of death",
+      "buy": 30310939,
+      "sell": 32620500,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 65509,
+      "sell": 70475,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68816388,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2902900,
+      "sell": 6475043,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31855",
+      "name": "Hydrix",
+      "buy": 29029000,
+      "sell": 36206121,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40659",
+      "name": "Khopesh of Elidinis",
+      "buy": 156020744,
+      "sell": 175559653,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59925",
+      "name": "Nodon spike harness",
+      "buy": 392461890,
+      "sell": 437519398,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60583",
+      "name": "Masterwork ranged body",
+      "buy": 331650004,
+      "sell": 362496530,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59943",
+      "name": "Gloomfire bow",
+      "buy": 208166948,
+      "sell": 239024447,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58255",
+      "name": "Eternal magic wood spirit",
+      "buy": 13129,
+      "sell": 14565,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52931",
+      "name": "Abyssal scourge",
+      "buy": 52893192,
+      "sell": 56896785,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43391",
+      "name": "Greater Flurry ability codex",
+      "buy": 112617470,
+      "sell": 128129658,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52221",
+      "name": "Grasping rune pouch (black)",
+      "buy": 50024950,
+      "sell": 57763712,
+      "ts": 1798620812,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
