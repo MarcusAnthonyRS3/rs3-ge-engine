@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798620812,
+  "last_snap_ts": 1798628908,
   "pending": [
     {
       "id": "47972",
@@ -540,6 +540,285 @@
       "ts": 1798620812,
       "min_low": 59000000,
       "max_high": 64367405
+    },
+    {
+      "id": "50347",
+      "name": "Praesulic essence (ranged)",
+      "buy": 18634078,
+      "sell": 20247342,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43165",
+      "name": "Draconic energy",
+      "buy": 44800,
+      "sell": 51201,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51816",
+      "name": "Manuscript of Bik",
+      "buy": 6024815,
+      "sell": 6489112,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58250",
+      "name": "Eternal magic logs",
+      "buy": 7521,
+      "sell": 7947,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31868",
+      "name": "Ascendri bolts",
+      "buy": 5077,
+      "sell": 5608,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "163",
+      "name": "Super defence (3)",
+      "buy": 3893,
+      "sell": 5042,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 441297,
+      "sell": 469464,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48926",
+      "name": "Bottled dinosaur roar",
+      "buy": 6416,
+      "sell": 7380,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50347",
+      "name": "Praesulic essence (ranged)",
+      "buy": 18634078,
+      "sell": 20247342,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43165",
+      "name": "Draconic energy",
+      "buy": 44800,
+      "sell": 51201,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51816",
+      "name": "Manuscript of Bik",
+      "buy": 6024815,
+      "sell": 6489112,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31868",
+      "name": "Ascendri bolts",
+      "buy": 5077,
+      "sell": 5608,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "163",
+      "name": "Super defence (3)",
+      "buy": 3893,
+      "sell": 5042,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 441297,
+      "sell": 469464,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47715",
+      "name": "Torstol incense sticks",
+      "buy": 12195,
+      "sell": 14155,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15313",
+      "name": "Extreme strength (3)",
+      "buy": 9252,
+      "sell": 11195,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7342754,
+      "sell": 8395200,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 993751,
+      "sell": 1782000,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 984032,
+      "sell": 1485000,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68816388,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2902900,
+      "sell": 6475043,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9470",
+      "name": "Gnome scarf",
+      "buy": 64823004,
+      "sell": 74656529,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37067",
+      "name": "Anima Core legs of Sliske",
+      "buy": 7942754,
+      "sell": 9008010,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46058",
+      "name": "Trimmed masterwork melee platelegs",
+      "buy": 126155416,
+      "sell": 140112500,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31855",
+      "name": "Hydrix",
+      "buy": 29029000,
+      "sell": 36206121,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40659",
+      "name": "Khopesh of Elidinis",
+      "buy": 156020744,
+      "sell": 175559653,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59925",
+      "name": "Nodon spike harness",
+      "buy": 392461890,
+      "sell": 437519398,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59943",
+      "name": "Gloomfire bow",
+      "buy": 208166948,
+      "sell": 239024447,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58255",
+      "name": "Eternal magic wood spirit",
+      "buy": 13129,
+      "sell": 14565,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60583",
+      "name": "Masterwork ranged body",
+      "buy": 331650004,
+      "sell": 362496530,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52221",
+      "name": "Grasping rune pouch (black)",
+      "buy": 50024950,
+      "sell": 57763712,
+      "ts": 1798628908,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
