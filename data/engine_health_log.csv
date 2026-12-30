@@ -1,4 +1,5 @@
 Run_UTC,Version,Catalog_Items,Fresh_2h,Enriched_Candidates,Qual_Flips,Qual_Dips,Qual_ARBs,Qual_Decants,Top5_Turnover,Top5_Frozen_4h,Thin_Traps_Tracked,SelfGrade_6h_WR
+2026-12-30 11:53 UTC,5.2.8,7390,3249,239,3,4,0,10,1,0,150,67% (569/844)
 2026-12-30 11:38 UTC,5.2.8,7390,3236,239,2,4,0,10,2,0,150,67% (569/844)
 2026-12-30 11:29 UTC,5.2.8,7390,3218,239,2,4,2,11,0,0,150,67% (569/844)
 2026-12-30 11:23 UTC,5.2.8,7390,3215,239,2,4,2,11,3,0,150,67% (569/844)
@@ -198,4 +199,3 @@ Run_UTC,Version,Catalog_Items,Fresh_2h,Enriched_Candidates,Qual_Flips,Qual_Dips,
 2026-12-27 04:53 UTC,4.0.3,7390,3582,239,8,89,28,17,0,0,150,Calibrating (6h)
 2026-12-27 04:44 UTC,4.0.2,7390,3605,239,8,92,29,17,0,0,150,Calibrating (6h)
 2026-12-27 04:40 UTC,4.0.1,7390,3629,239,10,93,29,17,0,0,150,Calibrating (6h)
-2026-12-27 04:32 UTC,4.0.1,7390,3638,239,9,93,29,17,0,0,150,Calibrating (6h)
