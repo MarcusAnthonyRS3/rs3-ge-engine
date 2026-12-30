@@ -1,100 +1,61 @@
 name: RS3 60s Outbid & Undercut Watchdog
 
-
-
 on:
-
   schedule:
-
     # Runs every 5 minutes; loops internally for 4 minutes polling Wiki /latest every 60s
-
     - cron: '*/5 * * * *'
-
   workflow_dispatch:
-
   repository_dispatch:
-
     types: [run-watchdog]
 
-
-
 concurrency:
-
   group: rs3-ge-watchdog
-
   cancel-in-progress: false
 
-
-
 jobs:
-
   watchdog:
-
     runs-on: ubuntu-latest
-
     timeout-minutes: 6
-
     permissions:
-
       contents: write
-
     steps:
-
       - name: Checkout repo
-
         uses: actions/checkout@v4
-
         with:
-
           fetch-depth: 0
 
-
-
       - name: Set up Python
-
         uses: actions/setup-python@v5
-
         with:
-
           python-version: '3.11'
 
-
-
       - name: Run 60-second Outbid / Undercut Watchdog Loop
-
         env:
-
           ACTIVE_OFFERS_CSV_URL: ${{ secrets.ACTIVE_OFFERS_CSV_URL }}
-
           BANK_INVENTORY_CSV_URL: ${{ secrets.BANK_INVENTORY_CSV_URL }}
-
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-
         run: |
-
           python engine.py --watchdog-loop --duration 240 --interval 60
 
-
-
       - name: Persist sticky watchdog & alert state
-
         if: always()
-
         run: |
-
           git config user.name "github-actions[bot]"
-
           git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          if [ -n "$(git status --porcelain data/watchdog_state.json data/alert_state.json)" ]; then
-
-            git add data/watchdog_state.json data/alert_state.json 2>/dev/null || true
-
-            git commit -m "chore(watchdog): update sticky state [skip ci]" || true
-
-            git pull --rebase --autostash origin main || true
-
-            git push || true
-
+          if [ -z "$(git status --porcelain data/watchdog_state.json data/alert_state.json)" ]; then
+            echo "No watchdog state changes."
+            exit 0
           fi
-
+          git add data/watchdog_state.json data/alert_state.json 2>/dev/null || true
+          git commit -m "chore(watchdog): update sticky state [skip ci]" || exit 0
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Watchdog push succeeded on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push conflict on attempt ${attempt}; retrying in $((attempt * 3))s..."
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 3))
+          done
+          echo "ERROR: Failed to push watchdog state after 4 attempts."
+          exit 1
