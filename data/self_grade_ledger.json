@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798636110,
+  "last_snap_ts": 1798643321,
   "pending": [
     {
       "id": "50347",
@@ -34,7 +34,7 @@
       "buy": 7521,
       "sell": 7947,
       "ts": 1798628908,
-      "min_low": 7434,
+      "min_low": 7225,
       "max_high": 8000
     },
     {
@@ -142,7 +142,7 @@
       "buy": 9252,
       "sell": 11195,
       "ts": 1798628908,
-      "min_low": 9010,
+      "min_low": 9000,
       "max_high": 11437
     },
     {
@@ -170,7 +170,7 @@
       "sell": 1485000,
       "ts": 1798628908,
       "min_low": 1446309,
-      "max_high": 1500000
+      "max_high": 1528445
     },
     {
       "id": "59849",
@@ -367,7 +367,7 @@
       "buy": 9209,
       "sell": 10801,
       "ts": 1798636110,
-      "min_low": 9010,
+      "min_low": 9000,
       "max_high": 11437
     },
     {
@@ -504,6 +504,276 @@
       "ts": 1798636110,
       "min_low": 59000000,
       "max_high": 64000000
+    },
+    {
+      "id": "1391",
+      "name": "Battlestaff",
+      "buy": 3846,
+      "sell": 5174,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "23191",
+      "name": "Potion flask",
+      "buy": 15199,
+      "sell": 16800,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51816",
+      "name": "Manuscript of Bik",
+      "buy": 6097754,
+      "sell": 6463789,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 373315,
+      "sell": 409395,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28256",
+      "name": "Wine of Saradomin",
+      "buy": 49600,
+      "sell": 54401,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 3090,
+      "sell": 3810,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55336",
+      "name": "Ectoplasm",
+      "buy": 1868,
+      "sell": 1956,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 503,
+      "sell": 545,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1391",
+      "name": "Battlestaff",
+      "buy": 3846,
+      "sell": 5174,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "23191",
+      "name": "Potion flask",
+      "buy": 15199,
+      "sell": 16800,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 373315,
+      "sell": 409395,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28256",
+      "name": "Wine of Saradomin",
+      "buy": 49600,
+      "sell": 54401,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 3090,
+      "sell": 3810,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 503,
+      "sell": 545,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32843",
+      "name": "Crystal flask",
+      "buy": 6245,
+      "sell": 7006,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4240,
+      "sell": 5359,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31869",
+      "name": "Ring of death",
+      "buy": 30001996,
+      "sell": 32620500,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7463635,
+      "sell": 8415000,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7425734,
+      "sell": 8316000,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1020559,
+      "sell": 1781995,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 990854,
+      "sell": 1513160,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29857",
+      "name": "Sirenic hauberk",
+      "buy": 2972562,
+      "sell": 4752000,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50349",
+      "name": "Elite sirenic repair patch",
+      "buy": 4070249,
+      "sell": 5642170,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50694",
+      "name": "Orgone",
+      "buy": 2983,
+      "sell": 6366,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68852320,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2902900,
+      "sell": 6475043,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31875",
+      "name": "Amulet of souls",
+      "buy": 30001996,
+      "sell": 32422493,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31878",
+      "name": "Deathtouch bracelet",
+      "buy": 30001996,
+      "sell": 31679969,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28256",
+      "name": "Wine of Saradomin",
+      "buy": 49050,
+      "sell": 60281,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60583",
+      "name": "Masterwork ranged body",
+      "buy": 331650004,
+      "sell": 362496530,
+      "ts": 1798643321,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
