@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798605242,
+  "last_snap_ts": 1798612715,
   "pending": [
     {
       "id": "50690",
@@ -531,6 +531,267 @@
       "ts": 1798605242,
       "min_low": 131900311,
       "max_high": 144800000
+    },
+    {
+      "id": "47972",
+      "name": "Raw oculi apoterrasaur meat",
+      "buy": 317458,
+      "sell": 377126,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "23191",
+      "name": "Potion flask",
+      "buy": 15022,
+      "sell": 16230,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3881490,
+      "sell": 4163722,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58450",
+      "name": "Time rune",
+      "buy": 412,
+      "sell": 533,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51816",
+      "name": "Manuscript of Bik",
+      "buy": 6096299,
+      "sell": 6455145,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49450",
+      "name": "Goldrune",
+      "buy": 2599,
+      "sell": 2956,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9245",
+      "name": "Onyx bolts (e)",
+      "buy": 4140,
+      "sell": 4461,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 4617,
+      "sell": 5953,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47972",
+      "name": "Raw oculi apoterrasaur meat",
+      "buy": 317458,
+      "sell": 377126,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "23191",
+      "name": "Potion flask",
+      "buy": 15022,
+      "sell": 16230,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3881490,
+      "sell": 4163722,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58450",
+      "name": "Time rune",
+      "buy": 412,
+      "sell": 533,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49450",
+      "name": "Goldrune",
+      "buy": 2599,
+      "sell": 2956,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9245",
+      "name": "Onyx bolts (e)",
+      "buy": 4140,
+      "sell": 4461,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49416",
+      "name": "Kal'gerion Demon scroll (Crit-i-Kal)",
+      "buy": 4617,
+      "sell": 5953,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55596",
+      "name": "Greater ghostly ink",
+      "buy": 7003,
+      "sell": 8632,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68816388,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58255",
+      "name": "Eternal magic wood spirit",
+      "buy": 13129,
+      "sell": 14565,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2091032,
+      "sell": 6475043,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31855",
+      "name": "Hydrix",
+      "buy": 27027000,
+      "sell": 36206121,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40659",
+      "name": "Khopesh of Elidinis",
+      "buy": 156020744,
+      "sell": 175559653,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28256",
+      "name": "Wine of Saradomin",
+      "buy": 46161,
+      "sell": 60281,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56128",
+      "name": "Elite Dracolich coif",
+      "buy": 160621310,
+      "sell": 174143450,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60583",
+      "name": "Masterwork ranged body",
+      "buy": 331650004,
+      "sell": 362496530,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43391",
+      "name": "Greater Flurry ability codex",
+      "buy": 112617470,
+      "sell": 128129658,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52221",
+      "name": "Grasping rune pouch (black)",
+      "buy": 50024950,
+      "sell": 57763712,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60565",
+      "name": "Masterwork ranged cowl",
+      "buy": 142244684,
+      "sell": 154384959,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53384",
+      "name": "Vestments of havoc boots",
+      "buy": 114929780,
+      "sell": 132122671,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37640",
+      "name": "Zaros godsword",
+      "buy": 126947511,
+      "sell": 151186402,
+      "ts": 1798612715,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
