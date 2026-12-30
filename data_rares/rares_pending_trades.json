@@ -245,12 +245,26 @@
     "bid": 23197693,
     "created_ts": 1798600840,
     "created_utc": "2026-12-30 03:20 UTC",
+    "fill_buy_price": 23197693,
+    "fill_buy_ts": 1798602205,
     "item_id": 56222,
     "lane": "RARE_SPREAD_SCALP",
     "max_hold_h": 72.0,
     "name": "Purple Santa hat",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 25249999,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 22595110,
+    "created_ts": 1798602635,
+    "created_utc": "2026-12-30 03:50 UTC",
+    "item_id": 56222,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Purple Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 25250000,
     "tier": "SEASONAL_RARE"
   }
 ]
