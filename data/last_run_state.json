@@ -1,36 +1,36 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 18:53 UTC",
+  "last_run_utc": "2026-12-30 19:08 UTC",
   "roster_count": 239,
   "urgent_dips": 7,
-  "live_board_message_id": "1587906549383430205",
+  "live_board_message_id": "1587910331714371606",
   "live_board_message_ids": [
-    "1587906539966963814",
-    "1587906542399914227",
-    "1587906544690012394",
-    "1587906547030298685",
-    "1587906549383430205"
+    "1587910322453217372",
+    "1587910325083185245",
+    "1587910327570407577",
+    "1587910329797443655",
+    "1587910331714371606"
   ],
   "top_price_sigs": {
-    "Anima Core body of Zaros": {
-      "sig": "7549000:8464498",
-      "since": 1798656814
-    },
     "Anima Core legs of Zaros": {
       "sig": "7441754:8339760",
       "since": 1798655910
     },
-    "Sirenic mask": {
-      "sig": "835588:1513160",
-      "since": 1798655010
-    },
-    "Sirenic hauberk": {
-      "sig": "2506764:4752000",
-      "since": 1798655910
+    "Robes of subjugation set (Pack)": {
+      "sig": "13319520:17720010",
+      "since": 1798657715
     },
     "Zamorak godsword": {
-      "sig": "1020559:1706760",
-      "since": 1798656814
+      "sig": "1020559:1707431",
+      "since": 1798657715
+    },
+    "Enchantment of agony": {
+      "sig": "64641577:80346184",
+      "since": 1798657715
+    },
+    "Catalyst aura token": {
+      "sig": "55055003:68852320",
+      "since": 1798657715
     }
   }
 }
