@@ -1,35 +1,35 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 07:53 UTC",
+  "last_run_utc": "2026-12-30 08:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587740432002191433",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587744276563890197",
   "live_board_message_ids": [
-    "1587740422195646476",
-    "1587740424985116693",
-    "1587740427283333121",
-    "1587740429573562390",
-    "1587740432002191433"
+    "1587744264895336552",
+    "1587744267957444681",
+    "1587744270830411969",
+    "1587744273221029951",
+    "1587744276563890197"
   ],
   "top_price_sigs": {
     "Anima Core helm of Zamorak": {
       "sig": "5294328:7480440",
       "since": 1798613608
     },
+    "Anima Core body of Zamorak": {
+      "sig": "5306698:6929998",
+      "since": 1798618125
+    },
     "Ring of death": {
       "sig": "31113011:32620500",
       "since": 1798617207
     },
+    "Bandos armour set (Pack)": {
+      "sig": "2126143:5445000",
+      "since": 1798618125
+    },
     "Vital spark": {
       "sig": "65509:70475",
-      "since": 1798617207
-    },
-    "Catalyst aura token": {
-      "sig": "55055003:68816388",
-      "since": 1798617207
-    },
-    "Greater Sonic Wave ability codex": {
-      "sig": "2902900:6475043",
       "since": 1798617207
     }
   }
