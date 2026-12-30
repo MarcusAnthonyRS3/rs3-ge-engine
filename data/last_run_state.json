@@ -1,36 +1,36 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 06:38 UTC",
+  "last_run_utc": "2026-12-30 06:53 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587721585299685457",
+  "urgent_dips": 8,
+  "live_board_message_id": "1587725336714674177",
   "live_board_message_ids": [
-    "1587721575984005215",
-    "1587721578450522184",
-    "1587721580677693613",
-    "1587721583072514220",
-    "1587721585299685457"
+    "1587725326987829359",
+    "1587725329588551753",
+    "1587725331983507518",
+    "1587725334327992382",
+    "1587725336714674177"
   ],
   "top_price_sigs": {
+    "Anima Core body of Zamorak": {
+      "sig": "5331059:7876440",
+      "since": 1798613608
+    },
+    "Anima Core helm of Zamorak": {
+      "sig": "5294328:7480440",
+      "since": 1798613608
+    },
+    "Anima Core legs of Zaros": {
+      "sig": "7437008:8355600",
+      "since": 1798613608
+    },
     "Robes of subjugation set (Pack)": {
-      "sig": "11734894:17719899",
-      "since": 1798611826
+      "sig": "11846505:17719899",
+      "since": 1798613608
     },
-    "Catalyst aura token": {
-      "sig": "55055003:68816388",
-      "since": 1798608077
-    },
-    "Eternal magic wood spirit": {
-      "sig": "13129:14565",
-      "since": 1798608077
-    },
-    "Greater Sonic Wave ability codex": {
-      "sig": "2091032:6475043",
-      "since": 1798608077
-    },
-    "Hydrix": {
-      "sig": "27027000:36206121",
-      "since": 1798612715
+    "Anima Core body of Zaros": {
+      "sig": "7448978:8118000",
+      "since": 1798613608
     }
   }
 }
