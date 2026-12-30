@@ -214,5 +214,41 @@
     "status": "PENDING_BUY",
     "target_sell": 21999994,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 1303333334,
+    "created_ts": 1798600840,
+    "created_utc": "2026-12-30 03:20 UTC",
+    "item_id": 59823,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Soul dyed hallowe'en mask",
+    "status": "PENDING_BUY",
+    "target_sell": 1387999999,
+    "tier": "MID_RARE"
+  },
+  {
+    "bid": 26333334,
+    "created_ts": 1798600840,
+    "created_utc": "2026-12-30 03:20 UTC",
+    "item_id": 57941,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Pink Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 28555554,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 23197693,
+    "created_ts": 1798600840,
+    "created_utc": "2026-12-30 03:20 UTC",
+    "item_id": 56222,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Purple Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 25249999,
+    "tier": "SEASONAL_RARE"
   }
 ]
