@@ -1,1 +1,2 @@
 lane,tier,total_signals,filled_trades,fill_rate_pct,win_rate_pct,total_net_gp,avg_net_gp,avg_roi_pct,gp_per_slot_hr
+RARE_SPREAD_SCALP,SEASONAL_RARE,1,1,100.0,100.0,1651109,1651109,6.27,1702174
