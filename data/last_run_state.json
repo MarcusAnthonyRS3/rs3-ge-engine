@@ -1,36 +1,36 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 21:23 UTC",
+  "last_run_utc": "2026-12-30 21:27 UTC",
   "roster_count": 239,
   "urgent_dips": 4,
-  "live_board_message_id": "1587944268235018273",
+  "live_board_message_id": "1587945348318371982",
   "live_board_message_ids": [
-    "1587944258646573088",
-    "1587944260899049656",
-    "1587944263122026569",
-    "1587944265605190004",
-    "1587944268235018273"
+    "1587945339594481806",
+    "1587945341615866087",
+    "1587945343369089030",
+    "1587945345802051675",
+    "1587945348318371982"
   ],
   "top_price_sigs": {
     "Anima Core legs of Zaros": {
       "sig": "7439329:8231190",
       "since": 1798665808
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "11821352:17818836",
-      "since": 1798665808
+    "Anima Core legs of Zamorak": {
+      "sig": "5322894:6675638",
+      "since": 1798666066
     },
     "Armadyl armour set (Pack)": {
-      "sig": "13551886:18017998",
-      "since": 1798665808
+      "sig": "13290724:18017998",
+      "since": 1798666066
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "13425604:17818836",
+      "since": 1798666066
     },
     "Sirenic mask": {
       "sig": "990924:1496336",
       "since": 1798664912
-    },
-    "Catalyst aura token": {
-      "sig": "55055003:68852320",
-      "since": 1798665808
     }
   }
 }
