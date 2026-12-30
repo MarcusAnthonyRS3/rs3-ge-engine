@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798653214,2026-12-30 17:53 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,055,003 -> Fast 68,852,320 / Greedy 73,259,863 | Qty 1 | Net +12.42M (22.6%) | Vol 11/d | Reb 100%"
+1798653214,2026-12-30 17:53 UTC,ARB_ALERT,Ring of death (⚡ INSTANT ARB),P2P,"Comps IB 30,387,009 (1x Hydrix@IB `30.39M` / IS `29.00M` *(save 1.39M slow)* (Vol `74/d` · Lim `100` · `0.7x lim/d` · ⏱️ 42m) + 1x Gold bar@IB `2k` / IS `2k` *(save 166 slow)* (Vol `826.3k/d` · Lim `10k` · `82.6x lim/d` · ⏱️ 7m)) -> Finished Spread IS 32,850,000 / IB 32,950,000 | Qty 4 | Net +6.32M (5.2%) | Vol 29/d"
+1798653214,2026-12-30 17:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 1] Undercut at IB `6,150,000` (yours `6,298,000` | ⏱️ 28m). ⚠️ Chasing to `6,149,999` drops below break-even `6,160,205` (-0.2%) — **HOLD**."
+1798653214,2026-12-30 17:53 UTC,OFFER_UNDERCUT,Anima Core body of Zamorak,P2P,"[Main 5] Undercut at IB `6,699,998` (yours `6,729,000` | ⏱️ 1.6h). Edit Sell → `6,699,997` | New Net **3.71M** (+23.2%)"
+1798653214,2026-12-30 17:53 UTC,OFFER_OUTBID,White Santa hat,F2P,"[F2P 3] Outbid at IS `32,800,000` (yours `31,890,004` | ⏱️ 2m). ⚠️ Chasing to `32,800,001` leaves only -0.7% (<4% floor) — **HOLD / CANCEL**."
 1798652902,2026-12-30 17:48 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,055,003 -> Fast 68,852,320 / Greedy 73,259,863 | Qty 1 | Net +12.42M (22.6%) | Vol 11/d | Reb 100%"
 1798652902,2026-12-30 17:48 UTC,ARB_ALERT,Ring of death (⚡ INSTANT ARB),P2P,"Comps IB 30,387,009 (1x Hydrix@IB `30.39M` / IS `29.00M` *(save 1.39M slow)* (Vol `74/d` · Lim `100` · `0.7x lim/d` · ⏱️ 36m) + 1x Gold bar@IB `2k` / IS `2k` *(save 166 slow)* (Vol `826.3k/d` · Lim `10k` · `82.6x lim/d` · ⏱️ 2m)) -> Finished Spread IS 32,850,000 / IB 32,950,000 | Qty 4 | Net +6.32M (5.2%) | Vol 29/d"
 1798652902,2026-12-30 17:48 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 1] Undercut at IB `6,150,000` (yours `6,298,000` | ⏱️ 23m). ⚠️ Chasing to `6,149,999` drops below break-even `6,160,205` (-0.2%) — **HOLD**."
@@ -94,8 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798646909,2026-12-30 16:08 UTC,OFFER_CANCEL_BUY,Super necromancy (3),P2P,"[Main 3] Market ran +22.1% above dip bid (IS `7,070` vs yours `5,510` | Vol 55.6k/d) — cancel & redeploy"
 1798646909,2026-12-30 16:08 UTC,OFFER_UNDERCUT,Anima Core body of Zamorak,P2P,"[Main 5] Undercut at IB `6,699,998` (yours `6,729,000` | ⏱️ 24m). Edit Sell → `6,699,997` | New Net **3.71M** (+23.2%)"
 1798646909,2026-12-30 16:08 UTC,OFFER_UNDERCUT,Super antifire flask (6),P2P,"[Main 6] Undercut at IB `48,782` (yours `49,274` | ⏱️ 24m). Edit Sell → `48,781` | New Net **4.32M** (+16.2%)"
-1798646909,2026-12-30 16:08 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 8] Undercut at IB `24,204` (yours `25,474` | ⏱️ 55m). Edit Sell → `24,203`"
-1798646909,2026-12-30 16:08 UTC,OFFER_CANCEL_BUY,Pink Santa hat,F2P,[F2P 2] Unfilled 6.8h (>6h limit | Vol 69/d) — cancel & redeploy slot
-1798646016,2026-12-30 15:53 UTC,HIGH_TICKET_DIP,Greater Sonic Wave ability codex,P2P,"Bid 2,902,900 -> Fast 6,475,043 / Greedy 7,886,189 | Qty 2 | Net +6.89M (118.6%) | Vol 48/d | Reb 100%"
-1798646016,2026-12-30 15:53 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,055,003 -> Fast 68,852,320 / Greedy 73,259,863 | Qty 1 | Net +12.42M (22.6%) | Vol 11/d | Reb 100%"
-1798646016,2026-12-30 15:53 UTC,HIGH_TICKET_DIP,Orgone,P2P,"Bid 3,003 -> Fast 6,366 / Greedy 6,929 | Qty 4998 | Net +16.17M (107.8%) | Vol 74.6k/d | Reb 100%"
