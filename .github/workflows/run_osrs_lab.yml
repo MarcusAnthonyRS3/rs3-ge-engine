@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [run-osrs-lab]
 
 permissions:
   contents: write
@@ -19,7 +21,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,8 +43,17 @@ jobs:
           git add data_osrs/
           if git diff --cached --quiet; then
             echo "No OSRS lab data changes."
-          else
-            git pull --rebase --autostash origin main
-            git commit -m "chore(osrs-lab): 15m data update [skip ci]"
-            git push origin HEAD:main
+            exit 0
           fi
+          git commit -m "chore(osrs-lab): 15m data update [skip ci]"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "OSRS lab push succeeded on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push conflict on attempt ${attempt}; retrying in $((attempt * 3))s..."
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 3))
+          done
+          echo "ERROR: Failed to push OSRS lab data after 4 attempts."
+          exit 1
