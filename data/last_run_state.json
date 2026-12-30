@@ -1,21 +1,17 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 08:34 UTC",
+  "last_run_utc": "2026-12-30 08:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587750659074166937",
+  "urgent_dips": 4,
+  "live_board_message_id": "1587751753598640171",
   "live_board_message_ids": [
-    "1587750645895659521",
-    "1587750648365981819",
-    "1587750651226755174",
-    "1587750654242193519",
-    "1587750659074166937"
+    "1587751743939412163",
+    "1587751746493616191",
+    "1587751749018714217",
+    "1587751751648288821",
+    "1587751753598640171"
   ],
   "top_price_sigs": {
-    "Anima Core helm of Zamorak": {
-      "sig": "5294328:7480440",
-      "since": 1798613608
-    },
     "Anima Core body of Zamorak": {
       "sig": "5306698:6929998",
       "since": 1798618125
@@ -31,6 +27,10 @@
     "Greater Sonic Wave ability codex": {
       "sig": "2902900:6475043",
       "since": 1798619009
+    },
+    "Bandos armour set (Pack)": {
+      "sig": "2126143:5444257",
+      "since": 1798619908
     }
   }
 }
