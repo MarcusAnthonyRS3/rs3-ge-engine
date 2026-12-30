@@ -188,20 +188,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 20305002,
-    "created_ts": 1798599936,
-    "created_utc": "2026-12-30 03:05 UTC",
-    "fill_buy_price": 20305002,
-    "fill_buy_ts": 1798628003,
-    "item_id": 57903,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Black Christmas scythe",
-    "status": "HOLDING",
-    "target_sell": 21999994,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 1303333334,
     "created_ts": 1798600840,
     "created_utc": "2026-12-30 03:20 UTC",
@@ -237,20 +223,6 @@
     "name": "Purple Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 25249998,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 20305002,
-    "created_ts": 1798609842,
-    "created_utc": "2026-12-30 05:50 UTC",
-    "fill_buy_price": 20305002,
-    "fill_buy_ts": 1798628003,
-    "item_id": 57903,
-    "lane": "RARE_DIP_SWING",
-    "max_hold_h": 336.0,
-    "name": "Black Christmas scythe",
-    "status": "HOLDING",
-    "target_sell": 21999995,
     "tier": "SEASONAL_RARE"
   },
   {
@@ -484,5 +456,41 @@
     "status": "PENDING_BUY",
     "target_sell": 3199999999,
     "tier": "MID_RARE"
+  },
+  {
+    "bid": 1560000007,
+    "created_ts": 1798642240,
+    "created_utc": "2026-12-30 14:50 UTC",
+    "item_id": 33625,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Christmas scythe",
+    "status": "PENDING_BUY",
+    "target_sell": 1696999999,
+    "tier": "MID_RARE"
+  },
+  {
+    "bid": 20205001,
+    "created_ts": 1798642240,
+    "created_utc": "2026-12-30 14:50 UTC",
+    "item_id": 57903,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Black Christmas scythe",
+    "status": "PENDING_BUY",
+    "target_sell": 21999994,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 20205001,
+    "created_ts": 1798642240,
+    "created_utc": "2026-12-30 14:50 UTC",
+    "item_id": 57903,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Black Christmas scythe",
+    "status": "PENDING_BUY",
+    "target_sell": 21999995,
+    "tier": "SEASONAL_RARE"
   }
 ]
