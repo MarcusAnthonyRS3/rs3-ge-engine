@@ -1,15 +1,15 @@
 {
-  "version": "5.2.7",
-  "last_run_utc": "2026-12-30 05:08 UTC",
+  "version": "5.2.8",
+  "last_run_utc": "2026-12-30 05:21 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1587698916319830047",
+  "urgent_dips": 4,
+  "live_board_message_id": "1587702153282199651",
   "live_board_message_ids": [
-    "1587698905712304294",
-    "1587698908728004692",
-    "1587698911219286078",
-    "1587698913765363723",
-    "1587698916319830047"
+    "1587702143371059311",
+    "1587702145753415772",
+    "1587702148345368719",
+    "1587702150652239933",
+    "1587702153282199651"
   ],
   "top_price_sigs": {
     "Anima Core body of Zamorak": {
@@ -17,20 +17,20 @@
       "since": 1798606297
     },
     "Catalyst aura token": {
-      "sig": "55055003:68741071",
-      "since": 1798605242
+      "sig": "55055003:68816388",
+      "since": 1798608077
+    },
+    "Eternal magic wood spirit": {
+      "sig": "13129:14565",
+      "since": 1798608077
+    },
+    "Greater Sonic Wave ability codex": {
+      "sig": "2091032:6475043",
+      "since": 1798608077
     },
     "Khopesh of Elidinis": {
-      "sig": "154521276:174394099",
-      "since": 1798607311
-    },
-    "Greater Barge ability codex": {
-      "sig": "117068834:123799163",
-      "since": 1798607311
-    },
-    "Gloomfire bow": {
-      "sig": "208166948:233437689",
-      "since": 1798607311
+      "sig": "156020744:175559653",
+      "since": 1798608077
     }
   }
 }
