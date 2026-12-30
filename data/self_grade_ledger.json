@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798628908,
+  "last_snap_ts": 1798636110,
   "pending": [
     {
       "id": "2357",
@@ -323,7 +323,7 @@
       "sell": 5608,
       "ts": 1798628908,
       "min_low": 5011,
-      "max_high": 5674
+      "max_high": 5675
     },
     {
       "id": "163",
@@ -386,7 +386,7 @@
       "sell": 5608,
       "ts": 1798628908,
       "min_low": 5011,
-      "max_high": 5674
+      "max_high": 5675
     },
     {
       "id": "163",
@@ -503,7 +503,7 @@
       "sell": 36206121,
       "ts": 1798628908,
       "min_low": 29000000,
-      "max_high": 30385003
+      "max_high": 31111111
     },
     {
       "id": "40659",
@@ -558,6 +558,231 @@
       "ts": 1798628908,
       "min_low": 59000000,
       "max_high": 64367405
+    },
+    {
+      "id": "823",
+      "name": "Adamant dart tip",
+      "buy": 244,
+      "sell": 305,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "105",
+      "name": "Kwuarm potion (unfinished)",
+      "buy": 4122,
+      "sell": 5346,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48966",
+      "name": "Primal fruit pulp",
+      "buy": 1153,
+      "sell": 1570,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "823",
+      "name": "Adamant dart tip",
+      "buy": 244,
+      "sell": 305,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "105",
+      "name": "Kwuarm potion (unfinished)",
+      "buy": 4122,
+      "sell": 5346,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48966",
+      "name": "Primal fruit pulp",
+      "buy": 1153,
+      "sell": 1570,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37952",
+      "name": "Bloodweed seed",
+      "buy": 28538,
+      "sell": 32789,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31868",
+      "name": "Ascendri bolts",
+      "buy": 5077,
+      "sell": 5609,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "3002",
+      "name": "Toadflax potion (unfinished)",
+      "buy": 3355,
+      "sell": 3809,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15313",
+      "name": "Extreme strength (3)",
+      "buy": 9209,
+      "sell": 10801,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "5316",
+      "name": "Magic seed",
+      "buy": 30491,
+      "sell": 38944,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31869",
+      "name": "Ring of death",
+      "buy": 31113006,
+      "sell": 32620500,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50694",
+      "name": "Orgone",
+      "buy": 2983,
+      "sell": 6366,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50349",
+      "name": "Elite sirenic repair patch",
+      "buy": 4070249,
+      "sell": 5642170,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68852320,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9470",
+      "name": "Gnome scarf",
+      "buy": 65065001,
+      "sell": 74656529,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2502500,
+      "sell": 6475043,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46058",
+      "name": "Trimmed masterwork melee platelegs",
+      "buy": 126177749,
+      "sell": 140089253,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31855",
+      "name": "Hydrix",
+      "buy": 29029000,
+      "sell": 36206121,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28256",
+      "name": "Wine of Saradomin",
+      "buy": 49049,
+      "sell": 60281,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59943",
+      "name": "Gloomfire bow",
+      "buy": 208166948,
+      "sell": 240202980,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60583",
+      "name": "Masterwork ranged body",
+      "buy": 331650004,
+      "sell": 362496530,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37632",
+      "name": "Seren godbow",
+      "buy": 610676677,
+      "sell": 659249939,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55490",
+      "name": "Robe top of the First Necromancer",
+      "buy": 167688318,
+      "sell": 185654408,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52221",
+      "name": "Grasping rune pouch (black)",
+      "buy": 50051616,
+      "sell": 57821060,
+      "ts": 1798636110,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
