@@ -440,9 +440,9 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 32000001,
-    "created_ts": 1798622439,
-    "created_utc": "2026-12-30 09:20 UTC",
+    "bid": 31600001,
+    "created_ts": 1798623339,
+    "created_utc": "2026-12-30 09:35 UTC",
     "item_id": 64849,
     "lane": "RARE_SPREAD_SCALP",
     "max_hold_h": 72.0,
