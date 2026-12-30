@@ -147,11 +147,13 @@
     "bid": 556000001,
     "created_ts": 1798598538,
     "created_utc": "2026-12-30 02:42 UTC",
+    "fill_buy_price": 556000001,
+    "fill_buy_ts": 1798604407,
     "item_id": 33296,
     "lane": "DYE_MOMENTUM",
     "max_hold_h": 96.0,
     "name": "Shadow dye",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 580499999,
     "tier": "DYE"
   },
@@ -269,6 +271,18 @@
     "name": "Purple Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 25250000,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 32000001,
+    "created_ts": 1798605167,
+    "created_utc": "2026-12-30 04:32 UTC",
+    "item_id": 64849,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 33999998,
     "tier": "SEASONAL_RARE"
   }
 ]
