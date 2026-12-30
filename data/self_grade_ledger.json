@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798643321,
+  "last_snap_ts": 1798650622,
   "pending": [
     {
       "id": "823",
@@ -358,7 +358,7 @@
       "buy": 6245,
       "sell": 7006,
       "ts": 1798643321,
-      "min_low": 6141,
+      "min_low": 6100,
       "max_high": 7200
     },
     {
@@ -495,6 +495,267 @@
       "ts": 1798643321,
       "min_low": 378500000,
       "max_high": 414444444
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3910021,
+      "sell": 4166191,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "19622",
+      "name": "Meerkats pouch",
+      "buy": 123236,
+      "sell": 137532,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42251",
+      "name": "Sailfish",
+      "buy": 2029,
+      "sell": 2226,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53038",
+      "name": "Dinarrow",
+      "buy": 892,
+      "sell": 1152,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 443908,
+      "sell": 492964,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29319",
+      "name": "Vibrant energy",
+      "buy": 181,
+      "sell": 224,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2452",
+      "name": "Antifire (4)",
+      "buy": 5185,
+      "sell": 6274,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "109",
+      "name": "Dwarf weed potion (unfinished)",
+      "buy": 3163,
+      "sell": 3548,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3910021,
+      "sell": 4166191,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42251",
+      "name": "Sailfish",
+      "buy": 2029,
+      "sell": 2226,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53038",
+      "name": "Dinarrow",
+      "buy": 892,
+      "sell": 1152,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 443908,
+      "sell": 492964,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29319",
+      "name": "Vibrant energy",
+      "buy": 181,
+      "sell": 224,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2452",
+      "name": "Antifire (4)",
+      "buy": 5185,
+      "sell": 6274,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "109",
+      "name": "Dwarf weed potion (unfinished)",
+      "buy": 3163,
+      "sell": 3548,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "8782",
+      "name": "Mahogany plank",
+      "buy": 777,
+      "sell": 866,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 835588,
+      "sell": 1513160,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29857",
+      "name": "Sirenic hauberk",
+      "buy": 2506764,
+      "sell": 4752000,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29860",
+      "name": "Sirenic chaps",
+      "buy": 1671176,
+      "sell": 2791798,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68852320,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54725",
+      "name": "Greater Sonic Wave ability codex",
+      "buy": 2902900,
+      "sell": 6475043,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46058",
+      "name": "Trimmed masterwork melee platelegs",
+      "buy": 126177749,
+      "sell": 140089253,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37632",
+      "name": "Seren godbow",
+      "buy": 610676677,
+      "sell": 659249939,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60551",
+      "name": "Masterwork ranged boots",
+      "buy": 66870299,
+      "sell": 74315593,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60565",
+      "name": "Masterwork ranged cowl",
+      "buy": 142253729,
+      "sell": 154384959,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56120",
+      "name": "Elite Dracolich boots",
+      "buy": 76516295,
+      "sell": 84194001,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53384",
+      "name": "Vestments of havoc boots",
+      "buy": 114929780,
+      "sell": 132122671,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37640",
+      "name": "Zaros godsword",
+      "buy": 126947511,
+      "sell": 151722481,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53375",
+      "name": "Vestments of havoc hood",
+      "buy": 86013764,
+      "sell": 94921155,
+      "ts": 1798650622,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
