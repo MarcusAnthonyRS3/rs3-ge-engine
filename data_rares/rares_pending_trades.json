@@ -310,5 +310,29 @@
     "status": "PENDING_BUY",
     "target_sell": 21999995,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 830830831,
+    "created_ts": 1798611651,
+    "created_utc": "2026-12-30 06:20 UTC",
+    "item_id": 58273,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Aurora Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 869799999,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 195000001,
+    "created_ts": 1798611651,
+    "created_utc": "2026-12-30 06:20 UTC",
+    "item_id": 54138,
+    "lane": "DYE_MOMENTUM",
+    "max_hold_h": 96.0,
+    "name": "Aurora dye",
+    "status": "PENDING_BUY",
+    "target_sell": 203499999,
+    "tier": "DYE"
   }
 ]
