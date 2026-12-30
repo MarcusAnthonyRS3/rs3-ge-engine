@@ -422,20 +422,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 195000001,
-    "created_ts": 1798626041,
-    "created_utc": "2026-12-30 10:20 UTC",
-    "fill_buy_price": 195000001,
-    "fill_buy_ts": 1798642613,
-    "item_id": 54138,
-    "lane": "DYE_MOMENTUM",
-    "max_hold_h": 96.0,
-    "name": "Aurora dye",
-    "status": "HOLDING",
-    "target_sell": 203499999,
-    "tier": "DYE"
-  },
-  {
     "bid": 91000312,
     "created_ts": 1798628737,
     "created_utc": "2026-12-30 11:05 UTC",
@@ -496,5 +482,17 @@
     "status": "PENDING_BUY",
     "target_sell": 21999995,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 195000001,
+    "created_ts": 1798644059,
+    "created_utc": "2026-12-30 15:20 UTC",
+    "item_id": 54138,
+    "lane": "DYE_MOMENTUM",
+    "max_hold_h": 96.0,
+    "name": "Aurora dye",
+    "status": "PENDING_BUY",
+    "target_sell": 203499999,
+    "tier": "DYE"
   }
 ]
