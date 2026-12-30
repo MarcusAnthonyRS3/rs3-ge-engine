@@ -36,20 +36,6 @@
     "tier": "MID_RARE"
   },
   {
-    "bid": 386711749,
-    "created_ts": 1798598538,
-    "created_utc": "2026-12-30 02:42 UTC",
-    "fill_buy_price": 386711749,
-    "fill_buy_ts": 1798638915,
-    "item_id": 60115,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Festive aurora Santa hat",
-    "status": "HOLDING",
-    "target_sell": 409488747,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 107000001,
     "created_ts": 1798598538,
     "created_utc": "2026-12-30 02:42 UTC",
@@ -381,11 +367,13 @@
     "bid": 19660661,
     "created_ts": 1798620640,
     "created_utc": "2026-12-30 08:50 UTC",
+    "fill_buy_price": 19660661,
+    "fill_buy_ts": 1798673846,
     "item_id": 59795,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "Ensouled pumpkin mask (red)",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 24299000,
     "tier": "SEASONAL_RARE"
   },
@@ -527,6 +515,30 @@
     "name": "Purple hallowe'en mask",
     "status": "PENDING_BUY",
     "target_sell": 85999310,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 386772788,
+    "created_ts": 1798674640,
+    "created_utc": "2026-12-30 23:50 UTC",
+    "item_id": 60115,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Festive aurora Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 411375754,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 386772788,
+    "created_ts": 1798674640,
+    "created_utc": "2026-12-30 23:50 UTC",
+    "item_id": 60115,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Festive aurora Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 411375755,
     "tier": "SEASONAL_RARE"
   }
 ]
