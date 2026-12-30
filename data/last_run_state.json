@@ -1,25 +1,17 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 11:29 UTC",
+  "last_run_utc": "2026-12-30 11:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587794766853050470",
+  "urgent_dips": 3,
+  "live_board_message_id": "1587797056209158257",
   "live_board_message_ids": [
-    "1587794750499459094",
-    "1587794756283539588",
-    "1587794761287467100",
-    "1587794764328210525",
-    "1587794766853050470"
+    "1587797044771164272",
+    "1587797047782801449",
+    "1587797050509230102",
+    "1587797053361225799",
+    "1587797056209158257"
   ],
   "top_price_sigs": {
-    "Anima Core legs of Zaros": {
-      "sig": "7342754:8395200",
-      "since": 1798628010
-    },
-    "Zamorak godsword": {
-      "sig": "1020559:1782000",
-      "since": 1798629828
-    },
     "Sirenic mask": {
       "sig": "984032:1485000",
       "since": 1798628010
@@ -31,6 +23,14 @@
     "Greater Sonic Wave ability codex": {
       "sig": "2502500:6475043",
       "since": 1798629828
+    },
+    "Gnome scarf": {
+      "sig": "65065001:74656529",
+      "since": 1798630709
+    },
+    "Trimmed masterwork melee platelegs": {
+      "sig": "126177749:140089253",
+      "since": 1798630709
     }
   }
 }
