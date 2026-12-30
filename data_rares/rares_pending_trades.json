@@ -170,20 +170,6 @@
     "tier": "DYE"
   },
   {
-    "bid": 46311312,
-    "created_ts": 1798598538,
-    "created_utc": "2026-12-30 02:42 UTC",
-    "fill_buy_price": 46311312,
-    "fill_buy_ts": 1798609001,
-    "item_id": 33294,
-    "lane": "DYE_MOMENTUM",
-    "max_hold_h": 96.0,
-    "name": "Barrows dye",
-    "status": "HOLDING",
-    "target_sell": 48543474,
-    "tier": "DYE"
-  },
-  {
     "bid": 30230200,
     "created_ts": 1798599936,
     "created_utc": "2026-12-30 03:05 UTC",
@@ -195,20 +181,6 @@
     "name": "Pink hallowe'en mask",
     "status": "HOLDING",
     "target_sell": 32699999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 21000001,
-    "created_ts": 1798599936,
-    "created_utc": "2026-12-30 03:05 UTC",
-    "fill_buy_price": 21000001,
-    "fill_buy_ts": 1798615505,
-    "item_id": 60016,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Yellow Santa hat",
-    "status": "HOLDING",
-    "target_sell": 22999999,
     "tier": "SEASONAL_RARE"
   },
   {
@@ -259,20 +231,6 @@
     "name": "Purple Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 25249998,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 21000001,
-    "created_ts": 1798608586,
-    "created_utc": "2026-12-30 05:29 UTC",
-    "fill_buy_price": 21000001,
-    "fill_buy_ts": 1798615505,
-    "item_id": 60016,
-    "lane": "RARE_DIP_SWING",
-    "max_hold_h": 336.0,
-    "name": "Yellow Santa hat",
-    "status": "HOLDING",
-    "target_sell": 23000000,
     "tier": "SEASONAL_RARE"
   },
   {
@@ -406,5 +364,53 @@
     "status": "PENDING_BUY",
     "target_sell": 15444444,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 29322358,
+    "created_ts": 1798617036,
+    "created_utc": "2026-12-30 07:50 UTC",
+    "item_id": 60020,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Blue Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 32000000,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 21000001,
+    "created_ts": 1798617036,
+    "created_utc": "2026-12-30 07:50 UTC",
+    "item_id": 60016,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Yellow Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 24744517,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 21000001,
+    "created_ts": 1798617036,
+    "created_utc": "2026-12-30 07:50 UTC",
+    "item_id": 60016,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Yellow Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 24744518,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 44975232,
+    "created_ts": 1798617036,
+    "created_utc": "2026-12-30 07:50 UTC",
+    "item_id": 33294,
+    "lane": "DYE_MOMENTUM",
+    "max_hold_h": 96.0,
+    "name": "Barrows dye",
+    "status": "PENDING_BUY",
+    "target_sell": 48543474,
+    "tier": "DYE"
   }
 ]
