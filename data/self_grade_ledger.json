@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798650622,
+  "last_snap_ts": 1798658615,
   "pending": [
     {
       "id": "1391",
@@ -25,7 +25,7 @@
       "buy": 6097754,
       "sell": 6463789,
       "ts": 1798643321,
-      "min_low": 5966779,
+      "min_low": 5875000,
       "max_high": 6509543
     },
     {
@@ -170,7 +170,7 @@
       "sell": 8316000,
       "ts": 1798643321,
       "min_low": 8314334,
-      "max_high": 8424000
+      "max_high": 8480000
     },
     {
       "id": "11700",
@@ -286,7 +286,7 @@
       "buy": 123236,
       "sell": 137532,
       "ts": 1798650622,
-      "min_low": 121450,
+      "min_low": 121445,
       "max_high": 171048
     },
     {
@@ -531,6 +531,249 @@
       "ts": 1798650622,
       "min_low": 125222222,
       "max_high": 133531155
+    },
+    {
+      "id": "51816",
+      "name": "Manuscript of Bik",
+      "buy": 5938454,
+      "sell": 6446089,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50347",
+      "name": "Praesulic essence (ranged)",
+      "buy": 19558536,
+      "sell": 21194505,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1219,
+      "sell": 1371,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36730",
+      "name": "Equipment siphon",
+      "buy": 134000,
+      "sell": 166000,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49450",
+      "name": "Goldrune",
+      "buy": 2659,
+      "sell": 3116,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53060",
+      "name": "Wen arrow",
+      "buy": 883,
+      "sell": 1060,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59083",
+      "name": "Masterwork thread",
+      "buy": 8358,
+      "sell": 11027,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47501",
+      "name": "Black stone arrows",
+      "buy": 4188,
+      "sell": 5688,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50347",
+      "name": "Praesulic essence (ranged)",
+      "buy": 19558536,
+      "sell": 21194505,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51816",
+      "name": "Manuscript of Bik",
+      "buy": 5938454,
+      "sell": 6446089,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36730",
+      "name": "Equipment siphon",
+      "buy": 134000,
+      "sell": 166000,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49450",
+      "name": "Goldrune",
+      "buy": 2659,
+      "sell": 3116,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53060",
+      "name": "Wen arrow",
+      "buy": 883,
+      "sell": 1060,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53055",
+      "name": "Ful arrow",
+      "buy": 1219,
+      "sell": 1371,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59083",
+      "name": "Masterwork thread",
+      "buy": 8358,
+      "sell": 11027,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47501",
+      "name": "Black stone arrows",
+      "buy": 4188,
+      "sell": 5688,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7444146,
+      "sell": 8395200,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1020559,
+      "sell": 1707431,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53365",
+      "name": "Enchantment of agony",
+      "buy": 64641577,
+      "sell": 80346184,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68852320,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35008",
+      "name": "Hardened dragon bones",
+      "buy": 7799,
+      "sell": 9214,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44824",
+      "name": "Drakolith",
+      "buy": 3073,
+      "sell": 3285,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33516",
+      "name": "Explosive barrel",
+      "buy": 78046443,
+      "sell": 86595576,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52053",
+      "name": "Dark Shard of Leng",
+      "buy": 569209040,
+      "sell": 614586076,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52239",
+      "name": "Grasping rune pouch (yellow)",
+      "buy": 50667578,
+      "sell": 58987004,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57462",
+      "name": "Masterwork 2h sword",
+      "buy": 172040367,
+      "sell": 184121712,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53381",
+      "name": "Vestments of havoc robe bottom",
+      "buy": 225917937,
+      "sell": 257896694,
+      "ts": 1798658615,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
