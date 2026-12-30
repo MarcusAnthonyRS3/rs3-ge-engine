@@ -502,5 +502,17 @@
     "status": "PENDING_BUY",
     "target_sell": 203499999,
     "tier": "DYE"
+  },
+  {
+    "bid": 1516000070,
+    "created_ts": 1798656639,
+    "created_utc": "2026-12-30 18:50 UTC",
+    "item_id": 33625,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Christmas scythe",
+    "status": "PENDING_BUY",
+    "target_sell": 1688000000,
+    "tier": "MID_RARE"
   }
 ]
