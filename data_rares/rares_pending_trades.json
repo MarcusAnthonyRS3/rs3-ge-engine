@@ -334,5 +334,17 @@
     "status": "PENDING_BUY",
     "target_sell": 203499999,
     "tier": "DYE"
+  },
+  {
+    "bid": 44975232,
+    "created_ts": 1798612539,
+    "created_utc": "2026-12-30 06:35 UTC",
+    "item_id": 33294,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Barrows dye",
+    "status": "PENDING_BUY",
+    "target_sell": 48000000,
+    "tier": "DYE"
   }
 ]
