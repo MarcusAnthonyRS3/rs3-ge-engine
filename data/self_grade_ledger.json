@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798588611,
+  "last_snap_ts": 1798597830,
   "pending": [
     {
       "id": "48682",
@@ -25,7 +25,7 @@
       "buy": 12556,
       "sell": 15262,
       "ts": 1798580811,
-      "min_low": 17002,
+      "min_low": 11691,
       "max_high": 18095
     },
     {
@@ -97,7 +97,7 @@
       "buy": 12556,
       "sell": 15262,
       "ts": 1798580811,
-      "min_low": 17002,
+      "min_low": 11691,
       "max_high": 18095
     },
     {
@@ -133,7 +133,7 @@
       "buy": 25689,
       "sell": 31210,
       "ts": 1798580811,
-      "min_low": 25000,
+      "min_low": 24248,
       "max_high": 31899
     },
     {
@@ -142,7 +142,7 @@
       "buy": 12288,
       "sell": 15357,
       "ts": 1798580811,
-      "min_low": 11860,
+      "min_low": 10500,
       "max_high": 16400
     },
     {
@@ -179,7 +179,7 @@
       "sell": 2152636,
       "ts": 1798580811,
       "min_low": 1661555,
-      "max_high": 2001643
+      "max_high": 2225966
     },
     {
       "id": "50162",
@@ -340,8 +340,8 @@
       "buy": 5162,
       "sell": 6352,
       "ts": 1798588611,
-      "min_low": 5014,
-      "max_high": 6500
+      "min_low": 4500,
+      "max_high": 6639
     },
     {
       "id": "48675",
@@ -412,8 +412,8 @@
       "buy": 5162,
       "sell": 6352,
       "ts": 1798588611,
-      "min_low": 5014,
-      "max_high": 6500
+      "min_low": 4500,
+      "max_high": 6639
     },
     {
       "id": "6583",
@@ -485,7 +485,7 @@
       "sell": 8315998,
       "ts": 1798588611,
       "min_low": 6266266,
-      "max_high": 8557364
+      "max_high": 8985232
     },
     {
       "id": "31869",
@@ -531,6 +531,267 @@
       "ts": 1798588611,
       "min_low": 385499999,
       "max_high": 411375755
+    },
+    {
+      "id": "50690",
+      "name": "Dragon metal",
+      "buy": 2496,
+      "sell": 3296,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2686,
+      "sell": 2965,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48926",
+      "name": "Bottled dinosaur roar",
+      "buy": 6120,
+      "sell": 7081,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15241",
+      "name": "Hand cannon",
+      "buy": 1972000,
+      "sell": 2164000,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "61705",
+      "name": "Triskelion",
+      "buy": 7010,
+      "sell": 9241,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1519",
+      "name": "Willow logs",
+      "buy": 1241,
+      "sell": 1468,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1391",
+      "name": "Battlestaff",
+      "buy": 3900,
+      "sell": 4217,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1753856,
+      "sell": 1972651,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50690",
+      "name": "Dragon metal",
+      "buy": 2496,
+      "sell": 3296,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2686,
+      "sell": 2965,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15241",
+      "name": "Hand cannon",
+      "buy": 1972000,
+      "sell": 2164000,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "61705",
+      "name": "Triskelion",
+      "buy": 7010,
+      "sell": 9241,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1519",
+      "name": "Willow logs",
+      "buy": 1241,
+      "sell": 1468,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1391",
+      "name": "Battlestaff",
+      "buy": 3900,
+      "sell": 4217,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29321",
+      "name": "Brilliant energy",
+      "buy": 178,
+      "sell": 242,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1753856,
+      "sell": 1972651,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37055",
+      "name": "Anima Core body of Seren",
+      "buy": 9117063,
+      "sell": 10790010,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6583",
+      "name": "Ring of stone",
+      "buy": 1082138,
+      "sell": 2473020,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28614",
+      "name": "Tectonic robe bottom",
+      "buy": 16863072,
+      "sell": 21285000,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1019723,
+      "sell": 1781995,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29854",
+      "name": "Sirenic mask",
+      "buy": 1000026,
+      "sell": 1485000,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55055003,
+      "sell": 68741071,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40324",
+      "name": "Vital spark",
+      "buy": 65509,
+      "sell": 70475,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11874",
+      "name": "Infinity robes set",
+      "buy": 171310396,
+      "sell": 183427744,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46058",
+      "name": "Trimmed masterwork melee platelegs",
+      "buy": 126155416,
+      "sell": 140112500,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40659",
+      "name": "Khopesh of Elidinis",
+      "buy": 154521276,
+      "sell": 174394099,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52057",
+      "name": "Dark Sliver of Leng",
+      "buy": 573712701,
+      "sell": 630491973,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56128",
+      "name": "Elite Dracolich coif",
+      "buy": 160621310,
+      "sell": 173047282,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60115",
+      "name": "Festive aurora Santa hat",
+      "buy": 319515937,
+      "sell": 370468717,
+      "ts": 1798597830,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

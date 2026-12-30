@@ -1,36 +1,36 @@
 {
   "version": "5.2.6",
-  "last_run_utc": "2026-12-30 01:44 UTC",
+  "last_run_utc": "2026-12-30 02:30 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587647719160156263",
+  "urgent_dips": 3,
+  "live_board_message_id": "1587659150907932746",
   "live_board_message_ids": [
-    "1587647708179726487",
-    "1587647710360768636",
-    "1587647713368080385",
-    "1587647716354433036",
-    "1587647719160156263"
+    "1587659141655044338",
+    "1587659144171626648",
+    "1587659146285817898",
+    "1587659148353478717",
+    "1587659150907932746"
   ],
   "top_price_sigs": {
-    "Anima Core legs of Zaros": {
-      "sig": "7514386:8355694",
-      "since": 1798592448
-    },
-    "Robes of subjugation set (Pack)": {
-      "sig": "12183036:17721000",
-      "since": 1798595064
-    },
-    "Sirenic hauberk": {
-      "sig": "1728000:4356000",
-      "since": 1798595064
-    },
-    "Sirenic mask": {
-      "sig": "576000:1237500",
-      "since": 1798595064
+    "Anima Core body of Seren": {
+      "sig": "9117063:10790010",
+      "since": 1798597830
     },
     "Ring of stone": {
-      "sig": "1071985:2473020",
-      "since": 1798595064
+      "sig": "1082138:2473020",
+      "since": 1798597830
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "12960670:17325000",
+      "since": 1798597830
+    },
+    "Tectonic robe bottom": {
+      "sig": "16863072:21285000",
+      "since": 1798597830
+    },
+    "Bandos armour set (Pack)": {
+      "sig": "1764475:5720508",
+      "since": 1798597830
     }
   }
 }
