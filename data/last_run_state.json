@@ -1,36 +1,36 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 16:23 UTC",
+  "last_run_utc": "2026-12-30 16:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1587868808750571522",
+  "urgent_dips": 4,
+  "live_board_message_id": "1587872574048571525",
   "live_board_message_ids": [
-    "1587868800211095615",
-    "1587868802417168609",
-    "1587868804560715939",
-    "1587868806573727909",
-    "1587868808750571522"
+    "1587872563688898561",
+    "1587872565882392792",
+    "1587872568591781899",
+    "1587872571641303222",
+    "1587872574048571525"
   ],
   "top_price_sigs": {
-    "Anima Core body of Zaros": {
-      "sig": "7499908:8464498",
-      "since": 1798646016
-    },
-    "Anima Core legs of Zaros": {
-      "sig": "7439329:8339760",
-      "since": 1798646016
-    },
-    "Anima Core legs of Zamorak": {
-      "sig": "5322891:6673969",
-      "since": 1798646016
-    },
-    "Anima Core body of Zamorak": {
-      "sig": "5383470:6632998",
-      "since": 1798646016
-    },
     "Sirenic mask": {
       "sig": "895407:1513160",
       "since": 1798646909
+    },
+    "Sirenic hauberk": {
+      "sig": "2686221:4752000",
+      "since": 1798648714
+    },
+    "Orgone": {
+      "sig": "3003:6366",
+      "since": 1798648714
+    },
+    "Catalyst aura token": {
+      "sig": "55055003:68852320",
+      "since": 1798648714
+    },
+    "Greater Sonic Wave ability codex": {
+      "sig": "2902900:6475043",
+      "since": 1798648714
     }
   }
 }
