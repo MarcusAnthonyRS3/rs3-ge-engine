@@ -187,11 +187,13 @@
     "bid": 20305002,
     "created_ts": 1798599936,
     "created_utc": "2026-12-30 03:05 UTC",
+    "fill_buy_price": 20305002,
+    "fill_buy_ts": 1798628003,
     "item_id": 57903,
     "lane": "RARE_SPREAD_SCALP",
     "max_hold_h": 72.0,
     "name": "Black Christmas scythe",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 21999994,
     "tier": "SEASONAL_RARE"
   },
@@ -237,11 +239,13 @@
     "bid": 20305002,
     "created_ts": 1798609842,
     "created_utc": "2026-12-30 05:50 UTC",
+    "fill_buy_price": 20305002,
+    "fill_buy_ts": 1798628003,
     "item_id": 57903,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "Black Christmas scythe",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 21999995,
     "tier": "SEASONAL_RARE"
   },
@@ -452,5 +456,17 @@
     "status": "PENDING_BUY",
     "target_sell": 203499999,
     "tier": "DYE"
+  },
+  {
+    "bid": 91000312,
+    "created_ts": 1798628737,
+    "created_utc": "2026-12-30 11:05 UTC",
+    "item_id": 55973,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Ensouled pumpkin mask",
+    "status": "PENDING_BUY",
+    "target_sell": 121837500,
+    "tier": "SEASONAL_RARE"
   }
 ]
