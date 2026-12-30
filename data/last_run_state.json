@@ -1,36 +1,36 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 18:28 UTC",
+  "last_run_utc": "2026-12-30 18:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1587900319881240699",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587902764506157079",
   "live_board_message_ids": [
-    "1587900310934786139",
-    "1587900313094852781",
-    "1587900315309441146",
-    "1587900317218111636",
-    "1587900319881240699"
+    "1587902754263797862",
+    "1587902757342543883",
+    "1587902759871586446",
+    "1587902762426044529",
+    "1587902764506157079"
   ],
   "top_price_sigs": {
+    "Anima Core legs of Zaros": {
+      "sig": "7441754:8339760",
+      "since": 1798655910
+    },
     "Anima Core body of Zaros": {
       "sig": "7549000:8414990",
       "since": 1798655010
-    },
-    "Anima Core legs of Zaros": {
-      "sig": "7441754:8231190",
-      "since": 1798654112
     },
     "Sirenic mask": {
       "sig": "835588:1513160",
       "since": 1798655010
     },
+    "Sirenic hauberk": {
+      "sig": "2506764:4752000",
+      "since": 1798655910
+    },
     "Ring of death": {
       "sig": "31113042:32620500",
       "since": 1798654112
-    },
-    "Zamorak godsword": {
-      "sig": "999747:1706760",
-      "since": 1798655329
     }
   }
 }
