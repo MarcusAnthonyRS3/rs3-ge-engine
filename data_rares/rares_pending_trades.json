@@ -248,20 +248,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 32000001,
-    "created_ts": 1798608038,
-    "created_utc": "2026-12-30 05:20 UTC",
-    "fill_buy_price": 32000001,
-    "fill_buy_ts": 1798608765,
-    "item_id": 64849,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 34294021,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 22595111,
     "created_ts": 1798608586,
     "created_utc": "2026-12-30 05:29 UTC",
@@ -343,6 +329,78 @@
     "name": "White Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 33980000,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 45000001,
+    "created_ts": 1798615238,
+    "created_utc": "2026-12-30 07:20 UTC",
+    "item_id": 59792,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Ensouled pumpkin mask (black)",
+    "status": "PENDING_BUY",
+    "target_sell": 60000000,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 32579330,
+    "created_ts": 1798615238,
+    "created_utc": "2026-12-30 07:20 UTC",
+    "item_id": 64849,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 34294021,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 29322358,
+    "created_ts": 1798615238,
+    "created_utc": "2026-12-30 07:20 UTC",
+    "item_id": 60020,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Blue Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 31999999,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 26250251,
+    "created_ts": 1798615238,
+    "created_utc": "2026-12-30 07:20 UTC",
+    "item_id": 57941,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Pink Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 28644854,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 14000001,
+    "created_ts": 1798615238,
+    "created_utc": "2026-12-30 07:20 UTC",
+    "item_id": 24431,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Fish mask",
+    "status": "PENDING_BUY",
+    "target_sell": 15444443,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 14000001,
+    "created_ts": 1798615238,
+    "created_utc": "2026-12-30 07:20 UTC",
+    "item_id": 24431,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Fish mask",
+    "status": "PENDING_BUY",
+    "target_sell": 15444444,
     "tier": "SEASONAL_RARE"
   }
 ]
