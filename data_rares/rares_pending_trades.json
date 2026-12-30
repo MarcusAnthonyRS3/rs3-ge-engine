@@ -346,5 +346,17 @@
     "status": "PENDING_BUY",
     "target_sell": 48000000,
     "tier": "DYE"
+  },
+  {
+    "bid": 31500112,
+    "created_ts": 1798613446,
+    "created_utc": "2026-12-30 06:50 UTC",
+    "item_id": 64849,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 33980000,
+    "tier": "SEASONAL_RARE"
   }
 ]
