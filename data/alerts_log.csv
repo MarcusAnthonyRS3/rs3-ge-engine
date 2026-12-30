@@ -1,4 +1,11 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798655010,2026-12-30 18:23 UTC,HIGH_TICKET_DIP,Enchantment of agony,P2P,"Bid 64,641,577 -> Fast 80,346,184 / Greedy 90,188,766 | Qty 2 | Net +28.20M (21.8%) | Vol 16/d | Reb 100%"
+1798655010,2026-12-30 18:23 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,055,003 -> Fast 68,852,320 / Greedy 73,259,863 | Qty 1 | Net +12.42M (22.6%) | Vol 11/d | Reb 100%"
+1798655010,2026-12-30 18:23 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,799 -> Fast 9,214 / Greedy 10,130 | Qty 9418 | Net +11.59M (15.8%) | Vol 62.8k/d | Reb 83%"
+1798655010,2026-12-30 18:23 UTC,HIGH_TICKET_DIP,Elder wood spirit,P2P,"Bid 2,002 -> Fast 2,789 / Greedy 3,154 | Qty 13088 | Net +9.58M (36.6%) | Vol 87.3k/d | Reb 100%"
+1798655010,2026-12-30 18:23 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,549,000 (1x Dormant Anima Core body@IB `250k` / IS `120k` *(save 130k slow)* (Vol `332/d` · Lim `10` · `33.2x lim/d` · ⏱️ 3m) + 1x Crest of Zaros@IB `7.30M` / IS `7.22M` *(save 83k slow)* (Vol `205/d` · Lim `10` · `20.5x lim/d` · ⏱️ 3m)) -> Finished Spread IS 8,450,000 / IB 8,499,990 | Qty 10 | Net +6.98M (9.2%) | Vol 135/d"
+1798655010,2026-12-30 18:23 UTC,ARB_ALERT,Anima Core legs of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,441,754 (1x Dormant Anima Core legs@IB `143k` / IS `125k` *(save 18k slow)* (Vol `314/d` · Lim `10` · `31.4x lim/d` · ⏱️ 2m) + 1x Crest of Zaros@IB `7.30M` / IS `7.22M` *(save 83k slow)* (Vol `205/d` · Lim `10` · `20.5x lim/d` · ⏱️ 3m)) -> Finished Spread IS 8,314,334 / IB 8,314,334 | Qty 10 | Net +6.25M (8.4%) | Vol 136/d"
+1798655010,2026-12-30 18:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 1] Undercut at IB `6,250,000` (yours `6,298,000` | ⏱️ 4m). Chasing to `6,249,999` leaves only +1.5% (<4% floor) — **HOLD**."
 1798654112,2026-12-30 18:08 UTC,HIGH_TICKET_DIP,Enchantment of agony,P2P,"Bid 64,641,577 -> Fast 80,346,184 / Greedy 90,188,766 | Qty 2 | Net +28.20M (21.8%) | Vol 16/d | Reb 100%"
 1798654112,2026-12-30 18:08 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,055,003 -> Fast 68,852,320 / Greedy 73,259,863 | Qty 1 | Net +12.42M (22.6%) | Vol 11/d | Reb 100%"
 1798654112,2026-12-30 18:08 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,799 -> Fast 9,214 / Greedy 10,130 | Qty 9418 | Net +11.59M (15.8%) | Vol 62.8k/d | Reb 83%"
@@ -92,10 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798647355,2026-12-30 16:15 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 1] Undercut at IB `6,150,000` (yours `6,298,000` | ⏱️ 5m). ⚠️ Chasing to `6,149,999` drops below break-even `6,160,205` (-0.2%) — **HOLD**."
 1798647355,2026-12-30 16:15 UTC,OFFER_CANCEL_BUY,Super necromancy (3),P2P,"[Main 3] Market ran +22.1% above dip bid (IS `7,070` vs yours `5,510` | Vol 55.6k/d) — cancel & redeploy"
 1798647355,2026-12-30 16:15 UTC,OFFER_UNDERCUT,Anima Core body of Zamorak,P2P,"[Main 5] Undercut at IB `6,699,998` (yours `6,729,000` | ⏱️ 7m). Edit Sell → `6,699,997` | New Net **3.71M** (+23.2%)"
-1798647355,2026-12-30 16:15 UTC,OFFER_UNDERCUT,Super antifire flask (6),P2P,"[Main 6] Undercut at IB `48,782` (yours `49,274` | ⏱️ 6m). Edit Sell → `48,781` | New Net **4.32M** (+16.2%)"
-1798647355,2026-12-30 16:15 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 8] Undercut at IB `24,204` (yours `25,474` | ⏱️ 1.1h). Edit Sell → `24,203`"
-1798647355,2026-12-30 16:15 UTC,OFFER_CANCEL_BUY,Pink Santa hat,F2P,[F2P 2] Unfilled 6.9h (>6h limit | Vol 69/d) — cancel & redeploy slot
-1798646909,2026-12-30 16:08 UTC,HIGH_TICKET_DIP,Greater Sonic Wave ability codex,P2P,"Bid 2,902,900 -> Fast 6,475,043 / Greedy 7,886,189 | Qty 2 | Net +6.89M (118.6%) | Vol 48/d | Reb 100%"
-1798646909,2026-12-30 16:08 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,055,003 -> Fast 68,852,320 / Greedy 73,259,863 | Qty 1 | Net +12.42M (22.6%) | Vol 11/d | Reb 100%"
-1798646909,2026-12-30 16:08 UTC,HIGH_TICKET_DIP,Orgone,P2P,"Bid 3,003 -> Fast 6,366 / Greedy 6,929 | Qty 4998 | Net +16.17M (107.8%) | Vol 74.6k/d | Reb 100%"
-1798646909,2026-12-30 16:08 UTC,ARB_ALERT,Anima Core legs of Zamorak (⚡ INSTANT ARB),P2P,"Comps IB 5,322,891 (1x Dormant Anima Core legs@IB `139k` / IS `125k` *(save 14k slow)* (Vol `314/d` · Lim `10` · `31.4x lim/d` · ⏱️ 10m) + 1x Crest of Zamorak@IB `5.18M` / IS `5.00M` *(save 178k slow)* (Vol `64/d` · Lim `10` · `6.4x lim/d` · ⏱️ 28m)) -> Finished Spread IS 6,044,000 / IB 6,741,383 | Qty 5 | Net +6.09M (22.9%) | Vol 39/d"
