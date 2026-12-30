@@ -1,36 +1,36 @@
 {
   "version": "5.2.6",
-  "last_run_utc": "2026-12-29 23:56 UTC",
+  "last_run_utc": "2026-12-30 00:32 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1587620490766454927",
+  "urgent_dips": 9,
+  "live_board_message_id": "1587629489771512019",
   "live_board_message_ids": [
-    "1587620479726919830",
-    "1587620482889556030",
-    "1587620485154476228",
-    "1587620488048287886",
-    "1587620490766454927"
+    "1587629479658918090",
+    "1587629482175369348",
+    "1587629484541222963",
+    "1587629486906802288",
+    "1587629489771512019"
   ],
   "top_price_sigs": {
+    "Anima Core legs of Zaros": {
+      "sig": "7632727:8365500",
+      "since": 1798590755
+    },
     "Robes of subjugation set (Pack)": {
-      "sig": "11624611:17486822",
-      "since": 1798588611
+      "sig": "12244103:17424000",
+      "since": 1798590755
     },
-    "Ring of stone": {
-      "sig": "1023493:2473020",
-      "since": 1798588611
-    },
-    "Armadyl armour set (Pack)": {
-      "sig": "14046870:18015799",
-      "since": 1798588611
+    "Zamorak godsword": {
+      "sig": "1019723:1707431",
+      "since": 1798590755
     },
     "Sirenic mask": {
-      "sig": "1019300:1485000",
-      "since": 1798588611
+      "sig": "1013326:1485000",
+      "since": 1798590755
     },
-    "Catalyst aura token": {
-      "sig": "55055003:68741071",
-      "since": 1798588611
+    "Ancient elven ritual shard": {
+      "sig": "4004005:5743332",
+      "since": 1798590755
     }
   }
 }
