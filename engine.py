@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.7"
+VERSION = "5.2.8"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -5036,9 +5036,23 @@ def build_bank_inventory_sell_lines(
             be = rs3_breakeven_sell(avg_cost, sid)
             net_tot = (sell_target - tax_u - avg_cost) * qty
             roi = (sell_target - tax_u - avg_cost) / float(avg_cost)
-            if sell_target >= be and ((net_tot >= 500_000 and roi >= 0.02) or (net_tot >= 200_000 and roi >= 0.06)):
+            spike_raw = str(row.get("Alert_Spike_Pct", "") or "").strip()
+            min_spike_roi = 0.0
+            if spike_raw:
+                try:
+                    _sv = float(spike_raw.replace("%", "").strip())
+                    min_spike_roi = (_sv / 100.0) if ("%" in spike_raw or _sv > 1.0) else _sv
+                except Exception:
+                    min_spike_roi = 0.0
+            if min_spike_roi > 0.0:
+                qualifies = sell_target >= be and roi >= min_spike_roi and net_tot >= 200_000
+                tag_str = f"🔥 **SPIKE SELL (≥{min_spike_roi*100:.0f}%)**"
+            else:
+                qualifies = sell_target >= be and ((net_tot >= 500_000 and roi >= 0.02) or (net_tot >= 200_000 and roi >= 0.06))
+                tag_str = "💰 **LIST NOW**"
+            if qualifies:
                 line = (
-                    f"• 💰 **LIST NOW** ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → Sell @ `{sell_target:,}` "
+                    f"• {tag_str} ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → Sell @ `{sell_target:,}` "
                     f"(Cost `{avg_cost:,}` · BE `{be:,}` · **+{fmt_gp(net_tot)}** / {roi*100:+.1f}% · {age_s}){stale_warn}"
                 )
                 profit_hits.append((net_tot, line))
@@ -5223,7 +5237,7 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     title=f"🛡️ LIVE GE SLOTS WATCHDOG — RS3 GE Engine v{VERSION}",
                     description=hb_line,
                     fields=wd_fields,
-                    footer_text="Single self-replacing Watchdog (v5.2.7) | Dip-bid aware; replaces on change, silent PATCH when unchanged",
+                    footer_text="Single self-replacing Watchdog (v5.2.8) | Dip-bid aware; replaces on change, silent PATCH when unchanged",
                     color=card_color,
                     existing_msg_id=old_wd_mid,
                     replace_message=bool(old_wd_mid and action_changed),
@@ -6194,7 +6208,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.2.7 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = "v5.2.8 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
