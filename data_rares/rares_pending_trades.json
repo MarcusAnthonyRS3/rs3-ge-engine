@@ -258,20 +258,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 195000001,
-    "created_ts": 1798611651,
-    "created_utc": "2026-12-30 06:20 UTC",
-    "fill_buy_price": 195000001,
-    "fill_buy_ts": 1798617409,
-    "item_id": 54138,
-    "lane": "DYE_MOMENTUM",
-    "max_hold_h": 96.0,
-    "name": "Aurora dye",
-    "status": "HOLDING",
-    "target_sell": 203499999,
-    "tier": "DYE"
-  },
-  {
     "bid": 44975232,
     "created_ts": 1798612539,
     "created_utc": "2026-12-30 06:35 UTC",
@@ -311,11 +297,13 @@
     "bid": 29322358,
     "created_ts": 1798615238,
     "created_utc": "2026-12-30 07:20 UTC",
+    "fill_buy_price": 29322358,
+    "fill_buy_ts": 1798625830,
     "item_id": 60020,
     "lane": "RARE_SPREAD_SCALP",
     "max_hold_h": 72.0,
     "name": "Blue Santa hat",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 31999999,
     "tier": "SEASONAL_RARE"
   },
@@ -359,11 +347,13 @@
     "bid": 29322358,
     "created_ts": 1798617036,
     "created_utc": "2026-12-30 07:50 UTC",
+    "fill_buy_price": 29322358,
+    "fill_buy_ts": 1798625830,
     "item_id": 60020,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "Blue Santa hat",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 32000000,
     "tier": "SEASONAL_RARE"
   },
@@ -450,5 +440,17 @@
     "status": "PENDING_BUY",
     "target_sell": 34294021,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 195000001,
+    "created_ts": 1798626041,
+    "created_utc": "2026-12-30 10:20 UTC",
+    "item_id": 54138,
+    "lane": "DYE_MOMENTUM",
+    "max_hold_h": 96.0,
+    "name": "Aurora dye",
+    "status": "PENDING_BUY",
+    "target_sell": 203499999,
+    "tier": "DYE"
   }
 ]
