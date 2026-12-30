@@ -262,34 +262,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 32000001,
-    "created_ts": 1798605167,
-    "created_utc": "2026-12-30 04:32 UTC",
-    "fill_buy_price": 32000001,
-    "fill_buy_ts": 1798606063,
-    "item_id": 64849,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 33999998,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 31321384,
-    "created_ts": 1798606235,
-    "created_utc": "2026-12-30 04:50 UTC",
-    "fill_buy_price": 31321384,
-    "fill_buy_ts": 1798606907,
-    "item_id": 64849,
-    "lane": "RARE_DIP_SWING",
-    "max_hold_h": 336.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 32999999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 26250251,
     "created_ts": 1798606235,
     "created_utc": "2026-12-30 04:50 UTC",
@@ -299,6 +271,18 @@
     "name": "Pink Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 28555554,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 32000001,
+    "created_ts": 1798608038,
+    "created_utc": "2026-12-30 05:20 UTC",
+    "item_id": 64849,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 34294021,
     "tier": "SEASONAL_RARE"
   }
 ]
