@@ -1,36 +1,36 @@
 {
   "version": "5.2.6",
-  "last_run_utc": "2026-12-30 03:31 UTC",
+  "last_run_utc": "2026-12-30 03:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1587674434041544858",
+  "urgent_dips": 6,
+  "live_board_message_id": "1587676264221773985",
   "live_board_message_ids": [
-    "1587674420699340937",
-    "1587674423807315990",
-    "1587674426588266628",
-    "1587674429511569409",
-    "1587674434041544858"
+    "1587676253463511173",
+    "1587676256273567755",
+    "1587676258710593718",
+    "1587676261285888124",
+    "1587676264221773985"
   ],
   "top_price_sigs": {
+    "Amulet of souls": {
+      "sig": "28867890:31499820",
+      "since": 1798601911
+    },
+    "Anima Core legs of Zaros": {
+      "sig": "7328835:8355687",
+      "since": 1798601911
+    },
+    "Deathtouch bracelet": {
+      "sig": "28867890:31679969",
+      "since": 1798601911
+    },
     "Robes of subjugation set (Pack)": {
-      "sig": "10956246:17720010",
-      "since": 1798601472
+      "sig": "10934516:17720010",
+      "since": 1798601911
     },
-    "Zamorak godsword": {
-      "sig": "1019723:1782000",
-      "since": 1798601026
-    },
-    "Catalyst aura token": {
-      "sig": "55055003:68741071",
-      "since": 1798599875
-    },
-    "Khopesh of Elidinis": {
-      "sig": "154521276:174394099",
-      "since": 1798601472
-    },
-    "Trimmed masterwork melee platelegs": {
-      "sig": "126155416:140112500",
-      "since": 1798601472
+    "Anima Core body of Zaros": {
+      "sig": "7286049:8068500",
+      "since": 1798601911
     }
   }
 }
