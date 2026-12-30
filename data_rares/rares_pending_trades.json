@@ -173,11 +173,13 @@
     "bid": 46311312,
     "created_ts": 1798598538,
     "created_utc": "2026-12-30 02:42 UTC",
+    "fill_buy_price": 46311312,
+    "fill_buy_ts": 1798609001,
     "item_id": 33294,
     "lane": "DYE_MOMENTUM",
     "max_hold_h": 96.0,
     "name": "Barrows dye",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 48543474,
     "tier": "DYE"
   },
@@ -295,6 +297,18 @@
     "name": "Yellow Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 23000000,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 20305002,
+    "created_ts": 1798609842,
+    "created_utc": "2026-12-30 05:50 UTC",
+    "item_id": 57903,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Black Christmas scythe",
+    "status": "PENDING_BUY",
+    "target_sell": 21999995,
     "tier": "SEASONAL_RARE"
   }
 ]
