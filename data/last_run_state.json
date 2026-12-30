@@ -1,36 +1,36 @@
 {
   "version": "5.2.7",
-  "last_run_utc": "2026-12-30 04:53 UTC",
+  "last_run_utc": "2026-12-30 05:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1587695177303330969",
+  "urgent_dips": 2,
+  "live_board_message_id": "1587698916319830047",
   "live_board_message_ids": [
-    "1587695165743566966",
-    "1587695169099272254",
-    "1587695171519127614",
-    "1587695174342021141",
-    "1587695177303330969"
+    "1587698905712304294",
+    "1587698908728004692",
+    "1587698911219286078",
+    "1587698913765363723",
+    "1587698916319830047"
   ],
   "top_price_sigs": {
     "Anima Core body of Zamorak": {
       "sig": "5300536:7876440",
       "since": 1798606297
     },
-    "Anima Core legs of Zaros": {
-      "sig": "7437008:8355600",
-      "since": 1798604613
-    },
-    "Anima Core body of Zaros": {
-      "sig": "7418455:8105130",
-      "since": 1798606297
-    },
-    "Zamorak godsword": {
-      "sig": "1017806:1757250",
-      "since": 1798603714
-    },
     "Catalyst aura token": {
       "sig": "55055003:68741071",
       "since": 1798605242
+    },
+    "Khopesh of Elidinis": {
+      "sig": "154521276:174394099",
+      "since": 1798607311
+    },
+    "Greater Barge ability codex": {
+      "sig": "117068834:123799163",
+      "since": 1798607311
+    },
+    "Gloomfire bow": {
+      "sig": "208166948:233437689",
+      "since": 1798607311
     }
   }
 }
