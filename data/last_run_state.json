@@ -1,36 +1,36 @@
 {
   "version": "5.2.6",
-  "last_run_utc": "2026-12-30 03:23 UTC",
+  "last_run_utc": "2026-12-30 03:31 UTC",
   "roster_count": 239,
-  "urgent_dips": 3,
-  "live_board_message_id": "1587672564967411925",
+  "urgent_dips": 2,
+  "live_board_message_id": "1587674434041544858",
   "live_board_message_ids": [
-    "1587672554989158581",
-    "1587672557631316172",
-    "1587672560152092693",
-    "1587672562543104142",
-    "1587672564967411925"
+    "1587674420699340937",
+    "1587674423807315990",
+    "1587674426588266628",
+    "1587674429511569409",
+    "1587674434041544858"
   ],
   "top_price_sigs": {
     "Robes of subjugation set (Pack)": {
-      "sig": "10418766:17720010",
-      "since": 1798601026
+      "sig": "10956246:17720010",
+      "since": 1798601472
     },
     "Zamorak godsword": {
       "sig": "1019723:1782000",
       "since": 1798601026
     },
-    "Vital spark": {
-      "sig": "65509:70475",
-      "since": 1798599875
-    },
     "Catalyst aura token": {
       "sig": "55055003:68741071",
       "since": 1798599875
     },
-    "Bandos armour set (Pack)": {
-      "sig": "1756314:5791500",
-      "since": 1798601026
+    "Khopesh of Elidinis": {
+      "sig": "154521276:174394099",
+      "since": 1798601472
+    },
+    "Trimmed masterwork melee platelegs": {
+      "sig": "126155416:140112500",
+      "since": 1798601472
     }
   }
 }
