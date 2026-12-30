@@ -404,20 +404,6 @@
     "tier": "DYE"
   },
   {
-    "bid": 32000011,
-    "created_ts": 1798619547,
-    "created_utc": "2026-12-30 08:32 UTC",
-    "fill_buy_price": 32000011,
-    "fill_buy_ts": 1798619601,
-    "item_id": 64849,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 34294021,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 23197693,
     "created_ts": 1798619738,
     "created_utc": "2026-12-30 08:35 UTC",
@@ -427,6 +413,30 @@
     "name": "Purple Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 25703815,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 32000011,
+    "created_ts": 1798620640,
+    "created_utc": "2026-12-30 08:50 UTC",
+    "item_id": 64849,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 34294021,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 19660661,
+    "created_ts": 1798620640,
+    "created_utc": "2026-12-30 08:50 UTC",
+    "item_id": 59795,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Ensouled pumpkin mask (red)",
+    "status": "PENDING_BUY",
+    "target_sell": 24299000,
     "tier": "SEASONAL_RARE"
   }
 ]
