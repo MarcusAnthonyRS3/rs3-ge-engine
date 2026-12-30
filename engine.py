@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.6"
+VERSION = "5.2.7"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -140,6 +140,9 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "watchdog_min_roi": 0.04,
     "max_concentration_pct": 0.30,
     "stale_buy_cancel_hours": 6.0,
+    "dip_buy_cancel_hours": 24.0,
+    "dip_bid_gap_pct": 0.035,
+    "dip_bid_runaway_pct": 0.18,
     "underwater_sell_review_hours": 48.0,
     "push_alert_cooldown_sec": 43200,
     "push_alert_daily_cap": 5,
@@ -3493,6 +3496,9 @@ def run_active_offer_watchdog(
     stop_loss_pct = float(cfg.get("stop_loss_pct", 0.04))
     min_wd_roi = float(cfg.get("watchdog_min_roi", 0.04))
     stale_buy_h = float(cfg.get("stale_buy_cancel_hours", 6.0))
+    dip_buy_h = float(cfg.get("dip_buy_cancel_hours", 24.0))
+    dip_gap_pct = float(cfg.get("dip_bid_gap_pct", 0.035))
+    dip_runaway_pct = float(cfg.get("dip_bid_runaway_pct", 0.18))
     underwater_sell_h = float(cfg.get("underwater_sell_review_hours", 48.0))
 
     brief_rows: List[List[Any]] = []
@@ -3583,34 +3589,60 @@ def run_active_offer_watchdog(
                     alert_rows.append([now_ts, now_str, "OFFER_PRICE_DROPPING", item_name, is_f2p, f"[{slot}] {detail}"])
                     discord_lines.append(f"• **{slot} — PRICE DROPPING** | {item_name} (×{qty:,}): {detail}")
         elif status == "OPEN_BUY":
-            if age_h >= stale_buy_h:
+            horizon_h = float(parse_num(row.get("Horizon_H"), 0.0))
+            notes_l = str(row.get("Notes", "") or "").lower()
+            gap_below_is = ((live_low - offer_price) / float(live_low)) if (live_low > offer_price > 0) else 0.0
+            is_dip_bid = (
+                gap_below_is >= dip_gap_pct
+                or horizon_h >= 12.0
+                or any(k in notes_l for k in ("dip", "lowball", "overnight", "fast exit", "greedy"))
+            )
+            eff_stale_h = horizon_h if horizon_h > 0 else (dip_buy_h if is_dip_bid else stale_buy_h)
+
+            if age_h >= eff_stale_h:
                 action = "CANCEL BUY"
-                detail = f"Unfilled {age_h:.1f}h (>{stale_buy_h:.0f}h limit | Vol {dvol_str}) — cancel & redeploy slot"
+                detail = f"Unfilled {age_h:.1f}h (>{eff_stale_h:.0f}h limit | Vol {dvol_str}) — cancel & redeploy slot"
                 alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
                 discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
+            elif is_dip_bid and gap_below_is > dip_runaway_pct and not (live_high > 0 and live_low > live_high):
+                action = "CANCEL BUY"
+                detail = f"Market ran +{gap_below_is*100:.1f}% above dip bid (IS `{live_low:,}` vs yours `{offer_price:,}` | Vol {dvol_str}) — cancel & redeploy"
+                alert_rows.append([now_ts, now_str, "OFFER_CANCEL_BUY", item_name, is_f2p, f"[{slot}] {detail}"])
+                discord_lines.append(f"• **{slot} — CANCEL BUY** | {item_name} (×{qty:,}): {detail}")
+            elif is_dip_bid and gap_below_is >= dip_gap_pct and not (live_high > 0 and live_low > live_high):
+                action = "HOLD DIP BID"
+                detail = f"Resting {gap_below_is*100:.1f}% below IS `{live_low:,}` (waiting for wick/dump | {age_h:.1f}h/{eff_stale_h:.0f}h | Vol {dvol_str})"
             elif offer_price > 0 and live_low > offer_price and (placed_ts == 0 or low_time > placed_ts) and not (live_high > 0 and live_low > live_high):
                 new_buy = live_low + 1
                 if live_high > new_buy:
                     new_net = rs3_net_per_item(new_buy, live_high, iid) * max(1, qty)
                     new_roi = rs3_net_roi(new_buy, live_high, iid)
                     if new_roi < min_wd_roi:
-                        action = "⬆️ OUTBID (HOLD/CANCEL — ROI < 4%)"
-                        detail = (
-                            f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). "
-                            f"⚠️ Chasing to `{new_buy:,}` leaves only {new_roi*100:+.1f}% (<4% floor) — **HOLD / CANCEL**."
-                        )
+                        if is_dip_bid:
+                            action = "HOLD DIP BID"
+                            detail = f"IS `{live_low:,}` ({gap_below_is*100:.1f}% above dip bid); chasing leaves {new_roi*100:+.1f}% (<4% floor) — holding trap."
+                        else:
+                            action = "⬆️ OUTBID (HOLD/CANCEL — ROI < 4%)"
+                            detail = (
+                                f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). "
+                                f"⚠️ Chasing to `{new_buy:,}` leaves only {new_roi*100:+.1f}% (<4% floor) — **HOLD / CANCEL**."
+                            )
+                            alert_rows.append([now_ts, now_str, "OFFER_OUTBID", item_name, is_f2p, f"[{slot}] {detail}"])
+                            discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
                     else:
                         action = "⬆️ OUTBID"
                         detail = (
                             f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). "
                             f"Edit Buy → `{new_buy:,}` | Est Net **{fmt_gp(new_net)}** ({new_roi*100:+.1f}% vs IB `{live_high:,}`)"
                         )
+                        alert_rows.append([now_ts, now_str, "OFFER_OUTBID", item_name, is_f2p, f"[{slot}] {detail}"])
+                        discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
                 else:
                     action = "⬆️ OUTBID"
                     detail = f"Outbid at IS `{live_low:,}` (yours `{offer_price:,}` | {age_p}). Edit Buy → `{new_buy:,}`"
-                alert_rows.append([now_ts, now_str, "OFFER_OUTBID", item_name, is_f2p, f"[{slot}] {detail}"])
-                discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
-            elif live_low > 0 and live_high > 0:
+                    alert_rows.append([now_ts, now_str, "OFFER_OUTBID", item_name, is_f2p, f"[{slot}] {detail}"])
+                    discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
+            elif not is_dip_bid and live_low > 0 and live_high > 0:
                 live_roi = rs3_net_roi(live_low, live_high, iid)
                 if live_roi < 0.015 and offer_price < live_low * 0.85:
                     action = "CANCEL BUY"
@@ -4631,6 +4663,9 @@ def build_all_slots_action_lines(
     cfg = cfg or {}
     min_wd_roi = float(cfg.get("watchdog_min_roi", 0.04))
     stale_buy_h = float(cfg.get("stale_buy_cancel_hours", 6.0))
+    dip_buy_h = float(cfg.get("dip_buy_cancel_hours", 24.0))
+    dip_gap_pct = float(cfg.get("dip_bid_gap_pct", 0.035))
+    dip_runaway_pct = float(cfg.get("dip_bid_runaway_pct", 0.18))
     underwater_sell_h = float(cfg.get("underwater_sell_review_hours", 48.0))
     bankroll_gp = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000))
     max_conc_pct = float(cfg.get("max_concentration_pct", 0.30))
@@ -4692,12 +4727,27 @@ def build_all_slots_action_lines(
         age_s = fmt_price_age(lr, now_ts) if lr else "⏱️ N/A"
         is_action = False
         if st == "OPEN_BUY":
-            if age_h >= stale_buy_h:
-                act = f"⏳ **CANCEL BUY** — unfilled {age_h:.0f}h (>{stale_buy_h:.0f}h limit); free slot & redeploy"
+            horizon_h = float(parse_num(ao.get("Horizon_H"), 0.0))
+            notes_l = str(ao.get("Notes", "") or "").lower()
+            gap_below_is = ((l_is - op) / float(l_is)) if (l_is > op > 0) else 0.0
+            is_dip_bid = (
+                gap_below_is >= dip_gap_pct
+                or horizon_h >= 12.0
+                or any(k in notes_l for k in ("dip", "lowball", "overnight", "fast exit", "greedy"))
+            )
+            eff_stale_h = horizon_h if horizon_h > 0 else (dip_buy_h if is_dip_bid else stale_buy_h)
+
+            if age_h >= eff_stale_h:
+                act = f"⏳ **CANCEL BUY** — unfilled {age_h:.0f}h (>{eff_stale_h:.0f}h limit); free slot & redeploy"
                 is_action = True
             elif l_is > 0 and l_ib > 0:
                 if l_is > l_ib:
                     act = f"✅ **HOLD** — inverted spread (IS `{l_is:,}` > IB `{l_ib:,}`)"
+                elif is_dip_bid and gap_below_is > dip_runaway_pct:
+                    act = f"🛑 **CANCEL BUY** — market ran +{gap_below_is*100:.1f}% above dip bid (IS `{l_is:,}`); redeploy slot"
+                    is_action = True
+                elif is_dip_bid and gap_below_is >= dip_gap_pct:
+                    act = f"🎯 **HOLD DIP BID** — resting {gap_below_is*100:.1f}% below IS `{l_is:,}` (waiting for wick/dump · {age_h:.1f}h/{eff_stale_h:.0f}h)"
                 elif l_is > op:
                     new_bid = l_is + 1
                     tax_b = rs3_ge_tax(l_ib, sid) if sid else int(l_ib * 0.02)
@@ -4706,6 +4756,8 @@ def build_all_slots_action_lines(
                     if roi_new >= min_wd_roi and net_new > 0:
                         act = f"⬆️ **RAISE BID → `{new_bid:,}`** — outbid @ IS `{l_is:,}`; leaves +{fmt_gp(net_new)} ({roi_new*100:.1f}%)"
                         is_action = True
+                    elif is_dip_bid:
+                        act = f"🎯 **HOLD DIP BID** — IS `{l_is:,}` ({gap_below_is*100:.1f}% above bid), chasing leaves {roi_new*100:+.1f}% (<4% floor)"
                     else:
                         act = f"🛑 **CANCEL / HOLD** — outbid @ IS `{l_is:,}`, chasing leaves only {roi_new*100:+.1f}% (<4% floor)"
                         is_action = True
@@ -5171,7 +5223,7 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     title=f"🛡️ LIVE GE SLOTS WATCHDOG — RS3 GE Engine v{VERSION}",
                     description=hb_line,
                     fields=wd_fields,
-                    footer_text="Single self-replacing Watchdog (v5.2.6) | Replaces itself on change; silent PATCH when unchanged",
+                    footer_text="Single self-replacing Watchdog (v5.2.7) | Dip-bid aware; replaces on change, silent PATCH when unchanged",
                     color=card_color,
                     existing_msg_id=old_wd_mid,
                     replace_message=bool(old_wd_mid and action_changed),
@@ -6142,7 +6194,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.2.6 Quant Action Desk (Bottom-First) + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV | 6h/24h/48h learning"
+        sticky_footer = "v5.2.7 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
