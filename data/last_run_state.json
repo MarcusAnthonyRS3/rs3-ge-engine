@@ -1,24 +1,28 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 19:38 UTC",
+  "last_run_utc": "2026-12-30 19:53 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1587917878508916778",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587921654158200833",
   "live_board_message_ids": [
-    "1587917868710887447",
-    "1587917870912774290",
-    "1587917873370898524",
-    "1587917875849728132",
-    "1587917878508916778"
+    "1587921644180078786",
+    "1587921646868504588",
+    "1587921649251127448",
+    "1587921651821973756",
+    "1587921654158200833"
   ],
   "top_price_sigs": {
-    "Anima Core legs of Zaros": {
-      "sig": "7444146:8395200",
-      "since": 1798658615
+    "Armadyl armour set (Pack)": {
+      "sig": "13155087:17738919",
+      "since": 1798660413
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "13920815:17720999",
-      "since": 1798659515
+    "Sirenic mask": {
+      "sig": "965177:1513160",
+      "since": 1798660413
+    },
+    "Sirenic hauberk": {
+      "sig": "2895531:4752000",
+      "since": 1798660413
     },
     "Zamorak godsword": {
       "sig": "1004723:1707431",
@@ -27,10 +31,6 @@
     "Catalyst aura token": {
       "sig": "55055003:68852320",
       "since": 1798657715
-    },
-    "Hardened dragon bones": {
-      "sig": "7806:9214",
-      "since": 1798659515
     }
   }
 }
