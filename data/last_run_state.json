@@ -1,23 +1,19 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2026-12-31 21:53 UTC",
+  "last_run_utc": "2026-12-31 22:08 UTC",
   "roster_count": 239,
   "urgent_dips": 1,
-  "live_board_message_id": "1588314205319336091",
+  "live_board_message_id": "1588318012744925246",
   "live_board_message_ids": [
-    "1588314198260195410",
-    "1588314200596545667",
-    "1588314203155070979",
-    "1588314205319336091"
+    "1588318005266227393",
+    "1588318008118481087",
+    "1588318010488135791",
+    "1588318012744925246"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
-      "sig": "7123685:8068498",
-      "since": 1798753957
-    },
-    "Erethdor's grimoire": {
-      "sig": "107547496:120738536",
-      "since": 1798753107
+      "sig": "6673055:8068498",
+      "since": 1798754916
     },
     "Greater Death's Swiftness ability codex": {
       "sig": "65288989:77555356",
@@ -30,6 +26,10 @@
     "Zombie walk override token": {
       "sig": "206987137:272249488",
       "since": 1798753957
+    },
+    "Aurora Santa hat": {
+      "sig": "770958643:816922299",
+      "since": 1798754916
     }
   }
 }
