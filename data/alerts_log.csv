@@ -1,4 +1,10 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798727036,2026-12-31 14:23 UTC,FLASH_DUMP,Chaotic essence,P2P,"Dropped -25.7% vs 1h avg | Est Exit 1,258,740 (IB 1,300,000) | Low 623,866 (1h avg 839,160) | Est +11.58M (~19 fill of 98 lim) | Vol 36/d"
+1798727032,2026-12-31 14:23 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,995` (yours `23,996` | ⏱️ 38m). Edit Sell → `23,994`"
+1798727032,2026-12-31 14:23 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 3] Undercut at IB `27,512,485` (yours `29,999,999` | ⏱️ 58m). ⚠️ Chasing to `27,512,484` drops below break-even `27,680,652` (-0.6%) — **HOLD**."
+1798727032,2026-12-31 14:23 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `200` (yours `815` | ⏱️ 5m). ⚠️ Chasing to `199` drops below break-even `589` (-66.0%) — **HOLD**.
+1798727032,2026-12-31 14:23 UTC,OFFER_PRICE_DROPPING,Raw rocktail,P2P,[Main 4] Price dropping (-74.0% below your 577 cost | Live IS 150 / IB 200 | Vol 1.55M/d) — hold or cut losses?
+1798727032,2026-12-31 14:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,702` (yours `6,345,000` | ⏱️ 10m). ⚠️ Chasing to `6,103,701` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798726107,2026-12-31 14:08 UTC,FLASH_DUMP,Chaotic essence,P2P,"Dropped -25.7% vs 1h avg | Est Exit 1,258,740 (IB 1,300,000) | Low 623,866 (1h avg 839,160) | Est +11.58M (~19 fill of 98 lim) | Vol 36/d"
 1798726106,2026-12-31 14:08 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,995` (yours `23,996` | ⏱️ 23m). Edit Sell → `23,994`"
 1798726106,2026-12-31 14:08 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 3] Undercut at IB `27,512,485` (yours `29,999,999` | ⏱️ 42m). ⚠️ Chasing to `27,512,484` drops below break-even `27,680,652` (-0.6%) — **HOLD**."
@@ -93,9 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798718013,2026-12-31 11:53 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,995` (yours `23,996` | ⏱️ 5m). Edit Sell → `23,994`"
 1798718013,2026-12-31 11:53 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 3] Undercut at IB `27,512,485` (yours `29,999,999` | ⏱️ 21m). ⚠️ Chasing to `27,512,484` drops below break-even `27,680,652` (-0.6%) — **HOLD**."
 1798718013,2026-12-31 11:53 UTC,OFFER_PRICE_DROPPING,Invoke Lord of Bones incantation codex,P2P,"[Main 3] Price dropping (-7.4% below your 27,127,038 cost | Live IS 25,111,222 / IB 27,512,485 | Vol 37/d) — hold or cut losses?"
-1798718013,2026-12-31 11:53 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `415` (yours `815` | ⏱️ 54s). ⚠️ Chasing to `414` drops below break-even `589` (-29.6%) — **HOLD**.
-1798718013,2026-12-31 11:53 UTC,OFFER_PRICE_DROPPING,Raw rocktail,P2P,[Main 4] Price dropping (-56.7% below your 577 cost | Live IS 250 / IB 415 | Vol 1.55M/d) — hold or cut losses?
-1798718013,2026-12-31 11:53 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 1m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
-1798718013,2026-12-31 11:53 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 7] Undercut at IB `18,000,000` (yours `18,593,112` | ⏱️ 6m). Edit Sell → `17,999,999` | New Net **3.15M** (+21.8%)"
-1798718013,2026-12-31 11:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 19m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
-1798717656,2026-12-31 11:47 UTC,HIGH_TICKET_DIP,Whopper-baiting scrimshaw,P2P,"Bid 1,523,010 -> Fast 2,639,803 / Greedy 4,031,568 | Qty 5 | Net +5.32M (69.9%) | Vol 38/d | Reb 100%"
