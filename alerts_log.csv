@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798709358,2026-12-31 09:29 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4140 | Net +3.71M (28.0%) | Vol 338.4k/d | Reb 100%"
+1798709358,2026-12-31 09:29 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 1m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
+1798709358,2026-12-31 09:29 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 2m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798709009,2026-12-31 09:23 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4140 | Net +3.71M (28.0%) | Vol 338.4k/d | Reb 100%"
 1798709009,2026-12-31 09:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 27m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798708109,2026-12-31 09:08 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4140 | Net +3.71M (28.0%) | Vol 338.4k/d | Reb 100%"
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798695513,2026-12-31 05:38 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
 1798695513,2026-12-31 05:38 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4998 | Net +4.48M (28.0%) | Vol 338.4k/d | Reb 100%"
 1798695513,2026-12-31 05:38 UTC,HIGH_TICKET_DIP,Blood of Orcus,P2P,"Bid 6,076 -> Fast 6,949 / Greedy 7,595 | Qty 4768 | Net +3.50M (12.1%) | Vol 101.7k/d | Reb 100%"
-1798695515,2026-12-31 05:38 UTC,FLASH_DUMP,Magic stone,P2P,"Dropped -71.5% vs 1h avg | Est Exit 995,218 (IB 996,998) | Low 272,653 (1h avg 956,071) | Est +8.43M (~12 fill of 98 lim) | Vol 533/d"
-1798695513,2026-12-31 05:38 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,999` (yours `24,199` | ⏱️ 9m). Edit Sell → `23,998`"
-1798695513,2026-12-31 05:38 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,050,000` (yours `6,468,000` | ⏱️ 2m). ⚠️ Chasing to `6,049,999` drops below break-even `6,160,205` (-1.8%) — **HOLD**."
