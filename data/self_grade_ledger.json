@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798713514,
+  "last_snap_ts": 1798721612,
   "pending": [
     {
       "id": "6737",
@@ -79,7 +79,7 @@
       "buy": 4592,
       "sell": 5331,
       "ts": 1798705412,
-      "min_low": 4500,
+      "min_low": 4001,
       "max_high": 5423
     },
     {
@@ -405,6 +405,168 @@
       "ts": 1798713514,
       "min_low": 58888888,
       "max_high": 64800000
+    },
+    {
+      "id": "45991",
+      "name": "Glorious bar",
+      "buy": 5935000,
+      "sell": 6215000,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54924",
+      "name": "Elder wood spirit",
+      "buy": 2858,
+      "sell": 3696,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47312",
+      "name": "Large plated rune salvage",
+      "buy": 27454,
+      "sell": 30966,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52806",
+      "name": "Powder of penance",
+      "buy": 881399,
+      "sell": 924600,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54924",
+      "name": "Elder wood spirit",
+      "buy": 2858,
+      "sell": 3696,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47312",
+      "name": "Large plated rune salvage",
+      "buy": 27454,
+      "sell": 30966,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "41633",
+      "name": "Hydrix bakriminel bolts (e)",
+      "buy": 3597,
+      "sell": 4373,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55340",
+      "name": "Miasma rune",
+      "buy": 528,
+      "sell": 570,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50694",
+      "name": "Orgone",
+      "buy": 5899,
+      "sell": 6699,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 2662,
+      "sell": 3080,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48211",
+      "name": "Clean arbuck",
+      "buy": 5423,
+      "sell": 6336,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33896",
+      "name": "Whopper-baiting scrimshaw",
+      "buy": 1523010,
+      "sell": 2639803,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59336",
+      "name": "Robe top of Tumeken's resplendence",
+      "buy": 461017112,
+      "sell": 484961935,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59346",
+      "name": "Robe bottom of Tumeken's resplendence",
+      "buy": 424656336,
+      "sell": 471328946,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 5024920,
+      "sell": 5741113,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58273",
+      "name": "Aurora Santa hat",
+      "buy": 770675390,
+      "sell": 816922299,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56120",
+      "name": "Elite Dracolich boots",
+      "buy": 76516295,
+      "sell": 84194001,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52233",
+      "name": "Grasping rune pouch (purple)",
+      "buy": 50714477,
+      "sell": 58145067,
+      "ts": 1798721612,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
