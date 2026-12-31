@@ -1,37 +1,37 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-30 23:55 UTC",
+  "last_run_utc": "2026-12-31 00:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 6,
-  "live_board_message_id": "1587982669315317882",
+  "urgent_dips": 5,
+  "live_board_message_id": "1587985882500178154",
   "live_board_message_ids": [
-    "1587982656669225022",
-    "1587982658921697351",
-    "1587982661035622549",
-    "1587982664013578373",
-    "1587982666635026444",
-    "1587982669315317882"
+    "1587985869342777448",
+    "1587985871980728452",
+    "1587985874526933125",
+    "1587985876833796109",
+    "1587985879614488610",
+    "1587985882500178154"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
       "sig": "7539908:8415000",
       "since": 1798674813
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "11734835:17486822",
-      "since": 1798674813
-    },
     "Armadyl armour set (Pack)": {
-      "sig": "13239073:18123391",
-      "since": 1798674813
+      "sig": "13104401:18123391",
+      "since": 1798675725
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "12671645:17486822",
+      "since": 1798675725
     },
     "Anima Core body of Zamorak": {
       "sig": "5423473:6335998",
       "since": 1798674813
     },
-    "Catalyst aura token": {
-      "sig": "55055003:69166415",
-      "since": 1798673091
+    "Small crate (classic components)": {
+      "sig": "2913911:3142714",
+      "since": 1798675725
     }
   }
 }
