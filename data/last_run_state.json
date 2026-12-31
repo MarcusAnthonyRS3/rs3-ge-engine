@@ -1,36 +1,36 @@
 {
   "version": "5.3.0",
-  "last_run_utc": "2026-12-31 05:53 UTC",
+  "last_run_utc": "2026-12-31 06:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588072637576253543",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588076404858163272",
   "live_board_message_ids": [
-    "1588072627933548620",
-    "1588072630353797295",
-    "1588072632736030741",
-    "1588072635210793015",
-    "1588072637576253543"
+    "1588076396172017778",
+    "1588076398533279887",
+    "1588076400676446353",
+    "1588076402748424254",
+    "1588076404858163272"
   ],
   "top_price_sigs": {
-    "Anima Core body of Sliske": {
-      "sig": "8240000:9652500",
-      "since": 1798695513
-    },
     "Armadyl armour set (Pack)": {
-      "sig": "13796789:17806140",
-      "since": 1798696412
-    },
-    "Anima Core body of Seren": {
-      "sig": "9039550:10790998",
-      "since": 1798696412
+      "sig": "13807456:17806140",
+      "since": 1798697310
     },
     "Robes of subjugation set": {
       "sig": "10588358:16488505",
       "since": 1798694500
     },
-    "Ripper Demon scroll (Death From Above)": {
-      "sig": "3208:4188",
-      "since": 1798694500
+    "Dark Facet of Luck": {
+      "sig": "363944120:402952292",
+      "since": 1798697310
+    },
+    "Roar of Awakening": {
+      "sig": "156467693:168382496",
+      "since": 1798697310
+    },
+    "Robe top of the First Necromancer": {
+      "sig": "167688318:185654408",
+      "since": 1798697310
     }
   }
 }

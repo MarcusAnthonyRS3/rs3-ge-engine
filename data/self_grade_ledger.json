@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798690110,
+  "last_snap_ts": 1798697310,
   "pending": [
     {
       "id": "56079",
@@ -215,7 +215,7 @@
       "sell": 402952292,
       "ts": 1798682027,
       "min_low": 419020188,
-      "max_high": 449998000
+      "max_high": 450000000
     },
     {
       "id": "55490",
@@ -224,7 +224,7 @@
       "sell": 185654408,
       "ts": 1798682027,
       "min_low": 213726045,
-      "max_high": 231800000
+      "max_high": 232581934
     },
     {
       "id": "57185",
@@ -458,7 +458,7 @@
       "sell": 402952292,
       "ts": 1798690110,
       "min_low": 422222777,
-      "max_high": 449899000
+      "max_high": 450000000
     },
     {
       "id": "53373",
@@ -494,7 +494,7 @@
       "sell": 185654408,
       "ts": 1798690110,
       "min_low": 213726045,
-      "max_high": 231800000
+      "max_high": 232581934
     },
     {
       "id": "15259",
@@ -531,6 +531,267 @@
       "ts": 1798690110,
       "min_low": 58500000,
       "max_high": 64897999
+    },
+    {
+      "id": "15270",
+      "name": "Raw rocktail",
+      "buy": 570,
+      "sell": 685,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56079",
+      "name": "Vorkath's spike",
+      "buy": 1856109,
+      "sell": 1984012,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2700,
+      "sell": 2868,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 211735,
+      "sell": 236857,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53093",
+      "name": "Sharp shell shard",
+      "buy": 692,
+      "sell": 776,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57191",
+      "name": "Gorgonite ore",
+      "buy": 12076,
+      "sell": 12685,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35010",
+      "name": "Reinforced dragon bones",
+      "buy": 35300,
+      "sell": 39674,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 12362,
+      "sell": 14259,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15270",
+      "name": "Raw rocktail",
+      "buy": 570,
+      "sell": 685,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56079",
+      "name": "Vorkath's spike",
+      "buy": 1856109,
+      "sell": 1984012,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 211735,
+      "sell": 236857,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2700,
+      "sell": 2868,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53093",
+      "name": "Sharp shell shard",
+      "buy": 692,
+      "sell": 776,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35010",
+      "name": "Reinforced dragon bones",
+      "buy": 35300,
+      "sell": 39674,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48075",
+      "name": "Dinosaur bones",
+      "buy": 12362,
+      "sell": 14259,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57127",
+      "name": "Manuscript of Amascut",
+      "buy": 297851,
+      "sell": 391532,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40928",
+      "name": "Robes of subjugation set",
+      "buy": 10588358,
+      "sell": 16488505,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53923",
+      "name": "Dark Facet of Luck",
+      "buy": 363944120,
+      "sell": 402952292,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57162",
+      "name": "Roar of Awakening",
+      "buy": 156467693,
+      "sell": 168382496,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55490",
+      "name": "Robe top of the First Necromancer",
+      "buy": 167688318,
+      "sell": 185654408,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60551",
+      "name": "Masterwork ranged boots",
+      "buy": 66863141,
+      "sell": 74315593,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55480",
+      "name": "Omni guard",
+      "buy": 211346347,
+      "sell": 255424879,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 5024920,
+      "sell": 5741928,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57462",
+      "name": "Masterwork 2h sword",
+      "buy": 172106249,
+      "sell": 184524140,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60558",
+      "name": "Masterwork ranged vambraces",
+      "buy": 68885893,
+      "sell": 76380367,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59114",
+      "name": "Masterwork magic robe top",
+      "buy": 173403604,
+      "sell": 186120127,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52218",
+      "name": "Grasping rune pouch (blue)",
+      "buy": 50331129,
+      "sell": 57842431,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53375",
+      "name": "Vestments of havoc hood",
+      "buy": 86816895,
+      "sell": 95084305,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59108",
+      "name": "Masterwork magic robe bottom",
+      "buy": 109411124,
+      "sell": 117966356,
+      "ts": 1798697310,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
