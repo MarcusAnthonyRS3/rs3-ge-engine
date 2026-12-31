@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RS3 Rares & Dyes Quant Lab (v1.0.0)
+RS3 Rares & Dyes Quant Lab (v1.1.0)
 ------------------------------------
 Dedicated, self-learning tracker and paper-trading lab for RS3 discontinued rares,
 seasonal/returning rares, and Treasure Trail / seasonal dyes.
@@ -41,9 +41,9 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DATA_DIR = Path(os.environ.get("RARES_DATA_DIR", "data_rares"))
-USER_AGENT = "RS3-Rares-Quant-Lab/1.0 (https://github.com/MarcusAnthonyRS3/rs3-ge-engine)"
+USER_AGENT = "RS3-Rares-Quant-Lab/1.1 (https://github.com/MarcusAnthonyRS3/rs3-ge-engine)"
 API_BASE = "https://prices.runescape.wiki/api/v2/rs"
 RS3_GE_TAX_RATE = 0.02
 CST_TZ = ZoneInfo("America/Chicago")
@@ -119,6 +119,7 @@ MIN_SCALP_NET_LOW = 1_000_000      # SEASONAL_RARE / DYE
 MIN_SCALP_NET_HIGH = 10_000_000    # MID_RARE / APEX_RARE
 DIP_DISCOUNT_PCT = 4.0             # >= 4% below rolling median triggers RARE_DIP_SWING
 MAX_HISTORY_PER_ITEM = 120         # ~30h+ of distinct prints / snapshots for rolling median
+POST_CLOSE_COOLDOWN_H = 3.0        # 3h per-(lane, item) cooldown after close to prevent scorecard dominance
 
 
 # ---------------------------------------------------------------------------
@@ -244,10 +245,20 @@ def fetch_endpoint(endpoint: str, session: requests.Session) -> Dict[str, Any]:
 # Core Logic
 # ---------------------------------------------------------------------------
 
+CST_2H_BLOCKS = [f"{h:02d}-{h+2:02d}" for h in range(0, 24, 2)]
+
+
+def cst_2h_block(hour_cst: int) -> str:
+    b = (int(hour_cst) // 2) * 2
+    return f"{b:02d}-{b+2:02d}"
+
+
 def empty_heatmap() -> Dict[str, Any]:
     return {
         tier: {
             "hour_cst": {str(h): 0 for h in range(24)},
+            "block_2h_cst": {b: 0 for b in CST_2H_BLOCKS},
+            "fill_2h_cst": {b: {"signals": 0, "filled": 0, "wins": 0, "net_gp": 0} for b in CST_2H_BLOCKS},
             "dow": {str(d): 0 for d in range(7)},  # 0=Mon .. 6=Sun
             "total_prints": 0,
         }
@@ -255,21 +266,85 @@ def empty_heatmap() -> Dict[str, Any]:
     }
 
 
+def ensure_heatmap_2h_blocks(heatmap: Dict[str, Any]) -> None:
+    """Backfill block_2h_cst & fill_2h_cst cleanly when upgrading from v1.0.0 heatmaps."""
+    for tier in ("APEX_RARE", "MID_RARE", "SEASONAL_RARE", "DYE"):
+        bucket = heatmap.setdefault(
+            tier,
+            {
+                "hour_cst": {str(h): 0 for h in range(24)},
+                "block_2h_cst": {b: 0 for b in CST_2H_BLOCKS},
+                "fill_2h_cst": {b: {"signals": 0, "filled": 0, "wins": 0, "net_gp": 0} for b in CST_2H_BLOCKS},
+                "dow": {str(d): 0 for d in range(7)},
+                "total_prints": 0,
+            },
+        )
+        if "block_2h_cst" not in bucket:
+            b2 = {b: 0 for b in CST_2H_BLOCKS}
+            for h_str, cnt in bucket.get("hour_cst", {}).items():
+                try:
+                    blk = cst_2h_block(int(h_str))
+                    b2[blk] = b2.get(blk, 0) + int(cnt)
+                except Exception:
+                    pass
+            bucket["block_2h_cst"] = b2
+        if "fill_2h_cst" not in bucket:
+            bucket["fill_2h_cst"] = {b: {"signals": 0, "filled": 0, "wins": 0, "net_gp": 0} for b in CST_2H_BLOCKS}
+
+
 def record_heatmap_hit(heatmap: Dict[str, Any], tier: str, ts_epoch: int) -> None:
-    bucket = heatmap.setdefault(
-        tier,
-        {
-            "hour_cst": {str(h): 0 for h in range(24)},
-            "dow": {str(d): 0 for d in range(7)},
-            "total_prints": 0,
-        },
-    )
+    ensure_heatmap_2h_blocks(heatmap)
+    bucket = heatmap[tier]
     dt_cst = datetime.fromtimestamp(ts_epoch, tz=timezone.utc).astimezone(CST_TZ)
-    hk = str(dt_cst.hour)
-    dk = str(dt_cst.weekday())
-    bucket["hour_cst"][hk] = int(bucket["hour_cst"].get(hk, 0)) + 1
-    bucket["dow"][dk] = int(bucket["dow"].get(dk, 0)) + 1
+    h = str(dt_cst.hour)
+    blk = cst_2h_block(dt_cst.hour)
+    d = str(dt_cst.weekday())
+    bucket["hour_cst"][h] = int(bucket["hour_cst"].get(h, 0)) + 1
+    bucket["block_2h_cst"][blk] = int(bucket["block_2h_cst"].get(blk, 0)) + 1
+    bucket["dow"][d] = int(bucket["dow"].get(d, 0)) + 1
     bucket["total_prints"] = int(bucket.get("total_prints", 0)) + 1
+
+
+def record_heatmap_fill_outcome(heatmap: Dict[str, Any], tier: str, entry_block: str, outcome: str, net_gp: int) -> None:
+    ensure_heatmap_2h_blocks(heatmap)
+    if tier not in heatmap:
+        return
+    fmap = heatmap[tier].setdefault("fill_2h_cst", {})
+    rec = fmap.setdefault(entry_block, {"signals": 0, "filled": 0, "wins": 0, "net_gp": 0})
+    rec["signals"] = int(rec.get("signals", 0)) + 1
+    if outcome != "UNFILLED":
+        rec["filled"] = int(rec.get("filled", 0)) + 1
+    if outcome in ("WIN", "EXPIRED_WIN"):
+        rec["wins"] = int(rec.get("wins", 0)) + 1
+    rec["net_gp"] = int(rec.get("net_gp", 0)) + int(net_gp)
+
+
+def get_cst_window_status(heatmap: Dict[str, Any], now_ts: int, tier: Optional[str] = None) -> Tuple[str, float, str, List[str]]:
+    """Return (badge_text, activity_multiplier, current_block, top_2_peak_blocks)."""
+    ensure_heatmap_2h_blocks(heatmap)
+    dt_cst = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(CST_TZ)
+    curr_blk = cst_2h_block(dt_cst.hour)
+    totals = {b: 0 for b in CST_2H_BLOCKS}
+    tiers = [tier] if (tier and tier in heatmap) else list(heatmap.keys())
+    for t in tiers:
+        b2 = heatmap.get(t, {}).get("block_2h_cst", {})
+        for b in CST_2H_BLOCKS:
+            totals[b] += int(b2.get(b, 0))
+    grand = sum(totals.values())
+    active_blocks = [v for v in totals.values() if v > 0]
+    if grand < 60 or len(active_blocks) < 4:
+        return ("⏱️ CALIBRATING", 1.0, curr_blk, [])
+    avg_blk = grand / 12.0
+    mult = totals[curr_blk] / max(1.0, avg_blk)
+    ranked = sorted(CST_2H_BLOCKS, key=lambda b: totals[b], reverse=True)
+    top2 = [b for b in ranked[:2] if totals[b] > 0]
+    if mult >= 1.25:
+        badge = "🔥 PEAK WINDOW"
+    elif mult <= 0.75:
+        badge = "🌙 SLOW WINDOW"
+    else:
+        badge = "⚖️ NORMAL WINDOW"
+    return (badge, round(mult, 2), curr_blk, top2)
 
 
 def update_paper_trades(
@@ -278,11 +353,24 @@ def update_paper_trades(
     snapshots_by_id: Dict[int, Dict[str, Any]],
     state: Dict[str, Any],
     now_ts: int,
+    heatmap: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """Evaluates active paper trades against fresh prints and opens new simulated trades."""
-    now_iso = datetime.fromtimestamp(now_ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     kept: List[Dict[str, Any]] = []
     open_keys = set()
+    last_closed_ts: Dict[str, int] = state.setdefault("last_closed_ts", {})
+    now_iso = datetime.fromtimestamp(now_ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now_cst_blk = cst_2h_block(datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(CST_TZ).hour)
+    cooldown_sec = int(POST_CLOSE_COOLDOWN_H * 3600)
+
+    def _close_trade(row: Dict[str, Any], tr: Dict[str, Any]) -> None:
+        new_closed.append(row)
+        last_closed_ts[f"{row['lane']}:{row['item_id']}"] = now_ts
+        if heatmap is not None:
+            eblk = str(tr.get("entry_block_2h") or cst_2h_block(
+                datetime.fromtimestamp(int(tr.get("created_ts", now_ts)), tz=timezone.utc).astimezone(CST_TZ).hour
+            ))
+            record_heatmap_fill_outcome(heatmap, str(row["tier"]), eblk, str(row["outcome"]), int(row["net_gp"]))
 
     for trade in pending:
         iid = int(trade["item_id"])
@@ -309,7 +397,7 @@ def update_paper_trades(
                     trade["fill_buy_price"] = bid
                     status = "HOLDING"
                 elif age_h >= max_hold_h:
-                    new_closed.append({
+                    _close_trade({
                         "closed_utc": now_iso,
                         "lane": lane,
                         "tier": trade["tier"],
@@ -324,7 +412,7 @@ def update_paper_trades(
                         "net_gp": 0,
                         "roi_pct": 0.0,
                         "hold_h": round(age_h, 2),
-                    })
+                    }, trade)
                     continue
 
             # Step 2: Sell fill check (requires a fresh IB print >= target_sell after buy fill)
@@ -334,7 +422,7 @@ def update_paper_trades(
                 hold_h = (now_ts - buy_ts) / 3600.0
                 if hi > 0 and hi_t > buy_ts and hi >= target_sell:
                     tax, net_gp, roi_pct = net_flip(buy_price, target_sell)
-                    new_closed.append({
+                    _close_trade({
                         "closed_utc": now_iso,
                         "lane": lane,
                         "tier": trade["tier"],
@@ -349,7 +437,7 @@ def update_paper_trades(
                         "net_gp": net_gp,
                         "roi_pct": round(roi_pct, 2),
                         "hold_h": round(max(0.05, hold_h), 2),
-                    })
+                    }, trade)
                     continue
                 elif hold_h >= max_hold_h:
                     # Mark-to-market exit at live IS (or IB if IS missing)
@@ -358,7 +446,7 @@ def update_paper_trades(
                         tax, net_gp, roi_pct = net_flip(buy_price, mtm_sell)
                     else:
                         tax, net_gp, roi_pct = 0, 0, 0.0
-                    new_closed.append({
+                    _close_trade({
                         "closed_utc": now_iso,
                         "lane": lane,
                         "tier": trade["tier"],
@@ -373,7 +461,7 @@ def update_paper_trades(
                         "net_gp": net_gp,
                         "roi_pct": round(roi_pct, 2),
                         "hold_h": round(max(0.05, hold_h), 2),
-                    })
+                    }, trade)
                     continue
 
         kept.append(trade)
@@ -390,10 +478,13 @@ def update_paper_trades(
         if ib <= 0 or is_p <= 0 or ib <= is_p:
             continue
 
+        def _cooled_down(ln: str) -> bool:
+            return (now_ts - int(last_closed_ts.get(f"{ln}:{iid}", 0))) >= cooldown_sec
+
         # Lane 1: RARE_SPREAD_SCALP (wide live spread after 2% GE tax)
         if tier in ("APEX_RARE", "MID_RARE", "SEASONAL_RARE"):
             key = ("RARE_SPREAD_SCALP", iid)
-            if key not in open_keys:
+            if key not in open_keys and _cooled_down("RARE_SPREAD_SCALP"):
                 bid = is_p + 1
                 target = max(bid + 1, ib - 1)
                 _, net_gp, roi_pct = net_flip(bid, target)
@@ -407,6 +498,7 @@ def update_paper_trades(
                         "status": "PENDING_BUY",
                         "created_ts": now_ts,
                         "created_utc": now_iso,
+                        "entry_block_2h": now_cst_blk,
                         "bid": bid,
                         "target_sell": target,
                         "max_hold_h": SCALP_MAX_HOLD_H,
@@ -416,7 +508,7 @@ def update_paper_trades(
         # Lane 2: DYE_MOMENTUM (dedicated lane for dyes)
         if tier == "DYE":
             key = ("DYE_MOMENTUM", iid)
-            if key not in open_keys:
+            if key not in open_keys and _cooled_down("DYE_MOMENTUM"):
                 bid = is_p + 1
                 target = max(bid + 1, ib - 1)
                 _, net_gp, roi_pct = net_flip(bid, target)
@@ -429,6 +521,7 @@ def update_paper_trades(
                         "status": "PENDING_BUY",
                         "created_ts": now_ts,
                         "created_utc": now_iso,
+                        "entry_block_2h": now_cst_blk,
                         "bid": bid,
                         "target_sell": target,
                         "max_hold_h": DYE_MAX_HOLD_H,
@@ -442,7 +535,7 @@ def update_paper_trades(
             if med and med > 0:
                 disc_pct = ((med - is_p) / med) * 100.0
                 key = ("RARE_DIP_SWING", iid)
-                if key not in open_keys and disc_pct >= DIP_DISCOUNT_PCT:
+                if key not in open_keys and _cooled_down("RARE_DIP_SWING") and disc_pct >= DIP_DISCOUNT_PCT:
                     bid = is_p + 1
                     target = int(round(max(ib, med)))
                     _, net_gp, roi_pct = net_flip(bid, target)
@@ -455,6 +548,7 @@ def update_paper_trades(
                             "status": "PENDING_BUY",
                             "created_ts": now_ts,
                             "created_utc": now_iso,
+                            "entry_block_2h": now_cst_blk,
                             "bid": bid,
                             "target_sell": target,
                             "max_hold_h": DIP_MAX_HOLD_H,
@@ -525,9 +619,13 @@ def build_discord_embed(
     scorecard: List[Dict[str, Any]],
     total_prints: int,
     now_ts: int,
+    heatmap: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     dt_cst = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(CST_TZ)
     stamp = dt_cst.strftime("%b %d · %I:%M %p %Z")
+    win_badge, win_mult, curr_blk, top2 = get_cst_window_status(heatmap or empty_heatmap(), now_ts)
+    peak_str = f" · Peak CST: `{', '.join(top2)}`" if top2 else ""
+    win_line = f"{win_badge} (`{curr_blk} CST` · `{win_mult:.2f}x` avg{peak_str})"
 
     # Affordable Now (<= AFFORDABLE_CAP_GP): SEASONAL_RARE + DYE with positive net spread
     affordable = [
@@ -582,6 +680,7 @@ def build_discord_embed(
         "title": f"👑 RS3 Rares & Dyes Lab — {stamp}",
         "color": 0xD4AF37,
         "description": (
+            f"{win_line}\n"
             f"Silent learning across **{len(TRACKED_ITEMS)} verified items** "
             f"(OG Partyhats, H'ween/Pumpkin/Santa masks, Seasons, & Dyes). "
             f"All spreads are net of **2% RS3 GE tax**."
@@ -776,7 +875,8 @@ def main() -> int:
 
     # Paper-trade updates
     new_closed: List[Dict[str, Any]] = []
-    pending_next = update_paper_trades(pending, new_closed, snapshots_by_id, state, now_ts)
+    ensure_heatmap_2h_blocks(heatmap)
+    pending_next = update_paper_trades(pending, new_closed, snapshots_by_id, state, now_ts, heatmap=heatmap)
     all_closed = read_csv_rows(closed_path) + new_closed
     scorecard = build_scorecard(all_closed)
 
@@ -788,7 +888,7 @@ def main() -> int:
     )
 
     if dry_run:
-        embed = build_discord_embed(snapshots, pending_next, scorecard, state["total_prints"], now_ts)
+        embed = build_discord_embed(snapshots, pending_next, scorecard, state["total_prints"], now_ts, heatmap=heatmap)
         print(json.dumps(embed, indent=2))
         return 0
 
@@ -816,7 +916,7 @@ def main() -> int:
     save_json(heatmap_path, heatmap)
     save_json(pending_path, pending_next)
 
-    embed = build_discord_embed(snapshots, pending_next, scorecard, state["total_prints"], now_ts)
+    embed = build_discord_embed(snapshots, pending_next, scorecard, state["total_prints"], now_ts, heatmap=heatmap)
     upsert_sticky_discord(embed, state, session)
     save_json(state_path, state)
     return 0
