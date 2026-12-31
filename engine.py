@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.3"
+VERSION = "5.3.4"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -389,11 +389,15 @@ GE_ARMOUR_SETS: List[Tuple[str, List[str]]] = [
     ("Verac's armour set", ["Verac's helm", "Verac's brassard", "Verac's plateskirt", "Verac's flail"]),
 ]
 
-# v5.3.3: Patient-hold GWD1 armour sets (never chase low undercuts — hold for spike-sell ROI)
+# v5.3.4: Patient-hold GWD1 armour sets & Godswords (never chase low undercuts — hold for spike-sell ROI)
 GWD1_PATIENT_SETS = {
     "bandos armour set",
     "armadyl armour set",
     "robes of subjugation set",
+    "zamorak godsword",
+    "armadyl godsword",
+    "saradomin godsword",
+    "bandos godsword",
 }
 GWD1_SET_PIECES: Dict[str, List[Tuple[str, str]]] = {
     "Armadyl armour set": [
@@ -6644,7 +6648,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.3.3 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = "v5.3.4 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
