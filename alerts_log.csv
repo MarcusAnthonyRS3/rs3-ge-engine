@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798699373,2026-12-31 06:42 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 6] Undercut at IB `1,556,521` (yours `1,815,000` | ⏱️ 1m). Edit Sell → `1,556,520` | New Net **5.05M** (+49.5%)"
+1798699373,2026-12-31 06:42 UTC,OFFER_PRICE_DROPPING,Zamorak godsword,P2P,"[Main 6] Price dropping (-18.2% below your 1,020,559 cost | Live IS 835,000 / IB 1,556,521 | Vol 189/d) — hold or cut losses?"
+1798699373,2026-12-31 06:42 UTC,OFFER_UNDERCUT,Morchella mushroom,P2P,"[Main 8] Undercut at IB `6,903` (yours `6,977` | ⏱️ 1m). Edit Sell → `6,902`"
+1798699373,2026-12-31 06:42 UTC,OFFER_UNDERCUT,White Santa hat,F2P,"[F2P 1] Undercut at IB `34,000,000` (yours `34,999,999` | ⏱️ 2m). Chasing to `33,999,999` leaves only +1.0% (<4% floor) — **HOLD**."
 1798699108,2026-12-31 06:38 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,998` (yours `24,199` | ⏱️ 7m). Edit Sell → `23,997`"
 1798699108,2026-12-31 06:38 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 3m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798699108,2026-12-31 06:38 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 6] Undercut at IB `1,556,521` (yours `1,815,000` | ⏱️ 17m). Edit Sell → `1,556,520` | New Net **5.05M** (+49.5%)"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798688312,2026-12-31 03:38 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 7m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798688312,2026-12-31 03:38 UTC,OFFER_UNDERCUT,Hardened dragon bones,P2P,"[Main 6] Undercut at IB `9,874` (yours `10,696` | ⏱️ 5m). Edit Sell → `9,873` | New Net **8.97M** (+24.1%)"
 1798687427,2026-12-31 03:23 UTC,HIGH_TICKET_DIP,Ice dye,P2P,"Bid 472,972,623 -> Fast 507,725,532 / Greedy 529,312,939 | Qty 2 | Net +49.20M (5.2%) | Vol 32/d | Reb 100%"
-1798687427,2026-12-31 03:23 UTC,HIGH_TICKET_DIP,Elite tectonic mask,P2P,"Bid 25,581,110 -> Fast 29,335,930 / Greedy 33,131,771 | Qty 2 | Net +6.34M (12.4%) | Vol 32/d | Reb 94%"
-1798687427,2026-12-31 03:23 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 22,133,333 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.42M (29.0%) | Vol 32/d | Reb 100%"
-1798687427,2026-12-31 03:23 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,575 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +5.67M (5.4%) | Vol 182.8k/d | Reb 100%"
-1798687427,2026-12-31 03:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,702` (yours `6,468,000` | ⏱️ 6m). ⚠️ Chasing to `6,103,701` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
