@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798697310,
+  "last_snap_ts": 1798705412,
   "pending": [
     {
       "id": "36391",
@@ -251,7 +251,7 @@
       "sell": 255424879,
       "ts": 1798690110,
       "min_low": 260000000,
-      "max_high": 277500000
+      "max_high": 279674107
     },
     {
       "id": "52218",
@@ -458,7 +458,7 @@
       "sell": 255424879,
       "ts": 1798697310,
       "min_low": 262555555,
-      "max_high": 277500000
+      "max_high": 279674107
     },
     {
       "id": "43358",
@@ -522,6 +522,204 @@
       "ts": 1798697310,
       "min_low": 128429532,
       "max_high": 136299000
+    },
+    {
+      "id": "6737",
+      "name": "Berserker ring",
+      "buy": 5174999,
+      "sell": 5855000,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1601",
+      "name": "Diamond",
+      "buy": 462,
+      "sell": 559,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30027",
+      "name": "Malevolent energy",
+      "buy": 760285,
+      "sell": 825292,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29320",
+      "name": "Lustrous energy",
+      "buy": 183,
+      "sell": 225,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6737",
+      "name": "Berserker ring",
+      "buy": 5174999,
+      "sell": 5855000,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1601",
+      "name": "Diamond",
+      "buy": 462,
+      "sell": 559,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30027",
+      "name": "Malevolent energy",
+      "buy": 760285,
+      "sell": 825292,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29320",
+      "name": "Lustrous energy",
+      "buy": 183,
+      "sell": 225,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "21621",
+      "name": "Fellstalk seed",
+      "buy": 4592,
+      "sell": 5331,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53093",
+      "name": "Sharp shell shard",
+      "buy": 691,
+      "sell": 776,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43945",
+      "name": "Delicious honeycomb",
+      "buy": 9616,
+      "sell": 10847,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1395",
+      "name": "Water battlestaff",
+      "buy": 4643,
+      "sell": 4961,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "31863",
+      "name": "Hydrix amulet",
+      "buy": 26358332,
+      "sell": 35121677,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53923",
+      "name": "Dark Facet of Luck",
+      "buy": 363944120,
+      "sell": 402952292,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "38964",
+      "name": "Zombie walk override token",
+      "buy": 206987137,
+      "sell": 272249317,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57162",
+      "name": "Roar of Awakening",
+      "buy": 156467693,
+      "sell": 168382496,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60551",
+      "name": "Masterwork ranged boots",
+      "buy": 66863141,
+      "sell": 74315593,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55480",
+      "name": "Omni guard",
+      "buy": 211346347,
+      "sell": 255424879,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57462",
+      "name": "Masterwork 2h sword",
+      "buy": 172106249,
+      "sell": 184524140,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55490",
+      "name": "Robe top of the First Necromancer",
+      "buy": 167688318,
+      "sell": 185654408,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60558",
+      "name": "Masterwork ranged vambraces",
+      "buy": 68885893,
+      "sell": 76380367,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52218",
+      "name": "Grasping rune pouch (blue)",
+      "buy": 50331129,
+      "sell": 57842431,
+      "ts": 1798705412,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
