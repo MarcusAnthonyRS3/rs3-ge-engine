@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798729706,
+  "last_snap_ts": 1798736907,
   "pending": [
     {
       "id": "45991",
@@ -71,7 +71,7 @@
       "sell": 570,
       "ts": 1798721612,
       "min_low": 510,
-      "max_high": 603
+      "max_high": 604
     },
     {
       "id": "50694",
@@ -187,7 +187,7 @@
       "buy": 513400,
       "sell": 572600,
       "ts": 1798729706,
-      "min_low": 500000,
+      "min_low": 331222,
       "max_high": 580000
     },
     {
@@ -259,7 +259,7 @@
       "buy": 513400,
       "sell": 572600,
       "ts": 1798729706,
-      "min_low": 500000,
+      "min_low": 331222,
       "max_high": 580000
     },
     {
@@ -405,6 +405,231 @@
       "ts": 1798729706,
       "min_low": 128429532,
       "max_high": 136299000
+    },
+    {
+      "id": "47506",
+      "name": "Black stone heart",
+      "buy": 255150,
+      "sell": 268350,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47296",
+      "name": "Tiny blunt rune salvage",
+      "buy": 3425,
+      "sell": 3902,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57127",
+      "name": "Manuscript of Amascut",
+      "buy": 592999,
+      "sell": 776996,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 2962,
+      "sell": 3665,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55597",
+      "name": "Powerful ghostly ink",
+      "buy": 14649,
+      "sell": 15841,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "29323",
+      "name": "Luminous energy",
+      "buy": 147,
+      "sell": 184,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54924",
+      "name": "Elder wood spirit",
+      "buy": 3032,
+      "sell": 3648,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47296",
+      "name": "Tiny blunt rune salvage",
+      "buy": 3425,
+      "sell": 3902,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 2962,
+      "sell": 3665,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "562",
+      "name": "Chaos rune",
+      "buy": 217,
+      "sell": 247,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55597",
+      "name": "Powerful ghostly ink",
+      "buy": 14649,
+      "sell": 15841,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57127",
+      "name": "Manuscript of Amascut",
+      "buy": 592999,
+      "sell": 776996,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "163",
+      "name": "Super defence (3)",
+      "buy": 4579,
+      "sell": 5136,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11237",
+      "name": "Dragon arrowheads",
+      "buy": 209,
+      "sell": 260,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48580",
+      "name": "Mango",
+      "buy": 6531,
+      "sell": 8781,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7248685,
+      "sell": 7919998,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30005",
+      "name": "Malevolent helm",
+      "buy": 12110936,
+      "sell": 13742739,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40928",
+      "name": "Robes of subjugation set",
+      "buy": 10588358,
+      "sell": 16488505,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42785",
+      "name": "Erethdor's grimoire",
+      "buy": 107804990,
+      "sell": 120738536,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11700",
+      "name": "Zamorak godsword",
+      "buy": 1020559,
+      "sell": 1781995,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58273",
+      "name": "Aurora Santa hat",
+      "buy": 770675390,
+      "sell": 816922299,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 5024920,
+      "sell": 5741113,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56120",
+      "name": "Elite Dracolich boots",
+      "buy": 76516295,
+      "sell": 84194001,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52233",
+      "name": "Grasping rune pouch (purple)",
+      "buy": 50714477,
+      "sell": 58145067,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59108",
+      "name": "Masterwork magic robe bottom",
+      "buy": 109411124,
+      "sell": 117966356,
+      "ts": 1798736907,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
