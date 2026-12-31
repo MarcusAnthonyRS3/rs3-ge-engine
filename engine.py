@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.9"
+VERSION = "5.3.0"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -519,6 +519,50 @@ def effective_buy_limit(limit: int) -> int:
     """Reserve 2 units of buy-limit headroom on limit >= 10 for in-game price checks."""
     lim = max(1, int(limit or 1))
     return max(1, lim - 2) if lim >= 10 else lim
+
+
+def realistic_bulk_qty_cap(
+    limit_4h: int,
+    daily_vol: float,
+    h1_row: Optional[Dict[str, Any]],
+    unit_price: int,
+    vol_cap_pct: float = 0.25,
+    max_fill_hours: float = 4.0,
+) -> Tuple[int, float]:
+    """
+    v5.3.0 Realistic Fill-Time & 1h-Liquidity Qty Cap.
+    Prevents recommending 5k-10k bulk stacks on items whose live 1h volume is tiny
+    (e.g., Jade: 21k/d historical vol but only ~200/hr live, 4 buys/hr).
+    Returns (max_fillable_qty, est_fill_hours).
+    - High-ticket / low-limit items (price >= 10M or limit_4h <= 25): keep daily-volume cap
+      so legitimate overnight dips/rares aren't blocked by a quiet 1h bucket.
+    - Bulk / stackable items (price < 10M and limit_4h > 25): require TWO-SIDED 1h liquidity
+      and cap qty to what realistically fills within `max_fill_hours` at `vol_cap_pct` queue share
+      of the thinner 1h side: `min(limit_4h, int(daily_vol * vol_cap_pct), int(thin_1h * max_fill_hours * vol_cap_pct))`.
+    """
+    lim = max(1, int(limit_4h or 1))
+    dcap = max(1, int(float(daily_vol or 0) * vol_cap_pct)) if (daily_vol and daily_vol > 0) else lim
+    if unit_price >= 10_000_000 or lim <= 25:
+        qty = max(1, min(lim, dcap))
+        hourly_est = max(0.1, float(daily_vol or 1) / 24.0)
+        return qty, round(min(24.0, qty / max(0.1, hourly_est * vol_cap_pct)), 1)
+
+    hr = h1_row if isinstance(h1_row, dict) else {}
+    v_lo = int(hr.get("lowPriceVolume") or 0)
+    v_hi = int(hr.get("highPriceVolume") or 0)
+    v_1h = v_lo + v_hi
+    if v_lo <= 0 or v_hi <= 0 or v_1h < 20:
+        return 0, 99.0
+
+    thin_1h = min(v_lo, v_hi)
+    # Cap at realistic queue share of thinner side over max_fill_hours (and <= 25% of total 1h vol * max_fill_hours / 2)
+    h1_qty_cap = int(thin_1h * max_fill_hours * vol_cap_pct)
+    if h1_qty_cap <= 0:
+        return 0, 99.0
+
+    qty = min(lim, dcap, h1_qty_cap)
+    est_h = max(0.5, qty / max(0.5, thin_1h * vol_cap_pct))
+    return qty, round(est_h, 1)
 
 
 def calc_range_pos_pct(price: float, low_30d: float, high_30d: float) -> Optional[int]:
@@ -2340,7 +2384,14 @@ def discover_full_market_candidates(
         roi = rs3_net_roi(lo, hi, iid)
         if net_u <= 0 or roi < 0.02 or roi > 0.60:
             continue
-        net_4h = net_u * lim
+        real_qty, _ = realistic_bulk_qty_cap(
+            lim, dvol, h1_row, lo,
+            vol_cap_pct=float(cfg.get("vol_cap_pct", 0.25)),
+            max_fill_hours=8.0,
+        )
+        if real_qty <= 0:
+            continue
+        net_4h = net_u * real_qty
         if net_4h < min_net_4h:
             continue
         # Rank by liquidity-weighted net potential
@@ -2719,9 +2770,13 @@ def build_high_ticket_radar(
         fast_sell = int(med * 0.99)
         greedy_sell = int((p80_high if p80_high > med else med * 1.05) * 0.99)
 
-        # Realistic fill qty — bounded by bankroll, 4h buy limit, AND 25% of daily trade volume
+        # Realistic fill qty — bounded by bankroll, 4h buy limit, daily vol, AND live 1h two-sided liquidity for bulk items
         max_afford = bankroll // semi_bid if semi_bid > 0 else 0
-        vol_qty_cap = max(1, int(avg_vol * float(cfg.get("vol_cap_pct", 0.25)))) if avg_vol > 0 else limit_4h
+        vol_qty_cap, _ht_est_fill_h = realistic_bulk_qty_cap(
+            limit_4h, avg_vol, h_row, semi_bid,
+            vol_cap_pct=float(cfg.get("vol_cap_pct", 0.25)),
+            max_fill_hours=12.0,
+        )
         qty = min(limit_4h, max_afford, vol_qty_cap)
         if qty <= 0:
             continue
@@ -3749,9 +3804,11 @@ def scan_fast_and_swing(
         if p_count < 2:
             continue
 
-        # Uncapped slot GP — bounded ONLY by bankroll, buy limit, and volume
-        flow = (v_hi / float(v_lo)) if v_lo > 0 else 1.0
-        thin_vol = min(v_lo, v_hi) if (v_lo > 0 and v_hi > 0) else max(1, vol_1h // 4)
+        # Uncapped slot GP — bounded ONLY by bankroll, buy limit, and TWO-SIDED 1h liquidity
+        if v_lo <= 0 or v_hi <= 0:
+            continue
+        flow = v_hi / float(v_lo)
+        thin_vol = min(v_lo, v_hi)
 
         # Fast 4h sizing
         qty_fast = min(limit_4h, int(thin_vol * 4 * vol_cap), bankroll // buy_t)
@@ -3790,11 +3847,12 @@ def scan_fast_and_swing(
                     net_swing, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/slot-hr | {fmt_vol_lim(dvol_i, raw_limit_4h)} | {age_s} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
 
-        full_net = limit_4h * net_item
-        if full_net >= f_min_gp:
+        cat_qty = qty_fast if qty_fast > 0 else 0
+        full_net = cat_qty * net_item
+        if cat_qty > 0 and full_net >= f_min_gp:
             cat_rows.append((full_net, [
-                now_str, "LIQUID_SWING", name, is_f2p, buy_t, sell_t, limit_4h,
-                limit_4h * buy_t, full_net, f"{roi*100:.2f}%", vol_1h, f"{p_count}x"
+                now_str, "LIQUID_SWING", name, is_f2p, buy_t, sell_t, cat_qty,
+                cat_qty * buy_t, full_net, f"{roi*100:.2f}%", vol_1h, f"{p_count}x"
             ]))
 
     save_json(PERSISTENCE_PATH, new_persist)
@@ -6025,15 +6083,24 @@ def main() -> None:
             else:
                 if _fcap_qty <= 0:
                     continue
-                _fqty = min(effective_buy_limit(_flim), max(1, int(_fvol * 0.20)), _fcap_qty)
+                _fh1 = h1.get(str(_fiid), {})
+                _f_real_qty, _f_est_h = realistic_bulk_qty_cap(
+                    effective_buy_limit(_flim), _fvol, _fh1, _fbuy,
+                    vol_cap_pct=0.25, max_fill_hours=4.0,
+                )
+                _fqty = min(_f_real_qty, _fcap_qty)
+                if _fqty <= 0:
+                    continue
             _ftot_net = _fnet_ea * _fqty
             if _ftot_net < 200_000:
                 continue
             _ftag = "🆓 F2P High-Ticket" if _is_f2p_ht else "F2P Flip"
+            _fh1_v = int((h1.get(str(_fiid), {}).get("highPriceVolume") or 0) + (h1.get(str(_fiid), {}).get("lowPriceVolume") or 0))
+            _f_vol_note = f" · 1hVol `{_fh1_v:,}`" if (not _is_f2p_ht and _fh1_v > 0) else ""
             _f2p_cands.append((
                 _ftot_net,
                 _fnm.lower(),
-                f"**{_fnm}** ({_ftag} · `{_fqty:,}×` · Buy `{_fbuy:,}` → `{_fsell:,}` · +{fmt_gp(_ftot_net)} / {_froi*100:.1f}%)",
+                f"**{_fnm}** ({_ftag} · `{_fqty:,}×` · Buy `{_fbuy:,}` → `{_fsell:,}` · +{fmt_gp(_ftot_net)} / {_froi*100:.1f}%{_f_vol_note})",
             ))
         _f2p_cands.sort(key=lambda x: x[0], reverse=True)
         if len(_f2p_recs) < 3:
@@ -6256,7 +6323,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.2.9 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = "v5.3.0 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
