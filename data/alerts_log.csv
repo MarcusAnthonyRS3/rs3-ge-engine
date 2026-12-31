@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798742309,2026-12-31 18:38 UTC,ARB_ALERT,Tectonic robe top (⚡ INSTANT ARB),P2P,"Comps IB 18,292,458 (42x Tectonic energy@IB `400k` / IS `367k` *(save 1.39M slow)* (Vol `4,336/d` · Lim `100` · `43.4x lim/d` · ⏱️ 3m) + 3x Stone of binding@IB `497k` / IS `481k` *(save 50k slow)* (Vol `269/d` · Lim `10` · `26.9x lim/d` · ⏱️ 5m)) -> Finished Spread IS 25,701,000 / IB 26,499,998 | Qty 1 | Net +7.42M (40.6%) | Vol 12/d"
+1798742312,2026-12-31 18:38 UTC,FLASH_DUMP,Holy scarab pouch,P2P,"Dropped -65.5% vs 1h avg | Est Exit 79,258 (IB 79,258) | Low 21,157 (1h avg 61,298) | Est +8.70M (~154 fill of 4,998 lim) | Vol 708/d"
+1798742309,2026-12-31 18:38 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 3] Undercut at IB `131,082,404` (yours `138,999,999` | ⏱️ 1m). Edit Sell → `131,082,403`"
+1798742309,2026-12-31 18:38 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,781` (yours `3,694` | ⏱️ 4m). ⚠️ Chasing to `2,780` drops below break-even `2,813` (-1.1%) — **HOLD**."
 1798741409,2026-12-31 18:23 UTC,ARB_ALERT,Tectonic robe top (⚡ INSTANT ARB),P2P,"Comps IB 18,285,000 (42x Tectonic energy@IB `400k` / IS `331k` *(save 2.89M slow)* (Vol `4,336/d` · Lim `100` · `43.4x lim/d` · ⏱️ 9m) + 3x Stone of binding@IB `495k` / IS `481k` *(save 42k slow)* (Vol `269/d` · Lim `10` · `26.9x lim/d` · ⏱️ 9m)) -> Finished Spread IS 25,701,000 / IB 26,499,998 | Qty 1 | Net +7.43M (40.6%) | Vol 12/d"
 1798741410,2026-12-31 18:23 UTC,FLASH_DUMP,Holy scarab pouch,P2P,"Dropped -65.5% vs 1h avg | Est Exit 79,258 (IB 79,258) | Low 21,157 (1h avg 61,298) | Est +8.70M (~154 fill of 4,998 lim) | Vol 708/d"
 1798741409,2026-12-31 18:23 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 3] Undercut at IB `131,082,404` (yours `138,999,999` | ⏱️ 1m). Edit Sell → `131,082,403`"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798733311,2026-12-31 16:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `5,861,995` (yours `6,345,000` | ⏱️ 8m). ⚠️ Chasing to `5,861,994` drops below break-even `6,160,205` (-4.8%) — **HOLD**."
 1798733311,2026-12-31 16:08 UTC,OFFER_UNDERCUT,Bronze dart,F2P,[F2P 1] Undercut at IB `152` (yours `348` | ⏱️ 5m). ⚠️ Chasing to `151` drops below break-even `155` (-2.0%) — **HOLD**.
 1798732406,2026-12-31 15:53 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,394 -> Fast 11,369 / Greedy 11,902 | Qty 6877 | Net +5.14M (7.2%) | Vol 182.8k/d | Reb 100%"
-1798732406,2026-12-31 15:53 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,000` (yours `23,996` | ⏱️ 3m). Edit Sell → `22,999`"
-1798732406,2026-12-31 15:53 UTC,OFFER_UNDERCUT,Super antifire flask (6),P2P,"[Main 3] Undercut at IB `49,311` (yours `49,312` | ⏱️ 7m). Edit Sell → `49,310` | New Net **4.52M** (+11.5%)"
-1798732406,2026-12-31 15:53 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 7] Undercut at IB `18,000,000` (yours `18,593,112` | ⏱️ 46m). Edit Sell → `17,999,999` | New Net **3.15M** (+21.8%)"
-1798732406,2026-12-31 15:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,000,000` (yours `6,345,000` | ⏱️ 5m). ⚠️ Chasing to `5,999,999` drops below break-even `6,160,205` (-2.6%) — **HOLD**."
