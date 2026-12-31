@@ -1,36 +1,36 @@
 {
   "version": "5.3.4",
-  "last_run_utc": "2026-12-31 11:08 UTC",
+  "last_run_utc": "2026-12-31 11:23 UTC",
   "roster_count": 239,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588151806976852071",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588155768882987063",
   "live_board_message_ids": [
-    "1588151796352942101",
-    "1588151798773055570",
-    "1588151801616666636",
-    "1588151803642511433",
-    "1588151806976852071"
+    "1588155760855097385",
+    "1588155762599923858",
+    "1588155764961185925",
+    "1588155767079444482",
+    "1588155768882987063"
   ],
   "top_price_sigs": {
     "Armadyl armour set (Pack)": {
-      "sig": "13478225:17721000",
-      "since": 1798715288
+      "sig": "13570980:17721000",
+      "since": 1798716231
     },
-    "Luck of the dwarves": {
-      "sig": "40001921:42045300",
-      "since": 1798714409
+    "Whopper-baiting scrimshaw": {
+      "sig": "1523010:2639803",
+      "since": 1798716231
     },
     "Anima Core legs of Zaros": {
-      "sig": "7264421:7949700",
-      "since": 1798713514
-    },
-    "Robes of subjugation set (Pack)": {
-      "sig": "13986909:17820000",
-      "since": 1798715288
+      "sig": "7349205:8117010",
+      "since": 1798716231
     },
     "Zamorak godsword": {
       "sig": "1020559:1707431",
       "since": 1798714409
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "14250671:17820000",
+      "since": 1798716231
     }
   }
 }
