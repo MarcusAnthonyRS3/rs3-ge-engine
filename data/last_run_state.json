@@ -1,35 +1,35 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2026-12-31 23:08 UTC",
+  "last_run_utc": "2026-12-31 23:23 UTC",
   "roster_count": 239,
   "urgent_dips": 0,
-  "live_board_message_id": "1588333074481946815",
+  "live_board_message_id": "1588336874743791637",
   "live_board_message_ids": [
-    "1588333066667958368",
-    "1588333069385863263",
-    "1588333072103776308",
-    "1588333074481946815"
+    "1588336867982450906",
+    "1588336870176063602",
+    "1588336872621473853",
+    "1588336874743791637"
   ],
   "top_price_sigs": {
+    "Erethdor's grimoire": {
+      "sig": "107547496:120738536",
+      "since": 1798759412
+    },
     "Greater Death's Swiftness ability codex": {
-      "sig": "65288989:77555356",
-      "since": 1798753342
+      "sig": "65288989:77532128",
+      "since": 1798759412
     },
     "Zombie walk override token": {
-      "sig": "206987137:272249488",
-      "since": 1798753957
+      "sig": "206938482:272311704",
+      "since": 1798759412
     },
     "Dark Shard of Leng": {
       "sig": "569487565:614919206",
       "since": 1798753957
     },
-    "Vestments of havoc robe top": {
-      "sig": "400170973:447335096",
-      "since": 1798757612
-    },
-    "Masterwork magic robe bottom": {
-      "sig": "109411124:118579999",
-      "since": 1798758506
+    "Aurora Santa hat": {
+      "sig": "770675390:816922299",
+      "since": 1798759412
     }
   }
 }

@@ -1,231 +1,6 @@
 {
-  "last_snap_ts": 1798752212,
+  "last_snap_ts": 1798759412,
   "pending": [
-    {
-      "id": "47506",
-      "name": "Black stone heart",
-      "buy": 255150,
-      "sell": 268350,
-      "ts": 1798736907,
-      "min_low": 253500,
-      "max_high": 277100
-    },
-    {
-      "id": "47296",
-      "name": "Tiny blunt rune salvage",
-      "buy": 3425,
-      "sell": 3902,
-      "ts": 1798736907,
-      "min_low": 3366,
-      "max_high": 3961
-    },
-    {
-      "id": "57127",
-      "name": "Manuscript of Amascut",
-      "buy": 592999,
-      "sell": 776996,
-      "ts": 1798736907,
-      "min_low": 209000,
-      "max_high": 855700
-    },
-    {
-      "id": "32341",
-      "name": "Ghostly essence",
-      "buy": 2962,
-      "sell": 3665,
-      "ts": 1798736907,
-      "min_low": 2500,
-      "max_high": 3885
-    },
-    {
-      "id": "55597",
-      "name": "Powerful ghostly ink",
-      "buy": 14649,
-      "sell": 15841,
-      "ts": 1798736907,
-      "min_low": 14212,
-      "max_high": 15993
-    },
-    {
-      "id": "29323",
-      "name": "Luminous energy",
-      "buy": 147,
-      "sell": 184,
-      "ts": 1798736907,
-      "min_low": 142,
-      "max_high": 197
-    },
-    {
-      "id": "54924",
-      "name": "Elder wood spirit",
-      "buy": 3032,
-      "sell": 3648,
-      "ts": 1798736907,
-      "min_low": 2626,
-      "max_high": 3725
-    },
-    {
-      "id": "47296",
-      "name": "Tiny blunt rune salvage",
-      "buy": 3425,
-      "sell": 3902,
-      "ts": 1798736907,
-      "min_low": 3366,
-      "max_high": 3961
-    },
-    {
-      "id": "32341",
-      "name": "Ghostly essence",
-      "buy": 2962,
-      "sell": 3665,
-      "ts": 1798736907,
-      "min_low": 2500,
-      "max_high": 3885
-    },
-    {
-      "id": "562",
-      "name": "Chaos rune",
-      "buy": 217,
-      "sell": 247,
-      "ts": 1798736907,
-      "min_low": 199,
-      "max_high": 250
-    },
-    {
-      "id": "55597",
-      "name": "Powerful ghostly ink",
-      "buy": 14649,
-      "sell": 15841,
-      "ts": 1798736907,
-      "min_low": 14212,
-      "max_high": 15993
-    },
-    {
-      "id": "57127",
-      "name": "Manuscript of Amascut",
-      "buy": 592999,
-      "sell": 776996,
-      "ts": 1798736907,
-      "min_low": 209000,
-      "max_high": 855700
-    },
-    {
-      "id": "163",
-      "name": "Super defence (3)",
-      "buy": 4579,
-      "sell": 5136,
-      "ts": 1798736907,
-      "min_low": 4510,
-      "max_high": 7238
-    },
-    {
-      "id": "11237",
-      "name": "Dragon arrowheads",
-      "buy": 209,
-      "sell": 260,
-      "ts": 1798736907,
-      "min_low": 202,
-      "max_high": 328
-    },
-    {
-      "id": "48580",
-      "name": "Mango",
-      "buy": 6531,
-      "sell": 8781,
-      "ts": 1798736907,
-      "min_low": 6250,
-      "max_high": 9062
-    },
-    {
-      "id": "37037",
-      "name": "Anima Core body of Zaros",
-      "buy": 7248685,
-      "sell": 7919998,
-      "ts": 1798736907,
-      "min_low": 7800000,
-      "max_high": 8150000
-    },
-    {
-      "id": "30005",
-      "name": "Malevolent helm",
-      "buy": 12110936,
-      "sell": 13742739,
-      "ts": 1798736907,
-      "min_low": 13881555,
-      "max_high": 14250000
-    },
-    {
-      "id": "40928",
-      "name": "Robes of subjugation set",
-      "buy": 10588358,
-      "sell": 16488505,
-      "ts": 1798736907,
-      "min_low": 10577781,
-      "max_high": 18593113
-    },
-    {
-      "id": "42785",
-      "name": "Erethdor's grimoire",
-      "buy": 107804990,
-      "sell": 120738536,
-      "ts": 1798736907,
-      "min_low": 120000311,
-      "max_high": 129444000
-    },
-    {
-      "id": "11700",
-      "name": "Zamorak godsword",
-      "buy": 1020559,
-      "sell": 1781995,
-      "ts": 1798736907,
-      "min_low": 835000,
-      "max_high": 1799995
-    },
-    {
-      "id": "58273",
-      "name": "Aurora Santa hat",
-      "buy": 770675390,
-      "sell": 816922299,
-      "ts": 1798736907,
-      "min_low": 830111222,
-      "max_high": 890000000
-    },
-    {
-      "id": "43358",
-      "name": "Ancient elven ritual shard",
-      "buy": 5024920,
-      "sell": 5741113,
-      "ts": 1798736907,
-      "min_low": 5210000,
-      "max_high": 6180000
-    },
-    {
-      "id": "56120",
-      "name": "Elite Dracolich boots",
-      "buy": 76516295,
-      "sell": 84194001,
-      "ts": 1798736907,
-      "min_low": 98800000,
-      "max_high": 105739996
-    },
-    {
-      "id": "52233",
-      "name": "Grasping rune pouch (purple)",
-      "buy": 50714477,
-      "sell": 58145067,
-      "ts": 1798736907,
-      "min_low": 58888888,
-      "max_high": 64799999
-    },
-    {
-      "id": "59108",
-      "name": "Masterwork magic robe bottom",
-      "buy": 109411124,
-      "sell": 117966356,
-      "ts": 1798736907,
-      "min_low": 128429532,
-      "max_high": 136299000
-    },
     {
       "id": "30027",
       "name": "Malevolent energy",
@@ -385,7 +160,7 @@
       "buy": 770958643,
       "sell": 816922299,
       "ts": 1798744108,
-      "min_low": 831002652,
+      "min_low": 831000000,
       "max_high": 890000000
     },
     {
@@ -565,7 +340,7 @@
       "buy": 7123685,
       "sell": 8068498,
       "ts": 1798752212,
-      "min_low": 8050025,
+      "min_low": 7800000,
       "max_high": 8149998
     },
     {
@@ -646,7 +421,7 @@
       "buy": 770958643,
       "sell": 816922299,
       "ts": 1798752212,
-      "min_low": 833333333,
+      "min_low": 831000000,
       "max_high": 890000000
     },
     {
@@ -657,6 +432,213 @@
       "ts": 1798752212,
       "min_low": 128429532,
       "max_high": 136299000
+    },
+    {
+      "id": "56079",
+      "name": "Vorkath's spike",
+      "buy": 1618096,
+      "sell": 1957566,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47312",
+      "name": "Large plated rune salvage",
+      "buy": 27530,
+      "sell": 31039,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "8007",
+      "name": "Varrock teleport (item)",
+      "buy": 8897,
+      "sell": 12056,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9342",
+      "name": "Onyx bolts",
+      "buy": 3662,
+      "sell": 4074,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2501,
+      "sell": 2814,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47705",
+      "name": "Spirit weed incense sticks",
+      "buy": 14214,
+      "sell": 16722,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1658",
+      "name": "Emerald necklace",
+      "buy": 3698,
+      "sell": 4678,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49480",
+      "name": "Vulcanised rubber",
+      "buy": 6922,
+      "sell": 7805,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56079",
+      "name": "Vorkath's spike",
+      "buy": 1618096,
+      "sell": 1957566,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47312",
+      "name": "Large plated rune salvage",
+      "buy": 27530,
+      "sell": 31039,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "8007",
+      "name": "Varrock teleport (item)",
+      "buy": 8897,
+      "sell": 12056,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9342",
+      "name": "Onyx bolts",
+      "buy": 3662,
+      "sell": 4074,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28465",
+      "name": "Ascension bolts",
+      "buy": 2501,
+      "sell": 2814,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47705",
+      "name": "Spirit weed incense sticks",
+      "buy": 14214,
+      "sell": 16722,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1658",
+      "name": "Emerald necklace",
+      "buy": 3698,
+      "sell": 4678,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49480",
+      "name": "Vulcanised rubber",
+      "buy": 6922,
+      "sell": 7805,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42785",
+      "name": "Erethdor's grimoire",
+      "buy": 107547496,
+      "sell": 120738536,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53446",
+      "name": "Greater Death's Swiftness ability codex",
+      "buy": 65288989,
+      "sell": 77532128,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "38964",
+      "name": "Zombie walk override token",
+      "buy": 206938482,
+      "sell": 272311704,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52053",
+      "name": "Dark Shard of Leng",
+      "buy": 569487565,
+      "sell": 614919206,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58273",
+      "name": "Aurora Santa hat",
+      "buy": 770675390,
+      "sell": 816922299,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53378",
+      "name": "Vestments of havoc robe top",
+      "buy": 400170973,
+      "sell": 447335096,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59108",
+      "name": "Masterwork magic robe bottom",
+      "buy": 109388759,
+      "sell": 118800000,
+      "ts": 1798759412,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
@@ -782,14 +764,14 @@
     "11700": [
       1,
       1,
-      1,
       0,
       0,
       0,
       0,
       0,
       0,
-      0
+      0,
+      1
     ],
     "43393": [
       0,
@@ -1343,6 +1325,8 @@
     ],
     "55597": [
       1,
+      1,
+      1,
       1
     ],
     "37064": [
@@ -1532,7 +1516,8 @@
       0,
       1,
       1,
-      1
+      1,
+      0
     ],
     "49405": [
       0,
@@ -1656,6 +1641,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "20135": [
@@ -1752,6 +1738,7 @@
       1,
       1,
       1,
+      1,
       1
     ],
     "44820": [
@@ -1824,7 +1811,8 @@
     "30005": [
       1,
       1,
-      1
+      1,
+      0
     ],
     "54848": [
       1,
@@ -2197,6 +2185,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "52811": [
@@ -2397,6 +2387,7 @@
     "56120": [
       0,
       0,
+      0,
       0
     ],
     "53375": [
@@ -2477,6 +2468,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "52218": [
@@ -2500,6 +2492,7 @@
       1
     ],
     "54924": [
+      1,
       1,
       1,
       1,
@@ -2548,6 +2541,7 @@
       1
     ],
     "40928": [
+      1,
       1
     ],
     "60558": [
@@ -2559,6 +2553,7 @@
       0
     ],
     "59108": [
+      0,
       0,
       0
     ],
@@ -2600,6 +2595,7 @@
     ],
     "58273": [
       0,
+      0,
       0
     ],
     "824": [
@@ -2611,10 +2607,30 @@
       1
     ],
     "42785": [
+      0,
       0
     ],
     "53378": [
       0
+    ],
+    "47506": [
+      1
+    ],
+    "47296": [
+      1,
+      1
+    ],
+    "29323": [
+      1
+    ],
+    "562": [
+      1
+    ],
+    "11237": [
+      1
+    ],
+    "48580": [
+      1
     ]
   }
 }
