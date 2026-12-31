@@ -1,4 +1,13 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798720499,2026-12-31 12:34 UTC,HIGH_TICKET_DIP,Whopper-baiting scrimshaw,P2P,"Bid 1,523,010 -> Fast 2,639,803 / Greedy 4,031,568 | Qty 5 | Net +5.32M (69.9%) | Vol 38/d | Reb 100%"
+1798720502,2026-12-31 12:34 UTC,FLASH_DUMP,Numbing root,F2P,"Dropped -43.6% vs 1h avg | Est Exit 109,998 (IB 109,998) | Low 54,320 (1h avg 96,228) | Est +4.06M (~76 fill of 9,998 lim) | Vol 1,267/d"
+1798720499,2026-12-31 12:34 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,995` (yours `23,996` | ⏱️ 46m). Edit Sell → `23,994`"
+1798720499,2026-12-31 12:34 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 3] Undercut at IB `27,512,485` (yours `29,999,999` | ⏱️ 1.1h). ⚠️ Chasing to `27,512,484` drops below break-even `27,680,652` (-0.6%) — **HOLD**."
+1798720499,2026-12-31 12:34 UTC,OFFER_PRICE_DROPPING,Invoke Lord of Bones incantation codex,P2P,"[Main 3] Price dropping (-7.4% below your 27,127,038 cost | Live IS 25,111,222 / IB 27,512,485 | Vol 37/d) — hold or cut losses?"
+1798720499,2026-12-31 12:34 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `699` (yours `815` | ⏱️ 4m). Edit Sell → `698` | New Net **2.18M** (+18.7%)
+1798720499,2026-12-31 12:34 UTC,OFFER_PRICE_DROPPING,Raw rocktail,P2P,[Main 4] Price dropping (-56.7% below your 577 cost | Live IS 250 / IB 699 | Vol 1.55M/d) — hold or cut losses?
+1798720499,2026-12-31 12:34 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 7m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
+1798720499,2026-12-31 12:34 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,250,000` (yours `6,345,000` | ⏱️ 4m). Chasing to `6,249,999` leaves only +1.5% (<4% floor) — **HOLD**."
 1798719811,2026-12-31 12:23 UTC,HIGH_TICKET_DIP,Whopper-baiting scrimshaw,P2P,"Bid 1,523,010 -> Fast 2,639,803 / Greedy 4,031,568 | Qty 5 | Net +5.32M (69.9%) | Vol 38/d | Reb 100%"
 1798719814,2026-12-31 12:23 UTC,FLASH_DUMP,Numbing root,F2P,"Dropped -43.6% vs 1h avg | Est Exit 109,998 (IB 109,998) | Low 54,320 (1h avg 96,228) | Est +4.06M (~76 fill of 9,998 lim) | Vol 1,267/d"
 1798719811,2026-12-31 12:23 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,995` (yours `23,996` | ⏱️ 35m). Edit Sell → `23,994`"
@@ -90,12 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798709009,2026-12-31 09:23 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4140 | Net +3.71M (28.0%) | Vol 338.4k/d | Reb 100%"
 1798709009,2026-12-31 09:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 27m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798708109,2026-12-31 09:08 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4140 | Net +3.71M (28.0%) | Vol 338.4k/d | Reb 100%"
-1798708109,2026-12-31 09:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 12m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
-1798707213,2026-12-31 08:53 UTC,HIGH_TICKET_DIP,Hydrix amulet,P2P,"Bid 26,358,332 -> Fast 35,121,677 / Greedy 38,670,404 | Qty 7 | Net +56.43M (30.6%) | Vol 48/d | Reb 100%"
-1798707215,2026-12-31 08:53 UTC,FLASH_DUMP,Refined magic planks,P2P,"Dropped -100.0% vs 1h avg | Est Exit 7,653 (IB 7,653) | Low 2 (1h avg 7,653) | Est +6.79M (~905 fill of 9,998 lim) | Vol 10.5k/d"
-1798707213,2026-12-31 08:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 22m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
-1798707133,2026-12-31 08:52 UTC,HIGH_TICKET_DIP,Hydrix amulet,P2P,"Bid 26,358,332 -> Fast 35,121,677 / Greedy 38,670,404 | Qty 7 | Net +56.43M (30.6%) | Vol 48/d | Reb 100%"
-1798707136,2026-12-31 08:52 UTC,FLASH_DUMP,Refined magic planks,P2P,"Dropped -100.0% vs 1h avg | Est Exit 7,653 (IB 7,653) | Low 2 (1h avg 7,653) | Est +6.79M (~905 fill of 9,998 lim) | Vol 10.5k/d"
-1798707133,2026-12-31 08:52 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 21m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
-1798706307,2026-12-31 08:38 UTC,HIGH_TICKET_DIP,Hydrix amulet,P2P,"Bid 26,358,332 -> Fast 35,121,677 / Greedy 38,670,404 | Qty 7 | Net +56.43M (30.6%) | Vol 48/d | Reb 100%"
-1798706307,2026-12-31 08:38 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 7m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
