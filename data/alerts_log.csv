@@ -1,4 +1,11 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798686512,2026-12-31 03:08 UTC,HIGH_TICKET_DIP,Ice dye,P2P,"Bid 472,805,999 -> Fast 507,725,532 / Greedy 529,312,939 | Qty 2 | Net +49.53M (5.2%) | Vol 32/d | Reb 100%"
+1798686512,2026-12-31 03:08 UTC,HIGH_TICKET_DIP,Elite tectonic mask,P2P,"Bid 25,581,110 -> Fast 29,335,930 / Greedy 33,131,771 | Qty 2 | Net +6.34M (12.4%) | Vol 32/d | Reb 94%"
+1798686512,2026-12-31 03:08 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 22,133,333 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.42M (29.0%) | Vol 32/d | Reb 100%"
+1798686512,2026-12-31 03:08 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,575 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +5.67M (5.4%) | Vol 182.8k/d | Reb 100%"
+1798686512,2026-12-31 03:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,226,387` (yours `6,468,000` | ⏱️ 6m). Chasing to `6,226,386` leaves only +1.1% (<4% floor) — **HOLD**."
+1798686512,2026-12-31 03:08 UTC,OFFER_UNDERCUT,Hardened dragon bones,P2P,"[Main 6] Undercut at IB `8,125` (yours `10,696` | ⏱️ 12m). Chasing to `8,124` leaves only +2.1% (<4% floor) — **HOLD**."
+1798686512,2026-12-31 03:08 UTC,OFFER_OUTBID,Everlight silvthril,P2P,"[Main 7] Outbid at IS `6,009` (yours `6,007` | ⏱️ 2m). Edit Buy → `6,010` | Est Net **18.45M** (+61.4% vs IB `9,900`)"
 1798685614,2026-12-31 02:53 UTC,HIGH_TICKET_DIP,Ice dye,P2P,"Bid 472,805,999 -> Fast 507,725,532 / Greedy 529,312,939 | Qty 2 | Net +49.53M (5.2%) | Vol 32/d | Reb 100%"
 1798685614,2026-12-31 02:53 UTC,HIGH_TICKET_DIP,Everlight silvthril,P2P,"Bid 6,013 -> Fast 7,992 / Greedy 9,156 | Qty 4998 | Net +9.10M (30.3%) | Vol 41.8k/d | Reb 100%"
 1798685614,2026-12-31 02:53 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,806 -> Fast 9,214 / Greedy 10,130 | Qty 6190 | Net +7.58M (15.7%) | Vol 41.3k/d | Reb 83%"
@@ -92,10 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798680826,2026-12-31 01:33 UTC,FLASH_DUMP,Aggression potion (4),P2P,"Dropped -62.7% vs 1h avg | Est Exit 54,990 (IB 54,990) | Low 20,000 (1h avg 53,628) | Est +16.91M (~499 fill of 2,498 lim) | Vol 20.2k/d"
 1798680824,2026-12-31 01:33 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 1] Undercut at IB `54,956` (yours `54,999` | ⏱️ 3m). Edit Sell → `54,955` | New Net **52.77M** (+14.0%)"
 1798680824,2026-12-31 01:33 UTC,OFFER_CANCEL_BUY,Eternal magic wood spirit,F2P,[F2P 1] Unfilled 8.0h (>6h limit | Vol 137.7k/d) — cancel & redeploy slot
-1798680824,2026-12-31 01:33 UTC,OFFER_CANCEL_BUY,Luminite stone spirit,F2P,[F2P 2] Unfilled 7.7h (>6h limit | Vol 499.2k/d) — cancel & redeploy slot
-1798679312,2026-12-31 01:08 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,142,714 / Greedy 3,246,101 | Qty 22 | Net +3.65M (5.7%) | Vol 152/d | Reb 100%"
-1798679312,2026-12-31 01:08 UTC,HIGH_TICKET_DIP,Everlight silvthril,P2P,"Bid 6,007 -> Fast 7,992 / Greedy 9,156 | Qty 4998 | Net +9.13M (30.4%) | Vol 41.8k/d | Reb 100%"
-1798679312,2026-12-31 01:08 UTC,HIGH_TICKET_DIP,Elite tectonic mask,P2P,"Bid 25,683,340 -> Fast 29,335,930 / Greedy 33,131,771 | Qty 2 | Net +6.13M (11.9%) | Vol 32/d | Reb 94%"
-1798679312,2026-12-31 01:08 UTC,HIGH_TICKET_DIP,Gnome scarf,P2P,"Bid 65,065,001 -> Fast 74,656,529 / Greedy 84,150,000 | Qty 1 | Net +8.10M (12.4%) | Vol 8/d | Reb 90%"
-1798679312,2026-12-31 01:08 UTC,HIGH_TICKET_DIP,Magic frame,P2P,"Bid 29,036 -> Fast 33,221 / Greedy 36,012 | Qty 4067 | Net +14.32M (12.1%) | Vol 27.1k/d | Reb 100%"
-1798679312,2026-12-31 01:08 UTC,ARB_ALERT,Armadyl armour set (Pack) (⚡ INSTANT ARB),P2P,"Comps IB 11,671,492 (1x Armadyl helmet@IB `1.35M` / IS `1.35M` *(save 0 slow)* (Vol `151/d` · Lim `1` · `151x lim/d` · ⏱️ 5m) + 1x Armadyl chestplate@IB `3.34M` / IS `3.28M` *(save 53k slow)* (Vol `167/d` · Lim `1` · `167x lim/d` · ⏱️ 9m) + 1x Armadyl chainskirt@IB `3.00M` / IS `2.91M` *(save 92k slow)* (Vol `172/d` · Lim `1` · `172x lim/d` · ⏱️ 9m) + 1x Armadyl boots@IB `1.44M` / IS `1.20M` *(save 235k slow)* (Vol `165/d` · Lim `1` · `165x lim/d` · ⏱️ 4m) + 1x Armadyl gloves@IB `1.21M` / IS `822k` *(save 390k slow)* (Vol `152/d` · Lim `1` · `152x lim/d` · ⏱️ 6m) + 1x Armadyl buckler@IB `1.34M` / IS `1.27M` *(save 64k slow)* (Vol `126/d` · Lim `1` · `126x lim/d` · ⏱️ 4m)) -> Finished Spread IS 15,100,000 / IB 18,306,456 | Qty 1 | Net +6.09M (52.2%) | Vol 69/d"
