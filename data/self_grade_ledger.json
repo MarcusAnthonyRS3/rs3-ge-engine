@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798682027,
+  "last_snap_ts": 1798690110,
   "pending": [
     {
       "id": "37939",
@@ -53,7 +53,7 @@
       "sell": 1414367,
       "ts": 1798673912,
       "min_low": 1368543,
-      "max_high": 1463221
+      "max_high": 1476296
     },
     {
       "id": "50831",
@@ -522,6 +522,267 @@
       "ts": 1798682027,
       "min_low": 58400000,
       "max_high": 64897999
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4244,
+      "sell": 5322,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51858",
+      "name": "Dragonkin bones",
+      "buy": 10663,
+      "sell": 11407,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4059267,
+      "sell": 4533410,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 181499,
+      "sell": 233498,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58450",
+      "name": "Time rune",
+      "buy": 425,
+      "sell": 520,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2442",
+      "name": "Super defence (4)",
+      "buy": 7884,
+      "sell": 10175,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "4699",
+      "name": "Lava rune",
+      "buy": 689,
+      "sell": 849,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2730,
+      "sell": 2970,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4244,
+      "sell": 5322,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51858",
+      "name": "Dragonkin bones",
+      "buy": 10663,
+      "sell": 11407,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 181499,
+      "sell": 233498,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58450",
+      "name": "Time rune",
+      "buy": 425,
+      "sell": 520,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2442",
+      "name": "Super defence (4)",
+      "buy": 7884,
+      "sell": 10175,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4059267,
+      "sell": 4533410,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "4699",
+      "name": "Lava rune",
+      "buy": 689,
+      "sell": 849,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40995",
+      "name": "Crystal skillchompa",
+      "buy": 2730,
+      "sell": 2970,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "39574",
+      "name": "Wand of the praesul",
+      "buy": 22133333,
+      "sell": 29137019,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51858",
+      "name": "Dragonkin bones",
+      "buy": 10575,
+      "sell": 11369,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7539905,
+      "sell": 8415000,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7432354,
+      "sell": 8231189,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53923",
+      "name": "Dark Facet of Luck",
+      "buy": 363944120,
+      "sell": 402952292,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53373",
+      "name": "Enchantment of heroism",
+      "buy": 86214929,
+      "sell": 104488628,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57162",
+      "name": "Roar of Awakening",
+      "buy": 156467693,
+      "sell": 168382496,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43358",
+      "name": "Ancient elven ritual shard",
+      "buy": 5024430,
+      "sell": 5743332,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55490",
+      "name": "Robe top of the First Necromancer",
+      "buy": 167688318,
+      "sell": 185654408,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15259",
+      "name": "Dragon pickaxe",
+      "buy": 11375788,
+      "sell": 12548489,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59678",
+      "name": "Frozen Trail token",
+      "buy": 85512094,
+      "sell": 94050000,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55480",
+      "name": "Omni guard",
+      "buy": 211346347,
+      "sell": 255424879,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52218",
+      "name": "Grasping rune pouch (blue)",
+      "buy": 50105252,
+      "sell": 57763706,
+      "ts": 1798690110,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

@@ -1,36 +1,36 @@
 {
   "version": "5.3.0",
-  "last_run_utc": "2026-12-31 03:53 UTC",
+  "last_run_utc": "2026-12-31 04:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588042426390421565",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588046233040195597",
   "live_board_message_ids": [
-    "1588042416487927880",
-    "1588042418916294667",
-    "1588042421747322901",
-    "1588042423919976641",
-    "1588042426390421565"
+    "1588046222663487489",
+    "1588046225029206240",
+    "1588046228342444254",
+    "1588046230804504597",
+    "1588046233040195597"
   ],
   "top_price_sigs": {
-    "Anima Core legs of Zamorak": {
-      "sig": "5315922:6434998",
-      "since": 1798689209
-    },
     "Armadyl armour set (Pack)": {
-      "sig": "13647507:17807777",
-      "since": 1798689209
-    },
-    "Anima Core body of Zamorak": {
-      "sig": "5423473:6335998",
-      "since": 1798689209
-    },
-    "Ice dye": {
-      "sig": "472972623:507725532",
-      "since": 1798687140
+      "sig": "14202802:17807777",
+      "since": 1798690110
     },
     "Wand of the praesul": {
       "sig": "22133333:29137019",
       "since": 1798686512
+    },
+    "Dragonkin bones": {
+      "sig": "10575:11369",
+      "since": 1798690110
+    },
+    "Anima Core body of Zaros": {
+      "sig": "7539905:8415000",
+      "since": 1798690110
+    },
+    "Anima Core legs of Zaros": {
+      "sig": "7432354:8231189",
+      "since": 1798690110
     }
   }
 }
