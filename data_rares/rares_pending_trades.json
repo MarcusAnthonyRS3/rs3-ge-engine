@@ -190,28 +190,16 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 22595111,
-    "created_ts": 1798608586,
-    "created_utc": "2026-12-30 05:29 UTC",
-    "fill_buy_price": 22595111,
-    "fill_buy_ts": 1798667090,
-    "item_id": 56222,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Purple Santa hat",
-    "status": "HOLDING",
-    "target_sell": 25249998,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 830830831,
     "created_ts": 1798611651,
     "created_utc": "2026-12-30 06:20 UTC",
+    "fill_buy_price": 830830831,
+    "fill_buy_ts": 1798678304,
     "item_id": 58273,
     "lane": "RARE_SPREAD_SCALP",
     "max_hold_h": 72.0,
     "name": "Aurora Santa hat",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 869799999,
     "tier": "SEASONAL_RARE"
   },
