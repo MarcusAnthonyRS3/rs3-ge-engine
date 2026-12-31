@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.5"
+VERSION = "5.3.6"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -161,6 +161,9 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "active_offers_csv_url": "",
     "real_trade_log_csv_url": "",
     "bank_inventory_csv_url": "",
+    "bond_sell_qty": 5,
+    "bond_sell_target_gp": 140_000_000,
+    "bond_alert_near_gp": 138_000_000,
 }
 
 # =============================================================================
@@ -5691,6 +5694,81 @@ def build_bank_inventory_sell_lines(
         combined = ["✅ No bank/backpack bags or decant upgrades firing right now."]
     return combined, profit_lines
 
+
+def build_bond_liquidation_alert(
+    latest: Dict[str, Any],
+    now_ts: int,
+    cfg: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    """v5.3.6: Dedicated Bond liquidation target watcher (0% GE tax, already-tradeable Bonds).
+
+    Keeps Bonds hard-excluded from flipping buy calls and Real_Trade_Log while alerting
+    when live Bond IB/IS approaches or hits the user's liquidation target in Live_Config.
+    Returns None when bond_sell_qty <= 0 or no live Bond quote exists.
+    """
+    qty = int(parse_num(cfg.get("bond_sell_qty"), 0))
+    if qty <= 0:
+        return None
+    target_gp = int(parse_num(cfg.get("bond_sell_target_gp"), 140_000_000))
+    near_gp = int(parse_num(cfg.get("bond_alert_near_gp"), max(1, int(target_gp * 0.985))))
+    if near_gp > target_gp:
+        near_gp = target_gp
+
+    lr = latest.get(str(BOND_ITEM_ID), {})
+    l_ib = int(lr.get("high") or 0)
+    l_is = int(lr.get("low") or 0)
+    if l_ib <= 0 and l_is <= 0:
+        return None
+
+    ref_price = max(l_ib, l_is)
+    age_s = fmt_price_age(lr, now_ts)
+    tot_payout = ref_price * qty
+    bond_link = wiki_item_link("Bond", BOND_ITEM_ID)
+
+    if ref_price >= target_gp:
+        tier = "HIT"
+        line = (
+            f"• 🚨 **BOND TARGET HIT** `{qty}×` **{bond_link}** — Live IB `{l_ib:,}` / IS `{l_is:,}` "
+            f"(Target `{fmt_gp(target_gp)}` · 0% tax payout `{fmt_gp(tot_payout)}` · {age_s})"
+        )
+        ping_msg = (
+            f"🚨 **BOND LIQUIDATION TARGET HIT (`≥ {fmt_gp(target_gp)}`)**\n"
+            f"• `{qty}×` **{bond_link}** — Live IB `{l_ib:,}` / IS `{l_is:,}` ({age_s})\n"
+            f"• **0% GE Tax Total:** `{fmt_gp(tot_payout)}` — list now to lock in your target!"
+        )
+    elif ref_price >= near_gp:
+        tier = "NEAR"
+        gap_gp = max(0, target_gp - ref_price)
+        line = (
+            f"• 🔥 **BOND NEAR TARGET** `{qty}×` **{bond_link}** — Live IB `{l_ib:,}` / IS `{l_is:,}` "
+            f"(`{fmt_gp(gap_gp)}` below `{fmt_gp(target_gp)}` · 0% tax `{fmt_gp(tot_payout)}` · {age_s})"
+        )
+        ping_msg = (
+            f"🔥 **BOND APPROACHING TARGET (`{fmt_gp(near_gp)}+`)**\n"
+            f"• `{qty}×` **{bond_link}** — Live IB `{l_ib:,}` / IS `{l_is:,}` (`{fmt_gp(gap_gp)}` from `{fmt_gp(target_gp)}` · {age_s})\n"
+            f"• **0% GE Tax Total:** `{fmt_gp(tot_payout)}` — watch for a push to `{fmt_gp(target_gp)}`."
+        )
+    else:
+        tier = "WATCHING"
+        gap_gp = max(0, target_gp - ref_price)
+        line = (
+            f"• 🎟️ **BOND WATCH** `{qty}×` **{bond_link}** — Live IB `{l_ib:,}` / IS `{l_is:,}` "
+            f"(`{fmt_gp(gap_gp)}` below `{fmt_gp(target_gp)}` target · alerts ≥ `{fmt_gp(near_gp)}` · {age_s})"
+        )
+        ping_msg = ""
+
+    return {
+        "tier": tier,
+        "qty": qty,
+        "ib": l_ib,
+        "is": l_is,
+        "target_gp": target_gp,
+        "near_gp": near_gp,
+        "line": line,
+        "ping_msg": ping_msg,
+    }
+
+
 def _watchdog_action_signature(slot_lines: List[str]) -> Tuple[str, bool]:
     """Build a stable fingerprint of slot actions (ignoring price-age timers) and whether any real action is needed."""
     sig_parts: List[str] = []
@@ -5801,6 +5879,30 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     "value": "\n".join(wd_bank_ready)[:1015],
                     "inline": False,
                 })
+
+            wd_bond_info = build_bond_liquidation_alert(latest, now_ts, cfg)
+            if wd_bond_info and wd_bond_info["tier"] in ("NEAR", "HIT"):
+                wd_fields.append({
+                    "name": "🎟️ BOND LIQUIDATION ALERT (0% Tax)",
+                    "value": wd_bond_info["line"][:1015],
+                    "inline": False,
+                })
+                _prev_bond_tier = str(wd_state.get("bond_alert_tier", ""))
+                _prev_bond_ts = int(wd_state.get("bond_alert_last_ts", 0) or 0)
+                _bond_cd_sec = 14400  # 4h cooldown per tier; immediate re-ping on NEAR -> HIT upgrade
+                _should_ping_bond = (
+                    (wd_bond_info["tier"] == "HIT" and _prev_bond_tier != "HIT")
+                    or (now_ts - _prev_bond_ts >= _bond_cd_sec)
+                )
+                if webhook and _should_ping_bond and wd_bond_info["ping_msg"]:
+                    _b_prefix = f"<@{ping_uid}> · `{now_cst_short}`\n" if ping_uid else f"`{now_cst_short}`\n"
+                    post_discord(webhook, _b_prefix + wd_bond_info["ping_msg"])
+                    wd_state["bond_alert_tier"] = wd_bond_info["tier"]
+                    wd_state["bond_alert_last_ts"] = now_ts
+                    state_dirty = True
+            elif wd_bond_info and wd_bond_info["tier"] == "WATCHING" and wd_state.get("bond_alert_tier"):
+                wd_state["bond_alert_tier"] = ""
+                state_dirty = True
 
             # Single self-replacing Watchdog (v5.2.6): zero separate spam posts.
             # Delete + repost 1 fresh silent card when actions change; PATCH in place on unchanged heartbeats.
@@ -6712,6 +6814,7 @@ def main() -> None:
             f"**Window:** {_win_badge} | {bag_hdr} | **Realized Net:** `{'+' if real_net >= 0 else ''}{fmt_gp(real_net)}`"
         )
 
+        bond_liq_info = build_bond_liquidation_alert(latest, now_ts, cfg)
         desk_fields: List[Dict[str, Any]] = [
             {
                 "name": "⚡ DO THIS NOW (Your Slots)",
@@ -6735,7 +6838,13 @@ def main() -> None:
             },
             {
                 "name": "🎒 BAG EXIT TRIGGERS (Bank & Backpack)",
-                "value": _safe_truncate_md("\n".join(bank_sell_lines), 1000) or "✅ No bag exit triggers firing right now.",
+                "value": _safe_truncate_md(
+                    "\n".join(
+                        ([bond_liq_info["line"]] if bond_liq_info else [])
+                        + [ln for ln in bank_sell_lines if not (bond_liq_info and ln.startswith("✅ No bank/backpack"))]
+                    ),
+                    1000,
+                ) or "✅ No bag exit triggers firing right now.",
                 "inline": False,
             },
         ]
@@ -6868,7 +6977,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.3.4 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = f"v{VERSION} Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
