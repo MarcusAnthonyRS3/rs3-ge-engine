@@ -1,35 +1,35 @@
 {
   "version": "5.3.4",
-  "last_run_utc": "2026-12-31 16:38 UTC",
+  "last_run_utc": "2026-12-31 16:53 UTC",
   "roster_count": 239,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588234979052097783",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588238720258281739",
   "live_board_message_ids": [
-    "1588234968373399685",
-    "1588234970839785493",
-    "1588234973276545208",
-    "1588234976170746142",
-    "1588234979052097783"
+    "1588238708916887705",
+    "1588238711496249618",
+    "1588238714042065028",
+    "1588238717263421461",
+    "1588238720258281739"
   ],
   "top_price_sigs": {
+    "Malevolent helm": {
+      "sig": "12110936:13742739",
+      "since": 1798736009
+    },
+    "Robes of subjugation set": {
+      "sig": "10588358:16488505",
+      "since": 1798736009
+    },
     "Erethdor's grimoire": {
       "sig": "107804990:120738536",
       "since": 1798723408
     },
-    "Zamorak godsword": {
-      "sig": "1020559:1781995",
-      "since": 1798735117
-    },
     "Bandos armour set (Pack)": {
-      "sig": "1969006:5444925",
-      "since": 1798735117
+      "sig": "1842498:5444925",
+      "since": 1798736009
     },
     "Vital spark": {
       "sig": "66181:70475",
-      "since": 1798735117
-    },
-    "Robe bottom of Tumeken's resplendence": {
-      "sig": "424656336:471328946",
       "since": 1798735117
     }
   }
