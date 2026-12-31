@@ -1,17 +1,29 @@
 {
   "version": "5.3.0",
-  "last_run_utc": "2026-12-31 05:38 UTC",
+  "last_run_utc": "2026-12-31 05:53 UTC",
   "roster_count": 239,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588068868725940358",
+  "urgent_dips": 4,
+  "live_board_message_id": "1588072637576253543",
   "live_board_message_ids": [
-    "1588068858613207112",
-    "1588068861238972436",
-    "1588068863612817470",
-    "1588068866121007295",
-    "1588068868725940358"
+    "1588072627933548620",
+    "1588072630353797295",
+    "1588072632736030741",
+    "1588072635210793015",
+    "1588072637576253543"
   ],
   "top_price_sigs": {
+    "Anima Core body of Sliske": {
+      "sig": "8240000:9652500",
+      "since": 1798695513
+    },
+    "Armadyl armour set (Pack)": {
+      "sig": "13796789:17806140",
+      "since": 1798696412
+    },
+    "Anima Core body of Seren": {
+      "sig": "9039550:10790998",
+      "since": 1798696412
+    },
     "Robes of subjugation set": {
       "sig": "10588358:16488505",
       "since": 1798694500
@@ -19,18 +31,6 @@
     "Ripper Demon scroll (Death From Above)": {
       "sig": "3208:4188",
       "since": 1798694500
-    },
-    "Blood of Orcus": {
-      "sig": "6076:6949",
-      "since": 1798694500
-    },
-    "Abomination cape": {
-      "sig": "1814481571:2394645165",
-      "since": 1798694500
-    },
-    "Anima Core body of Sliske": {
-      "sig": "8240000:9652500",
-      "since": 1798695513
     }
   }
 }
