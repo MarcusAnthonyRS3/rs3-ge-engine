@@ -3,19 +3,6 @@
     {
       "ts": 1798718013,
       "time_utc": "2026-12-31 11:53 UTC",
-      "id": 43997,
-      "name": "Spider venom",
-      "init_is": 1211,
-      "init_ib": 2500,
-      "ratio": 2.06,
-      "daily_vol": 5657,
-      "check_4h": "",
-      "check_12h": "",
-      "check_24h": ""
-    },
-    {
-      "ts": 1798718013,
-      "time_utc": "2026-12-31 11:53 UTC",
       "id": 1947,
       "name": "Wheat",
       "init_is": 1271,
@@ -1946,6 +1933,19 @@
       "init_ib": 3750,
       "ratio": 3.75,
       "daily_vol": 41,
+      "check_4h": "",
+      "check_12h": "",
+      "check_24h": ""
+    },
+    {
+      "ts": 1798724471,
+      "time_utc": "2026-12-31 13:41 UTC",
+      "id": 45532,
+      "name": "Rune warhammer",
+      "init_is": 8782,
+      "init_ib": 85000,
+      "ratio": 9.68,
+      "daily_vol": 182,
       "check_4h": "",
       "check_12h": "",
       "check_24h": ""
