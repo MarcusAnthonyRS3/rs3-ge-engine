@@ -2572,7 +2572,10 @@
       "buy_hit_h": 0.25,
       "chk_6h": true,
       "buy_6h": 1,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 1,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2603,7 +2606,10 @@
       "buy_hit_h": 0.25,
       "chk_6h": true,
       "buy_6h": 1,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 1,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2634,7 +2640,10 @@
       "buy_hit_h": 0.25,
       "chk_6h": true,
       "buy_6h": 1,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 1,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2664,7 +2673,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2694,7 +2706,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2724,7 +2739,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2754,7 +2772,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2784,7 +2805,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2814,7 +2838,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2844,7 +2871,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2874,7 +2904,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2904,7 +2937,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2934,7 +2970,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2964,7 +3003,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -2994,7 +3036,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3024,7 +3069,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3054,7 +3102,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3084,7 +3135,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3114,7 +3168,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3144,7 +3201,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3174,7 +3234,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3204,7 +3267,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3234,7 +3300,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798673912,
@@ -3264,7 +3333,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798682027,
@@ -6610,36 +6682,6 @@
       "shadow": false,
       "block_reason": "",
       "lane": "DIP_SWING",
-      "sector": "RARES_CLUES",
-      "name": "Elite tectonic mask",
-      "id": 43166,
-      "bid": 25683340,
-      "sell": 29335930,
-      "vol": 32,
-      "slope_30d": 29.0,
-      "ofi_1h": 0.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 6131744,
-      "roi_pct": 11.94,
-      "min_low": 25683340,
-      "max_high": 32999311,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798713514,
-      "snap_utc": "2026-12-31 10:38 UTC",
-      "cst_hour": 4,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
       "sector": "PVM_GEAR",
       "name": "Praesulic essence (ranged)",
       "id": 50347,
@@ -7464,36 +7506,6 @@
       "roi_pct": 9.88,
       "min_low": 10842321,
       "max_high": 13225981,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798721612,
-      "snap_utc": "2026-12-31 12:53 UTC",
-      "cst_hour": 6,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "RARES_CLUES",
-      "name": "Elite tectonic mask",
-      "id": 43166,
-      "bid": 25683340,
-      "sell": 29349758,
-      "vol": 32,
-      "slope_30d": 29.0,
-      "ofi_1h": 0.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 6158846,
-      "roi_pct": 11.99,
-      "min_low": 25683340,
-      "max_high": 32999311,
       "buy_hit": false,
       "sell_hit": false,
       "chk_6h": true,
@@ -8351,36 +8363,6 @@
       "shadow": false,
       "block_reason": "",
       "lane": "DIP_SWING",
-      "sector": "RARES_CLUES",
-      "name": "Elite tectonic mask",
-      "id": 43166,
-      "bid": 25683340,
-      "sell": 29349758,
-      "vol": 32,
-      "slope_30d": 29.0,
-      "ofi_1h": 1.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 6158846,
-      "roi_pct": 11.99,
-      "min_low": 25683340,
-      "max_high": 32999311,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798729706,
-      "snap_utc": "2026-12-31 15:08 UTC",
-      "cst_hour": 9,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
       "sector": "PVM_GEAR",
       "name": "Praesulic essence (ranged)",
       "id": 50347,
@@ -9085,36 +9067,6 @@
       "roi_pct": 30.43,
       "min_low": 12060003,
       "max_high": 20728416,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798736907,
-      "snap_utc": "2026-12-31 17:08 UTC",
-      "cst_hour": 11,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "RARES_CLUES",
-      "name": "Elite tectonic mask",
-      "id": 43166,
-      "bid": 25683340,
-      "sell": 29349758,
-      "vol": 32,
-      "slope_30d": 29.0,
-      "ofi_1h": 0.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 6158846,
-      "roi_pct": 11.99,
-      "min_low": 25683340,
-      "max_high": 32999311,
       "buy_hit": false,
       "sell_hit": false,
       "chk_6h": true,
@@ -9914,10 +9866,12 @@
       "floor_dist": "",
       "est_net_gp": 6181712,
       "roi_pct": 12.03,
-      "min_low": 25683340,
+      "min_low": 25555555,
       "max_high": 32900000,
-      "buy_hit": false,
-      "sell_hit": false
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 4.75,
+      "sell_hit_h": 4.75
     },
     {
       "ts": 1798744108,
@@ -10838,10 +10792,12 @@
       "floor_dist": "",
       "est_net_gp": 6181712,
       "roi_pct": 12.03,
-      "min_low": 25683340,
+      "min_low": 25555555,
       "max_high": 32900000,
-      "buy_hit": false,
-      "sell_hit": false
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 2.5,
+      "sell_hit_h": 2.5
     },
     {
       "ts": 1798752212,
@@ -11244,7 +11200,7 @@
       "est_net_gp": 1085952,
       "roi_pct": 36.88,
       "min_low": 981530,
-      "max_high": 1370932,
+      "max_high": 1500000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11352,7 +11308,7 @@
       "est_net_gp": 21384994,
       "roi_pct": 16.38,
       "min_low": 65288989,
-      "max_high": 75000000,
+      "max_high": 76615181,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11594,10 +11550,12 @@
       "floor_dist": "",
       "est_net_gp": 6545272,
       "roi_pct": 12.74,
-      "min_low": 25683490,
+      "min_low": 25555555,
       "max_high": 32900000,
-      "buy_hit": false,
-      "sell_hit": false
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 0.5,
+      "sell_hit_h": 0.5
     },
     {
       "ts": 1798759412,

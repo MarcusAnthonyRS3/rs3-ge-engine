@@ -1,16 +1,24 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2026-12-31 23:38 UTC",
+  "last_run_utc": "2026-12-31 23:53 UTC",
   "roster_count": 239,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588340634798915716",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588344398846894165",
   "live_board_message_ids": [
-    "1588340627740037181",
-    "1588340629812019374",
-    "1588340631946657947",
-    "1588340634798915716"
+    "1588344391146152139",
+    "1588344393541353604",
+    "1588344396276043917",
+    "1588344398846894165"
   ],
   "top_price_sigs": {
+    "Zamorak godsword": {
+      "sig": "1028553:1715670",
+      "since": 1798761206
+    },
+    "Elite tectonic mask": {
+      "sig": "25581110:29547067",
+      "since": 1798761206
+    },
     "Erethdor's grimoire": {
       "sig": "107547496:120738536",
       "since": 1798759412
@@ -19,17 +27,9 @@
       "sig": "65288989:77532128",
       "since": 1798759412
     },
-    "Zombie walk override token": {
-      "sig": "206938482:272311704",
-      "since": 1798759412
-    },
-    "Dark Shard of Leng": {
-      "sig": "569487565:614919206",
-      "since": 1798753957
-    },
-    "Vestments of havoc robe top": {
-      "sig": "400170973:447335096",
-      "since": 1798759663
+    "Mask of Tumeken's resplendence": {
+      "sig": "189263468:200068777",
+      "since": 1798761206
     }
   }
 }
