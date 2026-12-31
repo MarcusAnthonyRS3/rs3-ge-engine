@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798739999,2026-12-31 17:59 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,458,258 / Greedy 18,598,580 | Qty 2 | Net +11.08M (52.3%) | Vol 49/d | Reb 100%"
+1798739999,2026-12-31 17:59 UTC,ARB_ALERT,Tectonic robe top (⚡ INSTANT ARB),P2P,"Comps IB 18,285,000 (42x Tectonic energy@IB `400k` / IS `331k` *(save 2.89M slow)* (Vol `4,336/d` · Lim `100` · `43.4x lim/d` · ⏱️ 10m) + 3x Stone of binding@IB `495k` / IS `481k` *(save 42k slow)* (Vol `269/d` · Lim `10` · `26.9x lim/d` · ⏱️ 1m)) -> Finished Spread IS 25,701,000 / IB 26,499,998 | Qty 1 | Net +7.43M (40.6%) | Vol 12/d"
+1798739999,2026-12-31 17:59 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,136,868` (yours `6,345,000` | ⏱️ 5m). ⚠️ Chasing to `6,136,867` drops below break-even `6,160,205` (-0.4%) — **HOLD**."
 1798739665,2026-12-31 17:54 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,458,258 / Greedy 18,598,580 | Qty 2 | Net +11.08M (52.3%) | Vol 49/d | Reb 100%"
 1798739665,2026-12-31 17:54 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,248,685 (1x Dormant Anima Core body@IB `124k` / IS `201k` ⚠️inv *(save 0 slow)* (Vol `242/d` · Lim `10` · `24.2x lim/d` · ⏱️ 55m) + 1x Crest of Zaros@IB `7.12M` / IS `7.00M` *(save 125k slow)* (Vol `226/d` · Lim `10` · `22.6x lim/d` · ⏱️ 1m)) -> Finished Spread IS 8,000,000 / IB 7,990,000 ⚠️inv | Qty 10 | Net +5.03M (6.9%) | Vol 161/d"
 1798739666,2026-12-31 17:54 UTC,FLASH_DUMP,Acadia frame,P2P,"Dropped -35.7% vs 1h avg | Est Exit 59,279 (IB 179,069) | Low 45,032 (1h avg 70,030) | Est +3.25M (~249 fill of 9,998 lim) | Vol 5,403/d"
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798731529,2026-12-31 15:38 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 7] Undercut at IB `18,000,000` (yours `18,593,112` | ⏱️ 32m). Edit Sell → `17,999,999` | New Net **3.15M** (+21.8%)"
 1798731529,2026-12-31 15:38 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,000,000` (yours `6,345,000` | ⏱️ 4m). ⚠️ Chasing to `5,999,999` drops below break-even `6,160,205` (-2.6%) — **HOLD**."
 1798731529,2026-12-31 15:38 UTC,OFFER_UNDERCUT,Bronze dart,F2P,[F2P 1] Undercut at IB `152` (yours `348` | ⏱️ 15m). ⚠️ Chasing to `151` drops below break-even `155` (-2.0%) — **HOLD**.
-1798730611,2026-12-31 15:23 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,387 -> Fast 11,369 / Greedy 11,902 | Qty 6877 | Net +5.19M (7.3%) | Vol 182.8k/d | Reb 100%"
-1798730611,2026-12-31 15:23 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,000` (yours `23,996` | ⏱️ 2m). Edit Sell → `22,999`"
-1798730611,2026-12-31 15:23 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 3] Undercut at IB `27,512,485` (yours `29,999,999` | ⏱️ 3m). ⚠️ Chasing to `27,512,484` drops below break-even `27,680,652` (-0.6%) — **HOLD**."
