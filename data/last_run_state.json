@@ -1,37 +1,36 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-31 00:53 UTC",
+  "last_run_utc": "2026-12-31 01:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 5,
-  "live_board_message_id": "1587997253690327112",
+  "urgent_dips": 8,
+  "live_board_message_id": "1588000919339933877",
   "live_board_message_ids": [
-    "1587997241384243393",
-    "1587997243921924178",
-    "1587997246186586347",
-    "1587997248346783960",
-    "1587997250666369172",
-    "1587997253690327112"
+    "1588000909302956238",
+    "1588000911673000119",
+    "1588000913971351746",
+    "1588000916785594509",
+    "1588000919339933877"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
-      "sig": "7539908:8405100",
-      "since": 1798676974
+      "sig": "7473333:8405100",
+      "since": 1798679312
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "12727859:17621997",
-      "since": 1798678413
+    "Anima Core legs of Zaros": {
+      "sig": "7372754:8231190",
+      "since": 1798679312
     },
     "Armadyl armour set (Pack)": {
-      "sig": "13516533:18123391",
-      "since": 1798676974
-    },
-    "Zamorak godsword": {
-      "sig": "1004232:1646699",
-      "since": 1798678413
+      "sig": "11671492:18123391",
+      "since": 1798679312
     },
     "Elite tectonic mask": {
       "sig": "25683340:29335930",
       "since": 1798678413
+    },
+    "Small crate (classic components)": {
+      "sig": "2913911:3142714",
+      "since": 1798679312
     }
   }
 }
