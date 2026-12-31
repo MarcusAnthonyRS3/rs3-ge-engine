@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798707213,2026-12-31 08:53 UTC,HIGH_TICKET_DIP,Hydrix amulet,P2P,"Bid 26,358,332 -> Fast 35,121,677 / Greedy 38,670,404 | Qty 7 | Net +56.43M (30.6%) | Vol 48/d | Reb 100%"
+1798707215,2026-12-31 08:53 UTC,FLASH_DUMP,Refined magic planks,P2P,"Dropped -100.0% vs 1h avg | Est Exit 7,653 (IB 7,653) | Low 2 (1h avg 7,653) | Est +6.79M (~905 fill of 9,998 lim) | Vol 10.5k/d"
+1798707213,2026-12-31 08:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 22m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798707133,2026-12-31 08:52 UTC,HIGH_TICKET_DIP,Hydrix amulet,P2P,"Bid 26,358,332 -> Fast 35,121,677 / Greedy 38,670,404 | Qty 7 | Net +56.43M (30.6%) | Vol 48/d | Reb 100%"
 1798707136,2026-12-31 08:52 UTC,FLASH_DUMP,Refined magic planks,P2P,"Dropped -100.0% vs 1h avg | Est Exit 7,653 (IB 7,653) | Low 2 (1h avg 7,653) | Est +6.79M (~905 fill of 9,998 lim) | Vol 10.5k/d"
 1798707133,2026-12-31 08:52 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 21m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798695513,2026-12-31 05:38 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 7] Undercut at IB `8,175,000` (yours `8,314,000` | ⏱️ 3m). Edit Sell → `8,174,999`"
 1798695513,2026-12-31 05:38 UTC,OFFER_PRICE_DROPPING,Robes of subjugation set,P2P,"[Main 8] Price dropping (-15.8% below your 12,556,392 cost | Live IS 10,577,781 / IB 17,250,000 | Vol 49/d) — hold or cut losses?"
 1798694632,2026-12-31 05:23 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
-1798694632,2026-12-31 05:23 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4998 | Net +4.48M (28.0%) | Vol 338.4k/d | Reb 100%"
-1798694632,2026-12-31 05:23 UTC,HIGH_TICKET_DIP,Blood of Orcus,P2P,"Bid 6,076 -> Fast 6,949 / Greedy 7,595 | Qty 4768 | Net +3.50M (12.1%) | Vol 101.7k/d | Reb 100%"
-1798694633,2026-12-31 05:23 UTC,FLASH_DUMP,Magic stone,P2P,"Dropped -71.5% vs 1h avg | Est Exit 826,545 (IB 826,545) | Low 272,653 (1h avg 956,071) | Est +6.45M (~12 fill of 98 lim) | Vol 533/d"
