@@ -1,36 +1,36 @@
 {
   "version": "5.3.4",
-  "last_run_utc": "2026-12-31 15:16 UTC",
+  "last_run_utc": "2026-12-31 15:23 UTC",
   "roster_count": 239,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588214429928001669",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588216070878265377",
   "live_board_message_ids": [
-    "1588214419006029866",
-    "1588214421862359112",
-    "1588214424525606933",
-    "1588214427205894186",
-    "1588214429928001669"
+    "1588216061424041995",
+    "1588216063504683154",
+    "1588216066662863100",
+    "1588216069003288637",
+    "1588216070878265377"
   ],
   "top_price_sigs": {
     "Malevolent greaves": {
       "sig": "22944344:27719998",
       "since": 1798730217
     },
+    "Dragonkin bones": {
+      "sig": "10387:11369",
+      "since": 1798730611
+    },
     "Robe top of Tumeken's resplendence": {
       "sig": "461017112:484961935",
       "since": 1798719811
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "12597165:17820000",
-      "since": 1798730217
+      "sig": "12607672:17820000",
+      "since": 1798730611
     },
     "Erethdor's grimoire": {
       "sig": "107804990:120738536",
       "since": 1798723408
-    },
-    "Robe bottom of Tumeken's resplendence": {
-      "sig": "424656336:471328946",
-      "since": 1798730217
     }
   }
 }
