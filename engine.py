@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.6"
+VERSION = "5.3.7"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -3346,19 +3346,17 @@ def build_high_ticket_radar(
     # Comprehensive Conversion & Arbitrage Engine (Assembly, Sets, 120-Shards, Alch Onyx/Hydrix, Hydrix, T90, Divine, Unf)
     conv_plays = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, volumes=volumes)
     for cp in conv_plays:
-        # v5.2.3: Instant-buy components only (no slow-bid component ARBs)
-        _u_inst = int(cp.get("inst_net_unit", 0))
-        _is_floor_ok = bool(cp.get("is_floor_safe", False))
-        _qual_unit = (cp.get("inst_cost_unit", 0) > 0) and (
-            (_u_inst >= 500_000 and cp["inst_roi"] >= 0.025)
-            or (_is_floor_ok and _u_inst >= 300_000 and cp["inst_roi"] >= 0.10)
-        )
-        if _qual_unit:
-            is_thin = bool(cp.get("thin_spread", False))
-            is_floor_ok = _is_floor_ok
-            is_inst = (not is_thin) and is_floor_ok and _u_inst >= 300_000 and cp["inst_roi"] >= 0.02
-            sig = "⚠️ THIN SPREAD ARB" if is_thin else ("⚡ INSTANT ARB" if is_inst else "🧩 SLOW-SELL ARB")
+        # v5.3.7: Two-Tier ARB Gate — Priority #1 Quick-Sell (IS-Safe + 1.5% slippage buffer);
+        # Tier #2 Big Slow-Sell Exception (>=15% ROI & >=3M net GP). Drop mediocre slow-sell & thin-spread ARBs.
+        is_thin = bool(cp.get("thin_spread", False))
+        is_quick_ok = (not is_thin) and bool(cp.get("is_quick_safe", False))
+        is_big_slow = (not is_thin) and (not is_quick_ok) and bool(cp.get("is_big_slow_sell", False))
+        if is_quick_ok or is_big_slow:
+            is_inst = is_quick_ok
+            sig = "⚡ INSTANT ARB" if is_inst else "🐢 BIG SLOW-SELL ARB"
             comp_ib_unit = cp["inst_cost_unit"]
+            disp_net = cp.get("quick_net_total", cp["inst_net_total"]) if is_inst else cp["inst_net_total"]
+            disp_roi = cp.get("quick_roi", cp["inst_roi"]) if is_inst else cp["inst_roi"]
             row = [
                 now_str,
                 sig,
@@ -3369,8 +3367,8 @@ def build_high_ticket_radar(
                 cp["sell_greedy_unit"],
                 cp["qty"],
                 comp_ib_unit * cp["qty"],
-                cp["inst_net_total"],
-                f"{cp['inst_roi']*100:.2f}%",
+                disp_net,
+                f"{disp_roi*100:.2f}%",
                 cp["greedy_net_total"],
                 "N/A",
                 "N/A",
@@ -3378,9 +3376,9 @@ def build_high_ticket_radar(
                 fmt_daily_vol(cp.get("daily_vol", 0)),
                 cp["notes"],
             ]
-            base_arb_net = cp["inst_net_total"]
-            arb_conf = 1.0 if (is_inst and cp.get("is_floor_safe", False)) else (0.80 if is_inst else 0.60)
-            rows.append((0 if is_inst else 1, -(base_arb_net * arb_conf), row))
+            # Rank Tier 1 by Quick-Sell Net GP; Tier 2 behind Tier 1 by Slow-Sell Net GP
+            rank_net = disp_net if is_inst else int(cp["inst_net_total"] * 0.70)
+            rows.append((0 if is_inst else 1, -rank_net, row))
             if is_inst and cp["inst_net_total"] >= 5_000_000:
                 urgent_dips.append({
                     "id": cp["alert_key"],
@@ -3482,23 +3480,32 @@ def evaluate_all_conversions(
     cur_ts = int(now_ts) if now_ts is not None else int(time.time())
     max_age_sec = int(cfg.get("arb_max_price_age_sec", 3600))  # v5.0.0: 60m freshness cutoff for automated ARB radar
 
-    def _is_fresh(item_row: Dict[str, Any], max_sec: int = max_age_sec) -> bool:
-        ht = item_row.get("highTime")
-        lt = item_row.get("lowTime")
-        ts = int(ht or lt or 0)
-        if ts <= 0:
-            return False
-        return (cur_ts - ts) <= max_sec
+    def _is_fresh_buy(item_row: Dict[str, Any], max_sec: int = max_age_sec) -> bool:
+        # v5.3.7: Side-specific freshness for components we must INSTABUY (highTime only)
+        ht = int(item_row.get("highTime") or 0)
+        return ht > 0 and (cur_ts - ht) <= max_sec
+
+    def _is_fresh_sell(item_row: Dict[str, Any], max_sec: int = max_age_sec * 2) -> bool:
+        # v5.3.7: Side-specific freshness for finished outputs we want to INSTASELL (lowTime only)
+        lt = int(item_row.get("lowTime") or 0)
+        return lt > 0 and (cur_ts - lt) <= max_sec
+
+    def _is_fresh(item_row: Dict[str, Any], max_sec: int = max_age_sec * 2) -> bool:
+        ht = int(item_row.get("highTime") or 0)
+        lt = int(item_row.get("lowTime") or 0)
+        ts = max(ht, lt)
+        return ts > 0 and (cur_ts - ts) <= max_sec
 
     def _comp_ok(cid: int, cqty: int, crow: Dict[str, Any]) -> bool:
         if filter_item_lower:
             return True
-        if not _is_fresh(crow, max_age_sec):
+        # Require fresh highTime (<= 2h for gear/sets) and >= 5/d volume so components actually fill at IB
+        if not _is_fresh_buy(crow, max(max_age_sec, 7200)):
             return False
         cvol = resolve_daily_vol(cid, volumes, None, h1)
         if cvol <= 0:
             return False  # Hard-reject Vol = N/A phantom prices
-        min_vol = max(2, cqty // 2)
+        min_vol = max(5, cqty // 2)
         return cvol >= min_vol
 
     bankroll = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000) * (1.0 - parse_num(cfg.get("cash_reserve_pct"), 0.0)))
@@ -3545,6 +3552,7 @@ def evaluate_all_conversions(
         finished_low_u: int = 0,
         finished_high_u: int = 0,
         piece_sells: Optional[List[Tuple[int, int]]] = None,
+        bottleneck_hint: str = "",
     ) -> None:
         if filter_item_lower:
             if not any(filter_item_lower == nm.lower() for nm in involved_names):
@@ -3573,12 +3581,17 @@ def evaluate_all_conversions(
             pvols = [pv for pv in pvols if pv > 0]
             out_dvol = min(pvols) if pvols else 0
 
-        if not filter_item_lower and out_dvol < 2:
+        if not filter_item_lower and out_dvol < 10:
             return
 
         eff_cost = inst_cost_u if inst_cost_u > 0 else slow_cost_u
         qty_cap = bankroll // eff_cost if eff_cost > 0 else 0
-        vol_qty_cap = max(1, int(out_dvol * float(cfg.get("vol_cap_pct", 0.25)))) if out_dvol > 0 else max_qty_lim
+        # v5.3.7: Tighter instant-dump batch cap (10% of daily vol, bounded by 2x 1h IS volume when present)
+        vol_qty_cap = max(1, int(out_dvol * 0.10)) if out_dvol > 0 else max_qty_lim
+        if sell_out_id:
+            _h1_lo_v = int((h1.get(str(sell_out_id), {}) or {}).get("lowPriceVolume") or 0)
+            if _h1_lo_v > 0:
+                vol_qty_cap = min(vol_qty_cap, max(1, _h1_lo_v * 2))
         qty = max(1, min(max_qty_lim, qty_cap, vol_qty_cap)) if qty_cap >= 1 else 0
         if qty <= 0 and not filter_item_lower:
             return
@@ -3602,7 +3615,27 @@ def evaluate_all_conversions(
         # If IS > IB (stale inverted spread), use conservative min(IS, IB) as QuickSell floor
         eff_quick_floor = min(f_lo, f_hi) if (f_lo > 0 and f_hi > 0) else f_lo
         is_floor_after_tax = (eff_quick_floor - rs3_ge_tax(eff_quick_floor, sell_out_id)) if (eff_quick_floor > 0 and piece_sells is None) else int(eff_quick_floor * 0.98)
-        is_floor_safe = (eff_quick_floor > 0 and inst_cost_u > 0 and (is_floor_after_tax - inst_cost_u) > 0)
+        # v5.3.7: +1.5% IB input slippage stress test + side-specific output lowTime freshness
+        _slip_cost_u = int(inst_cost_u * 1.015) if inst_cost_u > 0 else 0
+        _out_is_fresh = _is_fresh_sell(latest.get(str(sell_out_id), {}), max(max_age_sec * 2, 7200)) if sell_out_id else True
+        _q_net_unit_raw = (is_floor_after_tax - inst_cost_u) if (eff_quick_floor > 0 and inst_cost_u > 0) else -1
+        _q_roi_raw = (_q_net_unit_raw / float(inst_cost_u)) if inst_cost_u > 0 else -1.0
+        is_floor_safe = (eff_quick_floor > 0 and inst_cost_u > 0 and (is_floor_after_tax - _slip_cost_u) > 0)
+        is_quick_safe = (
+            _out_is_fresh
+            and is_floor_safe
+            and (_q_net_unit_raw >= 250_000 or (_q_net_unit_raw * qty >= 500_000))
+            and (_q_roi_raw >= 0.025)
+        )
+        # Tier 2 Exception: Big Slow-Sell ARB (>= 15% ROI and >= 3M net GP, fresh output highTime)
+        _out_ib_fresh = _is_fresh_buy(latest.get(str(sell_out_id), {}), max(max_age_sec * 2, 7200)) if sell_out_id else True
+        is_big_slow_sell = (
+            (not thin_spread)
+            and _out_ib_fresh
+            and (inst_cost_u > 0)
+            and (inst_net_u * qty >= 3_000_000)
+            and (inst_roi >= 0.15)
+        )
 
         ib_after_tax = (f_hi - rs3_ge_tax(f_hi, sell_out_id)) if (f_hi > 0 and piece_sells is None) else int(f_hi * 0.98)
         base_cost_u = inst_cost_u if inst_cost_u > 0 else slow_cost_u
@@ -3647,11 +3680,17 @@ def evaluate_all_conversions(
         spread_tag = f"Finished Spread: {finished_spread}" + (" [THIN]" if thin_spread else "")
         inst_tag = f"Instabuy Net: {fmt_gp(inst_net_u)}/ea ({inst_roi*100:+.1f}%)" if inst_cost_u > 0 else ""
         vol_tag = f"Vol {fmt_daily_vol(out_dvol)}"
-        notes = " | ".join(x for x in [comp_tot_tag, spread_tag, quick_tag, slow_tag, play_tip, inst_tag, vol_tag] if x)
+        bn_tag = f"⚠️ Test-buy first: {bottleneck_hint}" if bottleneck_hint else ""
+        notes = " | ".join(x for x in [comp_tot_tag, bn_tag, spread_tag, quick_tag, slow_tag, play_tip, inst_tag, vol_tag] if x)
         plays.append({
             "daily_vol": out_dvol,
             "thin_spread": thin_spread,
             "is_floor_safe": is_floor_safe,
+            "is_quick_safe": is_quick_safe,
+            "is_big_slow_sell": is_big_slow_sell,
+            "quick_net_unit": _q_net_unit_raw,
+            "quick_net_total": _q_net_unit_raw * qty,
+            "quick_roi": _q_roi_raw,
             "alert_key": alert_key,
             "signal": signal,
             "bucket": bucket,
@@ -3693,6 +3732,7 @@ def evaluate_all_conversions(
         ok = True
         desc_parts_ib = []
         inv_names = [out_name]
+        bn_cand = None  # (vol, -age_sec, pname)
         for pname, pqty in parts:
             inv_names.append(pname)
             pid = name_to_id.get(pname.lower())
@@ -3701,8 +3741,10 @@ def evaluate_all_conversions(
                 break
             prow = latest.get(str(pid), {})
             raw_lo = int(prow.get("low") or 0)
-            plo = raw_lo or int(prow.get("high") or 0)
-            phi = int(prow.get("high") or prow.get("low") or 0)
+            raw_hi = int(prow.get("high") or 0)
+            plo = min(raw_lo, raw_hi) if (raw_lo > 0 and raw_hi > 0) else (raw_lo or raw_hi)
+            # v5.3.7: Inverted-spread protection — never price component IB below its own IS
+            phi = max(raw_hi, raw_lo) if (raw_hi > 0 and raw_lo > 0) else (raw_hi or raw_lo)
             if plo <= 0 or phi <= 0 or not _comp_ok(pid, pqty, prow):
                 ok = False
                 break
@@ -3713,6 +3755,9 @@ def evaluate_all_conversions(
             inst_cost += phi * pqty
             pvol_i = resolve_daily_vol(pid, volumes, None, h1)
             pvol = fmt_daily_vol(pvol_i)
+            _p_age = cur_ts - int(prow.get("highTime") or 0)
+            if bn_cand is None or (pvol_i, -_p_age) < (bn_cand[0], bn_cand[1]):
+                bn_cand = (pvol_i, -_p_age, f"{pname} ({pvol})")
             desc_parts_ib.append(_fmt_comp_entry(f"{pqty}x {pname}", phi, raw_lo, pqty, pvol, lim=plim, dvol_int=pvol_i, age_s=fmt_price_age(prow, cur_ts)))
         if not ok:
             continue
@@ -3727,6 +3772,7 @@ def evaluate_all_conversions(
             slow_cost, inst_cost, int(out_high * 0.99), out_high, out_id, lim_sets,
             " + ".join(desc_parts_ib),
             finished_low_u=out_low, finished_high_u=out_high,
+            bottleneck_hint=(bn_cand[2] if (bn_cand and len(parts) >= 2) else ""),
         )
 
     # 2. GE Armour Set Packing & Unpacking (1-click at GE Clerk, both directions)
@@ -3747,12 +3793,15 @@ def evaluate_all_conversions(
         p_inst_sum = 0
         p_ib_parts = []
         p_sell_list: List[Tuple[int, int]] = []
+        set_bn = None
         ok = True
         for pn, pid in zip(pieces, piece_ids):
             prow = latest.get(str(pid), {})
             raw_lo = int(prow.get("low") or 0)
-            plo = raw_lo or int(prow.get("high") or 0)
-            phi = int(prow.get("high") or prow.get("low") or 0)
+            raw_hi = int(prow.get("high") or 0)
+            plo = min(raw_lo, raw_hi) if (raw_lo > 0 and raw_hi > 0) else (raw_lo or raw_hi)
+            # v5.3.7: Inverted-spread protection — never price piece IB below its own IS
+            phi = max(raw_hi, raw_lo) if (raw_hi > 0 and raw_lo > 0) else (raw_hi or raw_lo)
             if plo <= 0 or phi <= 0 or not _comp_ok(int(pid), 1, prow):
                 ok = False
                 break
@@ -3761,6 +3810,9 @@ def evaluate_all_conversions(
             pvol_i = resolve_daily_vol(int(pid), volumes, None, h1)
             pvol = fmt_daily_vol(pvol_i)
             plim_s = int(mapping[int(pid)].get("limit") or 10)
+            _p_age = cur_ts - int(prow.get("highTime") or 0)
+            if set_bn is None or (pvol_i, -_p_age) < (set_bn[0], set_bn[1]):
+                set_bn = (pvol_i, -_p_age, f"{pn} ({pvol})")
             p_ib_parts.append(_fmt_comp_entry(f"1x {pn}", phi, raw_lo, 1, pvol, lim=plim_s, dvol_int=pvol_i, age_s=fmt_price_age(prow, cur_ts)))
             p_sell_list.append((int(pid), int(phi * 0.99)))
         if not ok:
@@ -3774,6 +3826,7 @@ def evaluate_all_conversions(
             p_slow_sum, p_inst_sum, int(s_hi * 0.99), s_hi, sid, pack_lim_qty,
             " + ".join(p_ib_parts),
             finished_low_u=s_lo, finished_high_u=s_hi,
+            bottleneck_hint=(set_bn[2] if set_bn else ""),
         )
         # UNPACK: buy Set -> unbox into pieces -> sell pieces (show input Set + all unpacked output pieces)
         unpack_gross = sum(p for _, p in p_sell_list)
@@ -4351,17 +4404,23 @@ def scan_decant_arb(
     """All-dose decant arbitrage: (1)/(2)/(3)->(4) vials, (1)-(5)->(6) flasks, and (1)-(4) vials + Potion flask -> (6) flasks."""
     volumes = volumes or {}
     cur_ts = int(time.time())
-    max_age_sec = 86400  # 24h freshness gate
+    max_age_sec = 3600  # v5.3.7: 60m side-specific freshness gate for consumables
 
-    def _fresh(row: Dict[str, Any]) -> bool:
-        ts = max(int(row.get("highTime") or 0), int(row.get("lowTime") or 0))
-        return ts > 0 and (cur_ts - ts) <= max_age_sec
+    def _fresh_buy(row: Dict[str, Any]) -> bool:
+        ht = int(row.get("highTime") or 0)
+        return ht > 0 and (cur_ts - ht) <= max_age_sec
+
+    def _fresh_sell(row: Dict[str, Any]) -> bool:
+        lt = int(row.get("lowTime") or 0)
+        return lt > 0 and (cur_ts - lt) <= max_age_sec
 
     by_name = {info["name"].strip().lower(): (iid, info) for iid, info in mapping.items() if info.get("name")}
     pf_entry = by_name.get("potion flask")
     pf_row = latest.get(str(pf_entry[0]), {}) if pf_entry else {}
-    pf_cost_slow = int(pf_row.get("low") or pf_row.get("high") or 0) if pf_entry else 0
-    pf_cost_ib = int(pf_row.get("high") or pf_row.get("low") or 0) if pf_entry else 0
+    _pf_lo = int(pf_row.get("low") or 0) if pf_entry else 0
+    _pf_hi = int(pf_row.get("high") or 0) if pf_entry else 0
+    pf_cost_slow = min(_pf_lo, _pf_hi) if (_pf_lo > 0 and _pf_hi > 0) else (_pf_lo or _pf_hi)
+    pf_cost_ib = max(_pf_hi, _pf_lo) if (_pf_hi > 0 and _pf_lo > 0) else (_pf_hi or _pf_lo)
     best_by_output: Dict[int, Tuple[float, List[Any]]] = {}
     all_filtered: List[Tuple[float, List[Any]]] = []
 
@@ -4382,11 +4441,17 @@ def scan_decant_arb(
             return
         in_row = latest.get(str(id_in), {})
         out_row = latest.get(str(id_out), {})
-        if not filter_item_lower and (not _fresh(in_row) or not _fresh(out_row)):
+        # v5.3.7: Input component MUST have fresh highTime (<=60m) so it actually fills at IB
+        if not filter_item_lower and (not _fresh_buy(in_row)):
+            return
+        if not filter_item_lower and extra_ib_per_out > 0 and pf_entry and (not _fresh_buy(pf_row)):
             return
 
-        buy_in_slow = int(in_row.get("low") or 0)
-        buy_in_ib = int(in_row.get("high") or in_row.get("low") or 0)
+        _raw_in_lo = int(in_row.get("low") or 0)
+        _raw_in_hi = int(in_row.get("high") or 0)
+        buy_in_slow = min(_raw_in_lo, _raw_in_hi) if (_raw_in_lo > 0 and _raw_in_hi > 0) else (_raw_in_lo or _raw_in_hi)
+        # v5.3.7: Inverted-spread protection — never price input IB below its own IS
+        buy_in_ib = max(_raw_in_hi, _raw_in_lo) if (_raw_in_hi > 0 and _raw_in_lo > 0) else (_raw_in_hi or _raw_in_lo)
         sell_out_lo = int(out_row.get("low") or 0)
         sell_out_hi = int(out_row.get("high") or 0)
         if buy_in_ib <= 0 or sell_out_hi <= 0:
@@ -4401,26 +4466,53 @@ def scan_decant_arb(
 
         in_dvol = resolve_daily_vol(id_in, volumes, None, h1)
         out_dvol = resolve_daily_vol(id_out, volumes, None, h1)
-        if not filter_item_lower and (in_dvol < 20 or out_dvol < 50):
-            return
+        h1_in_hi = int((h1.get(str(id_in), {}) or {}).get("highPriceVolume") or 0)
+        h1_out_lo = int((h1.get(str(id_out), {}) or {}).get("lowPriceVolume") or 0)
+        is_thin_dose_vial = ("(1)" in nm_in or "(2)" in nm_in) and ("flask" not in nm_in.lower())
+        if not filter_item_lower:
+            # v5.3.7: Active volume + 1h order-book depth gate (kills phantom (1)/(2) vials)
+            min_in_dvol = 1000 if is_thin_dose_vial else 500
+            min_h1_in = 100 if is_thin_dose_vial else 50
+            if in_dvol < min_in_dvol or out_dvol < 500:
+                return
+            if h1_in_hi < min_h1_in:
+                return
 
-        # Realistic quantity: bounded by 4h buy limit AND 25% of BOTH input & output daily volume
+        # v5.3.7: Instant-dump realistic batch sizing — cap at 10% of daily vol & 2x 1h IS depth
         lim = int(info_in.get("limit") or 2500)
-        in_qty_cap = min(lim, max(in_per_set, int(in_dvol * 0.25))) if in_dvol > 0 else lim
-        out_qty_cap = max(out_per_set, int(out_dvol * 0.25)) if out_dvol > 0 else lim
+        in_qty_cap = min(lim, max(in_per_set, int(in_dvol * 0.10))) if in_dvol > 0 else lim
+        out_qty_cap = max(out_per_set, int(out_dvol * 0.10)) if out_dvol > 0 else lim
+        if h1_out_lo > 0 and not filter_item_lower:
+            out_qty_cap = min(out_qty_cap, max(out_per_set, h1_out_lo * 2))
         sets = min(in_qty_cap // max(1, in_per_set), out_qty_cap // max(1, out_per_set))
         if sets <= 0:
             return
 
         sell_after_tax = sell_out_hi - rs3_ge_tax(sell_out_hi, id_out)
-        is_after_tax = (sell_out_lo - rs3_ge_tax(sell_out_lo, id_out)) if sell_out_lo > 0 else 0
+        eff_out_lo = min(sell_out_lo, sell_out_hi) if (sell_out_lo > 0 and sell_out_hi > 0) else sell_out_lo
+        is_after_tax = (eff_out_lo - rs3_ge_tax(eff_out_lo, id_out)) if eff_out_lo > 0 else 0
 
-        # Evaluate INSTANT decant (instabuy input + flask -> sell finished) first
+        # Evaluate INSTANT decant (instabuy input + flask -> sell finished)
         inst_cap = sets * (in_per_set * buy_in_ib + out_per_set * extra_ib_per_out)
+        slip_cap = int(inst_cap * 1.015)  # +1.5% IB input slippage stress buffer
         gross_hi = sets * out_per_set * sell_after_tax
+        gross_lo = sets * out_per_set * is_after_tax if is_after_tax > 0 else 0
         inst_net = gross_hi - inst_cap
         inst_roi = inst_net / float(inst_cap) if inst_cap > 0 else -1.0
-        floor_safe = (is_after_tax > 0) and (sets * out_per_set * is_after_tax > inst_cap)
+        quick_net = (gross_lo - inst_cap) if gross_lo > 0 else -1
+        quick_roi = (quick_net / float(inst_cap)) if (gross_lo > 0 and inst_cap > 0) else -1.0
+        floor_safe = (
+            _fresh_sell(out_row)
+            and (h1_out_lo >= 50 or bool(filter_item_lower))
+            and (gross_lo > slip_cap)
+            and (quick_net >= 250_000)
+            and (quick_roi >= 0.025)
+        )
+        big_slow_ok = (
+            _fresh_buy(out_row)
+            and (inst_net >= 1_500_000)
+            and (inst_roi >= 0.18)
+        )
 
         # Clamp inverted-spread slow-buy prices so Slow-Buy Tot never exceeds IB Tot
         buy_in_slow_eff = min(buy_in_ib, buy_in_slow) if buy_in_slow > 0 else buy_in_ib
@@ -4429,22 +4521,29 @@ def scan_decant_arb(
         slow_net = (gross_hi - slow_cap) if slow_cap > 0 else -1
         slow_roi = (slow_net / float(slow_cap)) if slow_cap > 0 else -1.0
 
-        # v5.2.3: Instant-buy components only (no slow-bid decant ARBs)
-        is_instant = (inst_net >= 250_000 and inst_roi >= 0.025)
-        if is_instant:
-            mode_tag = "⚡ INSTANT [IS-SAFE]" if floor_safe else "🧩 SLOW-SELL"
+        # v5.3.7: Tier 1 = Quick-Sell IS-Safe (ranked by Quick-Sell GP); Tier 2 = Big Slow-Sell Exception (>=18% ROI & >=1.5M)
+        is_instant = floor_safe or big_slow_ok
+        if floor_safe:
+            mode_tag = "⚡ INSTANT [IS-SAFE]"
+            use_buy = buy_in_ib
+            use_cap = inst_cap
+            use_net = quick_net
+            use_roi = quick_roi
+            rank_score = float(quick_net) * 1.50
+        elif big_slow_ok:
+            mode_tag = "🐢 BIG SLOW-SELL"
             use_buy = buy_in_ib
             use_cap = inst_cap
             use_net = inst_net
             use_roi = inst_roi
-            rank_score = inst_net * (1.30 if floor_safe else 0.90)
+            rank_score = float(inst_net) * 0.65
         elif filter_item_lower and inst_net > 0:
-            mode_tag = "⚡ INSTANT [IS-SAFE]" if floor_safe else "🧩 SLOW-SELL"
+            mode_tag = "⚡ INSTANT [IS-SAFE]" if (gross_lo > inst_cap) else "🐢 BIG SLOW-SELL"
             use_buy = buy_in_ib
             use_cap = inst_cap
-            use_net = inst_net
-            use_roi = inst_roi
-            rank_score = inst_net
+            use_net = quick_net if (gross_lo > inst_cap) else inst_net
+            use_roi = quick_roi if (gross_lo > inst_cap) else inst_roi
+            rank_score = float(use_net)
         else:
             return
 
