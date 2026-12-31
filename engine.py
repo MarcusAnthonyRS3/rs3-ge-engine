@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.1"
+VERSION = "5.3.3"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -388,6 +388,40 @@ GE_ARMOUR_SETS: List[Tuple[str, List[str]]] = [
     ("Torag's armour set", ["Torag's helm", "Torag's platebody", "Torag's platelegs", "Torag's hammer"]),
     ("Verac's armour set", ["Verac's helm", "Verac's brassard", "Verac's plateskirt", "Verac's flail"]),
 ]
+
+# v5.3.3: Patient-hold GWD1 armour sets (never chase low undercuts — hold for spike-sell ROI)
+GWD1_PATIENT_SETS = {
+    "bandos armour set",
+    "armadyl armour set",
+    "robes of subjugation set",
+}
+GWD1_SET_PIECES: Dict[str, List[Tuple[str, str]]] = {
+    "Armadyl armour set": [
+        ("Helm", "Armadyl helmet"),
+        ("Chest", "Armadyl chestplate"),
+        ("Skirt", "Armadyl chainskirt"),
+        ("Boots", "Armadyl boots"),
+        ("Gloves", "Armadyl gloves"),
+        ("Buckler", "Armadyl buckler"),
+    ],
+    "Bandos armour set": [
+        ("Helm", "Bandos helmet"),
+        ("Chest", "Bandos chestplate"),
+        ("Tassets", "Bandos tassets"),
+        ("Boots", "Bandos boots"),
+        ("Gloves", "Bandos gloves"),
+        ("Shield", "Bandos warshield"),
+    ],
+    "Robes of subjugation set": [
+        ("Hood", "Hood of subjugation"),
+        ("Garb", "Garb of subjugation"),
+        ("Gown", "Gown of subjugation"),
+        ("Boots", "Boots of subjugation"),
+        ("Gloves", "Gloves of subjugation"),
+        ("Ward", "Ward of subjugation"),
+    ],
+}
+
 
 # Verified Fortunate-component Clue scroll items (for live Alchemical Onyx/Hydrix crafting cost)
 FORTUNATE_CLUE_ITEMS: List[str] = [
@@ -1896,6 +1930,143 @@ def update_4h_buy_limit_locks(
     alert_state["buy_limit_unlock_ts"] = unlock_ts_map
     alert_state["decant_cooldown_bases"] = decant_cooldown_bases
     return locked
+
+
+
+def build_godsword_cooldown_field(
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    volumes: Dict[str, int],
+    h1: Dict[str, Any],
+    buy_limit_locked_names: set,
+    now_ts: int,
+) -> Optional[Dict[str, Any]]:
+    """v5.3.3: When shared 4h Godsword limit is READY, rank all 4 hilts (10 hilts + helper's 10 blades)."""
+    _gs_lock_keys = {
+        "godsword blade", "zamorak godsword", "armadyl godsword",
+        "saradomin godsword", "bandos godsword", "zamorak hilt",
+        "armadyl hilt", "saradomin hilt", "bandos hilt",
+    }
+    if any(k in buy_limit_locked_names for k in _gs_lock_keys):
+        return None
+    n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+    b_id = n2id.get("godsword blade", 11690)
+    b_row = latest.get(str(b_id), {})
+    b_ib = int(b_row.get("high") or 0)
+    if b_ib <= 0:
+        return None
+
+    # Check 3-shard IB bonus
+    shard_ibs = [int((latest.get(str(n2id.get(f"godsword shard {k}", 11708 + 2 * k)), {})).get("high") or 0) for k in (1, 2, 3)]
+    shard_tot = sum(shard_ibs) if all(x > 0 for x in shard_ibs) else 0
+    shard_save = (b_ib - shard_tot) if (shard_tot > 0 and shard_tot < b_ib) else 0
+
+    rows = []
+    for god in ("Zamorak", "Armadyl", "Saradomin", "Bandos"):
+        gs_nm = f"{god} godsword"
+        h_nm = f"{god} hilt"
+        gs_id = n2id.get(gs_nm.lower(), 0)
+        h_id = n2id.get(h_nm.lower(), 0)
+        gs_r = latest.get(str(gs_id), {}) if gs_id else {}
+        h_r = latest.get(str(h_id), {}) if h_id else {}
+        gs_ib = int(gs_r.get("high") or 0)
+        gs_is = int(gs_r.get("low") or 0)
+        h_ib = int(h_r.get("high") or 0)
+        if gs_ib <= 0 or h_ib <= 0:
+            continue
+        cost = b_ib + h_ib
+        sell_p = max(1, gs_ib - 1)
+        net_ea = rs3_net_per_item(cost, sell_p, gs_id)
+        roi_pct = rs3_net_roi(cost, sell_p, gs_id) * 100.0
+        vol_d = resolve_daily_vol(gs_id, volumes, None, h1)
+        age_s = fmt_price_age(gs_r, now_ts)
+        rows.append((net_ea, roi_pct, god, gs_id, h_ib, cost, gs_ib, gs_is, vol_d, age_s))
+
+    if not rows:
+        return None
+    rows.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    lines = [f"Blade IB `{b_ib:,}`" + (f" *(3 Shards `{shard_tot:,}` save `+{fmt_gp(shard_save)}/ea`)*" if shard_save >= 25_000 else "")]
+    for rank, (net_ea, roi_pct, god, gs_id, h_ib, cost, gs_ib, gs_is, vol_d, age_s) in enumerate(rows, 1):
+        badge = "🥇" if rank == 1 else ("🥈" if rank == 2 else ("🥉" if rank == 3 else "4️⃣"))
+        sign = "+" if net_ea >= 0 else ""
+        lines.append(
+            f"{badge} **{wiki_item_link(god + ' godsword', gs_id)}**: Hilt `{fmt_gp(h_ib)}` (Tot `{fmt_gp(cost)}`) → "
+            f"GS IB `{fmt_gp(gs_ib)}` / IS `{fmt_gp(gs_is)}` | **{sign}{fmt_gp(net_ea)}/ea** (`{roi_pct:+.1f}%` · 10× `{sign}{fmt_gp(net_ea * 10)}`) · Vol `{fmt_daily_vol(vol_d)}` · {age_s}"
+        )
+    return {
+        "name": "⚔️ GODSWORD 4-HILT CHECK (READY — 10 Hilts + Helper 10 Blades)",
+        "value": _safe_truncate_md("\n".join(lines), 1000),
+        "inline": False,
+    }
+
+
+def build_gwd1_sets_cooldown_field(
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    buy_limit_locked_names: set,
+    wg_90d: Dict[str, Any],
+    now_ts: int,
+    spike_roi_floor: float = 0.15,
+) -> Optional[Dict[str, Any]]:
+    """v5.3.3: For every READY GWD1 armour set, show piece-by-piece live IB + Set IB/IS + List vs Hold-for-Spike."""
+    n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+    blocks: List[str] = []
+    for set_nm, pieces in GWD1_SET_PIECES.items():
+        if _norm_ge_item_name(set_nm) in buy_limit_locked_names:
+            continue
+        set_id = n2id.get(set_nm.lower(), 0)
+        s_row = latest.get(str(set_id), {}) if set_id else {}
+        s_ib = int(s_row.get("high") or 0)
+        s_is = int(s_row.get("low") or 0)
+        if s_ib <= 0:
+            continue
+        piece_parts: List[str] = []
+        comp_tot = 0
+        missing = False
+        for short_lbl, full_nm in pieces:
+            pid = n2id.get(full_nm.lower(), 0)
+            p_ib = int((latest.get(str(pid), {})).get("high") or 0) if pid else 0
+            if p_ib <= 0:
+                missing = True
+                break
+            comp_tot += p_ib
+            piece_parts.append(f"{short_lbl} `{fmt_gp(p_ib)}`")
+        if missing or comp_tot <= 0:
+            continue
+        sell_now = max(1, s_ib - 1)
+        net_now = rs3_net_per_item(comp_tot, sell_now, set_id)
+        roi_now = rs3_net_roi(comp_tot, sell_now, set_id)
+        age_s = fmt_price_age(s_row, now_ts)
+
+        # Compare live Set IB against 30d median/high from wg_90d if available
+        med_30 = 0
+        hi_30 = 0
+        wg_entry = wg_90d.get(str(set_id), {}) if isinstance(wg_90d, dict) else {}
+        if isinstance(wg_entry, dict):
+            med_30 = int(wg_entry.get("med_30d") or wg_entry.get("median_30d") or 0)
+            hi_30 = int(wg_entry.get("high_30d") or wg_entry.get("max_30d") or 0)
+        is_dipped = (roi_now < spike_roi_floor) or (med_30 > 0 and s_ib < int(med_30 * 0.97))
+        if is_dipped:
+            target_p = max(int(rs3_breakeven_sell(comp_tot, set_id) * (1.0 + spike_roi_floor)), med_30, hi_30)
+            target_net = rs3_net_per_item(comp_tot, target_p, set_id)
+            target_roi = rs3_net_roi(comp_tot, target_p, set_id) * 100.0
+            guidance = f"🛡️ **HOLD FOR SPIKE** (Target `{fmt_gp(target_p)}` → **+{fmt_gp(target_net)}** / `+{target_roi:.1f}%`)"
+        else:
+            guidance = f"🔥 **LIST NOW @ `{sell_now:,}`**"
+
+        sign = "+" if net_now >= 0 else ""
+        blocks.append(
+            f"• **{wiki_item_link(set_nm, set_id)}** — Comps `{fmt_gp(comp_tot)}` → Set IB `{fmt_gp(s_ib)}` / IS `{fmt_gp(s_is)}` ({age_s}) | "
+            f"Now **{sign}{fmt_gp(net_now)}** (`{roi_now*100:+.1f}%`) · {guidance}\n"
+            f"  Pieces IB: {' + '.join(piece_parts)}"
+        )
+    if not blocks:
+        return None
+    return {
+        "name": "🛡️ GWD1 ARMOUR SETS READY (Piece-by-Piece IB & Spike Hold)",
+        "value": _safe_truncate_md("\n".join(blocks), 1000),
+        "inline": False,
+    }
 
 
 def _safe_truncate_md(text: str, limit: int = 1000) -> str:
@@ -3649,14 +3820,34 @@ def run_active_offer_watchdog(
         detail = f"Live IS {live_low:,} / IB {live_high:,} | Vol {dvol_str} | {age_p} | Offer Age {age_h:.1f}h"
 
         if status == "OPEN_SELL":
+            is_patient_gwd_set = item_name.lower() in GWD1_PATIENT_SETS
+            gwd_spike_roi = float(cfg.get("gwd1_set_spike_roi", 0.15))
+            # 0. v5.3.3: GWD1 Set Spike-Sell alert (live IB jumped >=3% above listed offer)
+            if is_patient_gwd_set and offer_price > 0 and live_high >= int(offer_price * 1.03):
+                sp_sell = max(1, live_high - 1)
+                sp_net = rs3_net_per_item(bought_at, sp_sell, iid) * max(1, qty) if bought_at > 0 else 0
+                sp_roi = rs3_net_roi(bought_at, sp_sell, iid) if bought_at > 0 else 0.0
+                action = "🚀 SPIKE SELL (GWD1 SET)"
+                detail = (
+                    f"Set IB spiked to `{live_high:,}` (yours `{offer_price:,}` | {age_p}). "
+                    f"Raise/Sell @ `{sp_sell:,}`" + (f" | Est Net **{fmt_gp(sp_net)}** ({sp_roi*100:+.1f}%)" if bought_at > 0 else "")
+                )
+                alert_rows.append([now_ts, now_str, "OFFER_SPIKE_SELL", item_name, is_f2p, f"[{slot}] {detail}"])
+                discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
             # 1. Undercut detection: live_high < offer_price AFTER we placed the offer
-            if offer_price > 0 and live_high > 0 and live_high < offer_price and (placed_ts == 0 or high_time > placed_ts):
+            elif offer_price > 0 and live_high > 0 and live_high < offer_price and (placed_ts == 0 or high_time > placed_ts):
                 new_sell = max(1, live_high - 1)
                 be_sell = rs3_breakeven_sell(bought_at, iid) if bought_at > 0 else 0
                 if bought_at > 0:
                     new_net = rs3_net_per_item(bought_at, new_sell, iid) * max(1, qty)
                     new_roi = rs3_net_roi(bought_at, new_sell, iid)
-                    if new_sell < be_sell:
+                    if is_patient_gwd_set and (new_roi < gwd_spike_roi or live_high < int(offer_price * 0.96)):
+                        action = "🛡️ HOLD SET (PATIENT — WAIT FOR SPIKE)"
+                        detail = (
+                            f"Set IB dipped to `{live_high:,}` (yours `{offer_price:,}` | {age_p}; {new_roi*100:+.1f}% ROI). "
+                            f"Patient GWD1 rule: **HOLD** — do not chase low undercut; wait for spike sell."
+                        )
+                    elif new_sell < be_sell:
                         if age_h >= underwater_sell_h:
                             action = "🛑 CUT vs HOLD (>48h UNDERWATER)"
                             detail = (
@@ -3684,11 +3875,12 @@ def run_active_offer_watchdog(
                 else:
                     action = "⬇️ UNDERCUT"
                     detail = f"Undercut at IB `{live_high:,}` (yours `{offer_price:,}` | {age_p}). Edit Sell → `{new_sell:,}`"
-                alert_rows.append([now_ts, now_str, "OFFER_UNDERCUT", item_name, is_f2p, f"[{slot}] {detail}"])
-                discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
+                if not action.startswith("🛡️ HOLD SET"):
+                    alert_rows.append([now_ts, now_str, "OFFER_UNDERCUT", item_name, is_f2p, f"[{slot}] {detail}"])
+                    discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
 
-            # 2. Only trigger STOP LOSS when real Bought_At cost basis is entered!
-            if bought_at > 0 and live_low > 0:
+            # 2. Only trigger STOP LOSS when real Bought_At cost basis is entered (skip patient GWD1 sets)!
+            if bought_at > 0 and live_low > 0 and not is_patient_gwd_set:
                 drawdown = (live_low - bought_at) / float(bought_at)
                 if drawdown <= -stop_loss_pct and (live_high == 0 or live_high < offer_price * 0.96):
                     action = "PRICE DROPPING"
@@ -4930,17 +5122,28 @@ def build_all_slots_action_lines(
             else:
                 ok_hold_count += 1
         else:  # OPEN_SELL
+            is_patient_gwd_set = nm.lower() in GWD1_PATIENT_SETS
+            gwd_spike_roi = float(cfg.get("gwd1_set_spike_roi", 0.15))
             tax_op = rs3_ge_tax(op, sid) if sid else int(op * 0.02)
             be = rs3_breakeven_sell(ba, sid) if ba > 0 else 0
             net_op = (op - tax_op - ba) * max(1, qty) if ba > 0 else 0
             if l_ib > 0:
-                if l_ib < op:
+                if is_patient_gwd_set and op > 0 and l_ib >= int(op * 1.03):
+                    sp_sell = max(1, l_ib - 1)
+                    sp_net = rs3_net_per_item(ba, sp_sell, sid) * max(1, qty) if ba > 0 else 0
+                    sp_roi = rs3_net_roi(ba, sp_sell, sid) if ba > 0 else 0.0
+                    extra_sp = f"; locks +{fmt_gp(sp_net)} ({sp_roi*100:.1f}%)" if ba > 0 else ""
+                    act = f"🚀 **SPIKE SELL → `{sp_sell:,}`** — set IB jumped to `{l_ib:,}`{extra_sp}"
+                    is_action = True
+                elif l_ib < op:
                     new_sell = max(1, l_ib - 1)
                     tax_ns = rs3_ge_tax(new_sell, sid) if sid else int(new_sell * 0.02)
                     if ba > 0:
                         net_ns = (new_sell - tax_ns - ba) * max(1, qty)
                         roi_ns = (new_sell - tax_ns - ba) / float(ba)
-                        if new_sell >= be and roi_ns >= min_wd_roi and net_ns > 0:
+                        if is_patient_gwd_set and (roi_ns < gwd_spike_roi or l_ib < int(op * 0.96)):
+                            act = f"🛡️ **HOLD SET (Wait for Spike)** — IB `{l_ib:,}` ({roi_ns*100:+.1f}% ROI); no rush to chase undercut"
+                        elif new_sell >= be and roi_ns >= min_wd_roi and net_ns > 0:
                             act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut @ IB `{l_ib:,}`; locks +{fmt_gp(net_ns)} ({roi_ns*100:.1f}%)"
                             is_action = True
                         elif age_h >= underwater_sell_h and l_ib < be:
@@ -4954,7 +5157,7 @@ def build_all_slots_action_lines(
                     else:
                         act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut @ IB `{l_ib:,}`"
                         is_action = True
-                elif ba > 0 and age_h >= 24.0 and l_ib >= int(be * 1.02):
+                elif (not is_patient_gwd_set) and ba > 0 and age_h >= 24.0 and l_ib >= int(be * 1.02):
                     step_p = max(int(be * 1.02), l_ib - 1)
                     tax_st = rs3_ge_tax(step_p, sid) if sid else int(step_p * 0.02)
                     net_st = (step_p - tax_st - ba) * max(1, qty)
@@ -5202,6 +5405,8 @@ def build_bank_inventory_sell_lines(
                     min_spike_roi = (_sv / 100.0) if ("%" in spike_raw or _sv > 1.0) else _sv
                 except Exception:
                     min_spike_roi = 0.0
+            if min_spike_roi <= 0.0 and nm.lower() in GWD1_PATIENT_SETS:
+                min_spike_roi = 0.15
             if min_spike_roi > 0.0:
                 qualifies = sell_target >= be and roi >= min_spike_roi and net_tot >= 200_000
                 tag_str = f"🔥 **SPIKE SELL (≥{min_spike_roi*100:.0f}%)**"
@@ -6382,10 +6587,20 @@ def main() -> None:
             _arb_menu_cands.append((1 if _is_prio else 0, _aw, _an, _fname, _fval))
 
         _arb_menu_cands.sort(key=lambda x: (x[0], x[2], x[1]), reverse=True)
-        _arb_fields: List[Dict[str, Any]] = [
+        _arb_fields: List[Dict[str, Any]] = []
+        _gs_cd_fld = build_godsword_cooldown_field(mapping, latest, volumes, h1, buy_limit_locked_names, now_ts)
+        if _gs_cd_fld is not None:
+            _arb_fields.append(_gs_cd_fld)
+        _gwd_cd_fld = build_gwd1_sets_cooldown_field(
+            mapping, latest, buy_limit_locked_names, wg_90d, now_ts,
+            spike_roi_floor=float(cfg.get("gwd1_set_spike_roi", 0.15)),
+        )
+        if _gwd_cd_fld is not None:
+            _arb_fields.append(_gwd_cd_fld)
+        _arb_fields.extend(
             {"name": x[3], "value": x[4], "inline": False}
             for x in _arb_menu_cands[:10]
-        ]
+        )
 
         # Append compact cooldown notice for any 4h-locked ARBs (repeatable priority + suppressed live ARBs)
         for _pk in sorted(_repeatable_priority):
@@ -6428,7 +6643,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.3.2 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = "v5.3.3 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
