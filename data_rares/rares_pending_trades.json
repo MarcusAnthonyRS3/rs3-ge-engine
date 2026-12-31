@@ -540,5 +540,17 @@
     "status": "HOLDING",
     "target_sell": 35474999,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 38022789,
+    "created_ts": 1798698941,
+    "created_utc": "2026-12-31 06:35 UTC",
+    "item_id": 28597,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Crown of Seasons",
+    "status": "PENDING_BUY",
+    "target_sell": 44999998,
+    "tier": "SEASONAL_RARE"
   }
 ]
