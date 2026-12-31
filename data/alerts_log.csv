@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798692809,2026-12-31 04:53 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,390 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +7.52M (7.2%) | Vol 182.8k/d | Reb 100%"
+1798692809,2026-12-31 04:53 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 21,621,600 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.93M (32.1%) | Vol 32/d | Reb 100%"
+1798692809,2026-12-31 04:53 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `24,198` (yours `24,199` | ⏱️ 8m). Edit Sell → `24,197`"
+1798692809,2026-12-31 04:53 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 2] Undercut at IB `29,206,257` (yours `29,999,999` | ⏱️ 58m). Edit Sell → `29,206,256` | New Net **2.99M** (+5.5%)"
+1798692809,2026-12-31 04:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 9m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798691912,2026-12-31 04:38 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,390 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +7.52M (7.2%) | Vol 182.8k/d | Reb 100%"
 1798691912,2026-12-31 04:38 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 21,621,600 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.93M (32.1%) | Vol 32/d | Reb 100%"
 1798691912,2026-12-31 04:38 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `24,198` (yours `24,199` | ⏱️ 5m). Edit Sell → `24,197`"
@@ -94,8 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798683812,2026-12-31 02:23 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 8] Undercut at IB `24,202` (yours `24,203` | ⏱️ 41m). Edit Sell → `24,201`"
 1798683812,2026-12-31 02:23 UTC,OFFER_CANCEL_BUY,Eternal magic wood spirit,F2P,[F2P 1] Unfilled 8.9h (>6h limit | Vol 137.7k/d) — cancel & redeploy slot
 1798683812,2026-12-31 02:23 UTC,OFFER_CANCEL_BUY,Luminite stone spirit,F2P,[F2P 2] Unfilled 8.6h (>6h limit | Vol 499.2k/d) — cancel & redeploy slot
-1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,142,714 / Greedy 3,246,101 | Qty 22 | Net +3.65M (5.7%) | Vol 152/d | Reb 100%"
-1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,806 -> Fast 9,214 / Greedy 10,130 | Qty 6190 | Net +7.58M (15.7%) | Vol 41.3k/d | Reb 83%"
-1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Everlight silvthril,P2P,"Bid 6,013 -> Fast 7,992 / Greedy 9,156 | Qty 4998 | Net +9.10M (30.3%) | Vol 41.8k/d | Reb 100%"
-1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Gnome scarf,P2P,"Bid 65,065,001 -> Fast 74,656,529 / Greedy 84,150,000 | Qty 1 | Net +8.10M (12.4%) | Vol 8/d | Reb 90%"
-1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Magic frame,P2P,"Bid 29,036 -> Fast 33,221 / Greedy 36,012 | Qty 4067 | Net +14.32M (12.1%) | Vol 27.1k/d | Reb 100%"
