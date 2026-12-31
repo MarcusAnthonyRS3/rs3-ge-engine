@@ -482,20 +482,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 31000001,
-    "created_ts": 1798686343,
-    "created_utc": "2026-12-31 03:05 UTC",
-    "fill_buy_price": 31000001,
-    "fill_buy_ts": 1798702019,
-    "item_id": 64135,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Pink hallowe'en mask",
-    "status": "HOLDING",
-    "target_sell": 32799999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 24000001,
     "created_ts": 1798686343,
     "created_utc": "2026-12-31 03:05 UTC",
@@ -558,17 +544,27 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 30236016,
-    "created_ts": 1798718745,
-    "created_utc": "2026-12-31 12:05 UTC",
-    "fill_buy_price": 30236016,
-    "fill_buy_ts": 1798719686,
+    "bid": 30230200,
+    "created_ts": 1798721438,
+    "created_utc": "2026-12-31 12:50 UTC",
+    "item_id": 64135,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Pink hallowe'en mask",
+    "status": "PENDING_BUY",
+    "target_sell": 32799999,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 30230200,
+    "created_ts": 1798721438,
+    "created_utc": "2026-12-31 12:50 UTC",
     "item_id": 64135,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "Pink hallowe'en mask",
-    "status": "HOLDING",
-    "target_sell": 32700000,
+    "status": "PENDING_BUY",
+    "target_sell": 32800000,
     "tier": "SEASONAL_RARE"
   }
 ]
