@@ -1,15 +1,15 @@
 {
   "version": "5.3.6",
-  "last_run_utc": "2026-12-31 21:08 UTC",
+  "last_run_utc": "2026-12-31 21:23 UTC",
   "roster_count": 239,
   "urgent_dips": 2,
-  "live_board_message_id": "1588302886142611649",
+  "live_board_message_id": "1588306675058741372",
   "live_board_message_ids": [
-    "1588302875941929053",
-    "1588302878504911052",
-    "1588302881180884993",
-    "1588302883810705409",
-    "1588302886142611649"
+    "1588306665701376031",
+    "1588306667983081635",
+    "1588306670285754410",
+    "1588306672353550392",
+    "1588306675058741372"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
@@ -20,17 +20,17 @@
       "sig": "7130000:8019000",
       "since": 1798750856
     },
+    "Malevolent helm": {
+      "sig": "12038836:13859999",
+      "since": 1798752212
+    },
+    "Luck of the dwarves": {
+      "sig": "40001831:42075000",
+      "since": 1798752212
+    },
     "Anima Core legs of Zaros": {
       "sig": "7126728:7817641",
       "since": 1798750856
-    },
-    "Erethdor's grimoire": {
-      "sig": "107547496:120738536",
-      "since": 1798745932
-    },
-    "Greater Death's Swiftness ability codex": {
-      "sig": "65288989:77555356",
-      "since": 1798751307
     }
   }
 }

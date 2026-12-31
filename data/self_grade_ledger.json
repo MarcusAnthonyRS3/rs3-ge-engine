@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798744108,
+  "last_snap_ts": 1798752212,
   "pending": [
     {
       "id": "47506",
@@ -313,7 +313,7 @@
       "buy": 6923,
       "sell": 7805,
       "ts": 1798744108,
-      "min_low": 6813,
+      "min_low": 6812,
       "max_high": 7915
     },
     {
@@ -414,6 +414,249 @@
       "ts": 1798744108,
       "min_low": 98800000,
       "max_high": 105739989
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 2038781,
+      "sell": 2359865,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35769",
+      "name": "Scrimshaw of sacrifice (inactive)",
+      "buy": 12446778,
+      "sell": 13139403,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4049629,
+      "sell": 4446669,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2442",
+      "name": "Super defence (4)",
+      "buy": 7985,
+      "sell": 10186,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2440",
+      "name": "Super strength (4)",
+      "buy": 9877,
+      "sell": 12065,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33186",
+      "name": "Super prayer renewal potion (6)",
+      "buy": 26375,
+      "sell": 31376,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "45991",
+      "name": "Glorious bar",
+      "buy": 6181446,
+      "sell": 6538075,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6573",
+      "name": "Onyx",
+      "buy": 1113495,
+      "sell": 1227081,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 2038781,
+      "sell": 2359865,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "26295",
+      "name": "Scrimshaw of vampyrism",
+      "buy": 4049629,
+      "sell": 4446669,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2442",
+      "name": "Super defence (4)",
+      "buy": 7985,
+      "sell": 10186,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2440",
+      "name": "Super strength (4)",
+      "buy": 9877,
+      "sell": 12065,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33186",
+      "name": "Super prayer renewal potion (6)",
+      "buy": 26375,
+      "sell": 31376,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6573",
+      "name": "Onyx",
+      "buy": 1113495,
+      "sell": 1227081,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "536",
+      "name": "Dragon bones",
+      "buy": 835,
+      "sell": 921,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55316",
+      "name": "Super necromancy (4)",
+      "buy": 8479,
+      "sell": 10116,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7123685,
+      "sell": 8068498,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37034",
+      "name": "Anima Core helm of Zaros",
+      "buy": 7130000,
+      "sell": 8019000,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30005",
+      "name": "Malevolent helm",
+      "buy": 12038836,
+      "sell": 13859999,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "39812",
+      "name": "Luck of the dwarves",
+      "buy": 40001831,
+      "sell": 42075000,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37040",
+      "name": "Anima Core legs of Zaros",
+      "buy": 7126728,
+      "sell": 7817641,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "42785",
+      "name": "Erethdor's grimoire",
+      "buy": 107547496,
+      "sell": 120738536,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53446",
+      "name": "Greater Death's Swiftness ability codex",
+      "buy": 65288989,
+      "sell": 77555356,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52053",
+      "name": "Dark Shard of Leng",
+      "buy": 569487565,
+      "sell": 614919206,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "38964",
+      "name": "Zombie walk override token",
+      "buy": 206987137,
+      "sell": 272249488,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58273",
+      "name": "Aurora Santa hat",
+      "buy": 770958643,
+      "sell": 816922299,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59108",
+      "name": "Masterwork magic robe bottom",
+      "buy": 109411124,
+      "sell": 118579999,
+      "ts": 1798752212,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
