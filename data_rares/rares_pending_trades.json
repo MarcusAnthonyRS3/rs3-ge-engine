@@ -373,11 +373,13 @@
     "bid": 81013557,
     "created_ts": 1798673737,
     "created_utc": "2026-12-30 23:35 UTC",
+    "fill_buy_price": 81013557,
+    "fill_buy_ts": 1798758779,
     "item_id": 53982,
     "lane": "RARE_SPREAD_SCALP",
     "max_hold_h": 72.0,
     "name": "Purple hallowe'en mask",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 85999310,
     "tier": "SEASONAL_RARE"
   },
@@ -548,21 +550,6 @@
     "status": "HOLDING",
     "target_sell": 24989000,
     "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 193500001,
-    "created_ts": 1798754736,
-    "created_utc": "2026-12-31 22:05 UTC",
-    "entry_block_2h": "16-18",
-    "fill_buy_price": 193500001,
-    "fill_buy_ts": 1798755764,
-    "item_id": 54138,
-    "lane": "DYE_MOMENTUM",
-    "max_hold_h": 96.0,
-    "name": "Aurora dye",
-    "status": "HOLDING",
-    "target_sell": 200999999,
-    "tier": "DYE"
   },
   {
     "bid": 32500001,
