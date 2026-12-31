@@ -1,14 +1,13 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2026-12-31 19:13 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1070000,9415,3389400,23725800,2696400000,1 Lim (100) | 1h Vol 197
-2026-12-31 19:13 UTC,1x Alchemiser mk. II (15/hr),Large blunt orikalkum salvage,"High Alch (100,000, 0% tax)",93824,5591,2012760,14089320,236436480,"1 Lim (25,000) | 1h Vol 309"
-2026-12-31 19:13 UTC,1x Alchemiser mk. II (15/hr),Large spiky orikalkum salvage,"High Alch (100,000, 0% tax)",94001,5414,1949040,13643280,236882520,"1 Lim (25,000) | 1h Vol 804"
-2026-12-31 19:13 UTC,1x Alchemiser mk. II (15/hr),Small plated orikalkum salvage,"High Alch (50,000, 0% tax)",44033,5382,1937520,13562640,110963160,"1 Lim (25,000) | 1h Vol 4,274"
-2026-12-31 19:13 UTC,1x Alchemiser mk. II (15/hr),Medium plated necronium salvage,"High Alch (250,000, 0% tax)",244066,5349,1925640,13479480,615046320,"1 Lim (25,000) | 1h Vol 104"
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2090,697.0,2007360,14051520,54340000,Arch triple-dip candidate
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2160,650.0,1872000,13104000,56160000,Arch triple-dip + bonus Living components
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2287,541.0,1558080,10906560,59462000,2 mats/DA; very liquid Arch material
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2200,525.0,1512000,10584000,57200000,Arch triple-dip candidate
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2401,509.0,1465920,10261440,62426000,2 mats/DA; very liquid Arch material
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2706,445.0,1281600,8971200,70356000,Conservative eff junk; verify 0% junk in-game
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2250,347.0,999360,6995520,58500000,Self-funds Padded parts for Large crates
-2026-12-31 19:13 UTC,2x Auto Disassembler mk. II,Goldrune,Historic+Classic+EmptyChg,2739,164.0,472320,3306240,71214000,Arch triple-dip candidate
+2026-12-31 19:23 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1067367,12048,4337280,30360960,2689764840,1 Lim (100) | 1h Vol 197
+2026-12-31 19:23 UTC,1x Alchemiser mk. II (15/hr),Large blunt orikalkum salvage,"High Alch (100,000, 0% tax)",93824,5591,2012760,14089320,236436480,"1 Lim (25,000) | 1h Vol 309"
+2026-12-31 19:23 UTC,1x Alchemiser mk. II (15/hr),Large spiky orikalkum salvage,"High Alch (100,000, 0% tax)",94001,5414,1949040,13643280,236882520,"1 Lim (25,000) | 1h Vol 804"
+2026-12-31 19:23 UTC,1x Alchemiser mk. II (15/hr),Small plated orikalkum salvage,"High Alch (50,000, 0% tax)",44033,5382,1937520,13562640,110963160,"1 Lim (25,000) | 1h Vol 4,274"
+2026-12-31 19:23 UTC,1x Alchemiser mk. II (15/hr),Medium plated necronium salvage,"High Alch (250,000, 0% tax)",244066,5349,1925640,13479480,615046320,"1 Lim (25,000) | 1h Vol 104"
+2026-12-31 19:23 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2090,697.0,2007360,14051520,54340000,Arch triple-dip candidate
+2026-12-31 19:23 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2287,541.0,1558080,10906560,59462000,2 mats/DA; very liquid Arch material
+2026-12-31 19:23 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2274,536.0,1543680,10805760,59124000,Arch triple-dip + bonus Living components
+2026-12-31 19:23 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2200,525.0,1512000,10584000,57200000,Arch triple-dip candidate
+2026-12-31 19:23 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2401,509.0,1465920,10261440,62426000,2 mats/DA; very liquid Arch material
+2026-12-31 19:23 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2706,445.0,1281600,8971200,70356000,Conservative eff junk; verify 0% junk in-game
+2026-12-31 19:23 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2250,347.0,999360,6995520,58500000,Self-funds Padded parts for Large crates

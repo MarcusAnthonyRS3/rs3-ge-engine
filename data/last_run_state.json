@@ -1,20 +1,24 @@
 {
   "version": "5.3.6",
-  "last_run_utc": "2026-12-31 19:13 UTC",
+  "last_run_utc": "2026-12-31 19:23 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588274063741161573",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588276465944895660",
   "live_board_message_ids": [
-    "1588274052378919025",
-    "1588274055709200507",
-    "1588274058389229680",
-    "1588274061044228168",
-    "1588274063741161573"
+    "1588276456461701132",
+    "1588276458747596924",
+    "1588276461121441884",
+    "1588276463201820684",
+    "1588276465944895660"
   ],
   "top_price_sigs": {
     "Tectonic robe top": {
       "sig": "18242625:26730000",
       "since": 1798744436
+    },
+    "Anima Core body of Zaros": {
+      "sig": "6907626:7622998",
+      "since": 1798745009
     },
     "Zamorak godsword": {
       "sig": "1021498:1732499",
@@ -24,13 +28,9 @@
       "sig": "569487565:614919206",
       "since": 1798743240
     },
-    "Erethdor's grimoire": {
-      "sig": "107547496:120738536",
-      "since": 1798744108
-    },
-    "Greater Death's Swiftness ability codex": {
-      "sig": "65288989:77555356",
-      "since": 1798744436
+    "Anima Core legs of Zaros": {
+      "sig": "6923362:7919998",
+      "since": 1798745009
     }
   }
 }
