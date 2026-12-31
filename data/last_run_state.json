@@ -1,17 +1,29 @@
 {
   "version": "5.3.6",
-  "last_run_utc": "2026-12-31 20:26 UTC",
+  "last_run_utc": "2026-12-31 20:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588292400143671514",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588295341860593736",
   "live_board_message_ids": [
-    "1588292391327244319",
-    "1588292393822716057",
-    "1588292396016209981",
-    "1588292398310752387",
-    "1588292400143671514"
+    "1588295332767342708",
+    "1588295335225331914",
+    "1588295337351581872",
+    "1588295339662905475",
+    "1588295341860593736"
   ],
   "top_price_sigs": {
+    "Anima Core body of Zaros": {
+      "sig": "6907626:8068500",
+      "since": 1798749510
+    },
+    "Anima Core helm of Zaros": {
+      "sig": "6913941:8207100",
+      "since": 1798749510
+    },
+    "Anima Core helm of Zamorak": {
+      "sig": "5280928:6440692",
+      "since": 1798749510
+    },
     "Tectonic energy": {
       "sig": "367272:493523",
       "since": 1798748622
@@ -19,18 +31,6 @@
     "Erethdor's grimoire": {
       "sig": "107547496:120738536",
       "since": 1798745932
-    },
-    "Greater Death's Swiftness ability codex": {
-      "sig": "65288989:77555356",
-      "since": 1798746736
-    },
-    "Zombie walk override token": {
-      "sig": "206987137:272249488",
-      "since": 1798747712
-    },
-    "Dark Shard of Leng": {
-      "sig": "569487565:614919206",
-      "since": 1798743240
     }
   }
 }
