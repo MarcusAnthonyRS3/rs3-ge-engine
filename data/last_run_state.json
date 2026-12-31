@@ -1,28 +1,20 @@
 {
   "version": "5.3.6",
-  "last_run_utc": "2026-12-31 19:38 UTC",
+  "last_run_utc": "2026-12-31 19:52 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588280337463517355",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588283710040441076",
   "live_board_message_ids": [
-    "1588280324608237603",
-    "1588280327200313385",
-    "1588280332308713607",
-    "1588280334925963509",
-    "1588280337463517355"
+    "1588283700125237251",
+    "1588283702536970293",
+    "1588283705334436064",
+    "1588283707947753617",
+    "1588283710040441076"
   ],
   "top_price_sigs": {
-    "Tectonic robe top": {
-      "sig": "18293334:26730000",
-      "since": 1798745932
-    },
-    "Zamorak godsword": {
-      "sig": "1028553:1732499",
-      "since": 1798745932
-    },
     "Robes of subjugation set (Pack)": {
-      "sig": "14195725:17572500",
-      "since": 1798745932
+      "sig": "13813383:17820000",
+      "since": 1798746736
     },
     "Dark Shard of Leng": {
       "sig": "569487565:614919206",
@@ -31,6 +23,14 @@
     "Erethdor's grimoire": {
       "sig": "107547496:120738536",
       "since": 1798745932
+    },
+    "Greater Death's Swiftness ability codex": {
+      "sig": "65288989:77555356",
+      "since": 1798746736
+    },
+    "Ancient elven ritual shard": {
+      "sig": "5029763:5741113",
+      "since": 1798746736
     }
   }
 }
