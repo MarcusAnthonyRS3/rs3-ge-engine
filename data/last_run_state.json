@@ -1,19 +1,19 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2026-12-31 22:53 UTC",
+  "last_run_utc": "2026-12-31 22:59 UTC",
   "roster_count": 239,
   "urgent_dips": 1,
-  "live_board_message_id": "1588329319673893007",
+  "live_board_message_id": "1588330730407198901",
   "live_board_message_ids": [
-    "1588329312816205939",
-    "1588329315391504445",
-    "1588329317589459167",
-    "1588329319673893007"
+    "1588330722295287992",
+    "1588330724879114341",
+    "1588330727748149320",
+    "1588330730407198901"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
-      "sig": "7123685:8068498",
-      "since": 1798757300
+      "sig": "7365000:8068498",
+      "since": 1798757949
     },
     "Greater Death's Swiftness ability codex": {
       "sig": "65288989:77555356",
