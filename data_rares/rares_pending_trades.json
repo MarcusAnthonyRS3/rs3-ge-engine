@@ -514,5 +514,31 @@
     "status": "HOLDING",
     "target_sell": 233999999,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 19510001,
+    "created_ts": 1798753137,
+    "created_utc": "2026-12-31 21:38 UTC",
+    "entry_block_2h": "14-16",
+    "item_id": 59795,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Ensouled pumpkin mask (red)",
+    "status": "PENDING_BUY",
+    "target_sell": 24988999,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 19510001,
+    "created_ts": 1798753137,
+    "created_utc": "2026-12-31 21:38 UTC",
+    "entry_block_2h": "14-16",
+    "item_id": 59795,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Ensouled pumpkin mask (red)",
+    "status": "PENDING_BUY",
+    "target_sell": 24989000,
+    "tier": "SEASONAL_RARE"
   }
 ]
