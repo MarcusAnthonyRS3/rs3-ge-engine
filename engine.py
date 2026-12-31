@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.2.8"
+VERSION = "5.2.9"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -4328,6 +4328,10 @@ def run_single_item_check(
     live_is = int(l_row.get("low") or 0)
     ib_age = _fmt_age(l_row.get("highTime"), now_ts)
     is_age = _fmt_age(l_row.get("lowTime"), now_ts)
+    _ib_ts = int(l_row.get("highTime") or 0)
+    _is_ts = int(l_row.get("lowTime") or 0)
+    ib_age_s = (now_ts - _ib_ts) if _ib_ts > 0 else None
+    is_age_s = (now_ts - _is_ts) if _is_ts > 0 else None
 
     m5_raw = http_get_json(f"{WIKI_BASE}/5m", timeout=15)
     m5_data = m5_raw.get("data", {}) if isinstance(m5_raw, dict) else {}
@@ -4441,9 +4445,21 @@ def run_single_item_check(
         pct_pos = max(0.0, min(100.0, (ref_buy - low_30) / float(high_30 - low_30) * 100.0))
         pos_30_str = f" ({pct_pos:.0f}% of 30d range)"
 
+    is_inverted = (ref_buy > 0 and ref_sell > 0 and ref_buy > ref_sell)
+    ib_is_stale = (
+        ib_age_s is not None
+        and is_age_s is not None
+        and ib_age_s >= 3600
+        and ib_age_s > max(1800, is_age_s * 3)
+    )
     _flow_val = (h1_hvol / float(max(1, h1_lvol))) if h1_vol > 0 else 1.0
     if ref_buy <= 0 or ref_sell <= 0:
         verdict = "🟡 THIN DATA — CHECK IN-GAME"
+    elif is_inverted:
+        if ib_is_stale:
+            verdict = "🟡 INVERTED / STALE IB QUOTE — MARGIN CHECK IN-GAME"
+        else:
+            verdict = "🟡 INVERTED SPREAD — MARGIN CHECK IN-GAME"
     elif slope_30d <= -0.15:
         if (chg_72h_pct is not None and chg_72h_pct >= -0.02) and roi_1 >= 0.02 and _flow_val >= 0.90:
             verdict = f"🟡 SCALP ONLY — 30d CRASH (72h {chg_72h_pct*100:+.1f}% stabilized; quick flip only, DO NOT HOLD)"
@@ -4494,6 +4510,11 @@ def run_single_item_check(
         f"• Gross Spread: `{gross_spread:,}` | Tax: `{tax_1:,}` | Break-even Sell: `{be_sell:,}`",
         f"• Net / Item: `{net_1:+,}` gp (`{roi_1*100:+.2f}%` ROI)",
     ])
+    if is_inverted:
+        lines.append(
+            f"• ⚠️ **Inverted quote:** Live IS (`{live_is:,}`, {is_age}) > Live IB (`{live_ib:,}`, {ib_age}) — "
+            f"{'IB is stale while price spiked; ' if ib_is_stale else ''}run a 1× margin check in-game before trading."
+        )
     if max_qty > 0:
         lines.append(f"• Max Play (×{max_qty:,}, Cap `{fmt_gp(max_cap)}`): **`{fmt_gp(max_net)}`** net")
 
@@ -4547,10 +4568,40 @@ def run_single_item_check(
             f"• Weekend PvM Disc: `{wknd_disc*100:+.1f}%` | Dip Rebound: `{reb_rate*100:.0f}%` ({dip_cnt} dips, avg `{reb_h:.0f}h`)"
         )
 
+    _semi_be = rs3_breakeven_sell(semi_bid, iid) if semi_bid > 0 else 0
+    if is_inverted:
+        _plan_line = (
+            f"• **No trade plan (inverted/stale quote):** Live IS (`{live_is:,}`, {is_age}) > Live IB (`{live_ib:,}`, {ib_age}). "
+            f"Run a 1× in-game margin check first; break-even sell above current IS is `{be_sell:,}`."
+        )
+        _plan_csv = f"NO TRADE (Inverted quote: IS {live_is:,} > IB {live_ib:,}; BE >= {be_sell:,})"
+    elif fast_net_1 <= 0 and greedy_net_1 <= 0:
+        _target_pullback = int(ref_sell * (0.98 if iid != BOND_ITEM_ID else 1.0) * 0.97) if ref_sell > 0 else 0
+        _pb_str = f" Wait for a pullback to `<= {_target_pullback:,}` (~3% net margin) or check in-game." if _target_pullback > 0 else ""
+        _plan_line = (
+            f"• **No profitable flip at current quotes** (break-even sell on `{semi_bid:,}` is `{_semi_be:,}`).{_pb_str}"
+        )
+        _plan_csv = f"NO TRADE (Margin gone after tax; pullback bid <= {_target_pullback:,})"
+    elif fast_net_1 <= 0 < greedy_net_1:
+        _plan_line = (
+            f"• Bid: `{semi_bid:,}` → Fast Sell: `N/A (negative after tax)` | "
+            f"Greedy: `{greedy_sell:,}` (`{greedy_net_1:+,}` / `{greedy_roi*100:+.1f}%`)"
+        )
+        _plan_csv = f"Bid {semi_bid:,} -> Fast N/A | Greedy {greedy_sell:,} ({greedy_net_1:+,} / {greedy_roi*100:+.1f}%)"
+    else:
+        _plan_line = (
+            f"• Bid: `{semi_bid:,}` → Fast Sell: `{fast_sell:,}` (`{fast_net_1:+,}` / `{fast_roi*100:+.1f}%`) | "
+            f"Greedy: `{greedy_sell:,}` (`{greedy_net_1:+,}` / `{greedy_roi*100:+.1f}%`)"
+        )
+        _plan_csv = (
+            f"Bid {semi_bid:,} -> Fast {fast_sell:,} ({fast_net_1:+,} / {fast_roi*100:+.1f}%) | "
+            f"Greedy {greedy_sell:,} ({greedy_net_1:+,} / {greedy_roi*100:+.1f}%)"
+        )
+
     lines.extend([
         "",
         "**Suggested Plan**",
-        f"• Bid: `{semi_bid:,}` → Fast Sell: `{fast_sell:,}` (`{fast_net_1:+,}` / `{fast_roi*100:+.1f}%`) | Greedy: `{greedy_sell:,}` (`{greedy_net_1:+,}` / `{greedy_roi*100:+.1f}%`)",
+        _plan_line,
     ])
     # Craft / Convert / Set / Shard / All-Dose Decant Breakdown for this item
     conv_hits = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, filter_item_lower=name.lower(), volumes=volumes)
@@ -4593,10 +4644,7 @@ def run_single_item_check(
             if ts_stats
             else ""
         )
-        _plan_str = (
-            f"Bid {semi_bid:,} -> Fast {fast_sell:,} ({fast_net_1:+,} / {fast_roi*100:+.1f}%) | "
-            f"Greedy {greedy_sell:,} ({greedy_net_1:+,} / {greedy_roi*100:+.1f}%)"
-        )
+        _plan_str = _plan_csv
         _trend_str = " | ".join(h.replace("`", "") for h in horizon_entries)
         _arb_exp_parts = [a.replace("\n", " / ") for a in arb_lines]
         if exposure_lines:
@@ -5237,7 +5285,7 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                     title=f"🛡️ LIVE GE SLOTS WATCHDOG — RS3 GE Engine v{VERSION}",
                     description=hb_line,
                     fields=wd_fields,
-                    footer_text="Single self-replacing Watchdog (v5.2.8) | Dip-bid aware; replaces on change, silent PATCH when unchanged",
+                    footer_text="Single self-replacing Watchdog (v5.2.9) | Dip-bid aware; replaces on change, silent PATCH when unchanged",
                     color=card_color,
                     existing_msg_id=old_wd_mid,
                     replace_message=bool(old_wd_mid and action_changed),
@@ -6208,7 +6256,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.2.8 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = "v5.2.9 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
