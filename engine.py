@@ -2004,7 +2004,7 @@ def build_gwd1_sets_cooldown_field(
     mapping: Dict[int, Dict[str, Any]],
     latest: Dict[str, Any],
     buy_limit_locked_names: set,
-    wg_90d: Dict[str, Any],
+    macro_cache: Dict[str, Any],
     now_ts: int,
     spike_roi_floor: float = 0.15,
 ) -> Optional[Dict[str, Any]]:
@@ -2038,10 +2038,11 @@ def build_gwd1_sets_cooldown_field(
         roi_now = rs3_net_roi(comp_tot, sell_now, set_id)
         age_s = fmt_price_age(s_row, now_ts)
 
-        # Compare live Set IB against 30d median/high from wg_90d if available
+        # Compare live Set IB against 30d median/high from macro_cache if available
         med_30 = 0
         hi_30 = 0
-        wg_entry = wg_90d.get(str(set_id), {}) if isinstance(wg_90d, dict) else {}
+        mc_items = macro_cache.get("items", macro_cache) if isinstance(macro_cache, dict) else {}
+        wg_entry = mc_items.get(str(set_id), {}) if isinstance(mc_items, dict) else {}
         if isinstance(wg_entry, dict):
             med_30 = int(wg_entry.get("med_30d") or wg_entry.get("median_30d") or 0)
             hi_30 = int(wg_entry.get("high_30d") or wg_entry.get("max_30d") or 0)
@@ -6592,7 +6593,7 @@ def main() -> None:
         if _gs_cd_fld is not None:
             _arb_fields.append(_gs_cd_fld)
         _gwd_cd_fld = build_gwd1_sets_cooldown_field(
-            mapping, latest, buy_limit_locked_names, wg_90d, now_ts,
+            mapping, latest, buy_limit_locked_names, macro_cache, now_ts,
             spike_roi_floor=float(cfg.get("gwd1_set_spike_roi", 0.15)),
         )
         if _gwd_cd_fld is not None:
