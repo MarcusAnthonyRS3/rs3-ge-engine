@@ -72,20 +72,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 19500004,
-    "created_ts": 1798598538,
-    "created_utc": "2026-12-30 02:42 UTC",
-    "fill_buy_price": 19500004,
-    "fill_buy_ts": 1798676013,
-    "item_id": 59795,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Ensouled pumpkin mask (red)",
-    "status": "HOLDING",
-    "target_sell": 24288999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 7226668001,
     "created_ts": 1798598538,
     "created_utc": "2026-12-30 02:42 UTC",
@@ -303,20 +289,6 @@
     "name": "Purple Santa hat",
     "status": "HOLDING",
     "target_sell": 25703815,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 19660661,
-    "created_ts": 1798620640,
-    "created_utc": "2026-12-30 08:50 UTC",
-    "fill_buy_price": 19660661,
-    "fill_buy_ts": 1798673846,
-    "item_id": 59795,
-    "lane": "RARE_DIP_SWING",
-    "max_hold_h": 336.0,
-    "name": "Ensouled pumpkin mask (red)",
-    "status": "HOLDING",
-    "target_sell": 24299000,
     "tier": "SEASONAL_RARE"
   },
   {
