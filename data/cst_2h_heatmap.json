@@ -52,7 +52,7 @@
     },
     "10-12": {
       "samples": 1,
-      "avg_fresh_15m": 1535.0,
+      "avg_fresh_15m": 1511.0,
       "avg_h1_vol": 26948416.0,
       "outcome_signals": 15,
       "buy_6h_pct": 80.0,
