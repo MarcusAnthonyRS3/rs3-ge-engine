@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798691009,2026-12-31 04:23 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 21,621,600 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.93M (32.1%) | Vol 32/d | Reb 100%"
+1798691009,2026-12-31 04:23 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,575 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +5.67M (5.4%) | Vol 182.8k/d | Reb 100%"
+1798691009,2026-12-31 04:23 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 2] Undercut at IB `29,206,257` (yours `29,999,999` | ⏱️ 28m). Edit Sell → `29,206,256` | New Net **2.99M** (+5.5%)"
+1798691009,2026-12-31 04:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 7m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798690844,2026-12-31 04:20 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 21,621,600 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.93M (32.1%) | Vol 32/d | Reb 100%"
 1798690844,2026-12-31 04:20 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,575 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +5.67M (5.4%) | Vol 182.8k/d | Reb 100%"
 1798690844,2026-12-31 04:20 UTC,OFFER_UNDERCUT,Invoke Lord of Bones incantation codex,P2P,"[Main 2] Undercut at IB `29,206,257` (yours `29,999,999` | ⏱️ 25m). Edit Sell → `29,206,256` | New Net **2.99M** (+5.5%)"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798682927,2026-12-31 02:08 UTC,OFFER_UNDERCUT,Morchella mushroom,P2P,"[Main 2] Undercut at IB `6,629` (yours `6,966` | ⏱️ 2m). Edit Sell → `6,628`"
 1798682927,2026-12-31 02:08 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 8] Undercut at IB `24,202` (yours `24,203` | ⏱️ 27m). Edit Sell → `24,201`"
 1798682927,2026-12-31 02:08 UTC,OFFER_CANCEL_BUY,Eternal magic wood spirit,F2P,[F2P 1] Unfilled 8.6h (>6h limit | Vol 137.7k/d) — cancel & redeploy slot
-1798682927,2026-12-31 02:08 UTC,OFFER_CANCEL_BUY,Luminite stone spirit,F2P,[F2P 2] Unfilled 8.3h (>6h limit | Vol 499.2k/d) — cancel & redeploy slot
-1798682027,2026-12-31 01:53 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,142,714 / Greedy 3,246,101 | Qty 22 | Net +3.65M (5.7%) | Vol 152/d | Reb 100%"
-1798682027,2026-12-31 01:53 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,806 -> Fast 9,214 / Greedy 10,130 | Qty 6190 | Net +7.58M (15.7%) | Vol 41.3k/d | Reb 83%"
-1798682027,2026-12-31 01:53 UTC,HIGH_TICKET_DIP,Gnome scarf,P2P,"Bid 65,065,001 -> Fast 74,656,529 / Greedy 84,150,000 | Qty 1 | Net +8.10M (12.4%) | Vol 8/d | Reb 90%"
