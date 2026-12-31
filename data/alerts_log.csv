@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798697786,2026-12-31 06:16 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
+1798697786,2026-12-31 06:16 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,999` (yours `24,199` | ⏱️ 5m). Edit Sell → `23,998`"
+1798697786,2026-12-31 06:16 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 13m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
+1798697786,2026-12-31 06:16 UTC,OFFER_PRICE_DROPPING,Robes of subjugation set,P2P,"[Main 8] Price dropping (-15.8% below your 12,556,392 cost | Live IS 10,577,781 / IB 17,250,000 | Vol 49/d) — hold or cut losses?"
 1798697310,2026-12-31 06:08 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
 1798697310,2026-12-31 06:08 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,999` (yours `24,199` | ⏱️ 12m). Edit Sell → `23,998`"
 1798697310,2026-12-31 06:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 5m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798686512,2026-12-31 03:08 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 22,133,333 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.42M (29.0%) | Vol 32/d | Reb 100%"
 1798686512,2026-12-31 03:08 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,575 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +5.67M (5.4%) | Vol 182.8k/d | Reb 100%"
 1798686512,2026-12-31 03:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,226,387` (yours `6,468,000` | ⏱️ 6m). Chasing to `6,226,386` leaves only +1.1% (<4% floor) — **HOLD**."
-1798686512,2026-12-31 03:08 UTC,OFFER_UNDERCUT,Hardened dragon bones,P2P,"[Main 6] Undercut at IB `8,125` (yours `10,696` | ⏱️ 12m). Chasing to `8,124` leaves only +2.1% (<4% floor) — **HOLD**."
-1798686512,2026-12-31 03:08 UTC,OFFER_OUTBID,Everlight silvthril,P2P,"[Main 7] Outbid at IS `6,009` (yours `6,007` | ⏱️ 2m). Edit Buy → `6,010` | Est Net **18.45M** (+61.4% vs IB `9,900`)"
-1798685614,2026-12-31 02:53 UTC,HIGH_TICKET_DIP,Ice dye,P2P,"Bid 472,805,999 -> Fast 507,725,532 / Greedy 529,312,939 | Qty 2 | Net +49.53M (5.2%) | Vol 32/d | Reb 100%"
-1798685614,2026-12-31 02:53 UTC,HIGH_TICKET_DIP,Everlight silvthril,P2P,"Bid 6,013 -> Fast 7,992 / Greedy 9,156 | Qty 4998 | Net +9.10M (30.3%) | Vol 41.8k/d | Reb 100%"
