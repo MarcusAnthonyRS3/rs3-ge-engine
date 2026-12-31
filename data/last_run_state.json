@@ -1,36 +1,36 @@
 {
   "version": "5.3.1",
-  "last_run_utc": "2026-12-31 06:54 UTC",
+  "last_run_utc": "2026-12-31 07:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588087971998081045",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588091487382671441",
   "live_board_message_ids": [
-    "1588087962552504523",
-    "1588087964448071865",
-    "1588087966914318359",
-    "1588087969464582237",
-    "1588087971998081045"
+    "1588091476917616804",
+    "1588091479325147200",
+    "1588091481934012579",
+    "1588091484597391485",
+    "1588091487382671441"
   ],
   "top_price_sigs": {
-    "Bandos armour set (Pack)": {
-      "sig": "1646313:5014425",
-      "since": 1798700009
+    "Malevolent cuirass": {
+      "sig": "36332850:42569996",
+      "since": 1798700907
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "14288440:17806140",
-      "since": 1798700009
+    "Bandos armour set (Pack)": {
+      "sig": "1776361:5014425",
+      "since": 1798700907
+    },
+    "Hydrix amulet": {
+      "sig": "26358332:35121677",
+      "since": 1798700907
     },
     "Anima Core body of Zaros": {
-      "sig": "7365000:8583300",
-      "since": 1798700009
+      "sig": "7365000:8216998",
+      "since": 1798700907
     },
     "Anima Core legs of Zaros": {
       "sig": "7337994:8118000",
       "since": 1798700009
-    },
-    "Robes of subjugation set (Pack)": {
-      "sig": "14195113:18407181",
-      "since": 1798699108
     }
   }
 }

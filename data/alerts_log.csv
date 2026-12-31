@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798700907,2026-12-31 07:08 UTC,HIGH_TICKET_DIP,Hydrix amulet,P2P,"Bid 26,358,332 -> Fast 35,121,677 / Greedy 38,670,404 | Qty 7 | Net +56.43M (30.6%) | Vol 48/d | Reb 100%"
+1798700907,2026-12-31 07:08 UTC,ARB_ALERT,Malevolent cuirass (⚡ INSTANT ARB),P2P,"Comps IB 36,332,850 (42x Malevolent energy@IB `833k` / IS `752k` *(save 3.41M slow)* (Vol `3,477/d` · Lim `100` · `34.8x lim/d` · ⏱️ 2m) + 3x Reinforcing plate@IB `443k` / IS `410k` *(save 99k slow)* (Vol `84/d` · Lim `10` · `8.4x lim/d` · ⏱️ 10m)) -> Finished Spread IS 40,010,765 / IB 42,999,996 | Qty 1 | Net +5.39M (14.8%) | Vol 11/d"
+1798700907,2026-12-31 07:08 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `51,500` (yours `54,955` | ⏱️ 3m). Edit Sell → `51,499` | New Net **17.65M** (+6.8%)"
 1798700067,2026-12-31 06:54 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `51,500` (yours `54,955` | ⏱️ 2m). Edit Sell → `51,499` | New Net **17.65M** (+6.8%)"
 1798700009,2026-12-31 06:53 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `51,500` (yours `54,955` | ⏱️ 1m). Edit Sell → `51,499` | New Net **17.65M** (+6.8%)"
 1798699373,2026-12-31 06:42 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 6] Undercut at IB `1,556,521` (yours `1,815,000` | ⏱️ 1m). Edit Sell → `1,556,520` | New Net **5.05M** (+49.5%)"
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798689209,2026-12-31 03:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 6m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798689209,2026-12-31 03:53 UTC,OFFER_UNDERCUT,Hardened dragon bones,P2P,"[Main 6] Undercut at IB `9,874` (yours `10,696` | ⏱️ 10m). Edit Sell → `9,873` | New Net **8.97M** (+24.1%)"
 1798688312,2026-12-31 03:38 UTC,HIGH_TICKET_DIP,Ice dye,P2P,"Bid 472,972,623 -> Fast 507,725,532 / Greedy 529,312,939 | Qty 2 | Net +49.20M (5.2%) | Vol 32/d | Reb 100%"
-1798688312,2026-12-31 03:38 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,575 -> Fast 11,369 / Greedy 11,902 | Qty 9998 | Net +5.67M (5.4%) | Vol 182.8k/d | Reb 100%"
-1798688312,2026-12-31 03:38 UTC,HIGH_TICKET_DIP,Wand of the praesul,P2P,"Bid 22,133,333 -> Fast 29,137,019 / Greedy 34,260,492 | Qty 1 | Net +6.42M (29.0%) | Vol 32/d | Reb 100%"
-1798688312,2026-12-31 03:38 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 7m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
