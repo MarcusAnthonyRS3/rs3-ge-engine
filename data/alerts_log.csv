@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798747712,2026-12-31 20:08 UTC,HIGH_TICKET_DIP,Dark Shard of Leng,P2P,"Bid 569,487,565 -> Fast 614,919,206 / Greedy 671,806,426 | Qty 2 | Net +66.27M (5.8%) | Vol 39/d | Reb 80%"
+1798747712,2026-12-31 20:08 UTC,OFFER_CANCEL_BUY,Greater Sonic Wave ability codex,P2P,"[Main 3] Market ran +60.8% above dip bid (IS `7,158,484` vs yours `2,804,145` | Vol 36/d) — cancel & redeploy"
+1798747712,2026-12-31 20:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `3,685` (yours `3,689` | ⏱️ 7m). Edit Sell → `3,684` | New Net **42.69M** (+31.0%)"
+1798747712,2026-12-31 20:08 UTC,OFFER_UNDERCUT,Wine of Zamorak,F2P,"[F2P 3] Undercut at IB `820` (yours `1,022` | ⏱️ 1m). Chasing to `819` leaves only +1.5% (<4% floor) — **HOLD**."
 1798746808,2026-12-31 19:53 UTC,HIGH_TICKET_DIP,Dark Shard of Leng,P2P,"Bid 569,487,565 -> Fast 614,919,206 / Greedy 671,806,426 | Qty 2 | Net +66.27M (5.8%) | Vol 39/d | Reb 80%"
 1798746808,2026-12-31 19:53 UTC,OFFER_UNDERCUT,Malachi's claw,P2P,"[Main 2] Undercut at IB `117,666,666` (yours `117,999,999` | ⏱️ 14m). Edit Sell → `117,666,665` | New Net **4.65M** (+4.2%)"
 1798746808,2026-12-31 19:53 UTC,OFFER_CANCEL_BUY,Greater Sonic Wave ability codex,P2P,"[Main 3] Market ran +60.8% above dip bid (IS `7,158,484` vs yours `2,804,145` | Vol 36/d) — cancel & redeploy"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798736907,2026-12-31 17:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `3,725` (yours `3,739` | ⏱️ 5m). Edit Sell → `3,724` | New Net **44.70M** (+32.4%)"
 1798736037,2026-12-31 16:53 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
 1798736037,2026-12-31 16:53 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,000` (yours `23,996` | ⏱️ 21m). Edit Sell → `22,999`"
-1798736037,2026-12-31 16:53 UTC,OFFER_UNDERCUT,Super antifire flask (6),P2P,"[Main 3] Undercut at IB `49,311` (yours `49,312` | ⏱️ 18m). Edit Sell → `49,310` | New Net **4.52M** (+11.5%)"
-1798736037,2026-12-31 16:53 UTC,OFFER_UNDERCUT,Bandos armour set,P2P,"[Main 4] Undercut at IB `5,499,925` (yours `5,612,000` | ⏱️ 17m). Edit Sell → `5,499,924` | New Net **3.13M** (+138.5%)"
-1798736037,2026-12-31 16:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,000,000` (yours `6,345,000` | ⏱️ 4m). ⚠️ Chasing to `5,999,999` drops below break-even `6,160,205` (-2.6%) — **HOLD**."
-1798736037,2026-12-31 16:53 UTC,OFFER_UNDERCUT,Bronze dart,F2P,[F2P 1] Undercut at IB `152` (yours `348` | ⏱️ 28m). ⚠️ Chasing to `151` drops below break-even `155` (-2.0%) — **HOLD**.
