@@ -1,31 +1,31 @@
 {
   "version": "5.3.1",
-  "last_run_utc": "2026-12-31 07:08 UTC",
+  "last_run_utc": "2026-12-31 07:23 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588091487382671441",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588095286302216234",
   "live_board_message_ids": [
-    "1588091476917616804",
-    "1588091479325147200",
-    "1588091481934012579",
-    "1588091484597391485",
-    "1588091487382671441"
+    "1588095276370100356",
+    "1588095278664261843",
+    "1588095280803479706",
+    "1588095284066648086",
+    "1588095286302216234"
   ],
   "top_price_sigs": {
+    "Anima Core body of Zaros": {
+      "sig": "7365000:8216998",
+      "since": 1798700907
+    },
     "Malevolent cuirass": {
       "sig": "36332850:42569996",
       "since": 1798700907
     },
     "Bandos armour set (Pack)": {
-      "sig": "1776361:5014425",
-      "since": 1798700907
+      "sig": "1776361:4939673",
+      "since": 1798701812
     },
     "Hydrix amulet": {
       "sig": "26358332:35121677",
-      "since": 1798700907
-    },
-    "Anima Core body of Zaros": {
-      "sig": "7365000:8216998",
       "since": 1798700907
     },
     "Anima Core legs of Zaros": {
