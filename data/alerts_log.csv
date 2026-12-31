@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798753957,2026-12-31 21:52 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,123,685 (1x Dormant Anima Core body@IB `124k` / IS `117k` *(save 7k slow)* (Vol `242/d` · Lim `10` · `24.2x lim/d` · ⏱️ 26m) + 1x Crest of Zaros@IB `7.00M` / IS `6.56M` *(save 444k slow)* (Vol `226/d` · Lim `10` · `22.6x lim/d` · ⏱️ 8m)) -> Finished Spread IS 8,050,025 / IB 8,149,998 | Qty 10 | Net +7.83M (11.0%) | Vol 161/d"
+1798753960,2026-12-31 21:52 UTC,FLASH_DUMP,Hand cannon,P2P,"Dropped -59.7% vs 1h avg | Est Exit 1,997,584 (IB 2,000,000) | Low 745,089 (1h avg 1,850,000) | Est +10.91M (~9 fill of 48 lim) | Vol 726/d"
+1798753957,2026-12-31 21:52 UTC,OFFER_UNDERCUT,Anima Core body of Seren,P2P,"[Main 6] Undercut at IB `9,983,542` (yours `10,899,997` | ⏱️ 20m). Edit Sell → `9,983,541` | New Net **4.76M** (+5.7%)"
+1798753957,2026-12-31 21:52 UTC,OFFER_UNDERCUT,Green Santa hat,F2P,"[F2P 1] Undercut at IB `229,500,000` (yours `233,999,998` | ⏱️ 13m). Chasing to `229,499,999` leaves only +2.2% (<4% floor) — **HOLD**."
 1798753345,2026-12-31 21:42 UTC,FLASH_DUMP,Hand cannon,P2P,"Dropped -59.7% vs 1h avg | Est Exit 1,997,584 (IB 2,000,000) | Low 745,089 (1h avg 1,850,000) | Est +10.91M (~9 fill of 48 lim) | Vol 726/d"
 1798753342,2026-12-31 21:42 UTC,OFFER_UNDERCUT,Anima Core body of Seren,P2P,"[Main 6] Undercut at IB `9,983,542` (yours `10,899,997` | ⏱️ 10m). Edit Sell → `9,983,541` | New Net **4.76M** (+5.7%)"
 1798753342,2026-12-31 21:42 UTC,OFFER_UNDERCUT,Super antifire flask (6),P2P,"[Main 7] Undercut at IB `49,299` (yours `49,309` | ⏱️ 6m). Edit Sell → `49,298` | New Net **1.09M** (+15.2%)"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798743242,2026-12-31 18:54 UTC,FLASH_DUMP,Holy scarab pouch,P2P,"Dropped -65.5% vs 1h avg | Est Exit 79,258 (IB 79,258) | Low 21,157 (1h avg 61,298) | Est +8.70M (~154 fill of 4,998 lim) | Vol 708/d"
 1798743242,2026-12-31 18:54 UTC,FLASH_DUMP,Undead dragonhide,P2P,"Dropped -67.2% vs 1h avg | Est Exit 3,000 (IB 3,000) | Low 1,000 (1h avg 3,051) | Est +3.88M (~1,999 fill of 9,998 lim) | Vol 37.9k/d"
 1798743240,2026-12-31 18:54 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 3] Undercut at IB `131,082,404` (yours `138,999,999` | ⏱️ 2m). Edit Sell → `131,082,403`"
-1798743240,2026-12-31 18:54 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,781` (yours `3,694` | ⏱️ 3m). ⚠️ Chasing to `2,780` drops below break-even `2,813` (-1.1%) — **HOLD**."
-1798742309,2026-12-31 18:38 UTC,ARB_ALERT,Tectonic robe top (⚡ INSTANT ARB),P2P,"Comps IB 18,292,458 (42x Tectonic energy@IB `400k` / IS `367k` *(save 1.39M slow)* (Vol `4,336/d` · Lim `100` · `43.4x lim/d` · ⏱️ 3m) + 3x Stone of binding@IB `497k` / IS `481k` *(save 50k slow)* (Vol `269/d` · Lim `10` · `26.9x lim/d` · ⏱️ 5m)) -> Finished Spread IS 25,701,000 / IB 26,499,998 | Qty 1 | Net +7.42M (40.6%) | Vol 12/d"
-1798742312,2026-12-31 18:38 UTC,FLASH_DUMP,Holy scarab pouch,P2P,"Dropped -65.5% vs 1h avg | Est Exit 79,258 (IB 79,258) | Low 21,157 (1h avg 61,298) | Est +8.70M (~154 fill of 4,998 lim) | Vol 708/d"
-1798742309,2026-12-31 18:38 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 3] Undercut at IB `131,082,404` (yours `138,999,999` | ⏱️ 1m). Edit Sell → `131,082,403`"

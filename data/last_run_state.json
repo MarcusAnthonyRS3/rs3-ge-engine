@@ -1,28 +1,19 @@
 {
-  "version": "5.3.6",
-  "last_run_utc": "2026-12-31 21:42 UTC",
+  "version": "5.3.7",
+  "last_run_utc": "2026-12-31 21:52 UTC",
   "roster_count": 239,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588311423379972177",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588314009541681173",
   "live_board_message_ids": [
-    "1588311412080386160",
-    "1588311415008141345",
-    "1588311418271170671",
-    "1588311420976496701",
-    "1588311423379972177"
+    "1588314001752723569",
+    "1588314004361584822",
+    "1588314006966370386",
+    "1588314009541681173"
   ],
   "top_price_sigs": {
-    "Zamorak godsword": {
-      "sig": "1028553:1705665",
-      "since": 1798753107
-    },
-    "Luck of the dwarves": {
-      "sig": "40001831:42075000",
-      "since": 1798752212
-    },
-    "Anima Core legs of Zaros": {
-      "sig": "7126728:7817641",
-      "since": 1798750856
+    "Anima Core body of Zaros": {
+      "sig": "7123685:8068498",
+      "since": 1798753957
     },
     "Erethdor's grimoire": {
       "sig": "107547496:120738536",
@@ -31,6 +22,14 @@
     "Greater Death's Swiftness ability codex": {
       "sig": "65288989:77555356",
       "since": 1798753342
+    },
+    "Dark Shard of Leng": {
+      "sig": "569487565:614919206",
+      "since": 1798753957
+    },
+    "Zombie walk override token": {
+      "sig": "206987137:272249488",
+      "since": 1798753957
     }
   }
 }
