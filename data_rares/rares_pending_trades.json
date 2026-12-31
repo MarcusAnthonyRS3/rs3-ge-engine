@@ -482,20 +482,6 @@
     "tier": "MID_RARE"
   },
   {
-    "bid": 32000001,
-    "created_ts": 1798659337,
-    "created_utc": "2026-12-30 19:35 UTC",
-    "fill_buy_price": 32000001,
-    "fill_buy_ts": 1798673648,
-    "item_id": 64849,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 34886986,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 30230200,
     "created_ts": 1798672366,
     "created_utc": "2026-12-30 23:12 UTC",
@@ -541,6 +527,18 @@
     "name": "Festive aurora Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 411375755,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 31612999,
+    "created_ts": 1798676619,
+    "created_utc": "2026-12-31 00:23 UTC",
+    "item_id": 64849,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 34889999,
     "tier": "SEASONAL_RARE"
   }
 ]
