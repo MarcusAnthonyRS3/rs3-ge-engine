@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OSRS Quant Strategy Lab — v1.1.0 (Full-Spectrum Zero-Risk Data Collection & ML Dataset Engine)
+OSRS Quant Strategy Lab — v1.2.0 (Full-Spectrum Zero-Risk Data Collection & ML Dataset Engine)
 ==============================================================================================
 Runs silently every 15 minutes on GitHub Actions against the live OSRS Wiki Real-Time
 Prices API (/api/v1/osrs) + OSRS News RSS feed.
@@ -15,7 +15,7 @@ Core Design (grounded in post-May-2025 2% GE tax empirical studies):
        - BOT_DUMP_REBOUND       : High-vol drops -6% to -25% below 24h VWAP (non-nerf, >=50 GP)
        - PVM_SWING_USUAL        : 1M-250M PvM gear at usual bid (A/B control)
        - PVM_SWING_LOWBALL_1PCT : Same PvM gear at -1% bid (adverse-selection A/B)
-       - PVM_SWING_LOWBALL_3PCT : Same PvM gear at -3% bid (adverse-selection A/B)
+       - PVM_SWING_NEAR_TOP_025PCT : Same PvM gear at +0.25% near-top-of-book bid (fill-speed A/B)
        - TAXCAP_MEGA_250M       : 250M-2.147B+ mega-rares & raids gear (5M tax cap)
        - DECANT_ARB_FREE        : Dynamic Bob Barter (1)/(2)/(3) -> (4) potion decants
        - ZAHUR_UNF_ARB          : Dynamic Zahur instant unfinished potions (herb + vial + 200 GP)
@@ -50,12 +50,12 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 OSRS_API_BASE = "https://prices.runescape.wiki/api/v1/osrs"
 OSRS_NEWS_RSS = "https://secure.runescape.com/m=news/latest_news.rss?oldschool=true"
 USER_AGENT = (
     os.environ.get("OSRS_USER_AGENT")
-    or "OSRS-Quant-Strategy-Lab/1.1 (https://github.com/MarcusAnthonyRS3/rs3-ge-engine)"
+    or "OSRS-Quant-Strategy-Lab/1.2 (https://github.com/MarcusAnthonyRS3/rs3-ge-engine)"
 )
 CST_TZ = ZoneInfo("America/Chicago")
 
@@ -67,6 +67,7 @@ TRACK_RECORD_PATH = ROOT_DIR / "item_track_record.json"
 ACTIVE_5M_BARS_PATH = ROOT_DIR / "active_5m_bars.json"
 NEWS_CACHE_PATH = ROOT_DIR / "news_cache.json"
 STATE_PATH = ROOT_DIR / "lab_state.json"
+HEATMAP_PATH = ROOT_DIR / "osrs_hour_heatmap.json"
 
 PAPER_TRADES_CSV = ROOT_DIR / "osrs_paper_trades.csv"
 SCORECARD_CSV = ROOT_DIR / "osrs_strategy_scorecard.csv"
@@ -814,7 +815,7 @@ def scan_all_lanes(
         "BOT_DUMP_REBOUND": [],
         "PVM_SWING_USUAL": [],
         "PVM_SWING_LOWBALL_1PCT": [],
-        "PVM_SWING_LOWBALL_3PCT": [],
+        "PVM_SWING_NEAR_TOP_025PCT": [],
         "TAXCAP_MEGA_250M": [],
     }
 
@@ -868,14 +869,19 @@ def scan_all_lanes(
         arr.sort(key=lambda x: x.get("_rank_score", x["gp_slot_hr"]), reverse=True)
         selected.extend(arr[:MAX_NEW_PER_LANE_PER_RUN])
 
-    # Clone top PVM_SWING_USUAL picks into -1% and -3% A/B cohorts on the EXACT same items
+    # Clone top PVM_SWING_USUAL picks into -1% lowball and +0.25% near-top-of-book A/B cohorts on the EXACT same items
     pvm_top = sorted(lanes["PVM_SWING_USUAL"], key=lambda x: x.get("_rank_score", x["gp_slot_hr"]), reverse=True)[:4]
     for c0 in pvm_top:
         selected.append(c0)
         f_item = feats_by_name.get(c0["name"].lower())
         if f_item:
-            for pct, ab_lane in ((0.99, "PVM_SWING_LOWBALL_1PCT"), (0.97, "PVM_SWING_LOWBALL_3PCT")):
-                ab_c = make_candidate(ab_lane, f_item, bid=int(round(c0["bid"] * pct)), sell=c0["sell"], est_hold_h=12.0)
+            near_top_bid = min(c0["sell"] - 1, max(c0["bid"] + 1, int(round(c0["bid"] * 1.0025))))
+            ab_specs = (
+                (int(round(c0["bid"] * 0.99)), "PVM_SWING_LOWBALL_1PCT"),
+                (near_top_bid, "PVM_SWING_NEAR_TOP_025PCT"),
+            )
+            for ab_bid, ab_lane in ab_specs:
+                ab_c = make_candidate(ab_lane, f_item, bid=ab_bid, sell=c0["sell"], est_hold_h=12.0)
                 if ab_c:
                     selected.append(ab_c)
 
@@ -1251,14 +1257,26 @@ def rebuild_scorecard() -> List[List[Any]]:
         nf = len(filled)
         f2 = sum(1 for r in filled if r.get("Fill_2h") == "1")
         adv = [int(r["Adverse_4h"]) for r in filled if r.get("Adverse_4h") in ("0", "1")]
-        wins = sum(1 for r in filled if float(r.get("Hold_Net_GP_100M") or 0) > 0)
-        h_gphr = sum(float(r.get("Hold_GP_SlotHr_100M") or 0) for r in filled) / max(1, nf)
-        s_gphr = sum(float(r.get("Step6h_GP_SlotHr_100M") or 0) for r in filled) / max(1, nf)
-        sl_gphr = sum(float(r.get("Stop4pct_GP_SlotHr_100M") or 0) for r in filled) / max(1, nf)
         tot_100 = sum(float(r.get("Hold_Net_GP_100M") or 0) for r in filled)
         tot_25 = sum(float(r.get("Hold_Net_GP_25M") or 0) for r in filled)
         tot_500 = sum(float(r.get("Hold_Net_GP_500M") or 0) for r in filled)
         tot_2b = sum(float(r.get("Hold_Net_GP_2B") or 0) for r in filled)
+        # v1.2.0: For >100M mega-ticket lanes (e.g. TAXCAP_MEGA_250M) where Qty_100M==0,
+        # grade Win Rate and primary GP/Slot-Hr on native 2B bankroll instead of reporting 0.0% / 0 GP.
+        use_native_2b = (lane == "TAXCAP_MEGA_250M") or (
+            nf > 0 and all(float(r.get("Hold_Net_GP_100M") or 0) == 0 for r in filled) and tot_2b != 0
+        )
+        if use_native_2b:
+            wins = sum(1 for r in filled if float(r.get("Hold_Net_GP_2B") or 0) > 0)
+            h_gphr = sum(
+                float(r.get("Hold_Net_GP_2B") or 0) / max(0.5, float(r.get("Hold_Total_H") or 1.0))
+                for r in filled
+            ) / max(1, nf)
+        else:
+            wins = sum(1 for r in filled if float(r.get("Hold_Net_GP_100M") or 0) > 0)
+            h_gphr = sum(float(r.get("Hold_GP_SlotHr_100M") or 0) for r in filled) / max(1, nf)
+        s_gphr = sum(float(r.get("Step6h_GP_SlotHr_100M") or 0) for r in filled) / max(1, nf)
+        sl_gphr = sum(float(r.get("Stop4pct_GP_SlotHr_100M") or 0) for r in filled) / max(1, nf)
 
         out_rows.append([
             lane, n,
@@ -1273,6 +1291,107 @@ def rebuild_scorecard() -> List[List[Any]]:
     out_rows.sort(key=lambda r: float(r[6] or 0), reverse=True)
     write_csv(SCORECARD_CSV, headers, out_rows)
     return out_rows
+
+CST_2H_BLOCKS = [f"{h:02d}-{h+2:02d}" for h in range(0, 24, 2)]
+
+
+def cst_2h_block(hour_cst: int) -> str:
+    b = (int(hour_cst) // 2) * 2
+    return f"{b:02d}-{b+2:02d}"
+
+
+def rebuild_cst_2h_heatmap(now_utc: dt.datetime) -> Dict[str, Any]:
+    """Build 2-hour CST liquidity & fill-velocity heatmap (overall + per-lane) from osrs_paper_trades.csv."""
+    _tz_chi = ZoneInfo("America/Chicago") if ZoneInfo is not None else dt.timezone(dt.timedelta(hours=-6))
+    cst_now = now_utc.astimezone(_tz_chi)
+    curr_blk = cst_2h_block(cst_now.hour)
+    overall: Dict[str, Dict[str, Any]] = {
+        b: {"signals": 0, "filled": 0, "fill_2h": 0, "wins": 0, "gphr_sum": 0.0}
+        for b in CST_2H_BLOCKS
+    }
+    by_lane: Dict[str, Dict[str, Dict[str, Any]]] = {}
+
+    if PAPER_TRADES_CSV.exists():
+        with PAPER_TRADES_CSV.open("r", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                try:
+                    blk = cst_2h_block(int(float(r.get("CST_Hour") or 0)))
+                except Exception:
+                    continue
+                lane = str(r.get("Lane") or "OTHER")
+                filled = 1 if r.get("Buy_Filled") == "1" else 0
+                f2h = 1 if r.get("Fill_2h") == "1" else 0
+                net_100 = float(r.get("Hold_Net_GP_100M") or 0)
+                net_2b = float(r.get("Hold_Net_GP_2B") or 0)
+                hrs = max(0.5, float(r.get("Hold_Total_H") or 1.0))
+                use_2b = (lane == "TAXCAP_MEGA_250M") or (net_100 == 0 and net_2b != 0)
+                win = 1 if (filled and ((net_2b > 0) if use_2b else (net_100 > 0))) else 0
+                gphr = (net_2b / hrs) if use_2b else float(r.get("Hold_GP_SlotHr_100M") or 0)
+
+                for tgt in (
+                    overall[blk],
+                    by_lane.setdefault(lane, {
+                        b: {"signals": 0, "filled": 0, "fill_2h": 0, "wins": 0, "gphr_sum": 0.0}
+                        for b in CST_2H_BLOCKS
+                    })[blk],
+                ):
+                    tgt["signals"] += 1
+                    tgt["filled"] += filled
+                    tgt["fill_2h"] += f2h
+                    tgt["wins"] += win
+                    if filled:
+                        tgt["gphr_sum"] += gphr
+
+    def _finalize(d: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+        out: Dict[str, Dict[str, Any]] = {}
+        for b in CST_2H_BLOCKS:
+            s = d[b]["signals"]
+            fl = d[b]["filled"]
+            out[b] = {
+                "signals": s,
+                "filled": fl,
+                "fill_rate_pct": round(fl / max(1, s) * 100.0, 1) if s else 0.0,
+                "fill_2h_pct": round(d[b]["fill_2h"] / max(1, s) * 100.0, 1) if s else 0.0,
+                "win_rate_pct": round(d[b]["wins"] / max(1, fl) * 100.0, 1) if fl else 0.0,
+                "avg_gp_slot_hr": round(d[b]["gphr_sum"] / max(1, fl), 0) if fl else 0.0,
+            }
+        return out
+
+    ov_final = _finalize(overall)
+    lane_final = {ln: _finalize(bmap) for ln, bmap in sorted(by_lane.items())}
+    populated = [b for b in CST_2H_BLOCKS if ov_final[b]["signals"] >= 10]
+    if len(populated) >= 4:
+        avg_f2h = sum(ov_final[b]["fill_2h_pct"] for b in populated) / len(populated)
+        curr_f2h = ov_final[curr_blk]["fill_2h_pct"]
+        mult = curr_f2h / max(1.0, avg_f2h)
+        if mult >= 1.15:
+            badge = "🔥 PEAK WINDOW"
+        elif mult <= 0.85:
+            badge = "🌙 SLOW WINDOW"
+        else:
+            badge = "⚖️ NORMAL WINDOW"
+        ranked = sorted(populated, key=lambda b: (ov_final[b]["fill_2h_pct"], ov_final[b]["avg_gp_slot_hr"]), reverse=True)
+        peak_blocks = ranked[:3]
+        slow_blocks = ranked[-3:]
+    else:
+        mult = 1.0
+        badge = "⏱️ CALIBRATING"
+        peak_blocks = []
+        slow_blocks = []
+
+    payload = {
+        "updated_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "current_block_2h_cst": curr_blk,
+        "current_window_badge": badge,
+        "current_velocity_mult": round(mult, 2),
+        "peak_blocks_cst": peak_blocks,
+        "slow_blocks_cst": slow_blocks,
+        "overall_by_block_2h_cst": ov_final,
+        "by_lane_block_2h_cst": lane_final,
+    }
+    save_json(HEATMAP_PATH, payload)
+    return payload
+
 
 
 def maybe_post_sunday_digest(now_utc: dt.datetime, scorecard: List[List[Any]], pending_cnt: int) -> None:
@@ -1335,6 +1454,7 @@ def main() -> None:
         now_ts, now_utc, now_str, regime_info["regime"], news_tag, new_cands, latest, m5, h1
     )
     scorecard = rebuild_scorecard()
+    heatmap_2h = rebuild_cst_2h_heatmap(now_utc)
 
     append_csv_rows(
         REGIME_LOG_CSV,
@@ -1365,7 +1485,8 @@ def main() -> None:
     print(
         f"[OSRS Lab v{VERSION}] {now_str} | Regime={regime_info['regime']} "
         f"(fresh={regime_info['fresh_15m_items']}, breadth={regime_info['breadth_below_24h_pct']}%) | "
-        f"News={news_tag} | Added={stats['added']} | Graduated={stats['graduated']} | Pending={stats['pending']}"
+        f"News={news_tag} | Window={heatmap_2h['current_window_badge']} ({heatmap_2h['current_block_2h_cst']} CST) | "
+        f"Added={stats['added']} | Graduated={stats['graduated']} | Pending={stats['pending']}"
     )
 
 
