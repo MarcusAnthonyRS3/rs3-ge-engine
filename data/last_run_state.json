@@ -1,36 +1,36 @@
 {
   "version": "5.3.0",
-  "last_run_utc": "2026-12-31 06:42 UTC",
+  "last_run_utc": "2026-12-31 06:53 UTC",
   "roster_count": 239,
   "urgent_dips": 0,
-  "live_board_message_id": "1588085051034173482",
+  "live_board_message_id": "1588087731676774534",
   "live_board_message_ids": [
-    "1588085041051996316",
-    "1588085043811844128",
-    "1588085046244413551",
-    "1588085048287039714",
-    "1588085051034173482"
+    "1588087721774293094",
+    "1588087723900801117",
+    "1588087726551597248",
+    "1588087729256665183",
+    "1588087731676774534"
   ],
   "top_price_sigs": {
+    "Bandos armour set (Pack)": {
+      "sig": "1646313:5014425",
+      "since": 1798700009
+    },
     "Armadyl armour set (Pack)": {
-      "sig": "14371988:17806140",
-      "since": 1798699108
+      "sig": "14288440:17806140",
+      "since": 1798700009
+    },
+    "Anima Core body of Zaros": {
+      "sig": "7365000:8583300",
+      "since": 1798700009
+    },
+    "Anima Core legs of Zaros": {
+      "sig": "7337994:8118000",
+      "since": 1798700009
     },
     "Robes of subjugation set (Pack)": {
       "sig": "14195113:18407181",
       "since": 1798699108
-    },
-    "Dark Facet of Luck": {
-      "sig": "363944120:402952292",
-      "since": 1798697310
-    },
-    "Roar of Awakening": {
-      "sig": "156467693:168382496",
-      "since": 1798697310
-    },
-    "Robe top of the First Necromancer": {
-      "sig": "167688318:185654408",
-      "since": 1798697310
     }
   }
 }

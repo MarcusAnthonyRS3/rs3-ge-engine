@@ -9913,7 +9913,7 @@
       "est_net_gp": 4493073,
       "roi_pct": 12.42,
       "min_low": 2001000,
-      "max_high": 13992626,
+      "max_high": 14250000,
       "buy_hit": true,
       "sell_hit": true,
       "buy_hit_h": 0.25,
