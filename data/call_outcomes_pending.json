@@ -8042,7 +8042,7 @@
       "est_net_gp": 3194361,
       "roi_pct": 63.71,
       "min_low": 1671176,
-      "max_high": 2822095,
+      "max_high": 2843557,
       "buy_hit": false,
       "sell_hit": false,
       "chk_6h": true,
@@ -9152,7 +9152,7 @@
       "est_net_gp": 18032482,
       "roi_pct": 4.7,
       "min_low": 95608,
-      "max_high": 107999,
+      "max_high": 108000,
       "buy_hit": false,
       "sell_hit": false,
       "chk_6h": true,
@@ -9710,7 +9710,7 @@
       "est_net_gp": 2262345,
       "roi_pct": 38.05,
       "min_low": 1981848,
-      "max_high": 2822095,
+      "max_high": 2843557,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -10118,7 +10118,7 @@
       "est_net_gp": 18032482,
       "roi_pct": 4.7,
       "min_low": 95608,
-      "max_high": 107999,
+      "max_high": 108000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -10773,7 +10773,7 @@
       "est_net_gp": 18032482,
       "roi_pct": 4.7,
       "min_low": 95608,
-      "max_high": 107999,
+      "max_high": 108000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11180,7 +11180,7 @@
       "est_net_gp": 49327866,
       "roi_pct": 5.83,
       "min_low": 423027661,
-      "max_high": 519000000,
+      "max_high": 519999999,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11207,7 +11207,7 @@
       "est_net_gp": 2342206,
       "roi_pct": 39.36,
       "min_low": 2975580,
-      "max_high": 2975580,
+      "max_high": 4274050,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11234,7 +11234,7 @@
       "est_net_gp": 2262831,
       "roi_pct": 38.02,
       "min_low": 1983720,
-      "max_high": 1983720,
+      "max_high": 2843557,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11261,7 +11261,7 @@
       "est_net_gp": 1691090,
       "roi_pct": 34.1,
       "min_low": 991860,
-      "max_high": 991860,
+      "max_high": 1237265,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11287,10 +11287,12 @@
       "floor_dist": "",
       "est_net_gp": 3650878,
       "roi_pct": 5.7,
-      "min_low": 2913911,
-      "max_high": 2913911,
-      "buy_hit": false,
-      "sell_hit": false
+      "min_low": 2911000,
+      "max_high": 3199000,
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 0.25,
+      "sell_hit_h": 0.25
     },
     {
       "ts": 1798682027,
@@ -11314,10 +11316,11 @@
       "floor_dist": "",
       "est_net_gp": 14319907,
       "roi_pct": 12.13,
-      "min_low": 29036,
-      "max_high": 29036,
-      "buy_hit": false,
-      "sell_hit": false
+      "min_low": 29007,
+      "max_high": 32148,
+      "buy_hit": true,
+      "sell_hit": false,
+      "buy_hit_h": 0.25
     },
     {
       "ts": 1798682027,
@@ -11341,10 +11344,12 @@
       "floor_dist": "",
       "est_net_gp": 9096360,
       "roi_pct": 30.27,
-      "min_low": 6013,
-      "max_high": 6013,
-      "buy_hit": false,
-      "sell_hit": false
+      "min_low": 6007,
+      "max_high": 9000,
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 0.25,
+      "sell_hit_h": 0.25
     },
     {
       "ts": 1798682027,
@@ -11368,10 +11373,12 @@
       "floor_dist": "",
       "est_net_gp": 7576560,
       "roi_pct": 15.68,
-      "min_low": 7806,
-      "max_high": 7806,
-      "buy_hit": false,
-      "sell_hit": false
+      "min_low": 7799,
+      "max_high": 10779,
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 0.25,
+      "sell_hit_h": 0.25
     },
     {
       "ts": 1798682027,
@@ -11395,10 +11402,11 @@
       "floor_dist": "",
       "est_net_gp": 8098398,
       "roi_pct": 12.45,
-      "min_low": 65065001,
-      "max_high": 65065001,
-      "buy_hit": false,
-      "sell_hit": false
+      "min_low": 65000001,
+      "max_high": 73899311,
+      "buy_hit": true,
+      "sell_hit": false,
+      "buy_hit_h": 0.25
     },
     {
       "ts": 1798682027,
@@ -11422,10 +11430,12 @@
       "floor_dist": "",
       "est_net_gp": 4493073,
       "roi_pct": 12.42,
-      "min_low": 12063110,
-      "max_high": 12063110,
-      "buy_hit": false,
-      "sell_hit": false
+      "min_low": 2001000,
+      "max_high": 13984693,
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 0.25,
+      "sell_hit_h": 0.25
     },
     {
       "ts": 1798682027,
@@ -11450,7 +11460,7 @@
       "est_net_gp": 32367854,
       "roi_pct": 18.77,
       "min_low": 86214929,
-      "max_high": 86214929,
+      "max_high": 102993000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11477,7 +11487,7 @@
       "est_net_gp": 61898254,
       "roi_pct": 8.5,
       "min_low": 363944120,
-      "max_high": 363944120,
+      "max_high": 449303000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11504,7 +11514,7 @@
       "est_net_gp": 28506004,
       "roi_pct": 8.5,
       "min_low": 167688318,
-      "max_high": 167688318,
+      "max_high": 227500000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11531,7 +11541,7 @@
       "est_net_gp": 7284590,
       "roi_pct": 6.69,
       "min_low": 11806,
-      "max_high": 11806,
+      "max_high": 13400,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11558,7 +11568,7 @@
       "est_net_gp": 49327866,
       "roi_pct": 5.83,
       "min_low": 423027661,
-      "max_high": 423027661,
+      "max_high": 519999999,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11585,7 +11595,7 @@
       "est_net_gp": 77940070,
       "roi_pct": 18.44,
       "min_low": 211346347,
-      "max_high": 211346347,
+      "max_high": 276900000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11612,7 +11622,7 @@
       "est_net_gp": 43722024,
       "roi_pct": 17.22,
       "min_low": 126947511,
-      "max_high": 126947511,
+      "max_high": 159180000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11639,7 +11649,7 @@
       "est_net_gp": 13006360,
       "roi_pct": 12.98,
       "min_low": 50105252,
-      "max_high": 50105252,
+      "max_high": 63900000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11666,7 +11676,7 @@
       "est_net_gp": 15330280,
       "roi_pct": 11.89,
       "min_low": 64468399,
-      "max_high": 64468399,
+      "max_high": 99887820,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11693,7 +11703,7 @@
       "est_net_gp": 7106717,
       "roi_pct": 8.26,
       "min_low": 86013764,
-      "max_high": 86013764,
+      "max_high": 154987507,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11720,7 +11730,7 @@
       "est_net_gp": 7493637,
       "roi_pct": 6.97,
       "min_low": 107445549,
-      "max_high": 107445549,
+      "max_high": 136299000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11747,7 +11757,7 @@
       "est_net_gp": 26820824,
       "roi_pct": 11.87,
       "min_low": 225917937,
-      "max_high": 225917937,
+      "max_high": 356999997,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11774,7 +11784,7 @@
       "est_net_gp": 31556328,
       "roi_pct": 9.76,
       "min_low": 107804990,
-      "max_high": 107804990,
+      "max_high": 129444000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11801,7 +11811,7 @@
       "est_net_gp": 14079168,
       "roi_pct": 29.19,
       "min_low": 12060003,
-      "max_high": 12060003,
+      "max_high": 19741349,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11828,7 +11838,7 @@
       "est_net_gp": 53189450,
       "roi_pct": 9.81,
       "min_low": 10842321,
-      "max_high": 10842321,
+      "max_high": 13225981,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11855,7 +11865,7 @@
       "est_net_gp": 71086732,
       "roi_pct": 5.82,
       "min_low": 610845873,
-      "max_high": 610845873,
+      "max_high": 663000000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11882,7 +11892,7 @@
       "est_net_gp": 18921606,
       "roi_pct": 63.39,
       "min_low": 904499,
-      "max_high": 904499,
+      "max_high": 2299000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11909,7 +11919,7 @@
       "est_net_gp": 4893042,
       "roi_pct": 28.71,
       "min_low": 4340,
-      "max_high": 4340,
+      "max_high": 9519,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11936,7 +11946,7 @@
       "est_net_gp": 13672608,
       "roi_pct": 44.59,
       "min_low": 26252,
-      "max_high": 26252,
+      "max_high": 45000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11963,7 +11973,7 @@
       "est_net_gp": 50617094,
       "roi_pct": 54.1,
       "min_low": 46779511,
-      "max_high": 46779511,
+      "max_high": 84670304,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11990,7 +12000,7 @@
       "est_net_gp": 52435005,
       "roi_pct": 21.2,
       "min_low": 29294,
-      "max_high": 29294,
+      "max_high": 40220,
       "buy_hit": false,
       "sell_hit": false
     }
