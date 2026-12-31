@@ -86,20 +86,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 38022789,
-    "created_ts": 1798598538,
-    "created_utc": "2026-12-30 02:42 UTC",
-    "fill_buy_price": 38022789,
-    "fill_buy_ts": 1798670348,
-    "item_id": 28597,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Crown of Seasons",
-    "status": "HOLDING",
-    "target_sell": 44999997,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 19500004,
     "created_ts": 1798598538,
     "created_utc": "2026-12-30 02:42 UTC",
@@ -562,5 +548,17 @@
     "status": "PENDING_BUY",
     "target_sell": 509000000,
     "tier": "DYE"
+  },
+  {
+    "bid": 38022789,
+    "created_ts": 1798685438,
+    "created_utc": "2026-12-31 02:50 UTC",
+    "item_id": 28597,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Crown of Seasons",
+    "status": "PENDING_BUY",
+    "target_sell": 44999997,
+    "tier": "SEASONAL_RARE"
   }
 ]
