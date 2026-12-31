@@ -1,25 +1,17 @@
 {
   "version": "5.3.4",
-  "last_run_utc": "2026-12-31 09:53 UTC",
+  "last_run_utc": "2026-12-31 10:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588133031095574641",
+  "urgent_dips": 0,
+  "live_board_message_id": "1588136805151150173",
   "live_board_message_ids": [
-    "1588133021603598368",
-    "1588133024179163229",
-    "1588133026380910635",
-    "1588133028876656651",
-    "1588133031095574641"
+    "1588136795403456648",
+    "1588136797874159760",
+    "1588136800319447143",
+    "1588136802764587039",
+    "1588136805151150173"
   ],
   "top_price_sigs": {
-    "Malevolent helm": {
-      "sig": "12088794:14107500",
-      "since": 1798710812
-    },
-    "Ripper Demon scroll (Death From Above)": {
-      "sig": "3208:4188",
-      "since": 1798708109
-    },
     "Dark Facet of Luck": {
       "sig": "363944120:402952292",
       "since": 1798703610
@@ -31,6 +23,14 @@
     "Zombie walk override token": {
       "sig": "206987137:272249317",
       "since": 1798703610
+    },
+    "Robe top of the First Necromancer": {
+      "sig": "167688318:185654408",
+      "since": 1798711712
+    },
+    "Omni guard": {
+      "sig": "211346347:255424879",
+      "since": 1798711712
     }
   }
 }

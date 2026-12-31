@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798711712,2026-12-31 10:08 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `736` (yours `815` | ⏱️ 10m). Edit Sell → `735` | New Net **2.90M** (+25.0%)
+1798711712,2026-12-31 10:08 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 3m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
+1798711712,2026-12-31 10:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 6m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798710812,2026-12-31 09:53 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4140 | Net +3.71M (28.0%) | Vol 338.4k/d | Reb 100%"
 1798710812,2026-12-31 09:53 UTC,ARB_ALERT,Malevolent helm (⚡ INSTANT ARB),P2P,"Comps IB 12,088,794 (14x Malevolent energy@IB `833k` / IS `838k` ⚠️inv *(save 0 slow)* (Vol `3,477/d` · Lim `100` · `34.8x lim/d` · ⏱️ 2m) + 1x Reinforcing plate@IB `421k` / IS `410k` *(save 11k slow)* (Vol `84/d` · Lim `10` · `8.4x lim/d` · ⏱️ 3m)) -> Finished Spread IS 13,881,555 / IB 14,250,000 | Qty 3 | Net +5.21M (14.4%) | Vol 22/d"
 1798710812,2026-12-31 09:53 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `736` (yours `815` | ⏱️ 3m). Edit Sell → `735` | New Net **2.90M** (+25.0%)
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798697310,2026-12-31 06:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 5m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798697310,2026-12-31 06:08 UTC,OFFER_PRICE_DROPPING,Zamorak godsword,P2P,"[Main 6] Price dropping (-18.2% below your 1,020,559 cost | Live IS 835,000 / IB 1,747,000 | Vol 189/d) — hold or cut losses?"
 1798697310,2026-12-31 06:08 UTC,OFFER_PRICE_DROPPING,Robes of subjugation set,P2P,"[Main 8] Price dropping (-15.8% below your 12,556,392 cost | Live IS 10,577,781 / IB 17,250,000 | Vol 49/d) — hold or cut losses?"
-1798696412,2026-12-31 05:53 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
-1798696412,2026-12-31 05:53 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 3,208 -> Fast 4,188 / Greedy 4,542 | Qty 4998 | Net +4.48M (28.0%) | Vol 338.4k/d | Reb 100%"
-1798696412,2026-12-31 05:53 UTC,HIGH_TICKET_DIP,Blood of Orcus,P2P,"Bid 6,076 -> Fast 6,949 / Greedy 7,595 | Qty 4768 | Net +3.50M (12.1%) | Vol 101.7k/d | Reb 100%"
