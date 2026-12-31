@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.4"
+VERSION = "5.3.5"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -93,6 +93,7 @@ SELF_GRADE_PATH = DATA_DIR / "self_grade_ledger.json"
 THIN_BOOK_STATE_PATH = DATA_DIR / "thin_book_state.json"
 OUTCOMES_STATE_PATH = DATA_DIR / "call_outcomes_pending.json"
 NEWS_CACHE_PATH = DATA_DIR / "news_cache.json"
+CST_HEATMAP_PATH = DATA_DIR / "cst_2h_heatmap.json"
 
 # Output CSVs (kept in repo root for Google Sheet Apps Script / IMPORTDATA)
 DASHBOARD_CSV = ROOT_DIR / "dashboard.csv"
@@ -1589,6 +1590,212 @@ def build_weekly_learning_digest(now_cst: str, regime_info: Dict[str, Any], bl_c
         f"• **Shadow-Blocked Traps Avoided:** `{sh_avoided}/{len(shadow)}` ({sh_pct:.0f}% would have failed) | **14d Blacklist:** `{bl_count}` items\n"
         f"• **Market Weather:** `{regime_info.get('regime')}` | Strongest Sector: `{regime_info.get('top_sector')}` | Weakest: `{regime_info.get('weak_sector')}`"
     )
+
+CST_2H_BLOCKS = [f"{h:02d}-{h+2:02d}" for h in range(0, 24, 2)]
+
+
+def _cst_2h_block(hour_cst: int) -> str:
+    b = (int(hour_cst) // 2) * 2
+    return f"{b:02d}-{b+2:02d}"
+
+
+def rebuild_live_scorecard_and_learning_report(now_str: str) -> Dict[str, Any]:
+    """v5.3.5: Rebuild scorecard.csv & learning_report.csv live from call_outcomes.csv.
+
+    Fixes legacy frozen v4.x files that reported 0.0% WR and flagged profitable items as DEMOTED.
+    """
+    sc_headers = [
+        "Updated_UTC", "Item_Name", "Lane", "Sector", "Signals",
+        "Buy_Fills_48h", "Sell_Wins_48h", "Fill_Rate_Pct", "Win_Rate_Pct",
+        "Avg_Est_ROI_Pct", "Avg_Sim_GP_SlotHr", "Avg_Max_DD_Pct", "Status",
+    ]
+    lr_headers = [
+        "Updated_UTC", "Group_Type", "Bucket", "Signals", "Shadow_Blocked",
+        "Buy_Hit_6h_Pct", "Sell_Hit_6h_Pct", "Buy_Hit_24h_Pct", "Sell_Hit_24h_Pct",
+        "Buy_Hit_48h_Pct", "Sell_Hit_48h_Pct", "Avg_Est_ROI_Pct",
+        "Avg_Sim_GP_SlotHr", "Avg_Max_DD_Pct",
+    ]
+    if not CALL_OUTCOMES_CSV.exists():
+        write_csv(SCORECARD_CSV, sc_headers, [])
+        write_csv(LEARNING_REPORT_CSV, lr_headers, [])
+        return {"items": 0, "buckets": 0, "shadow_n": 0}
+
+    rows: List[Dict[str, str]] = []
+    with CALL_OUTCOMES_CSV.open("r", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append(r)
+
+    # 1) Item-level scorecard (active non-shadow calls)
+    item_buckets: Dict[Tuple[str, str, str], List[Dict[str, str]]] = {}
+    for r in rows:
+        if r.get("Shadow_Blocked") == "YES":
+            continue
+        key = (str(r.get("Item_Name") or ""), str(r.get("Lane") or "OTHER"), str(r.get("Sector") or "OTHER"))
+        item_buckets.setdefault(key, []).append(r)
+
+    sc_rows: List[List[Any]] = []
+    for (nm, ln, sec), grp in item_buckets.items():
+        n = len(grp)
+        buys = sum(1 for r in grp if r.get("Buy_Hit_48h") == "1")
+        wins = sum(1 for r in grp if r.get("Sell_Hit_48h") == "1")
+        fill_pct = round(buys / max(1, n) * 100.0, 1)
+        wr_pct = round(wins / max(1, buys) * 100.0, 1) if buys > 0 else round(wins / max(1, n) * 100.0, 1)
+        avg_roi = round(sum(float(r.get("Est_Net_ROI_Pct") or 0) for r in grp) / max(1, n), 2)
+        avg_gphr = round(sum(float(r.get("Realized_Sim_GP_SlotHr") or 0) for r in grp) / max(1, n), 0)
+        avg_dd = round(sum(float(r.get("Max_Drawdown_Pct") or 0) for r in grp) / max(1, n), 2)
+        if n >= 3 and wr_pct >= 65.0 and avg_gphr > 0:
+            status = "PROMOTED"
+        elif n >= 3 and buys >= 2 and wr_pct < 35.0:
+            status = "DEMOTED"
+        else:
+            status = "CALIBRATING"
+        sc_rows.append([
+            now_str, nm, ln, sec, n, buys, wins, fill_pct, wr_pct,
+            avg_roi, int(avg_gphr), avg_dd, status,
+        ])
+    sc_rows.sort(key=lambda x: (x[10], x[8], x[4]), reverse=True)
+    write_csv(SCORECARD_CSV, sc_headers, sc_rows)
+
+    # 2) Bucket-level learning report (by Lane, Sector, and Shadow_Blocked)
+    def _agg_bucket(gtype: str, bname: str, grp: List[Dict[str, str]], is_sh: str) -> List[Any]:
+        n = len(grp)
+        b6 = round(sum(1 for r in grp if r.get("Buy_Hit_6h") == "1") / max(1, n) * 100.0, 1)
+        s6 = round(sum(1 for r in grp if r.get("Sell_Hit_6h") == "1") / max(1, n) * 100.0, 1)
+        b24 = round(sum(1 for r in grp if r.get("Buy_Hit_24h") == "1") / max(1, n) * 100.0, 1)
+        s24 = round(sum(1 for r in grp if r.get("Sell_Hit_24h") == "1") / max(1, n) * 100.0, 1)
+        b48 = round(sum(1 for r in grp if r.get("Buy_Hit_48h") == "1") / max(1, n) * 100.0, 1)
+        s48 = round(sum(1 for r in grp if r.get("Sell_Hit_48h") == "1") / max(1, n) * 100.0, 1)
+        aroi = round(sum(float(r.get("Est_Net_ROI_Pct") or 0) for r in grp) / max(1, n), 2)
+        agp = int(round(sum(float(r.get("Realized_Sim_GP_SlotHr") or 0) for r in grp) / max(1, n), 0))
+        add = round(sum(float(r.get("Max_Drawdown_Pct") or 0) for r in grp) / max(1, n), 2)
+        return [now_str, gtype, bname, n, is_sh, b6, s6, b24, s24, b48, s48, aroi, agp, add]
+
+    active_rows = [r for r in rows if r.get("Shadow_Blocked") != "YES"]
+    shadow_rows = [r for r in rows if r.get("Shadow_Blocked") == "YES"]
+    lr_rows: List[List[Any]] = []
+
+    by_lane: Dict[str, List[Dict[str, str]]] = {}
+    by_sec: Dict[str, List[Dict[str, str]]] = {}
+    for r in active_rows:
+        by_lane.setdefault(str(r.get("Lane") or "OTHER"), []).append(r)
+        by_sec.setdefault(str(r.get("Sector") or "OTHER"), []).append(r)
+
+    for ln, grp in sorted(by_lane.items()):
+        lr_rows.append(_agg_bucket("LANE", ln, grp, "NO"))
+    for sec, grp in sorted(by_sec.items()):
+        lr_rows.append(_agg_bucket("SECTOR", sec, grp, "NO"))
+    if shadow_rows:
+        lr_rows.append(_agg_bucket("SHADOW_AUDIT", "ALL_BLOCKED", shadow_rows, "YES"))
+        by_reason: Dict[str, List[Dict[str, str]]] = {}
+        for r in shadow_rows:
+            rsn = str(r.get("Block_Reason") or "BLOCKED").split("(")[0].strip()
+            by_reason.setdefault(rsn, []).append(r)
+        for rsn, grp in sorted(by_reason.items()):
+            lr_rows.append(_agg_bucket("SHADOW_REASON", rsn, grp, "YES"))
+
+    write_csv(LEARNING_REPORT_CSV, lr_headers, lr_rows)
+    return {"items": len(sc_rows), "buckets": len(lr_rows), "shadow_n": len(shadow_rows)}
+
+
+def update_cst_2h_heatmap(
+    now_ts: int,
+    now_utc: dt.datetime,
+    latest: Dict[str, Any],
+    h1: Dict[str, Any],
+) -> Dict[str, Any]:
+    """v5.3.5: Track 2-hour CST volume & fill-velocity heatmap in data/cst_2h_heatmap.json."""
+    _tz_chi = ZoneInfo("America/Chicago") if ZoneInfo is not None else dt.timezone(dt.timedelta(hours=-6))
+    cst_now = now_utc.astimezone(_tz_chi)
+    curr_blk = _cst_2h_block(cst_now.hour)
+    hm = load_json(CST_HEATMAP_PATH, {"blocks": {}})
+    blocks: Dict[str, Dict[str, Any]] = hm.setdefault("blocks", {})
+    for b in CST_2H_BLOCKS:
+        blocks.setdefault(b, {"samples": 0, "avg_fresh_15m": 0.0, "avg_h1_vol": 0.0})
+
+    # Live 15m fresh prints & aggregate 1h volume across RS3 GE
+    fresh_15m = 0
+    for rec in latest.values():
+        if not isinstance(rec, dict):
+            continue
+        ht = int(rec.get("highTime") or 0)
+        lt = int(rec.get("lowTime") or 0)
+        if (now_ts - max(ht, lt)) <= 900:
+            fresh_15m += 1
+    tot_h1_vol = 0
+    for rec in h1.values():
+        if isinstance(rec, dict):
+            tot_h1_vol += int((rec.get("highPriceVolume") or 0) + (rec.get("lowPriceVolume") or 0))
+
+    # Rolling mean update per 2h CST block
+    cb = blocks[curr_blk]
+    n_prev = int(cb.get("samples", 0))
+    n_new = min(n_prev + 1, 200)  # cap smoothing window so regime shifts adapt
+    cb["samples"] = n_prev + 1
+    cb["avg_fresh_15m"] = round(((float(cb.get("avg_fresh_15m", 0.0)) * (n_new - 1)) + fresh_15m) / n_new, 1)
+    cb["avg_h1_vol"] = round(((float(cb.get("avg_h1_vol", 0.0)) * (n_new - 1)) + tot_h1_vol) / n_new, 0)
+
+    # Overlay fill-velocity from call_outcomes.csv by 2h CST block
+    fill_map: Dict[str, Dict[str, Any]] = {
+        b: {"signals": 0, "buy_6h": 0, "sell_24h": 0, "sell_48h": 0, "gphr_sum": 0.0}
+        for b in CST_2H_BLOCKS
+    }
+    if CALL_OUTCOMES_CSV.exists():
+        with CALL_OUTCOMES_CSV.open("r", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("Shadow_Blocked") == "YES":
+                    continue
+                try:
+                    blk = _cst_2h_block(int(float(r.get("CST_Hour") or 0)))
+                except Exception:
+                    continue
+                fm = fill_map[blk]
+                fm["signals"] += 1
+                if r.get("Buy_Hit_6h") == "1":
+                    fm["buy_6h"] += 1
+                if r.get("Sell_Hit_24h") == "1":
+                    fm["sell_24h"] += 1
+                if r.get("Sell_Hit_48h") == "1":
+                    fm["sell_48h"] += 1
+                fm["gphr_sum"] += float(r.get("Realized_Sim_GP_SlotHr") or 0)
+
+    for b in CST_2H_BLOCKS:
+        fm = fill_map[b]
+        s = fm["signals"]
+        blocks[b]["outcome_signals"] = s
+        blocks[b]["buy_6h_pct"] = round(fm["buy_6h"] / max(1, s) * 100.0, 1) if s else 0.0
+        blocks[b]["sell_24h_pct"] = round(fm["sell_24h"] / max(1, s) * 100.0, 1) if s else 0.0
+        blocks[b]["sell_48h_pct"] = round(fm["sell_48h"] / max(1, s) * 100.0, 1) if s else 0.0
+        blocks[b]["avg_sim_gp_slot_hr"] = round(fm["gphr_sum"] / max(1, s), 0) if s else 0.0
+
+    # Determine PEAK / NORMAL / SLOW window from fresh_15m activity across observed blocks
+    observed = [b for b in CST_2H_BLOCKS if int(blocks[b].get("samples", 0)) > 0]
+    if len(observed) >= 4:
+        avg_fresh = sum(float(blocks[b]["avg_fresh_15m"]) for b in observed) / len(observed)
+        mult = float(blocks[curr_blk]["avg_fresh_15m"]) / max(1.0, avg_fresh)
+        if mult >= 1.20:
+            badge = "🔥 PEAK WINDOW"
+        elif mult <= 0.80:
+            badge = "🌙 SLOW WINDOW"
+        else:
+            badge = "⚖️ NORMAL WINDOW"
+        ranked = sorted(observed, key=lambda b: float(blocks[b]["avg_fresh_15m"]), reverse=True)
+        peak_blocks = ranked[:3]
+        slow_blocks = ranked[-3:]
+    else:
+        mult = 1.0
+        badge = "⏱️ CALIBRATING"
+        peak_blocks = []
+        slow_blocks = []
+
+    hm["updated_utc"] = now_utc.strftime("%Y-%m-%d %H:%M UTC")
+    hm["current_block_2h_cst"] = curr_blk
+    hm["current_window_badge"] = badge
+    hm["current_activity_mult"] = round(mult, 2)
+    hm["peak_blocks_cst"] = peak_blocks
+    hm["slow_blocks_cst"] = slow_blocks
+    save_json(CST_HEATMAP_PATH, hm)
+    return hm
+
 
 
 def can_send_push_alert(
@@ -6427,9 +6634,19 @@ def main() -> None:
             main_recs=_main_recs, f2p_recs=_f2p_recs, cfg=cfg, compact_action_only=True,
         )
 
-        # v5.1.0 Multi-Horizon Outcome Tracker + Shadow-Grader (logs active & blocked calls to call_outcomes.csv)
+        # v5.3.5 Multi-Horizon Outcome Tracker + Shadow-Grader (includes top 40 active + up to 15 ⛔ blocked calls)
         _out_snaps: List[Dict[str, Any]] = []
-        for _rr in radar_rows[:40]:
+        _radar_for_outcomes = list(radar_rows[:40])
+        _seen_out_nms = {str(_r[3]).lower() for _r in _radar_for_outcomes}
+        _shadow_added = 0
+        for _rr_blk in radar_rows[40:]:
+            if str(_rr_blk[1]).startswith("⛔") and str(_rr_blk[3]).lower() not in _seen_out_nms:
+                _radar_for_outcomes.append(_rr_blk)
+                _seen_out_nms.add(str(_rr_blk[3]).lower())
+                _shadow_added += 1
+                if _shadow_added >= 15:
+                    break
+        for _rr in _radar_for_outcomes:
             _r_sig = str(_rr[1])
             _r_nm = str(_rr[3])
             _r_id = _board_n2id.get(_r_nm.lower(), 0)
@@ -6467,6 +6684,8 @@ def main() -> None:
                 "roi_pct": float(parse_num(str(_fr[9]).replace("%", ""), 0.0)) / 100.0,
             })
         _out_stats = update_call_outcomes(now_ts, now_utc, now_str, _out_snaps, latest, h1, regime_info, news_tag)
+        _lr_stats = rebuild_live_scorecard_and_learning_report(now_str)
+        _cst_hm = update_cst_2h_heatmap(now_ts, now_utc, latest, h1)
 
         # Weekly Sunday Learning Digest (Sunday ~8:00 PM CST / Monday 02:00 UTC, silent)
         if now_utc.weekday() == 0 and now_utc.hour == 2 and now_utc.minute < 15:
@@ -6487,9 +6706,10 @@ def main() -> None:
             if regime_info.get("feed_stale")
             else f"**Weather:** `{regime_info['regime']}` (`{regime_info['breadth_below_pct']:.0f}%` <30d med)"
         )
+        _win_badge = f"{_cst_hm.get('current_window_badge', '⏱️ CALIBRATING')} (`{_cst_hm.get('current_block_2h_cst', '')} CST` · `{_cst_hm.get('current_activity_mult', 1.0):.2f}x`)"
         telemetry_desc = (
             f"🟢 **Updated:** `{now_cst}` | {reg_badge}\n"
-            f"{bag_hdr} | **Realized Net:** `{'+' if real_net >= 0 else ''}{fmt_gp(real_net)}`"
+            f"**Window:** {_win_badge} | {bag_hdr} | **Realized Net:** `{'+' if real_net >= 0 else ''}{fmt_gp(real_net)}`"
         )
 
         desk_fields: List[Dict[str, Any]] = [
