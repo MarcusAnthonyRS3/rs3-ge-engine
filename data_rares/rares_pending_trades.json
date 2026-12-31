@@ -541,12 +541,26 @@
     "bid": 490111112,
     "created_ts": 1798681840,
     "created_utc": "2026-12-31 01:50 UTC",
+    "fill_buy_price": 490111112,
+    "fill_buy_ts": 1798683774,
     "item_id": 41887,
     "lane": "DYE_MOMENTUM",
     "max_hold_h": 96.0,
     "name": "Ice dye",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 508999999,
+    "tier": "DYE"
+  },
+  {
+    "bid": 472333667,
+    "created_ts": 1798683886,
+    "created_utc": "2026-12-31 02:24 UTC",
+    "item_id": 41887,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Ice dye",
+    "status": "PENDING_BUY",
+    "target_sell": 509000000,
     "tier": "DYE"
   }
 ]
