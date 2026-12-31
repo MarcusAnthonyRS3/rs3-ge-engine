@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798712611,2026-12-31 10:23 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `736` (yours `815` | ⏱️ 9m). Edit Sell → `735` | New Net **2.90M** (+25.0%)
+1798712611,2026-12-31 10:23 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 3m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
+1798712611,2026-12-31 10:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 2m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798712130,2026-12-31 10:15 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `736` (yours `815` | ⏱️ 1m). Edit Sell → `735` | New Net **2.90M** (+25.0%)
 1798712130,2026-12-31 10:15 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 3m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
 1798712130,2026-12-31 10:15 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 4m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798697786,2026-12-31 06:16 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
 1798697786,2026-12-31 06:16 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,999` (yours `24,199` | ⏱️ 5m). Edit Sell → `23,998`"
 1798697786,2026-12-31 06:16 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 13m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
-1798697786,2026-12-31 06:16 UTC,OFFER_PRICE_DROPPING,Robes of subjugation set,P2P,"[Main 8] Price dropping (-15.8% below your 12,556,392 cost | Live IS 10,577,781 / IB 17,250,000 | Vol 49/d) — hold or cut losses?"
-1798697310,2026-12-31 06:08 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
-1798697310,2026-12-31 06:08 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,999` (yours `24,199` | ⏱️ 12m). Edit Sell → `23,998`"
