@@ -536,5 +536,17 @@
     "status": "HOLDING",
     "target_sell": 34889999,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 490111112,
+    "created_ts": 1798681840,
+    "created_utc": "2026-12-31 01:50 UTC",
+    "item_id": 41887,
+    "lane": "DYE_MOMENTUM",
+    "max_hold_h": 96.0,
+    "name": "Ice dye",
+    "status": "PENDING_BUY",
+    "target_sell": 508999999,
+    "tier": "DYE"
   }
 ]
