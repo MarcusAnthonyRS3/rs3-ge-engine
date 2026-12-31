@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798761462,2026-12-31 23:57 UTC,HIGH_TICKET_DIP,Elite tectonic mask,P2P,"Bid 25,581,110 -> Fast 29,547,067 / Greedy 32,688,857 | Qty 2 | Net +6.75M (13.2%) | Vol 32/d | Reb 100%"
+1798761462,2026-12-31 23:57 UTC,HIGH_TICKET_DIP,Bandos armour set,P2P,"Bid 3,178,303 -> Fast 5,835,787 / Greedy 6,176,977 | Qty 2 | Net +5.08M (79.9%) | Vol 39/d | Reb 86%"
+1798761490,2026-12-31 23:57 UTC,FLASH_DUMP,Sanguine spines,P2P,"Dropped -82.8% vs 1h avg | Est Exit 2,931 (IB 2,931) | Low 500 (1h avg 2,905) | Est +4.74M (~1,999 fill of 9,998 lim) | Vol 38.4k/d"
 1798761206,2026-12-31 23:53 UTC,HIGH_TICKET_DIP,Elite tectonic mask,P2P,"Bid 25,581,110 -> Fast 29,547,067 / Greedy 32,688,857 | Qty 2 | Net +6.75M (13.2%) | Vol 32/d | Reb 100%"
 1798761208,2026-12-31 23:53 UTC,FLASH_DUMP,Sanguine spines,P2P,"Dropped -82.8% vs 1h avg | Est Exit 2,931 (IB 2,931) | Low 500 (1h avg 2,905) | Est +4.74M (~1,999 fill of 9,998 lim) | Vol 38.4k/d"
 1798760310,2026-12-31 23:38 UTC,FLASH_DUMP,Sanguine spines,P2P,"Dropped -82.8% vs 1h avg | Est Exit 2,931 (IB 2,931) | Low 500 (1h avg 2,905) | Est +4.74M (~1,999 fill of 9,998 lim) | Vol 38.4k/d"
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798748622,2026-12-31 20:23 UTC,HIGH_TICKET_DIP,Dark Shard of Leng,P2P,"Bid 569,487,565 -> Fast 614,919,206 / Greedy 671,806,426 | Qty 2 | Net +66.27M (5.8%) | Vol 39/d | Reb 80%"
 1798748622,2026-12-31 20:23 UTC,HIGH_TICKET_DIP,Tectonic energy,P2P,"Bid 367,272 -> Fast 493,523 / Greedy 540,697 | Qty 88 | Net +10.24M (31.7%) | Vol 4,336/d | Reb 100%"
 1798748622,2026-12-31 20:23 UTC,OFFER_CANCEL_BUY,Greater Sonic Wave ability codex,P2P,"[Main 3] Market ran +60.8% above dip bid (IS `7,158,484` vs yours `2,804,145` | Vol 36/d) — cancel & redeploy"
-1798748622,2026-12-31 20:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `3,639` (yours `3,689` | ⏱️ 2m). Edit Sell → `3,638` | New Net **40.44M** (+29.4%)"
-1798747712,2026-12-31 20:08 UTC,HIGH_TICKET_DIP,Dark Shard of Leng,P2P,"Bid 569,487,565 -> Fast 614,919,206 / Greedy 671,806,426 | Qty 2 | Net +66.27M (5.8%) | Vol 39/d | Reb 80%"
-1798747712,2026-12-31 20:08 UTC,OFFER_CANCEL_BUY,Greater Sonic Wave ability codex,P2P,"[Main 3] Market ran +60.8% above dip bid (IS `7,158,484` vs yours `2,804,145` | Vol 36/d) — cancel & redeploy"
