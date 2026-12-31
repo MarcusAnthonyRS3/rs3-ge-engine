@@ -1,28 +1,20 @@
 {
   "version": "5.3.4",
-  "last_run_utc": "2026-12-31 11:53 UTC",
+  "last_run_utc": "2026-12-31 12:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588163234509357087",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588166993729814680",
   "live_board_message_ids": [
-    "1588163223574806616",
-    "1588163226808619050",
-    "1588163229228601408",
-    "1588163231720018032",
-    "1588163234509357087"
+    "1588166982883217484",
+    "1588166985966026855",
+    "1588166988205924483",
+    "1588166990592217150",
+    "1588166993729814680"
   ],
   "top_price_sigs": {
-    "Anima Core body of Zaros": {
-      "sig": "7174912:8018998",
-      "since": 1798717111
-    },
-    "Anima Core body of Sliske": {
-      "sig": "8124444:9157498",
-      "since": 1798717656
-    },
     "Armadyl armour set (Pack)": {
-      "sig": "13570980:17721000",
-      "since": 1798716231
+      "sig": "13757298:17806140",
+      "since": 1798718909
     },
     "Whopper-baiting scrimshaw": {
       "sig": "1523010:2639803",
@@ -31,6 +23,14 @@
     "Luck of the dwarves": {
       "sig": "40001921:42045300",
       "since": 1798718013
+    },
+    "Dark Facet of Luck": {
+      "sig": "363948432:402952292",
+      "since": 1798718909
+    },
+    "Robe bottom of Tumeken's resplendence": {
+      "sig": "424656336:471328946",
+      "since": 1798718909
     }
   }
 }
