@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.0"
+VERSION = "5.3.1"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1741,6 +1741,24 @@ def _parse_utc_ts_loose(raw: str) -> Optional[int]:
     return None
 
 
+def _extract_potion_base(name: str) -> str:
+    """Normalize a potion/flask/decant ARB label to its canonical base name (e.g. 'super strength') or '' if not a potion."""
+    s = str(name or "").strip().lower()
+    if not s:
+        return ""
+    if not (re.search(r"\(\d\)", s) or "flask" in s or "→" in s or "->" in s or "potion" in s):
+        return ""
+    s = re.sub(r"\[.*?\]", "", s)  # strip [3->4 ARB] tags
+    s = re.sub(r"\s*\(\d\)\s*\+\s*flask\s*(?:→|->)\s*\(\d\)", "", s)
+    s = re.sub(r"\s*\(\d\)\s*(?:→|->)\s*\(\d\)", "", s)
+    s = re.sub(r"\s*flask\s*\(\d\)", "", s)
+    s = re.sub(r"\s*\(\d\)", "", s)
+    s = re.sub(r"\s*flask\b", "", s)
+    s = re.sub(r"\s*potion\b", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
 def update_4h_buy_limit_locks(
     active_offer_rows: List[Dict[str, str]],
     real_trades: List[Dict[str, str]],
@@ -1763,6 +1781,13 @@ def update_4h_buy_limit_locks(
         "anima core body of zaros": 10,
         "anima core helm of zaros": 10,
         "anima core legs of zaros": 10,
+        "anima core body of seren": 10,
+        "anima core helm of seren": 10,
+        "anima core legs of seren": 10,
+        "zamorak godsword": 10,
+        "armadyl godsword": 10,
+        "bandos godsword": 10,
+        "saradomin godsword": 10,
         "essence of finality amulet": 2,
         "brooch of the gods": 2,
     }
@@ -1841,8 +1866,35 @@ def update_4h_buy_limit_locks(
             locked.add(nm)
             unlock_ts_map[nm] = earliest_ts_4h.get(nm, now_ts) + 14400
 
+    # v5.3.1: Shared Godsword 4h buy-limit family (all hilts, blades, shards, and assembled godswords share 10/4h)
+    _gs_family = {
+        "godsword blade", "godsword shard 1", "godsword shard 2", "godsword shard 3",
+        "armadyl hilt", "bandos hilt", "saradomin hilt", "zamorak hilt",
+        "armadyl godsword", "bandos godsword", "saradomin godsword", "zamorak godsword",
+    }
+    _gs_qty = sum(q for n, q in qty_4h.items() if n in _gs_family)
+    if _gs_qty >= 10:
+        _gs_ts = min((earliest_ts_4h[n] for n in qty_4h if n in _gs_family and n in earliest_ts_4h), default=now_ts)
+        for _gn in _gs_family:
+            locked.add(_gn)
+            unlock_ts_map[_gn] = _gs_ts + 14400
+
+    # v5.3.1: Potion / Flask ARB 4h cooldown — any recent (<4h) potion buy/sell/closed ARB suppresses
+    # redundant re-recommendations of that potion base (whether full 2,500 limit or partial IB-book sweep).
+    decant_cooldown_bases: Dict[str, int] = {}
+    for e in events:
+        ets = int(e.get("ts", 0))
+        if (now_ts - ets) >= 14400:
+            continue
+        pbase = _extract_potion_base(str(e.get("name", "")))
+        if pbase and pbase != "potion":
+            u_ts = ets + 14400
+            if pbase not in decant_cooldown_bases or u_ts > decant_cooldown_bases[pbase]:
+                decant_cooldown_bases[pbase] = u_ts
+
     alert_state["buy_limit_locks"] = sorted(locked)
     alert_state["buy_limit_unlock_ts"] = unlock_ts_map
+    alert_state["decant_cooldown_bases"] = decant_cooldown_bases
     return locked
 
 
@@ -5811,10 +5863,18 @@ def main() -> None:
                 )
                 flip_items.append((win_pct, f_net, str(fr[2]), line))
 
+        _dec_cooldown_map: Dict[str, int] = dict(alert_state.get("decant_cooldown_bases") or {})
         dec_items: List[Tuple[int, int, str, str]] = []
+        _suppressed_dec_bases: Dict[str, int] = {}
         for dr in decant_rows:
             d_net = int(parse_num(dr[7], 0))
             if d_net >= 500_000:
+                _d_base = _extract_potion_base(str(dr[1]))
+                if _d_base and _d_base in _dec_cooldown_map and _dec_cooldown_map[_d_base] > now_ts:
+                    _suppressed_dec_bases[_d_base] = _dec_cooldown_map[_d_base]
+                    continue
+                if _norm_ge_item_name(str(dr[1])) in buy_limit_locked_names:
+                    continue
                 d_vol = dr[11] if len(dr) > 11 else "N/A"
                 step_desc = dr[13] if len(dr) > 13 and dr[13] else f"Buy `{int(parse_num(dr[2])):,}` ×{int(parse_num(dr[4], 0)):,} → `{dr[10]}`"
                 win_pct = int(parse_num(dr[14], 75)) if len(dr) > 14 else 75
@@ -5967,7 +6027,11 @@ def main() -> None:
         top3_lines: List[str] = []
         _main_recs: List[str] = []
         _f2p_recs: List[str] = []
-        _all_arbs = sorted(arb_items + recipe_items + dec_items, key=lambda x: (x[0], x[1]), reverse=True)
+        _all_arbs = sorted(
+            [x for x in (arb_items + recipe_items) if _norm_ge_item_name(x[2]) not in buy_limit_locked_names] + dec_items,
+            key=lambda x: (x[0], x[1]),
+            reverse=True,
+        )
         _inst_arbs = [x for x in _all_arbs if x[0] >= 85] or _all_arbs
         lane1_val = "None qualifying right now."
         if _inst_arbs:
@@ -6272,21 +6336,20 @@ def main() -> None:
                 })
             return out_boards
 
-        # 1) Set / Assembly / Godsword / Dust ARBs — full details per item
+        # 1) Set / Assembly / Godsword / Dust ARBs — full details per item (suppress recently executed / 4h-locked ARBs)
         _arb_menu_cands: List[Tuple[int, int, int, str, str]] = []  # (is_prio_ready, win_pct, net_gp, field_name, field_val)
+        _suppressed_arb_locks: Dict[str, int] = {}
         for _aw, _an, _anm, _atxt in (arb_items + recipe_items):
             _anorm = _norm_ge_item_name(_anm)
             _is_prio = any(_pk in _anorm for _pk in _repeatable_priority)
             _is_locked = _anorm in buy_limit_locked_names
-            _prefix = ""
-            if _is_prio and not _is_locked:
-                _prefix = "🔥 READY · "
-            elif _is_locked:
-                _rem_s = max(0, int(_unlock_ts_map.get(_anorm, now_ts + 3600)) - now_ts)
-                _prefix = f"⏳ {_rem_s // 3600}h {(_rem_s % 3600) // 60}m · "
+            if _is_locked:
+                _suppressed_arb_locks[_anorm] = int(_unlock_ts_map.get(_anorm, now_ts + 3600))
+                continue
+            _prefix = "🔥 READY · " if _is_prio else ""
             _fname = f"{_prefix}{_anm} (+{fmt_gp(_an)}/ea | ~{_aw}% Win)"[:250]
             _fval = _safe_truncate_md(_link_bold_items_in_text(_atxt, _board_n2id), 1000)
-            _arb_menu_cands.append((1 if (_is_prio and not _is_locked) else 0, _aw, _an, _fname, _fval))
+            _arb_menu_cands.append((1 if _is_prio else 0, _aw, _an, _fname, _fval))
 
         _arb_menu_cands.sort(key=lambda x: (x[0], x[2], x[1]), reverse=True)
         _arb_fields: List[Dict[str, Any]] = [
@@ -6294,26 +6357,38 @@ def main() -> None:
             for x in _arb_menu_cands[:10]
         ]
 
-        # Append cooldown notice for any locked repeatable priority arbs not already shown
-        _locked_notes: List[str] = []
+        # Append compact cooldown notice for any 4h-locked ARBs (repeatable priority + suppressed live ARBs)
         for _pk in sorted(_repeatable_priority):
-            if _pk in buy_limit_locked_names and not any(_pk in f["name"].lower() for f in _arb_fields):
-                _rem_s = max(0, int(_unlock_ts_map.get(_pk, now_ts + 3600)) - now_ts)
-                _locked_notes.append(f"• ⏳ **{_pk.title()}** — resets in ~`{_rem_s // 3600}h {(_rem_s % 3600) // 60}m`")
+            if _pk in buy_limit_locked_names and _pk not in _suppressed_arb_locks:
+                _suppressed_arb_locks[_pk] = int(_unlock_ts_map.get(_pk, now_ts + 3600))
+        _locked_notes: List[str] = []
+        for _lk_nm, _lk_uts in sorted(_suppressed_arb_locks.items()):
+            _rem_s = max(0, _lk_uts - now_ts)
+            _locked_notes.append(f"• ⏳ **{_lk_nm.title()}** — resets in ~`{_rem_s // 3600}h {(_rem_s % 3600) // 60}m`")
         if _locked_notes:
             _arb_fields.append({
-                "name": "⏳ On 4-Hour Buy-Limit Cooldown",
+                "name": "⏳ Cooldown-Hidden (4h Buy Limit)",
                 "value": _safe_truncate_md("\n".join(_locked_notes), 1000),
                 "inline": False,
             })
 
-        # 2) Potion & Flask Decant ARBs — full step-by-step details per item
+        # 2) Potion & Flask Decant ARBs — full step-by-step details per item (excluding recently executed / IB-exhausted bases)
         _dec_sorted = sorted(dec_items, key=lambda x: x[1], reverse=True)
         _dec_fields: List[Dict[str, Any]] = []
         for _dw, _dn, _dnm, _dtxt in _dec_sorted[:10]:
             _dfname = f"🧪 {_dnm} (+{fmt_gp(_dn)} | ~{_dw}% Win)"[:250]
             _dfval = _safe_truncate_md(_link_bold_items_in_text(_dtxt, _board_n2id), 1000)
             _dec_fields.append({"name": _dfname, "value": _dfval, "inline": False})
+        if _suppressed_dec_bases:
+            _dec_cd_lines = []
+            for _pb, _puts in sorted(_suppressed_dec_bases.items()):
+                _rem_s = max(0, _puts - now_ts)
+                _dec_cd_lines.append(f"• ⏳ **{_pb.title()}** — hidden ~`{_rem_s // 3600}h {(_rem_s % 3600) // 60}m` (recently executed / IB exhausted)")
+            _dec_fields.append({
+                "name": "⏳ Cooldown-Hidden Potion ARBs (4h Limit / Swept Book)",
+                "value": _safe_truncate_md("\n".join(_dec_cd_lines), 1000),
+                "inline": False,
+            })
 
         # 3) High-Ticket 50M+ Spread Flips & Dips (non-falling-knife, vol >= 8/d)
         _ht_sorted = sorted(ht_flip_items, key=lambda x: (x[1], x[0]), reverse=True)
@@ -6323,7 +6398,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.3.0 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = "v5.3.1 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
