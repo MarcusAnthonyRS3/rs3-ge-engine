@@ -1,4 +1,17 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798683812,2026-12-31 02:23 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,806 -> Fast 9,214 / Greedy 10,130 | Qty 6190 | Net +7.58M (15.7%) | Vol 41.3k/d | Reb 83%"
+1798683812,2026-12-31 02:23 UTC,HIGH_TICKET_DIP,Everlight silvthril,P2P,"Bid 6,013 -> Fast 7,992 / Greedy 9,156 | Qty 4998 | Net +9.10M (30.3%) | Vol 41.8k/d | Reb 100%"
+1798683812,2026-12-31 02:23 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,142,714 / Greedy 3,246,101 | Qty 22 | Net +3.65M (5.7%) | Vol 152/d | Reb 100%"
+1798683812,2026-12-31 02:23 UTC,HIGH_TICKET_DIP,Gnome scarf,P2P,"Bid 65,065,001 -> Fast 74,656,529 / Greedy 84,150,000 | Qty 1 | Net +8.10M (12.4%) | Vol 8/d | Reb 90%"
+1798683812,2026-12-31 02:23 UTC,HIGH_TICKET_DIP,Magic frame,P2P,"Bid 29,036 -> Fast 33,221 / Greedy 36,012 | Qty 4067 | Net +14.32M (12.1%) | Vol 27.1k/d | Reb 100%"
+1798683812,2026-12-31 02:23 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,440,000 (1x Dormant Anima Core body@IB `240k` / IS `85k` *(save 155k slow)* (Vol `242/d` · Lim `10` · `24.2x lim/d` · ⏱️ 2m) + 1x Crest of Zaros@IB `7.20M` / IS `7.10M` *(save 100k slow)* (Vol `226/d` · Lim `10` · `22.6x lim/d` · ⏱️ 2m)) -> Finished Spread IS 8,118,628 / IB 8,500,000 | Qty 10 | Net +8.07M (10.8%) | Vol 161/d"
+1798683812,2026-12-31 02:23 UTC,ARB_ALERT,Anima Core legs of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,339,421 (1x Dormant Anima Core legs@IB `139k` / IS `120k` *(save 19k slow)* (Vol `241/d` · Lim `10` · `24.1x lim/d` · ⏱️ 2m) + 1x Crest of Zaros@IB `7.20M` / IS `7.10M` *(save 100k slow)* (Vol `226/d` · Lim `10` · `22.6x lim/d` · ⏱️ 2m)) -> Finished Spread IS 8,314,334 / IB 8,314,334 | Qty 10 | Net +7.27M (9.9%) | Vol 145/d"
+1798683812,2026-12-31 02:23 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 1] Undercut at IB `54,956` (yours `54,999` | ⏱️ 3m). Edit Sell → `54,955` | New Net **52.77M** (+14.0%)"
+1798683812,2026-12-31 02:23 UTC,OFFER_UNDERCUT,Morchella mushroom,P2P,"[Main 2] Undercut at IB `6,629` (yours `6,966` | ⏱️ 4m). Edit Sell → `6,628`"
+1798683812,2026-12-31 02:23 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,100,000` (yours `6,468,000` | ⏱️ 2m). ⚠️ Chasing to `6,099,999` drops below break-even `6,160,205` (-1.0%) — **HOLD**."
+1798683812,2026-12-31 02:23 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 8] Undercut at IB `24,202` (yours `24,203` | ⏱️ 41m). Edit Sell → `24,201`"
+1798683812,2026-12-31 02:23 UTC,OFFER_CANCEL_BUY,Eternal magic wood spirit,F2P,[F2P 1] Unfilled 8.9h (>6h limit | Vol 137.7k/d) — cancel & redeploy slot
+1798683812,2026-12-31 02:23 UTC,OFFER_CANCEL_BUY,Luminite stone spirit,F2P,[F2P 2] Unfilled 8.6h (>6h limit | Vol 499.2k/d) — cancel & redeploy slot
 1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,142,714 / Greedy 3,246,101 | Qty 22 | Net +3.65M (5.7%) | Vol 152/d | Reb 100%"
 1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,806 -> Fast 9,214 / Greedy 10,130 | Qty 6190 | Net +7.58M (15.7%) | Vol 41.3k/d | Reb 83%"
 1798682927,2026-12-31 02:08 UTC,HIGH_TICKET_DIP,Everlight silvthril,P2P,"Bid 6,013 -> Fast 7,992 / Greedy 9,156 | Qty 4998 | Net +9.10M (30.3%) | Vol 41.8k/d | Reb 100%"
@@ -86,16 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798676974,2026-12-31 00:29 UTC,OFFER_UNDERCUT,Extreme magic (4),P2P,"[Main 4] Undercut at IB `12,477` (yours `12,494` | ⏱️ 4m). Edit Sell → `12,476` | New Net **1.79M** (+72.5%)"
 1798676974,2026-12-31 00:29 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `8,470,000` (yours `8,479,000` | ⏱️ 4m). Edit Sell → `8,469,999` | New Net **8.57M** (+11.5%)"
 1798676974,2026-12-31 00:29 UTC,OFFER_CANCEL_BUY,Drakolith,P2P,"[Main 7] Market ran +21.4% above dip bid (IS `3,911` vs yours `3,073` | Vol 190.1k/d) — cancel & redeploy"
-1798676974,2026-12-31 00:29 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 8] Undercut at IB `21,843` (yours `24,203` | ⏱️ 7m). Edit Sell → `21,842`"
-1798676974,2026-12-31 00:29 UTC,OFFER_CANCEL_BUY,Eternal magic wood spirit,F2P,[F2P 1] Unfilled 7.0h (>6h limit | Vol 137.7k/d) — cancel & redeploy slot
-1798676974,2026-12-31 00:29 UTC,OFFER_CANCEL_BUY,Luminite stone spirit,F2P,[F2P 2] Unfilled 6.7h (>6h limit | Vol 499.2k/d) — cancel & redeploy slot
-1798676974,2026-12-31 00:29 UTC,OFFER_CANCEL_BUY,Elder wood spirit,F2P,"[F2P 3] Market ran +41.0% above dip bid (IS `3,000` vs yours `1,770` | Vol 65.8k/d) — cancel & redeploy"
-1798675725,2026-12-31 00:08 UTC,HIGH_TICKET_DIP,Small crate (classic components),P2P,"Bid 2,913,911 -> Fast 3,142,714 / Greedy 3,246,101 | Qty 22 | Net +3.65M (5.7%) | Vol 152/d | Reb 100%"
-1798675725,2026-12-31 00:08 UTC,HIGH_TICKET_DIP,Everlight silvthril,P2P,"Bid 6,006 -> Fast 7,992 / Greedy 9,156 | Qty 4998 | Net +9.13M (30.4%) | Vol 41.8k/d | Reb 100%"
-1798675725,2026-12-31 00:08 UTC,HIGH_TICKET_DIP,Hardened dragon bones,P2P,"Bid 7,806 -> Fast 9,214 / Greedy 10,130 | Qty 6190 | Net +7.58M (15.7%) | Vol 41.3k/d | Reb 83%"
-1798675725,2026-12-31 00:08 UTC,HIGH_TICKET_DIP,Gnome scarf,P2P,"Bid 65,065,001 -> Fast 74,656,529 / Greedy 84,150,000 | Qty 1 | Net +8.10M (12.4%) | Vol 8/d | Reb 90%"
-1798675725,2026-12-31 00:08 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,539,908 (1x Dormant Anima Core body@IB `240k` / IS `117k` *(save 123k slow)* (Vol `242/d` · Lim `10` · `24.2x lim/d` · ⏱️ 24m) + 1x Crest of Zaros@IB `7.30M` / IS `7.25M` *(save 50k slow)* (Vol `226/d` · Lim `10` · `22.6x lim/d` · ⏱️ 24m)) -> Finished Spread IS 8,200,000 / IB 8,500,000 | Qty 10 | Net +7.07M (9.4%) | Vol 161/d"
-1798675725,2026-12-31 00:08 UTC,OFFER_UNDERCUT,Extreme magic (4),P2P,"[Main 4] Undercut at IB `12,490` (yours `12,494` | ⏱️ 49m). Edit Sell → `12,489` | New Net **1.80M** (+72.7%)"
-1798675725,2026-12-31 00:08 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 5] Undercut at IB `7,976,805` (yours `8,479,000` | ⏱️ 28m). Edit Sell → `7,976,804` | New Net **3.74M** (+5.0%)"
-1798675725,2026-12-31 00:08 UTC,OFFER_PRICE_DROPPING,Anima core legs of Zaros,P2P,"[Main 5] Price dropping (-59.7% below your 7,443,107 cost | Live IS 3,000,000 / IB 7,976,805 | Vol 145/d) — hold or cut losses?"
-1798675725,2026-12-31 00:08 UTC,OFFER_CANCEL_BUY,Drakolith,P2P,"[Main 7] Market ran +21.4% above dip bid (IS `3,911` vs yours `3,073` | Vol 190.1k/d) — cancel & redeploy"
