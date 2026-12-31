@@ -1,4 +1,10 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798744108,2026-12-31 19:08 UTC,HIGH_TICKET_DIP,Dark Shard of Leng,P2P,"Bid 569,487,565 -> Fast 614,919,206 / Greedy 671,806,426 | Qty 2 | Net +66.27M (5.8%) | Vol 39/d | Reb 80%"
+1798744108,2026-12-31 19:08 UTC,ARB_ALERT,Tectonic robe top (⚡ INSTANT ARB),P2P,"Comps IB 18,293,334 (42x Tectonic energy@IB `400k` / IS `450k` ⚠️inv *(save 0 slow)* (Vol `4,336/d` · Lim `100` · `43.4x lim/d` · ⏱️ 7m) + 3x Stone of binding@IB `498k` / IS `481k` *(save 51k slow)* (Vol `269/d` · Lim `10` · `26.9x lim/d` · ⏱️ 1m)) -> Finished Spread IS 25,701,000 / IB 27,000,000 | Qty 1 | Net +7.90M (43.2%) | Vol 12/d"
+1798744108,2026-12-31 19:08 UTC,OFFER_UNDERCUT,Malachi's claw,P2P,"[Main 2] Undercut at IB `118,000,000` (yours `118,999,998` | ⏱️ 11m). Edit Sell → `117,999,999` | New Net **4.97M** (+4.5%)"
+1798744108,2026-12-31 19:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 3] Undercut at IB `131,082,404` (yours `138,999,999` | ⏱️ 1m). Edit Sell → `131,082,403`"
+1798744108,2026-12-31 19:08 UTC,OFFER_OUTBID,Aurora Santa hat,F2P,"[Main 4] Outbid at IS `833,000,000` (yours `832,609,001` | ⏱️ 14m). Edit Buy → `833,000,001` | Est Net **39.20M** (+4.7% vs IB `890,000,000`)"
+1798744108,2026-12-31 19:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,999` (yours `3,694` | ⏱️ 51s). Edit Sell → `2,998` | New Net **9.15M** (+6.6%)"
 1798743240,2026-12-31 18:54 UTC,HIGH_TICKET_DIP,Dark Shard of Leng,P2P,"Bid 569,487,565 -> Fast 614,919,206 / Greedy 671,806,426 | Qty 2 | Net +66.27M (5.8%) | Vol 39/d | Reb 80%"
 1798743240,2026-12-31 18:54 UTC,ARB_ALERT,Tectonic robe top (⚡ INSTANT ARB),P2P,"Comps IB 18,293,334 (42x Tectonic energy@IB `400k` / IS `367k` *(save 1.39M slow)* (Vol `4,336/d` · Lim `100` · `43.4x lim/d` · ⏱️ 18m) + 3x Stone of binding@IB `498k` / IS `481k` *(save 51k slow)* (Vol `269/d` · Lim `10` · `26.9x lim/d` · ⏱️ 5m)) -> Finished Spread IS 25,701,000 / IB 27,000,000 | Qty 1 | Net +7.90M (43.2%) | Vol 12/d"
 1798743242,2026-12-31 18:54 UTC,FLASH_DUMP,Holy scarab pouch,P2P,"Dropped -65.5% vs 1h avg | Est Exit 79,258 (IB 79,258) | Low 21,157 (1h avg 61,298) | Est +8.70M (~154 fill of 4,998 lim) | Vol 708/d"
@@ -93,9 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798733676,2026-12-31 16:14 UTC,OFFER_UNDERCUT,Bronze dart,F2P,[F2P 1] Undercut at IB `152` (yours `348` | ⏱️ 11m). ⚠️ Chasing to `151` drops below break-even `155` (-2.0%) — **HOLD**.
 1798733479,2026-12-31 16:11 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,394 -> Fast 11,369 / Greedy 11,902 | Qty 7569 | Net +5.66M (7.2%) | Vol 182.8k/d | Reb 100%"
 1798733479,2026-12-31 16:11 UTC,ARB_ALERT,Anima Core body of Sliske (⚡ INSTANT ARB),P2P,"Comps IB 8,539,415 (1x Dormant Anima Core body@IB `240k` / IS `120k` *(save 120k slow)* (Vol `242/d` · Lim `10` · `24.2x lim/d` · ⏱️ 1m) + 1x Crest of Sliske@IB `8.30M` / IS `8.00M` *(save 299k slow)* (Vol `52/d` · Lim `10` · `5.2x lim/d` · ⏱️ 40m)) -> Finished Spread IS 8,750,000 / IB 9,999,997 | Qty 5 | Net +5.81M (13.6%) | Vol 39/d"
-1798733479,2026-12-31 16:11 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,000` (yours `23,996` | ⏱️ 5m). Edit Sell → `22,999`"
-1798733479,2026-12-31 16:11 UTC,OFFER_UNDERCUT,Super antifire flask (6),P2P,"[Main 3] Undercut at IB `49,311` (yours `49,312` | ⏱️ 3m). Edit Sell → `49,310` | New Net **4.52M** (+11.5%)"
-1798733479,2026-12-31 16:11 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 7] Undercut at IB `18,000,000` (yours `18,593,112` | ⏱️ 1.1h). Edit Sell → `17,999,999` | New Net **3.15M** (+21.8%)"
-1798733479,2026-12-31 16:11 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `5,861,995` (yours `6,345,000` | ⏱️ 11m). ⚠️ Chasing to `5,861,994` drops below break-even `6,160,205` (-4.8%) — **HOLD**."
-1798733479,2026-12-31 16:11 UTC,OFFER_UNDERCUT,Bronze dart,F2P,[F2P 1] Undercut at IB `152` (yours `348` | ⏱️ 8m). ⚠️ Chasing to `151` drops below break-even `155` (-2.0%) — **HOLD**.
-1798733311,2026-12-31 16:08 UTC,HIGH_TICKET_DIP,Dragonkin bones,P2P,"Bid 10,394 -> Fast 11,369 / Greedy 11,902 | Qty 7569 | Net +5.66M (7.2%) | Vol 182.8k/d | Reb 100%"
