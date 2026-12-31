@@ -1,36 +1,36 @@
 {
   "version": "5.3.4",
-  "last_run_utc": "2026-12-31 13:41 UTC",
+  "last_run_utc": "2026-12-31 13:53 UTC",
   "roster_count": 239,
   "urgent_dips": 0,
-  "live_board_message_id": "1588190331063636173",
+  "live_board_message_id": "1588193440926138414",
   "live_board_message_ids": [
-    "1588190321085517967",
-    "1588190323383730402",
-    "1588190325690867824",
-    "1588190328257777786",
-    "1588190331063636173"
+    "1588193430406959127",
+    "1588193433024069896",
+    "1588193435859296379",
+    "1588193438505898015",
+    "1588193440926138414"
   ],
   "top_price_sigs": {
     "Robe top of Tumeken's resplendence": {
       "sig": "461017112:484961935",
       "since": 1798719811
     },
+    "Anima Core legs of Zaros": {
+      "sig": "7199115:7920000",
+      "since": 1798725212
+    },
     "Erethdor's grimoire": {
       "sig": "107804990:120738536",
       "since": 1798723408
     },
+    "Zamorak godsword": {
+      "sig": "1020559:1707431",
+      "since": 1798725212
+    },
     "Robe bottom of Tumeken's resplendence": {
       "sig": "424656336:471328946",
       "since": 1798718909
-    },
-    "Ancient elven ritual shard": {
-      "sig": "5024920:5741113",
-      "since": 1798720499
-    },
-    "Aurora Santa hat": {
-      "sig": "770675390:816922299",
-      "since": 1798720711
     }
   }
 }
