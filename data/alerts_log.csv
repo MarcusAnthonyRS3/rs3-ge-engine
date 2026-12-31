@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798715288,2026-12-31 11:08 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `775` (yours `815` | ⏱️ 3m). Edit Sell → `774` | New Net **3.67M** (+31.5%)
+1798715288,2026-12-31 11:08 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 48m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
+1798715288,2026-12-31 11:08 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 7] Undercut at IB `18,000,000` (yours `18,593,112` | ⏱️ 34m). Edit Sell → `17,999,999` | New Net **3.15M** (+21.8%)"
+1798715288,2026-12-31 11:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 8] Undercut at IB `6,103,703` (yours `6,345,000` | ⏱️ 5m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798714409,2026-12-31 10:53 UTC,OFFER_UNDERCUT,Raw rocktail,P2P,[Main 4] Undercut at IB `775` (yours `815` | ⏱️ 3m). Edit Sell → `774` | New Net **3.67M** (+31.5%)
 1798714409,2026-12-31 10:53 UTC,OFFER_UNDERCUT,Wine of Saradomin,P2P,"[Main 5] Undercut at IB `49,939` (yours `51,499` | ⏱️ 33m). Chasing to `49,938` leaves only +3.6% (<4% floor) — **HOLD**."
 1798714409,2026-12-31 10:53 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 7] Undercut at IB `18,000,000` (yours `18,593,112` | ⏱️ 19m). Edit Sell → `17,999,999` | New Net **3.15M** (+21.8%)"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798699108,2026-12-31 06:38 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,998` (yours `24,199` | ⏱️ 7m). Edit Sell → `23,997`"
 1798699108,2026-12-31 06:38 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 4] Undercut at IB `6,103,703` (yours `6,468,000` | ⏱️ 3m). ⚠️ Chasing to `6,103,702` drops below break-even `6,160,205` (-0.9%) — **HOLD**."
 1798699108,2026-12-31 06:38 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 6] Undercut at IB `1,556,521` (yours `1,815,000` | ⏱️ 17m). Edit Sell → `1,556,520` | New Net **5.05M** (+49.5%)"
-1798699108,2026-12-31 06:38 UTC,OFFER_PRICE_DROPPING,Zamorak godsword,P2P,"[Main 6] Price dropping (-18.2% below your 1,020,559 cost | Live IS 835,000 / IB 1,556,521 | Vol 189/d) — hold or cut losses?"
-1798699108,2026-12-31 06:38 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 7] Undercut at IB `8,200,000` (yours `8,314,000` | ⏱️ 4m). Edit Sell → `8,199,999`"
-1798698210,2026-12-31 06:23 UTC,HIGH_TICKET_DIP,Robes of subjugation set,P2P,"Bid 10,588,358 -> Fast 16,488,505 / Greedy 18,598,580 | Qty 2 | Net +11.14M (52.6%) | Vol 49/d | Reb 100%"
-1798698210,2026-12-31 06:23 UTC,OFFER_UNDERCUT,Prayer flask (6),P2P,"[Main 1] Undercut at IB `23,999` (yours `24,199` | ⏱️ 12m). Edit Sell → `23,998`"
