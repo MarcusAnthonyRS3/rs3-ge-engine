@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798673912,
+  "last_snap_ts": 1798682027,
   "pending": [
     {
       "id": "36391",
@@ -224,7 +224,7 @@
       "sell": 184121712,
       "ts": 1798666066,
       "min_low": 182000000,
-      "max_high": 194525822
+      "max_high": 196000000
     },
     {
       "id": "37640",
@@ -504,6 +504,276 @@
       "ts": 1798673912,
       "min_low": 324100100,
       "max_high": 374464708
+    },
+    {
+      "id": "56079",
+      "name": "Vorkath's spike",
+      "buy": 1618096,
+      "sell": 1957567,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "989",
+      "name": "Crystal key",
+      "buy": 10263,
+      "sell": 12367,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46036",
+      "name": "Masterwork melee armour trim",
+      "buy": 17215300,
+      "sell": 18801700,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54924",
+      "name": "Elder wood spirit",
+      "buy": 2859,
+      "sell": 3740,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47554",
+      "name": "Elder headless shaft",
+      "buy": 723,
+      "sell": 829,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52115",
+      "name": "Scripture of Wen",
+      "buy": 12118805,
+      "sell": 13069249,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4365,
+      "sell": 5374,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37973",
+      "name": "Bloodweed potion (unfinished)",
+      "buy": 6916,
+      "sell": 8648,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56079",
+      "name": "Vorkath's spike",
+      "buy": 1618096,
+      "sell": 1957567,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54924",
+      "name": "Elder wood spirit",
+      "buy": 2859,
+      "sell": 3740,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "46036",
+      "name": "Masterwork melee armour trim",
+      "buy": 17215300,
+      "sell": 18801700,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47554",
+      "name": "Elder headless shaft",
+      "buy": 723,
+      "sell": 829,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52115",
+      "name": "Scripture of Wen",
+      "buy": 12118805,
+      "sell": 13069249,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36391",
+      "name": "Mechanised chinchompa",
+      "buy": 4365,
+      "sell": 5374,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37973",
+      "name": "Bloodweed potion (unfinished)",
+      "buy": 6916,
+      "sell": 8648,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "989",
+      "name": "Crystal key",
+      "buy": 10263,
+      "sell": 12367,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50164",
+      "name": "Small crate (classic components)",
+      "buy": 2913911,
+      "sell": 3142714,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54856",
+      "name": "Magic frame",
+      "buy": 29036,
+      "sell": 33221,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49488",
+      "name": "Everlight silvthril",
+      "buy": 6013,
+      "sell": 7992,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35008",
+      "name": "Hardened dragon bones",
+      "buy": 7806,
+      "sell": 9214,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "9470",
+      "name": "Gnome scarf",
+      "buy": 65065001,
+      "sell": 74656529,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "30005",
+      "name": "Malevolent helm",
+      "buy": 12063110,
+      "sell": 13837552,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53373",
+      "name": "Enchantment of heroism",
+      "buy": 86214929,
+      "sell": 104488628,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53923",
+      "name": "Dark Facet of Luck",
+      "buy": 363944120,
+      "sell": 402952292,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55490",
+      "name": "Robe top of the First Necromancer",
+      "buy": 167688318,
+      "sell": 185654408,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57185",
+      "name": "Zephyrium ore",
+      "buy": 11806,
+      "sell": 12853,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55482",
+      "name": "Soulbound lantern",
+      "buy": 423027661,
+      "sell": 456828157,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55480",
+      "name": "Omni guard",
+      "buy": 211346347,
+      "sell": 255424879,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37640",
+      "name": "Zaros godsword",
+      "buy": 126947511,
+      "sell": 151845431,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52218",
+      "name": "Grasping rune pouch (blue)",
+      "buy": 50105252,
+      "sell": 57763706,
+      "ts": 1798682027,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

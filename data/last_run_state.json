@@ -1,24 +1,20 @@
 {
   "version": "5.2.8",
-  "last_run_utc": "2026-12-31 01:38 UTC",
+  "last_run_utc": "2026-12-31 01:53 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1588008452775485611",
+  "urgent_dips": 6,
+  "live_board_message_id": "1588012308167270512",
   "live_board_message_ids": [
-    "1588008441681813668",
-    "1588008444600918197",
-    "1588008447377547307",
-    "1588008449613107285",
-    "1588008452775485611"
+    "1588012298356916289",
+    "1588012300684496977",
+    "1588012303037767733",
+    "1588012305549889616",
+    "1588012308167270512"
   ],
   "top_price_sigs": {
-    "Anima Core body of Zaros": {
-      "sig": "7539905:8415000",
-      "since": 1798681109
-    },
     "Armadyl armour set (Pack)": {
-      "sig": "11981078:18123391",
-      "since": 1798681109
+      "sig": "12057661:18123391",
+      "since": 1798682027
     },
     "Small crate (classic components)": {
       "sig": "2913911:3142714",
@@ -31,6 +27,10 @@
     "Everlight silvthril": {
       "sig": "6013:7992",
       "since": 1798681109
+    },
+    "Hardened dragon bones": {
+      "sig": "7806:9214",
+      "since": 1798682027
     }
   }
 }
