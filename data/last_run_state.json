@@ -1,36 +1,36 @@
 {
   "version": "5.2.9",
-  "last_run_utc": "2026-12-31 02:23 UTC",
+  "last_run_utc": "2026-12-31 02:27 UTC",
   "roster_count": 239,
-  "urgent_dips": 7,
-  "live_board_message_id": "1588019802176225413",
+  "urgent_dips": 8,
+  "live_board_message_id": "1588020728463229020",
   "live_board_message_ids": [
-    "1588019790746747074",
-    "1588019793640956008",
-    "1588019796971356262",
-    "1588019799592669235",
-    "1588019802176225413"
+    "1588020719134973953",
+    "1588020721093845105",
+    "1588020723543310357",
+    "1588020726068416624",
+    "1588020728463229020"
   ],
   "top_price_sigs": {
-    "Anima Core body of Zaros": {
-      "sig": "7440000:8415000",
-      "since": 1798683812
+    "Anima Core helm of Zaros": {
+      "sig": "7419048:8514000",
+      "since": 1798684036
     },
-    "Anima Core legs of Zaros": {
-      "sig": "7339421:8231190",
-      "since": 1798683812
+    "Anima Core body of Zaros": {
+      "sig": "7539905:8415000",
+      "since": 1798684036
     },
     "Armadyl armour set (Pack)": {
       "sig": "13603437:18123391",
       "since": 1798683812
     },
+    "Ice dye": {
+      "sig": "472805999:507725532",
+      "since": 1798684036
+    },
     "Small crate (classic components)": {
       "sig": "2913911:3142714",
       "since": 1798679312
-    },
-    "Magic frame": {
-      "sig": "29036:33221",
-      "since": 1798680824
     }
   }
 }
