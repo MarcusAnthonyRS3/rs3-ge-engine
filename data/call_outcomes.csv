@@ -1,4 +1,5 @@
 Snap_UTC,CST_Hour,DOW,Regime,News_Tag,Shadow_Blocked,Block_Reason,Lane,Sector,Item_Name,Item_ID,Bid,Sell_Target,Vol_Daily,Slope_30d_Pct,OFI_1h,ZScore_14d,Floor_Dist_Pct,Buy_Hit_6h,Sell_Hit_6h,Buy_Hit_24h,Sell_Hit_24h,Buy_Hit_48h,Sell_Hit_48h,Max_Drawdown_Pct,Est_Net_ROI_Pct,Realized_Sim_GP_SlotHr
+2026-12-31 12:53 UTC,6,Thu,NORMAL_CHOP,NONE,NO,,DIP_SWING,PVM_GEAR,Robe top of Tumeken's resplendence,59336,461017112,484961935,52,0.9,1.0,,,1,0,1,1,1,1,-0.1,3.09,4214670
 2026-12-31 12:53 UTC,6,Thu,NORMAL_CHOP,NONE,NO,,INSTANT_ARB,PVM_GEAR,Sirenic chaps,29860,2002000,2793874,38,0.0,1.0,,,1,1,1,1,1,1,-74.98,36.76,4415982
 2026-12-31 12:53 UTC,6,Thu,NORMAL_CHOP,NONE,NO,,DIP_SWING,PVM_GEAR,Vampyrism gloves,60799,5236295,9905012,128,16.9,1.0,,,1,1,1,1,1,1,-4.51,85.38,1625679
 2026-12-30 11:08 UTC,5,Wed,NORMAL_CHOP,NONE,NO,,INSTANT_ARB,PVM_GEAR,Zamorak godsword,11700,993751,1782000,181,0.0,1.0,,,0,0,1,0,1,1,-15.97,75.73,127561
