@@ -1866,7 +1866,7 @@ def update_4h_buy_limit_locks(
             locked.add(nm)
             unlock_ts_map[nm] = earliest_ts_4h.get(nm, now_ts) + 14400
 
-    # v5.3.1: Shared Godsword 4h buy-limit family (all hilts, blades, shards, and assembled godswords share 10/4h)
+    # v5.3.2: Shared Godsword 4h buy-limit family (all hilts, blades, shards, and assembled godswords share 10/4h)
     _gs_family = {
         "godsword blade", "godsword shard 1", "godsword shard 2", "godsword shard 3",
         "armadyl hilt", "bandos hilt", "saradomin hilt", "zamorak hilt",
@@ -1879,7 +1879,7 @@ def update_4h_buy_limit_locks(
             locked.add(_gn)
             unlock_ts_map[_gn] = _gs_ts + 14400
 
-    # v5.3.1: Potion / Flask ARB 4h cooldown — any recent (<4h) potion buy/sell/closed ARB suppresses
+    # v5.3.2: Potion / Flask ARB 4h cooldown — any recent (<4h) potion buy/sell/closed ARB suppresses
     # redundant re-recommendations of that potion base (whether full 2,500 limit or partial IB-book sweep).
     decant_cooldown_bases: Dict[str, int] = {}
     for e in events:
@@ -6039,37 +6039,66 @@ def main() -> None:
             lane1_val = _safe_truncate_md(_link_bold_items_in_text(_txt1, _board_n2id), 1000)
             _main_recs.append(f"**{_nm1}** (Instant Arb · +{fmt_gp(_n1)})")
 
-        # Lane 2: Best High-Velocity FAST FLIP (Consumables >= 100/d vol)
-        _hv_flips: List[Tuple[int, int, str, str]] = []
-        for _fr in fast_rows + swing_rows:
-            if _fr[3] == "HOLD":
-                continue
-            _fnm = str(_fr[2]).strip()
-            if _norm_ge_item_name(_fnm) in blocked_buy_names:
-                continue
-            _fid = _board_n2id.get(_fnm.lower(), 0)
-            _fvol = resolve_daily_vol(_fid, volumes, None, h1) if _fid else 0
-            if _fvol < 100:
-                continue
-            _fnet = int(parse_num(_fr[8], 0))
-            _froi = str(_fr[9])
-            _fbuy = int(parse_num(_fr[4], 0))
-            _fsell = int(parse_num(_fr[5], 0))
-            _fqty = int(parse_num(_fr[6], 0))
-            _fln = (
-                f"• **{wiki_item_link(_fnm, _fid)}** (`{_fqty:,}×` · Vol `{fmt_daily_vol(_fvol)}`)\n"
-                f"  · Buy `{_fbuy:,}` → Sell `{_fsell:,}` | Est **+{fmt_gp(_fnet)}** ({_froi})"
-            )
-            _hv_flips.append((_fvol, _fnet, _fnm, _fln))
-        _hv_flips.sort(key=lambda x: x[1], reverse=True)
+        # Lane 2 (v5.3.2): Immediate ARB #2 (Zero-Wait) — NEVER multi-limit overnight swings!
+        # Primary: #2 immediate non-cooldown ARB (preferring a different item/category from Lane 1).
+        # Fallback ONLY if no #2 immediate ARB exists: strict <=1x 4h buy-limit fast_rows ONLY (never swing_rows).
+        lane2_title = "2️⃣ ⚡ INSTANT ARB #2 (Immediate)"
         lane2_val = "None qualifying right now."
-        if _hv_flips:
-            _, _n2, _nm2, _txt2 = _hv_flips[0]
-            lane2_val = _safe_truncate_md(_txt2, 1000)
-            _main_recs.append(f"**{_nm2}** (Fast Flip · +{fmt_gp(_n2)})")
-            _fid2 = _board_n2id.get(_nm2.lower(), 0)
-            if _fid2 and mapping.get(_fid2, {}).get("members") is False:
-                _f2p_recs.append(f"**{_nm2}** (Fast Flip · +{fmt_gp(_n2)})")
+        _lane1_nm_low = _inst_arbs[0][2].strip().lower() if _inst_arbs else ""
+        _lane1_is_decant = any(x[2].strip().lower() == _lane1_nm_low for x in dec_items) if _lane1_nm_low else False
+        _lane2_arb_cands = [x for x in _inst_arbs[1:] if x[2].strip().lower() != _lane1_nm_low]
+        _lane2_pick = None
+        if _lane2_arb_cands:
+            # Prefer cross-category diversity (e.g., Decant if Lane 1 is Set/Assembly, or Set/Assembly if Lane 1 is Decant)
+            _dec_low_set = {x[2].strip().lower() for x in dec_items}
+            _cross_cat = [
+                x for x in _lane2_arb_cands
+                if (x[2].strip().lower() in _dec_low_set) != _lane1_is_decant
+            ]
+            _lane2_pick = _cross_cat[0] if _cross_cat else _lane2_arb_cands[0]
+        if _lane2_pick is not None:
+            _w2, _n2, _nm2, _txt2 = _lane2_pick
+            lane2_val = _safe_truncate_md(_link_bold_items_in_text(_txt2, _board_n2id), 1000)
+            _main_recs.append(f"**{_nm2}** (Instant Arb #2 · +{fmt_gp(_n2)})")
+        else:
+            lane2_title = "2️⃣ 🔄 1-LIMIT FAST FLIP (≤1× Buy Limit)"
+            _hv_flips: List[Tuple[int, int, str, str]] = []
+            for _fr in fast_rows:  # v5.3.2: STRICTLY fast_rows ONLY — never swing_rows (>1x limit)
+                _ftag_s = str(_fr[3])
+                if _ftag_s == "HOLD" or "Overnight" in _ftag_s or "CAUTION" in _ftag_s or "WAIT" in _ftag_s:
+                    continue
+                _fnm = str(_fr[2]).strip()
+                if _norm_ge_item_name(_fnm) in blocked_buy_names:
+                    continue
+                _fid = _board_n2id.get(_fnm.lower(), 0)
+                _fvol = resolve_daily_vol(_fid, volumes, None, h1) if _fid else 0
+                if _fvol < 100:
+                    continue
+                _raw_lim = int(mapping.get(_fid, {}).get("limit") or 100) if _fid else 100
+                _max_1lim = effective_buy_limit(_raw_lim)
+                _fqty = min(int(parse_num(_fr[6], 0)), _max_1lim)
+                if _fqty <= 0:
+                    continue
+                _fbuy = int(parse_num(_fr[4], 0))
+                _fsell = int(parse_num(_fr[5], 0))
+                _fnet_ea = rs3_net_per_item(_fbuy, _fsell, _fid)
+                if _fnet_ea <= 0:
+                    continue
+                _fnet = _fnet_ea * _fqty
+                _froi = f"{rs3_net_roi(_fbuy, _fsell, _fid) * 100:.2f}%"
+                _fln = (
+                    f"• **{wiki_item_link(_fnm, _fid)}** (`{_fqty:,}×` ≤1× Lim `{_raw_lim:,}` · Vol `{fmt_daily_vol(_fvol)}`)\n"
+                    f"  · Buy `{_fbuy:,}` → Sell `{_fsell:,}` | Est **+{fmt_gp(_fnet)}** ({_froi})"
+                )
+                _hv_flips.append((_fvol, _fnet, _fnm, _fln))
+            _hv_flips.sort(key=lambda x: x[1], reverse=True)
+            if _hv_flips:
+                _, _n2, _nm2, _txt2 = _hv_flips[0]
+                lane2_val = _safe_truncate_md(_txt2, 1000)
+                _main_recs.append(f"**{_nm2}** (1-Lim Fast Flip · +{fmt_gp(_n2)})")
+                _fid2 = _board_n2id.get(_nm2.lower(), 0)
+                if _fid2 and mapping.get(_fid2, {}).get("members") is False:
+                    _f2p_recs.append(f"**{_nm2}** (1-Lim Fast Flip · +{fmt_gp(_n2)})")
 
         # Lane 3: Best Clean DIP SWING + Best 50M+ HIGH-TICKET FLIP
         _clean_dips = sorted(dip_items, key=lambda x: (x[0], x[1]), reverse=True)
@@ -6209,7 +6238,8 @@ def main() -> None:
                 "ofi_1h": _ofi1, "est_net_gp": int(parse_num(_rr[9], 0)),
                 "roi_pct": float(parse_num(str(_rr[10]).replace("%", ""), 0.0)) / 100.0,
             })
-        for _fr in (fast_rows + swing_rows)[:10]:
+        for _lane_lbl, _rows_src in (("FAST_FLIP", fast_rows[:6]), ("OVERNIGHT_SWING", swing_rows[:4])):
+          for _fr in _rows_src:
             if _fr[3] == "HOLD":
                 continue
             _fid = _board_n2id.get(str(_fr[2]).strip().lower(), 0)
@@ -6217,7 +6247,7 @@ def main() -> None:
                 continue
             _, _ofi1 = compute_ofi({}, h1.get(str(_fid), {}))
             _out_snaps.append({
-                "id": _fid, "name": str(_fr[2]), "lane": "FAST_FLIP",
+                "id": _fid, "name": str(_fr[2]), "lane": _lane_lbl,
                 "sector": classify_rs3_sector(str(_fr[2])),
                 "shadow": False, "block_reason": "",
                 "bid": int(parse_num(_fr[4], 0)), "sell": int(parse_num(_fr[5], 0)),
@@ -6264,7 +6294,7 @@ def main() -> None:
                 "inline": False,
             },
             {
-                "name": "2️⃣ 🔄 FAST FLIP (100+/d Consumable)",
+                "name": lane2_title,
                 "value": lane2_val,
                 "inline": False,
             },
@@ -6398,7 +6428,7 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = "v5.3.1 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        sticky_footer = "v5.3.2 Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
