@@ -528,20 +528,6 @@
     "tier": "DYE"
   },
   {
-    "bid": 33225706,
-    "created_ts": 1798696240,
-    "created_utc": "2026-12-31 05:50 UTC",
-    "fill_buy_price": 33225706,
-    "fill_buy_ts": 1798696919,
-    "item_id": 64849,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 35474999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 38022789,
     "created_ts": 1798698941,
     "created_utc": "2026-12-31 06:35 UTC",
@@ -551,6 +537,18 @@
     "name": "Crown of Seasons",
     "status": "PENDING_BUY",
     "target_sell": 44999998,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 32111001,
+    "created_ts": 1798701658,
+    "created_utc": "2026-12-31 07:20 UTC",
+    "item_id": 64849,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 35474999,
     "tier": "SEASONAL_RARE"
   }
 ]
