@@ -2,213 +2,6 @@
   "last_snap_ts": 1798729706,
   "pending": [
     {
-      "id": "48773",
-      "name": "Golden dragonfruit",
-      "buy": 8890,
-      "sell": 11210,
-      "ts": 1798713514,
-      "min_low": 8600,
-      "max_high": 11500
-    },
-    {
-      "id": "33507",
-      "name": "Costume skipping ticket",
-      "buy": 185113,
-      "sell": 226018,
-      "ts": 1798713514,
-      "min_low": 180000,
-      "max_high": 239997
-    },
-    {
-      "id": "163",
-      "name": "Super defence (3)",
-      "buy": 5140,
-      "sell": 7005,
-      "ts": 1798713514,
-      "min_low": 4784,
-      "max_high": 7238
-    },
-    {
-      "id": "157",
-      "name": "Super strength (3)",
-      "buy": 5204,
-      "sell": 6041,
-      "ts": 1798713514,
-      "min_low": 5100,
-      "max_high": 6454
-    },
-    {
-      "id": "47242",
-      "name": "Large bladed adamant salvage",
-      "buy": 4065,
-      "sell": 4586,
-      "ts": 1798713514,
-      "min_low": 4000,
-      "max_high": 5200
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 12906,
-      "sell": 14315,
-      "ts": 1798713514,
-      "min_low": 11507,
-      "max_high": 14491
-    },
-    {
-      "id": "40995",
-      "name": "Crystal skillchompa",
-      "buy": 2718,
-      "sell": 2966,
-      "ts": 1798713514,
-      "min_low": 2687,
-      "max_high": 2997
-    },
-    {
-      "id": "49979",
-      "name": "XP Capacitor 5000 (charged)",
-      "buy": 1907499,
-      "sell": 2167500,
-      "ts": 1798713514,
-      "min_low": 1850000,
-      "max_high": 2382142
-    },
-    {
-      "id": "48773",
-      "name": "Golden dragonfruit",
-      "buy": 8890,
-      "sell": 11210,
-      "ts": 1798713514,
-      "min_low": 8600,
-      "max_high": 11500
-    },
-    {
-      "id": "33507",
-      "name": "Costume skipping ticket",
-      "buy": 185113,
-      "sell": 226018,
-      "ts": 1798713514,
-      "min_low": 180000,
-      "max_high": 239997
-    },
-    {
-      "id": "163",
-      "name": "Super defence (3)",
-      "buy": 5140,
-      "sell": 7005,
-      "ts": 1798713514,
-      "min_low": 4784,
-      "max_high": 7238
-    },
-    {
-      "id": "157",
-      "name": "Super strength (3)",
-      "buy": 5204,
-      "sell": 6041,
-      "ts": 1798713514,
-      "min_low": 5100,
-      "max_high": 6454
-    },
-    {
-      "id": "47242",
-      "name": "Large bladed adamant salvage",
-      "buy": 4065,
-      "sell": 4586,
-      "ts": 1798713514,
-      "min_low": 4000,
-      "max_high": 5200
-    },
-    {
-      "id": "48075",
-      "name": "Dinosaur bones",
-      "buy": 12906,
-      "sell": 14315,
-      "ts": 1798713514,
-      "min_low": 11507,
-      "max_high": 14491
-    },
-    {
-      "id": "40995",
-      "name": "Crystal skillchompa",
-      "buy": 2718,
-      "sell": 2966,
-      "ts": 1798713514,
-      "min_low": 2687,
-      "max_high": 2997
-    },
-    {
-      "id": "57127",
-      "name": "Manuscript of Amascut",
-      "buy": 305849,
-      "sell": 402682,
-      "ts": 1798713514,
-      "min_low": 253032,
-      "max_high": 888000
-    },
-    {
-      "id": "37040",
-      "name": "Anima Core legs of Zaros",
-      "buy": 7264421,
-      "sell": 7949700,
-      "ts": 1798713514,
-      "min_low": 6226000,
-      "max_high": 8200000
-    },
-    {
-      "id": "53923",
-      "name": "Dark Facet of Luck",
-      "buy": 363944120,
-      "sell": 402952292,
-      "ts": 1798713514,
-      "min_low": 422222777,
-      "max_high": 449000000
-    },
-    {
-      "id": "57162",
-      "name": "Roar of Awakening",
-      "buy": 156467693,
-      "sell": 168382496,
-      "ts": 1798713514,
-      "min_low": 161500000,
-      "max_high": 169585432
-    },
-    {
-      "id": "38964",
-      "name": "Zombie walk override token",
-      "buy": 206987137,
-      "sell": 272249317,
-      "ts": 1798713514,
-      "min_low": 255555000,
-      "max_high": 320000000
-    },
-    {
-      "id": "60551",
-      "name": "Masterwork ranged boots",
-      "buy": 66863141,
-      "sell": 74315593,
-      "ts": 1798713514,
-      "min_low": 70122000,
-      "max_high": 79864774
-    },
-    {
-      "id": "60558",
-      "name": "Masterwork ranged vambraces",
-      "buy": 68885893,
-      "sell": 76380367,
-      "ts": 1798713514,
-      "min_low": 73060862,
-      "max_high": 80000000
-    },
-    {
-      "id": "52233",
-      "name": "Grasping rune pouch (purple)",
-      "buy": 50006287,
-      "sell": 58039439,
-      "ts": 1798713514,
-      "min_low": 58888888,
-      "max_high": 64800000
-    },
-    {
       "id": "45991",
       "name": "Glorious bar",
       "buy": 5935000,
@@ -404,7 +197,7 @@
       "sell": 4109,
       "ts": 1798729706,
       "min_low": 3739,
-      "max_high": 4150
+      "max_high": 4200
     },
     {
       "id": "824",
@@ -422,7 +215,7 @@
       "sell": 10800,
       "ts": 1798729706,
       "min_low": 9000,
-      "max_high": 11170
+      "max_high": 11589
     },
     {
       "id": "61701",
@@ -476,7 +269,7 @@
       "sell": 4109,
       "ts": 1798729706,
       "min_low": 3739,
-      "max_high": 4150
+      "max_high": 4200
     },
     {
       "id": "824",
@@ -512,7 +305,7 @@
       "sell": 200,
       "ts": 1798729706,
       "min_low": 165,
-      "max_high": 204
+      "max_high": 206
     },
     {
       "id": "30008",
@@ -907,10 +700,10 @@
       1,
       1,
       1,
+      0,
+      0,
+      0,
       1,
-      0,
-      0,
-      0,
       1,
       1,
       1
@@ -1006,6 +799,8 @@
       1
     ],
     "48773": [
+      1,
+      1,
       1
     ],
     "50688": [
@@ -1075,6 +870,8 @@
       1
     ],
     "40995": [
+      1,
+      1,
       1,
       1,
       1,
@@ -1265,6 +1062,8 @@
       1
     ],
     "163": [
+      1,
+      1,
       1,
       1,
       1,
@@ -1954,6 +1753,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "52931": [
@@ -2041,6 +1841,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "43391": [
@@ -2118,6 +1919,7 @@
       0
     ],
     "57127": [
+      1,
       1,
       1,
       1
@@ -2394,6 +2196,7 @@
       0
     ],
     "52233": [
+      0,
       0
     ],
     "52218": [
@@ -2436,6 +2239,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "55482": [
@@ -2466,6 +2270,7 @@
     ],
     "60558": [
       0,
+      0,
       0
     ],
     "59114": [
@@ -2485,7 +2290,16 @@
       0
     ],
     "38964": [
+      0,
       0
+    ],
+    "157": [
+      1,
+      1
+    ],
+    "47242": [
+      1,
+      1
     ]
   }
 }

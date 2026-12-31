@@ -1,36 +1,36 @@
 {
   "version": "5.3.4",
-  "last_run_utc": "2026-12-31 16:23 UTC",
+  "last_run_utc": "2026-12-31 16:38 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588231198294016031",
+  "urgent_dips": 0,
+  "live_board_message_id": "1588234979052097783",
   "live_board_message_ids": [
-    "1588231188521287833",
-    "1588231191335534614",
-    "1588231193663635599",
-    "1588231196020707401",
-    "1588231198294016031"
+    "1588234968373399685",
+    "1588234970839785493",
+    "1588234973276545208",
+    "1588234976170746142",
+    "1588234979052097783"
   ],
   "top_price_sigs": {
-    "Anima Core body of Sliske": {
-      "sig": "8539415:9899997",
-      "since": 1798733479
-    },
-    "Anima Core body of Zaros": {
-      "sig": "7365000:8068500",
-      "since": 1798734217
-    },
     "Erethdor's grimoire": {
       "sig": "107804990:120738536",
       "since": 1798723408
     },
-    "Anima Core legs of Zaros": {
-      "sig": "7257449:7919998",
-      "since": 1798734217
-    },
     "Zamorak godsword": {
-      "sig": "1020559:1729530",
-      "since": 1798733479
+      "sig": "1020559:1781995",
+      "since": 1798735117
+    },
+    "Bandos armour set (Pack)": {
+      "sig": "1969006:5444925",
+      "since": 1798735117
+    },
+    "Vital spark": {
+      "sig": "66181:70475",
+      "since": 1798735117
+    },
+    "Robe bottom of Tumeken's resplendence": {
+      "sig": "424656336:471328946",
+      "since": 1798735117
     }
   }
 }
