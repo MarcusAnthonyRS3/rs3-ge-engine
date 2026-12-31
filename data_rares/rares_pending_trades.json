@@ -72,20 +72,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 44000312,
-    "created_ts": 1798598538,
-    "created_utc": "2026-12-30 02:42 UTC",
-    "fill_buy_price": 44000312,
-    "fill_buy_ts": 1798680158,
-    "item_id": 55968,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Orange hallowe'en mask",
-    "status": "HOLDING",
-    "target_sell": 46886999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 19500004,
     "created_ts": 1798598538,
     "created_utc": "2026-12-30 02:42 UTC",
@@ -202,20 +188,6 @@
     "status": "PENDING_BUY",
     "target_sell": 48000000,
     "tier": "DYE"
-  },
-  {
-    "bid": 31500112,
-    "created_ts": 1798613446,
-    "created_utc": "2026-12-30 06:50 UTC",
-    "fill_buy_price": 31500112,
-    "fill_buy_ts": 1798680433,
-    "item_id": 64849,
-    "lane": "RARE_DIP_SWING",
-    "max_hold_h": 336.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 33980000,
-    "tier": "SEASONAL_RARE"
   },
   {
     "bid": 45000001,
@@ -460,20 +432,6 @@
     "tier": "MID_RARE"
   },
   {
-    "bid": 30230200,
-    "created_ts": 1798672366,
-    "created_utc": "2026-12-30 23:12 UTC",
-    "fill_buy_price": 30230200,
-    "fill_buy_ts": 1798680155,
-    "item_id": 64135,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Pink hallowe'en mask",
-    "status": "HOLDING",
-    "target_sell": 32699999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 81013557,
     "created_ts": 1798673737,
     "created_utc": "2026-12-30 23:35 UTC",
@@ -507,20 +465,6 @@
     "name": "Festive aurora Santa hat",
     "status": "PENDING_BUY",
     "target_sell": 411375755,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 31612999,
-    "created_ts": 1798676619,
-    "created_utc": "2026-12-31 00:23 UTC",
-    "fill_buy_price": 31612999,
-    "fill_buy_ts": 1798680433,
-    "item_id": 64849,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 34889999,
     "tier": "SEASONAL_RARE"
   },
   {
@@ -559,6 +503,54 @@
     "name": "Crown of Seasons",
     "status": "PENDING_BUY",
     "target_sell": 44999997,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 31031001,
+    "created_ts": 1798686343,
+    "created_utc": "2026-12-31 03:05 UTC",
+    "item_id": 64849,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 35450221,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 31031001,
+    "created_ts": 1798686343,
+    "created_utc": "2026-12-31 03:05 UTC",
+    "item_id": 64849,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "White Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 35450222,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 31000001,
+    "created_ts": 1798686343,
+    "created_utc": "2026-12-31 03:05 UTC",
+    "item_id": 64135,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Pink hallowe'en mask",
+    "status": "PENDING_BUY",
+    "target_sell": 32799999,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 24000001,
+    "created_ts": 1798686343,
+    "created_utc": "2026-12-31 03:05 UTC",
+    "item_id": 56222,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Purple Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 25599999,
     "tier": "SEASONAL_RARE"
   }
 ]
