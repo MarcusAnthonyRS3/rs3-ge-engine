@@ -1,31 +1,35 @@
 {
   "version": "5.3.14",
-  "last_run_utc": "2027-01-01 06:08 UTC",
+  "last_run_utc": "2027-01-01 06:23 UTC",
   "roster_count": 248,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588438787556507770",
+  "urgent_dips": 4,
+  "live_board_message_id": "1588442552028364883",
   "live_board_message_ids": [
-    "1588438780077940737",
-    "1588438782485467308",
-    "1588438785132331060",
-    "1588438787556507770"
+    "1588442545405431920",
+    "1588442547498389636",
+    "1588442549939339446",
+    "1588442552028364883"
   ],
   "top_price_sigs": {
-    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\ud83d\udcc9 CHEAP POUCH \u2192 STOCK FOR AMLODD]": {
-      "sig": "93000:117200",
-      "since": 1798783708
+    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
+      "sig": "95033:117200",
+      "since": 1798784607
+    },
+    "Anima Core body of Zaros": {
+      "sig": "7260991:8405100",
+      "since": 1798784607
     },
     "Catalyst aura token": {
-      "sig": "55155212:69009367",
-      "since": 1798762109
+      "sig": "55265210:69009367",
+      "since": 1798784607
     },
     "Bandos armour set": {
       "sig": "3178303:5835787",
       "since": 1798782809
     },
-    "Robe bottom of the First Necromancer": {
-      "sig": "133977195:140851017",
-      "since": 1798782417
+    "Soulbound lantern": {
+      "sig": "423027661:456828157",
+      "since": 1798784607
     }
   }
 }
