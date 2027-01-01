@@ -1,14 +1,14 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 13:38 UTC",
+  "last_run_utc": "2027-01-01 13:39 UTC",
   "roster_count": 248,
   "urgent_dips": 4,
-  "live_board_message_id": "1588552022133838076",
+  "live_board_message_id": "1588552288983584969",
   "live_board_message_ids": [
-    "1588552015372624091",
-    "1588552017398210711",
-    "1588552020028035093",
-    "1588552022133838076"
+    "1588552281652207712",
+    "1588552283640037512",
+    "1588552286475649045",
+    "1588552288983584969"
   ],
   "top_price_sigs": {
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
@@ -27,9 +27,9 @@
       "sig": "3576802:4312845",
       "since": 1798810707
     },
-    "Hexhunter bow": {
-      "sig": "54054000:65587500",
-      "since": 1798810707
+    "Elite Dracolich vambraces": {
+      "sig": "77646299:89220014",
+      "since": 1798810768
     }
   }
 }
