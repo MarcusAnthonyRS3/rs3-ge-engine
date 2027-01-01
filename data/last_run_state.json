@@ -1,19 +1,23 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 12:38 UTC",
+  "last_run_utc": "2027-01-01 12:53 UTC",
   "roster_count": 248,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588536925235585146",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588540693129723986",
   "live_board_message_ids": [
-    "1588536917153030287",
-    "1588536919489515552",
-    "1588536922798817292",
-    "1588536925235585146"
+    "1588540686787936307",
+    "1588540688839217165",
+    "1588540691091300525",
+    "1588540693129723986"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
       "sig": "71000000:74735100",
       "since": 1798804009
+    },
+    "Anima Core body of Zamorak": {
+      "sig": "5433473:7876437",
+      "since": 1798808006
     },
     "Bandos armour set": {
       "sig": "3178303:5835787",
@@ -26,10 +30,6 @@
     "Hexhunter bow": {
       "sig": "54054000:65587500",
       "since": 1798805308
-    },
-    "Elite Dracolich vambraces": {
-      "sig": "77646299:89220014",
-      "since": 1798802607
     }
   }
 }
