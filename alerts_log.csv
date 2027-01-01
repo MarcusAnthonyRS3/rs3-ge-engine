@@ -1,4 +1,6 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798841309,2027-01-01 22:08 UTC,HIGH_TICKET_DIP,Magic frame,P2P,"Bid 29,042 -> Fast 33,221 / Greedy 36,012 | Qty 4089 | Net +14.37M (12.1%) | Vol 27.3k/d | Reb 100%"
+1798841309,2027-01-01 22:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 5m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
 1798840609,2027-01-01 21:56 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 11,375,788 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +7.37M (8.1%) | Vol 95/d | Reb 100%"
 1798840609,2027-01-01 21:56 UTC,ARB_ALERT,Anima Core legs of Zamorak (⚡ INSTANT ARB),P2P,"Comps IB 5,450,002 (1x Dormant Anima Core legs@IB `250k` / IS `154k` *(save 96k slow)* (Vol `218/d` · Lim `10` · `21.8x lim/d` · ⏱️ 14m) + 1x Crest of Zamorak@IB `5.20M` / IS `5.20M` *(save 0 slow)* (Vol `84/d` · Lim `10` · `8.4x lim/d` · ⏱️ 1.2h)) -> Finished Spread IS 6,107,305 / IB 7,498,997 | Qty 3 | Net +5.48M (33.5%) | Vol 31/d"
 1798840609,2027-01-01 21:56 UTC,ARB_ALERT,Anima Core legs of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,499,999 (1x Dormant Anima Core legs@IB `250k` / IS `154k` *(save 96k slow)* (Vol `218/d` · Lim `10` · `21.8x lim/d` · ⏱️ 14m) + 1x Crest of Zaros@IB `7.25M` / IS `7.14M` *(save 109k slow)* (Vol `182/d` · Lim `10` · `18.2x lim/d` · ⏱️ 3m)) -> Finished Spread IS 8,700,000 / IB 8,631,557 ⚠️inv | Qty 8 | Net +6.99M (11.7%) | Vol 149/d"
@@ -97,5 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798833208,2027-01-01 19:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 4m). Edit Sell → `140,999,999`"
 1798833208,2027-01-01 19:53 UTC,OFFER_CANCEL_BUY,Kal'gerion Demon scroll (Crit-i-Kal),P2P,"[Main 3] Market ran +28.9% above dip bid (IS `4,237` vs yours `3,011` | Vol 95.5k/d) — cancel & redeploy"
 1798833208,2027-01-01 19:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 5] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 4m). Edit Sell → `140,999,999`"
-1798833208,2027-01-01 19:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 7] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 4m). Edit Sell → `140,999,999`"
-1798833208,2027-01-01 19:53 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,838` (yours `3,168` | ⏱️ 10m). Chasing to `2,837` leaves only +0.9% (<4% floor) — **HOLD**."

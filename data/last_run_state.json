@@ -1,22 +1,19 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 21:56 UTC",
+  "last_run_utc": "2027-01-01 22:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588677437233958913",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588680382205661346",
   "live_board_message_ids": [
-    "1588677432272093307",
-    "1588677435136933959",
-    "1588677437233958913"
+    "1588680374559440897",
+    "1588680376996597842",
+    "1588680379521306757",
+    "1588680382205661346"
   ],
   "top_price_sigs": {
-    "Anima Core legs of Zaros": {
-      "sig": "7499999:8545241",
-      "since": 1798840408
-    },
-    "Dragon pickaxe": {
-      "sig": "11375788:12548489",
-      "since": 1798839512
+    "Magic frame": {
+      "sig": "29042:33221",
+      "since": 1798841309
     },
     "Scrimshaw of sacrifice (inactive)": {
       "sig": "10842321:12189868",
@@ -29,6 +26,10 @@
     "Nightblood ring": {
       "sig": "46809792:74240442",
       "since": 1798840609
+    },
+    "Scripture of Jas": {
+      "sig": "2518652:4991644",
+      "since": 1798841309
     }
   }
 }
