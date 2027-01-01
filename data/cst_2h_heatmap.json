@@ -81,9 +81,9 @@
       "avg_sim_gp_slot_hr": 6908914.0
     },
     "16-18": {
-      "samples": 18,
-      "avg_fresh_15m": 1693.2,
-      "avg_h1_vol": 29116314.0,
+      "samples": 19,
+      "avg_fresh_15m": 1701.7,
+      "avg_h1_vol": 29370654.0,
       "outcome_signals": 24,
       "buy_6h_pct": 75.0,
       "sell_24h_pct": 91.7,
@@ -121,14 +121,14 @@
       "avg_sim_gp_slot_hr": 7982774.0
     }
   },
-  "updated_utc": "2027-01-01 22:53 UTC",
+  "updated_utc": "2027-01-01 22:57 UTC",
   "current_block_2h_cst": "16-18",
   "current_window_badge": "\u2696\ufe0f NORMAL WINDOW",
-  "current_activity_mult": 1.14,
+  "current_activity_mult": 1.15,
   "peak_blocks_cst": [
     "14-16",
-    "12-14",
-    "16-18"
+    "16-18",
+    "12-14"
   ],
   "slow_blocks_cst": [
     "22-24",
