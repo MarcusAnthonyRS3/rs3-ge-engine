@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798767517,
+  "last_snap_ts": 1798775608,
   "pending": [
     {
       "id": "56079",
@@ -70,7 +70,7 @@
       "buy": 6922,
       "sell": 7805,
       "ts": 1798759412,
-      "min_low": 6812,
+      "min_low": 6700,
       "max_high": 7915
     },
     {
@@ -142,7 +142,7 @@
       "buy": 6922,
       "sell": 7805,
       "ts": 1798759412,
-      "min_low": 6812,
+      "min_low": 6700,
       "max_high": 7915
     },
     {
@@ -224,7 +224,7 @@
       "sell": 263,
       "ts": 1798767517,
       "min_low": 245,
-      "max_high": 284
+      "max_high": 285
     },
     {
       "id": "565",
@@ -305,7 +305,7 @@
       "sell": 263,
       "ts": 1798767517,
       "min_low": 245,
-      "max_high": 284
+      "max_high": 285
     },
     {
       "id": "565",
@@ -405,6 +405,177 @@
       "ts": 1798767517,
       "min_low": 59111222,
       "max_high": 63441009
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1814997,
+      "sell": 2334978,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58502",
+      "name": "Eternal magic staff (saturated)",
+      "buy": 3120000,
+      "sell": 3280000,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 684046,
+      "sell": 715561,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53043",
+      "name": "Jas dragonbane arrow",
+      "buy": 1185,
+      "sell": 1465,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32843",
+      "name": "Crystal flask",
+      "buy": 7300,
+      "sell": 9700,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49454",
+      "name": "Orthenglass",
+      "buy": 1572,
+      "sell": 2141,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50169",
+      "name": "Large crate (vintage components)",
+      "buy": 3928671,
+      "sell": 4150043,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1747",
+      "name": "Black dragonhide",
+      "buy": 827,
+      "sell": 1017,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53043",
+      "name": "Jas dragonbane arrow",
+      "buy": 1185,
+      "sell": 1465,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1814997,
+      "sell": 2334978,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32843",
+      "name": "Crystal flask",
+      "buy": 7300,
+      "sell": 9700,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49454",
+      "name": "Orthenglass",
+      "buy": 1572,
+      "sell": 2141,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1747",
+      "name": "Black dragonhide",
+      "buy": 827,
+      "sell": 1017,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "32341",
+      "name": "Ghostly essence",
+      "buy": 3178,
+      "sell": 3810,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "25501",
+      "name": "Weapon poison++ (4)",
+      "buy": 31109,
+      "sell": 39986,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "11237",
+      "name": "Dragon arrowheads",
+      "buy": 232,
+      "sell": 304,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55155212,
+      "sell": 69009367,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59344",
+      "name": "Mask of Tumeken's resplendence",
+      "buy": 189263468,
+      "sell": 200068777,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56222",
+      "name": "Purple Santa hat",
+      "buy": 20849279,
+      "sell": 23204920,
+      "ts": 1798775608,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
