@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.12"
+VERSION = "5.3.13"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -5664,6 +5664,9 @@ def build_all_slots_action_lines(
     f2p_recs: Optional[List[str]] = None,
     cfg: Optional[Dict[str, Any]] = None,
     compact_action_only: bool = False,
+    volumes: Optional[Dict[str, int]] = None,
+    ts_items: Optional[Dict[str, Any]] = None,
+    macro_items: Optional[Dict[str, Any]] = None,
 ) -> List[str]:
     """Build unified, reasoned action lines for EVERY real GE slot (Main 1-8 + F2P 1-2).
 
@@ -5676,6 +5679,44 @@ def build_all_slots_action_lines(
         ]
     n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
     cfg = cfg or {}
+    volumes = volumes or {}
+    if ts_items is None:
+        ts_items = (load_json(TS_CACHE_PATH, {}) or {}).get("items", {})
+    if macro_items is None:
+        macro_items = (load_json(MACRO_CACHE_PATH, {}) or {}).get("items", {})
+
+    def _slot_meta_line(sid_i: int, st_i: str, l_is_i: int, l_ib_i: int, lr_i: Dict[str, Any], ba_i: int, op_i: int, age_h_i: float) -> str:
+        bits: List[str] = []
+        if l_is_i > 0 or l_ib_i > 0:
+            bits.append(f"IS `{fmt_gp(l_is_i) if l_is_i > 0 else 'N/A'}` / IB `{fmt_gp(l_ib_i) if l_ib_i > 0 else 'N/A'}`")
+        if sid_i:
+            dv_i = resolve_daily_vol(sid_i, volumes, macro_items, None)
+            bits.append(f"Vol `{fmt_daily_vol(dv_i)}`")
+            sk_i = str(sid_i)
+            ts_st_i = ts_items.get(sk_i, {}) if isinstance(ts_items, dict) else {}
+            mc_st_i = macro_items.get(sk_i, {}) if isinstance(macro_items, dict) else {}
+            med_i = int(ts_st_i.get("median") or mc_st_i.get("median_30d") or 0)
+            p10_i = int(ts_st_i.get("p10_low") or 0)
+            p80_i = int(ts_st_i.get("p80_high") or 0)
+            l30_i = float(ts_st_i.get("low_30d") or p10_i or 0)
+            h30_i = float(ts_st_i.get("high_30d") or p80_i or 0)
+            ref_p = l_ib_i if (st_i == "OPEN_SELL" and l_ib_i > 0) else (l_is_i if l_is_i > 0 else med_i)
+            rpos_i = calc_range_pos_pct(ref_p, l30_i, h30_i) if (ref_p > 0 and l30_i > 0 and h30_i > l30_i) else None
+            sl30_i = float(mc_st_i.get("slope_30d") or ts_st_i.get("ts_slope_30d") or 0.0)
+            if med_i > 0:
+                bits.append(f"Med `{fmt_gp(med_i)}`")
+            if rpos_i is not None:
+                bits.append(f"30dPos `{rpos_i}%`")
+            if sl30_i != 0.0:
+                bits.append(f"30d `{sl30_i*100:+.1f}%`")
+        if st_i == "OPEN_SELL" and ba_i > 0:
+            be_i = rs3_breakeven_sell(ba_i, sid_i) if sid_i else int(round(ba_i / 0.98))
+            roi_i = rs3_net_roi(ba_i, op_i, sid_i) if (op_i > 0 and sid_i) else (((op_i * 0.98) - ba_i) / float(ba_i) if op_i > 0 else 0.0)
+            bits.append(f"BE `{fmt_gp(be_i)}` (`{roi_i*100:+.1f}%`)")
+        if age_h_i > 0.05:
+            age_lbl = f"{age_h_i/24.0:.1f}d" if age_h_i >= 24.0 else f"{age_h_i:.1f}h"
+            bits.append(f"Open `{age_lbl}`")
+        return f"\n  ↳ {' · '.join(bits)}" if bits else ""
     min_wd_roi = float(cfg.get("watchdog_min_roi", 0.04))
     stale_buy_h = float(cfg.get("stale_buy_cancel_hours", 6.0))
     dip_buy_h = float(cfg.get("dip_buy_cancel_hours", 24.0))
@@ -5780,7 +5821,7 @@ def build_all_slots_action_lines(
                     act = f"✅ **HOLD** — top of book (`{op:,}` >= IS `{l_is:,}`)"
             else:
                 act = "✅ **HOLD** — awaiting fresh market tick"
-            ln = f"• **{slot} BUY** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` ({age_s}) → {act}"
+            ln = f"• **{slot} BUY** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` ({age_s}) → {act}" + _slot_meta_line(sid, st, l_is, l_ib, lr, ba, op, age_h)
             out.append(ln)
             if is_action:
                 action_lines.append(ln)
@@ -5834,7 +5875,7 @@ def build_all_slots_action_lines(
                     act = f"✅ **HOLD** — competitive vs IB `{l_ib:,}`{profit_s}"
             else:
                 act = "✅ **HOLD** — awaiting fresh market tick"
-            ln = f"• **{slot} SELL** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` ({age_s}) → {act}"
+            ln = f"• **{slot} SELL** `{qty:,}×` **{wiki_item_link(nm, sid)}** @ `{op:,}` ({age_s}) → {act}" + _slot_meta_line(sid, st, l_is, l_ib, lr, ba, op, age_h)
             out.append(ln)
             if is_action:
                 action_lines.append(ln)
@@ -6224,8 +6265,9 @@ def _watchdog_action_signature(slot_lines: List[str]) -> Tuple[str, bool]:
     sig_parts: List[str] = []
     needs_action = False
     for ln in slot_lines:
-        # Strip '(⏱️ ...)' age token so ticking minutes don't look like a status change
-        cleaned = re.sub(r"\(⏱️[^)]*\)", "", ln)
+        # Hash only primary action line & strip '(⏱️ ...)' so ticking telemetry doesn't cause false changes
+        primary_ln = ln.splitlines()[0] if ln else ""
+        cleaned = re.sub(r"\(⏱️[^)]*\)", "", primary_ln)
         # Keep slot + arrow action portion
         if "→" in cleaned:
             head, tail = cleaned.split("→", 1)
@@ -6279,7 +6321,7 @@ def run_watchdog_loop(duration_sec: int = 240, interval_sec: int = 60) -> None:
                 for _ao in wd_offers
                 if str(_ao.get("Status", "")).strip().upper() in ("OPEN_BUY", "OPEN_SELL") and _ao.get("Item_Name")
             }
-            all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts, cfg=cfg)
+            all_wd_lines = build_all_slots_action_lines(wd_offers, mapping, latest, now_ts, cfg=cfg, volumes=volumes)
             wd_bank_rows = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
             _, wd_bank_ready = build_bank_inventory_sell_lines(
                 wd_bank_rows, mapping, latest, now_ts, active_offer_names=wd_active_nms, max_items=3
@@ -6427,6 +6469,15 @@ def main() -> None:
 
     # 2. Resolve Core Roster + Stage-1 Full-Market Funnel (~5,000+ items -> top 120 dynamic finalists)
     roster = resolve_roster_ids(mapping)
+    # v5.3.13: Always include every active GE slot item in roster so 30d timeseries/macro stats populate on all reports
+    _ao_pre = fetch_remote_csv_dicts(cfg.get("active_offers_csv_url", ""), header_marker="Slot")
+    _pre_n2id = {str(info.get("name", "")).strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+    for _ao_r in _ao_pre:
+        if str(_ao_r.get("Status", "")).strip().upper() in ("OPEN_BUY", "OPEN_SELL"):
+            _ao_nm = str(_ao_r.get("Item_Name", "")).strip()
+            _ao_id = _pre_n2id.get(_ao_nm.lower(), 0)
+            if _ao_id and _ao_id not in roster:
+                roster[_ao_id] = (_ao_nm, "ACTIVE_SLOT")
     dyn_cands = discover_full_market_candidates(mapping, latest, h5m, h1, volumes, now_ts, cfg, set(roster.keys()), max_dynamic=120)
     roster.update(dyn_cands)
     roster_ids = sorted(roster.keys())
@@ -7191,6 +7242,7 @@ def main() -> None:
         slot_action_lines = build_all_slots_action_lines(
             active_offer_rows, mapping, latest, now_ts,
             main_recs=_main_recs, f2p_recs=_f2p_recs, cfg=cfg, compact_action_only=True,
+            volumes=volumes, ts_items=ts_cache.get("items", {}), macro_items=macro_cache.get("items", {}),
         )
 
         # v5.3.5 Multi-Horizon Outcome Tracker + Shadow-Grader (includes top 40 active + up to 15 ⛔ blocked calls)
