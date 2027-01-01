@@ -1,35 +1,35 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 01:08 UTC",
+  "last_run_utc": "2027-01-01 01:23 UTC",
   "roster_count": 239,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588363278088929411",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588367049644703916",
   "live_board_message_ids": [
-    "1588363270736052328",
-    "1588363273303236609",
-    "1588363275693727796",
-    "1588363278088929411"
+    "1588367042065600664",
+    "1588367044586250314",
+    "1588367047224721429",
+    "1588367049644703916"
   ],
   "top_price_sigs": {
-    "Luck of the dwarves": {
-      "sig": "39797718:42272995",
-      "since": 1798765708
-    },
     "Torva armour set (Pack)": {
       "sig": "123524086:145806509",
       "since": 1798764813
-    },
-    "Zamorak godsword": {
-      "sig": "1028553:1705665",
-      "since": 1798765708
     },
     "Catalyst aura token": {
       "sig": "55155212:69009367",
       "since": 1798762109
     },
-    "Erethdor's grimoire": {
-      "sig": "107547496:120738536",
-      "since": 1798759412
+    "Greater Death's Swiftness ability codex": {
+      "sig": "65288989:77532128",
+      "since": 1798766607
+    },
+    "Mask of Tumeken's resplendence": {
+      "sig": "189263468:200068777",
+      "since": 1798766607
+    },
+    "Zombie walk override token": {
+      "sig": "206938482:272311704",
+      "since": 1798766607
     }
   }
 }
