@@ -1,19 +1,17 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 21:38 UTC",
-  "roster_count": 245,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588672841933656250",
+  "last_run_utc": "2027-01-01 21:53 UTC",
+  "roster_count": 248,
+  "urgent_dips": 3,
+  "live_board_message_id": "1588676599912595539",
   "live_board_message_ids": [
-    "1588672835457392762",
-    "1588672837634490514",
-    "1588672839987241051",
-    "1588672841933656250"
+    "1588676597693816894",
+    "1588676599912595539"
   ],
   "top_price_sigs": {
     "Anima Core legs of Zaros": {
-      "sig": "7499999:8545242",
-      "since": 1798837710
+      "sig": "7499999:8545241",
+      "since": 1798840408
     },
     "Dragon pickaxe": {
       "sig": "11375788:12548489",
@@ -27,9 +25,9 @@
       "sig": "12060003:16361929",
       "since": 1798835909
     },
-    "Nightblood ring": {
-      "sig": "46809792:74240442",
-      "since": 1798838267
+    "Soulbound lantern": {
+      "sig": "423027661:456828157",
+      "since": 1798840408
     }
   }
 }
