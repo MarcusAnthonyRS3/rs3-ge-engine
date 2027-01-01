@@ -1,13 +1,13 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2027-01-01 04:08 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1072769,6646,2392560,16747920,2703377880,1 Lim (100) | 1h Vol 381
-2027-01-01 04:08 UTC,1x Alchemiser mk. II (15/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118055,6360,2289600,16027200,297498600,"1 Lim (25,000) | 1h Vol 62"
-2027-01-01 04:08 UTC,1x Alchemiser mk. II (15/hr),Large bladed rune salvage,"High Alch (32,000, 0% tax)",25383,6032,2171520,15200640,63965160,"1 Lim (25,000) | 1h Vol 1,088"
-2027-01-01 04:08 UTC,1x Alchemiser mk. II (15/hr),Medium plated orikalkum salvage,"High Alch (75,000, 0% tax)",69326,5089,1832040,12824280,174701520,"1 Lim (25,000) | 1h Vol 924"
-2027-01-01 04:08 UTC,1x Alchemiser mk. II (15/hr),Medium blunt orikalkum salvage,"High Alch (75,000, 0% tax)",69476,4939,1778040,12446280,175079520,"1 Lim (25,000) | 1h Vol 289"
-2027-01-01 04:08 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2300,528.0,1520640,10644480,59800000,2 mats/DA; very liquid Arch material
-2027-01-01 04:08 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2401,509.0,1465920,10261440,62426000,2 mats/DA; very liquid Arch material
-2027-01-01 04:08 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2316,471.0,1356480,9495360,60216000,Arch triple-dip candidate
-2027-01-01 04:08 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2706,445.0,1281600,8971200,70356000,Conservative eff junk; verify 0% junk in-game
-2027-01-01 04:08 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2284,441.0,1270080,8890560,59384000,Arch triple-dip candidate
-2027-01-01 04:08 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2407,403.0,1160640,8124480,62582000,Arch triple-dip + bonus Living components
-2027-01-01 04:08 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2250,347.0,999360,6995520,58500000,Self-funds Padded parts for Large crates
+2027-01-01 04:19 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1072769,6646,2392560,16747920,2703377880,1 Lim (100) | 1h Vol 381
+2027-01-01 04:19 UTC,1x Alchemiser mk. II (15/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118055,6360,2289600,16027200,297498600,"1 Lim (25,000) | 1h Vol 62"
+2027-01-01 04:19 UTC,1x Alchemiser mk. II (15/hr),Large bladed rune salvage,"High Alch (32,000, 0% tax)",25383,6032,2171520,15200640,63965160,"1 Lim (25,000) | 1h Vol 1,088"
+2027-01-01 04:19 UTC,1x Alchemiser mk. II (15/hr),Medium plated orikalkum salvage,"High Alch (75,000, 0% tax)",69326,5089,1832040,12824280,174701520,"1 Lim (25,000) | 1h Vol 924"
+2027-01-01 04:19 UTC,1x Alchemiser mk. II (15/hr),Medium blunt orikalkum salvage,"High Alch (75,000, 0% tax)",69476,4939,1778040,12446280,175079520,"1 Lim (25,000) | 1h Vol 289"
+2027-01-01 04:19 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2300,528.0,1520640,10644480,59800000,2 mats/DA; very liquid Arch material
+2027-01-01 04:19 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2401,509.0,1465920,10261440,62426000,2 mats/DA; very liquid Arch material
+2027-01-01 04:19 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,2706,445.0,1281600,8971200,70356000,Conservative eff junk; verify 0% junk in-game
+2027-01-01 04:19 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2284,441.0,1270080,8890560,59384000,Arch triple-dip candidate
+2027-01-01 04:19 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2407,403.0,1160640,8124480,62582000,Arch triple-dip + bonus Living components
+2027-01-01 04:19 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2250,347.0,999360,6995520,58500000,Self-funds Padded parts for Large crates
+2027-01-01 04:19 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2500,287.0,826560,5785920,65000000,Arch triple-dip candidate
