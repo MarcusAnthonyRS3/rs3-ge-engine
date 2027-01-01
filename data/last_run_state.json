@@ -1,14 +1,14 @@
 {
-  "version": "5.3.15",
-  "last_run_utc": "2027-01-01 09:30 UTC",
+  "version": "5.3.16",
+  "last_run_utc": "2027-01-01 09:38 UTC",
   "roster_count": 248,
-  "urgent_dips": 5,
-  "live_board_message_id": "1588489626895523861",
+  "urgent_dips": 4,
+  "live_board_message_id": "1588491630451892366",
   "live_board_message_ids": [
-    "1588489618393931807",
-    "1588489620860178483",
-    "1588489623523303505",
-    "1588489626895523861"
+    "1588491622339969046",
+    "1588491625246490797",
+    "1588491627603955765",
+    "1588491630451892366"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -16,12 +16,8 @@
       "since": 1798791806
     },
     "Anima Core body of Zaros": {
-      "sig": "7332862:8593084",
-      "since": 1798795829
-    },
-    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
-      "sig": "3607:7920",
-      "since": 1798791806
+      "sig": "7332862:8583300",
+      "since": 1798796307
     },
     "Catalyst aura token": {
       "sig": "55265210:69009367",
@@ -30,6 +26,10 @@
     "Bandos armour set": {
       "sig": "3178303:5835787",
       "since": 1798782809
+    },
+    "Robe bottom of the First Necromancer": {
+      "sig": "133977195:140851017",
+      "since": 1798796307
     }
   }
 }
