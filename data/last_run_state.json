@@ -1,14 +1,14 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 02:38 UTC",
+  "last_run_utc": "2027-01-01 02:40 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588385958670237717",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588386545155571754",
   "live_board_message_ids": [
-    "1588385949996556530",
-    "1588385953825955942",
-    "1588385955901870196",
-    "1588385958670237717"
+    "1588386531922419844",
+    "1588386534833520641",
+    "1588386542756433931",
+    "1588386545155571754"
   ],
   "top_price_sigs": {
     "Torva armour set (Pack)": {
@@ -19,6 +19,10 @@
       "sig": "55155212:69009367",
       "since": 1798762109
     },
+    "Ripper Demon scroll (Death From Above)": {
+      "sig": "2204:4188",
+      "since": 1798771253
+    },
     "Greater Death's Swiftness ability codex": {
       "sig": "65288989:77532128",
       "since": 1798766607
@@ -26,10 +30,6 @@
     "Zombie walk override token": {
       "sig": "206938482:272311704",
       "since": 1798766607
-    },
-    "Grasping rune pouch": {
-      "sig": "53097105:57412261",
-      "since": 1798770221
     }
   }
 }
