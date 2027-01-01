@@ -1,24 +1,18 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 18:38 UTC",
+  "last_run_utc": "2027-01-01 18:53 UTC",
   "roster_count": 250,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588627540812107778",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588631300275835046",
   "live_board_message_ids": [
-    "1588627531634839675",
-    "1588627533514023047",
-    "1588627536374661315",
-    "1588627538240999468",
-    "1588627540812107778"
+    "1588631295695790182",
+    "1588631298191392822",
+    "1588631300275835046"
   ],
   "top_price_sigs": {
-    "Virtus armour set (Pack)": {
-      "sig": "68257986:77218267",
-      "since": 1798827810
-    },
     "Zamorak godsword": {
-      "sig": "1028553:1732500",
-      "since": 1798828489
+      "sig": "1020488:1707750",
+      "since": 1798829609
     },
     "Dragon pickaxe": {
       "sig": "10890880:12548489",
@@ -31,6 +25,10 @@
     "Scrimshaw of sacrifice (inactive)": {
       "sig": "10842321:12189868",
       "since": 1798827810
+    },
+    "Heart of the Warrior": {
+      "sig": "12060003:16361929",
+      "since": 1798829609
     }
   }
 }
