@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.14"
+VERSION = "5.3.15"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -165,6 +165,8 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "bond_sell_qty": 5,
     "bond_sell_target_gp": 140_000_000,
     "bond_alert_near_gp": 138_000_000,
+    "timing_min_gp_main": 1_000_000,
+    "timing_min_gp_f2p": 500_000,
 }
 
 # =============================================================================
@@ -5342,6 +5344,153 @@ def _append_item_check_csv(row: List[Any], max_rows: int = 50) -> None:
     write_csv(ITEM_CHECKS_CSV, ITEM_CHECKS_HEADERS, merged)
 
 
+def load_timing_matrix() -> Dict[str, Any]:
+    """Load data/timing_matrix_latest.json produced hourly by timing_lab.py (zero extra API calls)."""
+    for cand in (DATA_DIR / "timing_matrix_latest.json", ROOT_DIR / "data" / "timing_matrix_latest.json"):
+        if cand.exists():
+            try:
+                data = json.loads(cand.read_text(encoding="utf-8"))
+                if isinstance(data, dict) and data.get("version"):
+                    return data
+            except Exception:
+                continue
+    return {}
+
+
+def format_item_timing_line(iid: int, tm: Optional[Dict[str, Any]] = None) -> str:
+    """Return a compact Timing Matrix readout for item_check (any of ~5,000 tradeable items)."""
+    if tm is None:
+        tm = load_timing_matrix()
+    entry = (tm.get("by_id") or {}).get(str(iid)) if isinstance(tm, dict) else None
+    if not isinstance(entry, dict):
+        return ""
+    dow_s = f" | Best Day: `{entry['dow']}` ({entry.get('dow_pct', 0):+.1f}%)" if entry.get("dow") else ""
+    fk_s = " ⚠️ FALLING KNIFE" if entry.get("fk") else ""
+    net_gp = int(entry.get("net") or 0)
+    net_s = f" | Est `+{fmt_gp(net_gp)}`/4h" if net_gp > 0 else ""
+    return (
+        f"• ⏰ **Timing Matrix ({entry.get('tr', 'TIMING')}):** "
+        f"Buy `{entry.get('b_win', '?')}` (`{entry.get('dip', 0):+.1f}%`) → "
+        f"Sell `{entry.get('s_win', '?')}` (`{entry.get('pk', 0):+.1f}%`) | "
+        f"Hit `{int(round(float(entry.get('hit') or 0)))}%`{dow_s}{net_s} · {entry.get('conf', '')}{fk_s}"
+    )
+
+
+def build_timing_window_field(
+    now_utc: datetime,
+    cfg: Dict[str, Any],
+    blocked_names: Optional[set] = None,
+    tm: Optional[Dict[str, Any]] = None,
+    name_to_id: Optional[Dict[str, int]] = None,
+) -> Dict[str, Any]:
+    """
+    Build the compact '⏰ TIMING MATRIX — BUY WINDOWS NOW' Discord embed field
+    for the existing 15-minute brief (zero extra pings).
+    """
+    if tm is None:
+        tm = load_timing_matrix()
+    now_cst = now_utc.astimezone(ZoneInfo("America/Chicago"))
+    cur_hr = now_cst.hour
+    next_hr = (cur_hr + 1) % 24
+    hr_lbl = now_cst.strftime("%I %p").lstrip("0") + " CST"
+
+    if not tm or not tm.get("top_plays"):
+        days_obs = int(tm.get("global_days") or 0) if isinstance(tm, dict) else 0
+        hrs_obs = int(tm.get("total_hours") or 0) if isinstance(tm, dict) else 0
+        status_txt = (
+            f"⚪ **Calibrating** (`{days_obs}d` / `{hrs_obs}h` logged) — hourly `timing_lab.py` archive is building; "
+            f"high-confidence buy windows appear once ≥2 days of hourly snapshots are recorded."
+            if tm
+            else "⚪ **Waiting for first `timing_lab.py` run** — deploy `timing_lab.py` + hourly workflow to activate whole-game buy windows."
+        )
+        return {
+            "name": f"⏰ TIMING MATRIX — BUY WINDOWS NOW ({hr_lbl})",
+            "value": status_txt,
+            "inline": False,
+        }
+
+    blocked = {str(x).lower() for x in (blocked_names or set())}
+    min_main = int(cfg.get("timing_min_gp_main", 1_000_000) or 1_000_000)
+    min_f2p = int(cfg.get("timing_min_gp_f2p", 500_000) or 500_000)
+
+    staples_now: List[str] = []
+    main_now: List[str] = []
+    f2p_now: List[str] = []
+
+    for p in tm.get("top_plays", []):
+        if p.get("falling_knife"):
+            continue
+        nm = str(p.get("name", "")).strip()
+        if not nm or nm.lower() in blocked:
+            continue
+        hrs = p.get("active_buy_hours_cst") or []
+        is_now = cur_hr in hrs
+        is_next = (not is_now) and (next_hr in hrs)
+        if not (is_now or is_next):
+            continue
+        when_tag = "NOW" if is_now else "NEXT HR"
+        track = str(p.get("track", ""))
+        is_f2p = str(p.get("f2p", "")).upper() == "F2P"
+        net_gp = int(p.get("est_net_gp") or 0)
+        hit_pct = int(round(float(p.get("hit_rate_pct") or 0)))
+        buy_w = str(p.get("best_buy_window_cst", ""))
+        sell_w = str(p.get("best_sell_window_cst", ""))
+        conf_short = "🟢" if p.get("confidence_tier") == "HIGH" else ("🟡" if p.get("confidence_tier") == "BUILDING" else "⚪")
+        qty = int(p.get("fillable_qty") or 1)
+        dip_s = f"{float(p.get('avg_dip_pct') or 0):+.1f}%"
+
+        line = (
+            f"• {conf_short} **{nm}** (`{when_tag}` · `{hit_pct}%` hit): "
+            f"Buy `{buy_w}` ({dip_s}) → Sell `{sell_w}` | `×{qty:,}` · **+{fmt_gp(net_gp)}**"
+        )
+        if name_to_id:
+            line = _link_bold_items_in_text(line, name_to_id)
+
+        if track == "ARB_STAPLE":
+            if len(staples_now) < 2 and net_gp >= 250_000:
+                staples_now.append(line)
+        elif is_f2p:
+            if len(f2p_now) < 2 and net_gp >= min_f2p:
+                f2p_now.append(line)
+        else:
+            if len(main_now) < 3 and net_gp >= min_main:
+                main_now.append(line)
+
+        if len(staples_now) >= 2 and len(main_now) >= 3 and len(f2p_now) >= 2:
+            break
+
+    sections: List[str] = []
+    hdr = (
+        f"_Archive: `{tm.get('global_days', 0)}d` · `{tm.get('items_profiled', 0):,}` items profiled · "
+        f"Floors: Main `≥{fmt_gp(min_main)}` / F2P `≥{fmt_gp(min_f2p)}`_"
+    )
+    sections.append(hdr)
+    if staples_now:
+        sections.append("**🧱 ARB Staples (Pre-Buy Cheaper)**\n" + "\n".join(staples_now))
+    if main_now:
+        sections.append("**⚡ Top Guaranteed Main Windows**\n" + "\n".join(main_now))
+    if f2p_now:
+        sections.append("**🆓 F2P Alt Windows**\n" + "\n".join(f2p_now))
+
+    if not (staples_now or main_now or f2p_now):
+        # Show next upcoming top play so the section is always useful
+        upcoming = [p for p in tm.get("top_plays", []) if not p.get("falling_knife") and int(p.get("est_net_gp") or 0) >= min_main][:2]
+        if upcoming:
+            up_lines = [
+                f"• **{u['name']}** (`{u['track']}` · `{int(round(u['hit_rate_pct']))}%` hit) — next window `{u['best_buy_window_cst']}` → `{u['best_sell_window_cst']}` (**+{fmt_gp(u['est_net_gp'])}**)"
+                for u in upcoming
+            ]
+            sections.append("No high-confidence trough open this hour. **Next top windows:**\n" + "\n".join(up_lines))
+        else:
+            sections.append("No qualifying timed buy windows open this hour.")
+
+    return {
+        "name": f"⏰ TIMING MATRIX — BUY WINDOWS NOW ({hr_lbl})",
+        "value": _safe_truncate_md("\n".join(sections), 1000),
+        "inline": False,
+    }
+
+
 def run_single_item_check(
     query: str,
     now_utc: dt.datetime,
@@ -5670,6 +5819,9 @@ def run_single_item_check(
         lines.extend(["", "**Craft / Convert Arbitrage**"])
         lines.extend(arb_lines)
 
+    _tm_line = format_item_timing_line(iid)
+    if _tm_line:
+        lines.append(_tm_line)
     if exposure_lines:
         lines.append("• **Your Exposure:** " + " ; ".join(exposure_lines))
     if alts:
@@ -7426,6 +7578,7 @@ def main() -> None:
                 "value": lane3_val,
                 "inline": False,
             },
+            build_timing_window_field(now_utc, cfg, blocked_names=blocked_buy_names, name_to_id=_board_n2id),
             {
                 "name": "🎒 BAG EXIT TRIGGERS (Bank & Backpack)",
                 "value": _safe_truncate_md(
