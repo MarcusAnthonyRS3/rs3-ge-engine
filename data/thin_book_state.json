@@ -3,19 +3,6 @@
     {
       "ts": 1798789912,
       "time_utc": "2027-01-01 07:51 UTC",
-      "id": 1359,
-      "name": "Rune hatchet",
-      "init_is": 1001,
-      "init_ib": 11235,
-      "ratio": 11.22,
-      "daily_vol": 309,
-      "check_4h": "",
-      "check_12h": "",
-      "check_24h": ""
-    },
-    {
-      "ts": 1798789912,
-      "time_utc": "2027-01-01 07:51 UTC",
       "id": 12123,
       "name": "Barker toad pouch",
       "init_is": 820,
@@ -1946,6 +1933,19 @@
       "init_ib": 9443,
       "ratio": 3.5,
       "daily_vol": 339,
+      "check_4h": "",
+      "check_12h": "",
+      "check_24h": ""
+    },
+    {
+      "ts": 1798795829,
+      "time_utc": "2027-01-01 09:30 UTC",
+      "id": 1641,
+      "name": "Ruby ring",
+      "init_is": 1125,
+      "init_ib": 2326,
+      "ratio": 2.07,
+      "daily_vol": 5763,
       "check_4h": "",
       "check_12h": "",
       "check_24h": ""

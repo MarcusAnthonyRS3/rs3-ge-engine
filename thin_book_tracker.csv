@@ -1,4 +1,5 @@
 Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,Check_24h
+2027-01-01 09:30 UTC,Ruby ring,1125,2326,2.07x,5763,,,
 2027-01-01 09:23 UTC,Bronze hatchet,2698,9443,3.50x,339,,,
 2027-01-01 09:23 UTC,Steel minotaur pouch,760,2203,2.90x,1293,,,
 2027-01-01 09:23 UTC,Am-hej,723500,5125041,7.08x,49,,,
@@ -148,4 +149,3 @@ Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,
 2027-01-01 07:51 UTC,Chocolate cow (unchecked),7777,67862,8.73x,48,,,
 2027-01-01 07:51 UTC,Albino rat pouch,800,3000,3.75x,90,,,
 2027-01-01 07:51 UTC,Barker toad pouch,820,2000,2.44x,16841,,,
-2027-01-01 07:51 UTC,Rune hatchet,1001,11235,11.22x,309,,,

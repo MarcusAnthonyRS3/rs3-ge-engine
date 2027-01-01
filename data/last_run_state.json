@@ -1,14 +1,14 @@
 {
   "version": "5.3.15",
-  "last_run_utc": "2027-01-01 09:23 UTC",
+  "last_run_utc": "2027-01-01 09:30 UTC",
   "roster_count": 248,
   "urgent_dips": 5,
-  "live_board_message_id": "1588487866508378215",
+  "live_board_message_id": "1588489626895523861",
   "live_board_message_ids": [
-    "1588487859256696945",
-    "1588487861764624427",
-    "1588487863735943283",
-    "1588487866508378215"
+    "1588489618393931807",
+    "1588489620860178483",
+    "1588489623523303505",
+    "1588489626895523861"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -16,8 +16,8 @@
       "since": 1798791806
     },
     "Anima Core body of Zaros": {
-      "sig": "7336871:8593084",
-      "since": 1798795409
+      "sig": "7332862:8593084",
+      "since": 1798795829
     },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "3607:7920",
