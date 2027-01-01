@@ -1,16 +1,20 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 13:39 UTC",
+  "last_run_utc": "2027-01-01 13:53 UTC",
   "roster_count": 248,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588552288983584969",
+  "urgent_dips": 6,
+  "live_board_message_id": "1588555858571169906",
   "live_board_message_ids": [
-    "1588552281652207712",
-    "1588552283640037512",
-    "1588552286475649045",
-    "1588552288983584969"
+    "1588555849750810726",
+    "1588555852225449985",
+    "1588555856390393989",
+    "1588555858571169906"
   ],
   "top_price_sigs": {
+    "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
+      "sig": "71000000:74002500",
+      "since": 1798811619
+    },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
       "sig": "3607:7920",
       "since": 1798809808
@@ -23,13 +27,9 @@
       "sig": "3178303:5835787",
       "since": 1798810707
     },
-    "Scrimshaw of vampyrism": {
-      "sig": "3576802:4312845",
-      "since": 1798810707
-    },
-    "Elite Dracolich vambraces": {
-      "sig": "77646299:89220014",
-      "since": 1798810768
+    "Box of clue scrolls": {
+      "sig": "2270152:3465000",
+      "since": 1798811619
     }
   }
 }
