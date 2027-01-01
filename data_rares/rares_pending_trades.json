@@ -575,5 +575,18 @@
     "status": "HOLDING",
     "target_sell": 35450000,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 31741709,
+    "created_ts": 1798782205,
+    "created_utc": "2027-01-01 05:43 UTC",
+    "entry_block_2h": "22-24",
+    "item_id": 64135,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Pink hallowe'en mask",
+    "status": "PENDING_BUY",
+    "target_sell": 33599999,
+    "tier": "SEASONAL_RARE"
   }
 ]
