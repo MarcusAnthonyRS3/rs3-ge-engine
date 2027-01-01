@@ -1,4 +1,6 @@
 Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,Check_24h
+2027-01-01 05:38 UTC,Super magic potion (3),4979,13999,2.81x,47308,,,
+2027-01-01 05:38 UTC,Stormguard steel,8403,49967,5.95x,19834,,,
 2027-01-01 05:35 UTC,Springsheared ram (unchecked),40878,250000,6.12x,260,,,
 2027-01-01 05:27 UTC,Grand strength potion (6),5000,21700,4.34x,50,,,
 2027-01-01 05:27 UTC,Guthix balance flask (6),1059,24000,22.66x,785,,,
@@ -147,5 +149,3 @@ Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,
 2027-01-01 04:08 UTC,Pavosaurus rex (unchecked),1000179,3367566,3.37x,59,,,
 2027-01-01 04:08 UTC,Giant spider egg (unchecked),369694,2400000,6.49x,177,,,
 2027-01-01 04:08 UTC,Prayer renewal flask (6),39002,105915,2.72x,1126,,,
-2027-01-01 04:08 UTC,Fallfaced wool,12567,50000,3.98x,1466,,,
-2027-01-01 04:08 UTC,Perfect juju woodcutting flask (6),25000,148366,5.93x,336,,,
