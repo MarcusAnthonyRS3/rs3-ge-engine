@@ -543,5 +543,18 @@
     "status": "HOLDING",
     "target_sell": 25703815,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 530111223,
+    "created_ts": 1798771836,
+    "created_utc": "2027-01-01 02:50 UTC",
+    "entry_block_2h": "20-22",
+    "item_id": 33296,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Shadow dye",
+    "status": "PENDING_BUY",
+    "target_sell": 560000000,
+    "tier": "DYE"
   }
 ]
