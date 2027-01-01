@@ -14,21 +14,21 @@
       "samples": 12,
       "avg_fresh_15m": 1182.9,
       "avg_h1_vol": 20862866.0,
-      "outcome_signals": 21,
-      "buy_6h_pct": 71.4,
-      "sell_24h_pct": 95.2,
+      "outcome_signals": 22,
+      "buy_6h_pct": 68.2,
+      "sell_24h_pct": 95.5,
       "sell_48h_pct": 100.0,
-      "avg_sim_gp_slot_hr": 7885313.0
+      "avg_sim_gp_slot_hr": 7533160.0
     },
     "04-06": {
       "samples": 10,
       "avg_fresh_15m": 1233.3,
       "avg_h1_vol": 21405103.0,
-      "outcome_signals": 14,
-      "buy_6h_pct": 50.0,
-      "sell_24h_pct": 92.9,
+      "outcome_signals": 15,
+      "buy_6h_pct": 46.7,
+      "sell_24h_pct": 93.3,
       "sell_48h_pct": 100.0,
-      "avg_sim_gp_slot_hr": 6729602.0
+      "avg_sim_gp_slot_hr": 6293100.0
     },
     "06-08": {
       "samples": 10,
@@ -51,9 +51,9 @@
       "avg_sim_gp_slot_hr": 6274273.0
     },
     "10-12": {
-      "samples": 5,
-      "avg_fresh_15m": 1601.6,
-      "avg_h1_vol": 28096952.0,
+      "samples": 6,
+      "avg_fresh_15m": 1608.7,
+      "avg_h1_vol": 28862642.0,
       "outcome_signals": 21,
       "buy_6h_pct": 71.4,
       "sell_24h_pct": 95.2,
@@ -74,21 +74,21 @@
       "samples": 15,
       "avg_fresh_15m": 1571.9,
       "avg_h1_vol": 36148035.0,
-      "outcome_signals": 24,
-      "buy_6h_pct": 58.3,
-      "sell_24h_pct": 87.5,
+      "outcome_signals": 25,
+      "buy_6h_pct": 56.0,
+      "sell_24h_pct": 88.0,
       "sell_48h_pct": 100.0,
-      "avg_sim_gp_slot_hr": 7184002.0
+      "avg_sim_gp_slot_hr": 6908914.0
     },
     "16-18": {
       "samples": 13,
       "avg_fresh_15m": 1607.5,
       "avg_h1_vol": 27257677.0,
-      "outcome_signals": 23,
-      "buy_6h_pct": 78.3,
-      "sell_24h_pct": 91.3,
+      "outcome_signals": 24,
+      "buy_6h_pct": 75.0,
+      "sell_24h_pct": 91.7,
       "sell_48h_pct": 100.0,
-      "avg_sim_gp_slot_hr": 12487653.0
+      "avg_sim_gp_slot_hr": 11974564.0
     },
     "18-20": {
       "samples": 11,
@@ -121,13 +121,13 @@
       "avg_sim_gp_slot_hr": 7982774.0
     }
   },
-  "updated_utc": "2027-01-01 16:08 UTC",
+  "updated_utc": "2027-01-01 16:23 UTC",
   "current_block_2h_cst": "10-12",
   "current_window_badge": "\u2696\ufe0f NORMAL WINDOW",
   "current_activity_mult": 1.11,
   "peak_blocks_cst": [
-    "16-18",
     "10-12",
+    "16-18",
     "14-16"
   ],
   "slow_blocks_cst": [
