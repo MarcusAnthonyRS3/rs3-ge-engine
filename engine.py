@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.13"
+VERSION = "5.3.14"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -3589,6 +3589,80 @@ def _cheapest_fortunate_and_rumbling(
     return best_fort, best_rumb
 
 
+def _extract_vos_clans(entry: Any) -> set:
+    if not isinstance(entry, dict):
+        return set()
+    out = set()
+    for k in ("district1", "district2", "voice1", "voice2"):
+        v = str(entry.get(k) or "").strip().lower()
+        if v:
+            out.add(v)
+    if isinstance(entry.get("districts"), list):
+        for v in entry["districts"]:
+            sv = str(v or "").strip().lower()
+            if sv:
+                out.add(sv)
+    return out
+
+
+def fetch_amlodd_vos_status(now_utc: Optional[dt.datetime] = None, _mock_history: Any = None) -> Dict[str, Any]:
+    """v5.3.14: Live Amlodd Voice of Seren status + earliest countdown via Weird Gloop API.
+    RS3 VoS rolls randomly every :00 UTC (2 of 8 clans active; 2-hour cooldown excludes
+    current + previous hour's 4 clans, giving each of the 4 eligible clans a 50% chance).
+    """
+    now_u = now_utc or dt.datetime.now(tz=dt.timezone.utc)
+    mins_left = max(1, 60 - now_u.minute)
+    hist_raw = _mock_history if _mock_history is not None else http_get_json(
+        "https://api.weirdgloop.org/runescape/vos/history", timeout=8
+    )
+    entries: List[Dict[str, Any]] = []
+    if isinstance(hist_raw, list):
+        entries = [e for e in hist_raw if isinstance(e, dict)]
+    elif isinstance(hist_raw, dict):
+        if isinstance(hist_raw.get("data"), list):
+            entries = [e for e in hist_raw["data"] if isinstance(e, dict)]
+        elif hist_raw.get("district1") or hist_raw.get("districts"):
+            entries = [hist_raw]
+
+    if not entries and _mock_history is None:
+        cur_raw = http_get_json("https://api.weirdgloop.org/runescape/vos", timeout=8)
+        if isinstance(cur_raw, dict) and (cur_raw.get("district1") or cur_raw.get("districts")):
+            entries = [cur_raw]
+
+    if not entries:
+        return {
+            "active": False,
+            "state": "UNKNOWN",
+            "mins_to_roll": mins_left,
+            "tag": f"⏰ Next VoS roll in {mins_left}m",
+        }
+
+    # Sort newest first if timestamps exist (Weird Gloop returns newest first by default)
+    cur_clans = _extract_vos_clans(entries[0])
+    prev_clans = _extract_vos_clans(entries[1]) if len(entries) >= 2 else set()
+
+    if "amlodd" in cur_clans:
+        return {
+            "active": True,
+            "state": "ACTIVE",
+            "mins_to_roll": mins_left,
+            "tag": f"✨ AMLODD LIVE ({mins_left}m left!)",
+        }
+    if "amlodd" in prev_clans:
+        return {
+            "active": False,
+            "state": "COOLDOWN_1H",
+            "mins_to_roll": 60 + mins_left,
+            "tag": f"⏳ Amlodd CD (earliest 1h {mins_left}m · 50% roll)",
+        }
+    return {
+        "active": False,
+        "state": "ELIGIBLE",
+        "mins_to_roll": mins_left,
+        "tag": f"🎲 Amlodd eligible in {mins_left}m (50% roll)",
+    }
+
+
 def evaluate_all_conversions(
     now_str: str,
     cfg: Dict[str, Any],
@@ -4211,6 +4285,10 @@ def evaluate_all_conversions(
             return (ah + al) / 2.0
         return ah if ah > 0 else (al if al > 0 else float(fallback))
 
+    _amlodd_vos = fetch_amlodd_vos_status()
+    _amlodd_tag = _amlodd_vos.get("tag", "")
+    _amlodd_live = bool(_amlodd_vos.get("active", False))
+
     for pouch_nm, scroll_nm, smult in SCROLL_CONVERT_RECIPES:
         pid = name_to_id.get(pouch_nm.lower())
         sid = name_to_id.get(scroll_nm.lower())
@@ -4239,7 +4317,9 @@ def evaluate_all_conversions(
         p_delta = (phi - p_ref) / p_ref if p_ref > 0 else 0.0
         s_delta = (s_exit_ref_px - s_ref) / s_ref if s_ref > 0 else 0.0
 
-        if p_delta <= -0.025 and s_delta >= 0.025:
+        if _amlodd_live:
+            driver_tag = "✨ AMLODD LIVE → CONVERT NOW (+20%)"
+        elif p_delta <= -0.025 and s_delta >= 0.025:
             driver_tag = "🔥 DOUBLE EDGE (Stock + Convert NOW)"
         elif p_delta <= -0.025 or ((-p_delta) > (s_delta + 0.02) and p_delta < -0.01):
             driver_tag = "📉 CHEAP POUCH → STOCK FOR AMLODD"
@@ -4252,6 +4332,7 @@ def evaluate_all_conversions(
         amlodd_is_net = int(math.floor(s_exit_ref_px * 0.98)) * amlodd_mult - phi
         driver_detail = (
             f" | {driver_tag} (Pouch {p_delta*100:+.1f}% vs 1h · Scroll {s_delta*100:+.1f}% vs 1h)"
+            f" | {_amlodd_tag}"
             f" | Amlodd {amlodd_mult}× IS-Net: {fmt_gp(amlodd_is_net)}/ea ({fmt_gp(amlodd_is_net * plim)}/{plim:,})"
         )
         _add_play(
@@ -4311,7 +4392,7 @@ def evaluate_all_conversions(
             inv_names,
             slow_c, inst_c,
             int(ohi * 0.99), ohi, oid, max_qty,
-            " + ".join(desc_parts) + f" + 1x {charm_lbl}",
+            " + ".join(desc_parts) + f" + 1x {charm_lbl} | {_amlodd_tag}",
             finished_low_u=olo, finished_high_u=ohi,
             bottleneck_hint=bn_cand[1] if bn_cand else "",
         )
