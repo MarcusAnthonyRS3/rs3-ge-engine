@@ -1,20 +1,16 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 14:29 UTC",
+  "last_run_utc": "2027-01-01 14:38 UTC",
   "roster_count": 248,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588564773346218075",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588567129735569602",
   "live_board_message_ids": [
-    "1588564765939339277",
-    "1588564768552386773",
-    "1588564770863325398",
-    "1588564773346218075"
+    "1588567121401749537",
+    "1588567124714979533",
+    "1588567127286349835",
+    "1588567129735569602"
   ],
   "top_price_sigs": {
-    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
-      "sig": "3607:7920",
-      "since": 1798809808
-    },
     "Dragon pickaxe": {
       "sig": "10836185:12548489",
       "since": 1798809808
@@ -23,13 +19,17 @@
       "sig": "3178303:5835787",
       "since": 1798810707
     },
-    "Scrimshaw of vampyrism": {
-      "sig": "3602599:4312845",
-      "since": 1798813409
-    },
     "Elite Dracolich vambraces": {
       "sig": "77646299:89220014",
       "since": 1798813409
+    },
+    "Soulbound lantern": {
+      "sig": "423027661:456828157",
+      "since": 1798814308
+    },
+    "Masterwork magic robe top": {
+      "sig": "173403604:186120127",
+      "since": 1798814308
     }
   }
 }
