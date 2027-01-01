@@ -1,16 +1,24 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 04:38 UTC",
+  "last_run_utc": "2027-01-01 04:48 UTC",
   "roster_count": 239,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588416221542621205",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588418783557591151",
   "live_board_message_ids": [
-    "1588416214407843852",
-    "1588416216718901322",
-    "1588416219076235385",
-    "1588416221542621205"
+    "1588418775827619941",
+    "1588418778394529914",
+    "1588418780793413644",
+    "1588418783557591151"
   ],
   "top_price_sigs": {
+    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) (0 Charms)": {
+      "sig": "95033:117200",
+      "since": 1798778938
+    },
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) (0 Charms)": {
+      "sig": "3607:7920",
+      "since": 1798778938
+    },
     "Catalyst aura token": {
       "sig": "55155212:69009367",
       "since": 1798762109

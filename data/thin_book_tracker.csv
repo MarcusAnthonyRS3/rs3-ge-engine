@@ -1,4 +1,6 @@
 Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,Check_24h
+2027-01-01 04:48 UTC,Pyjama bottoms,675000,4888000,7.24x,60,,,
+2027-01-01 04:48 UTC,Cup of water,5000,100000,20.00x,315,,,
 2027-01-01 04:38 UTC,Furniture plans: Decorative purple rug,40202,100000,2.49x,30,,,
 2027-01-01 04:38 UTC,Strawberry cow (unchecked),7777,63989,8.23x,63,,,
 2027-01-01 04:38 UTC,Summerdown ewe (unchecked),45000,123000,2.73x,27,,,
@@ -147,5 +149,3 @@ Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,
 2027-01-01 03:38 UTC,Super cooking potion (3),1103,3913,3.55x,2026,,,
 2027-01-01 03:38 UTC,Harpoon,1723,3850,2.23x,26808,,,
 2027-01-01 03:38 UTC,Willow stock,1100,25000,22.73x,98,,,
-2027-01-01 03:38 UTC,Ring of recoil,1006,3855,3.83x,2556,,,
-2027-01-01 03:38 UTC,Zombie spider egg (unchecked),139054,497999,3.58x,33,,,
