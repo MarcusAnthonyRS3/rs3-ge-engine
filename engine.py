@@ -344,6 +344,12 @@ ASSEMBLY_RECIPES: List[Tuple[str, str, List[Tuple[str, int]]]] = [
     ("Bandos godsword", "ASSEMBLY_ARB", [("Godsword blade", 1), ("Bandos hilt", 1)]),
     ("Saradomin godsword", "ASSEMBLY_ARB", [("Godsword blade", 1), ("Saradomin hilt", 1)]),
     ("Zamorak godsword", "ASSEMBLY_ARB", [("Godsword blade", 1), ("Zamorak hilt", 1)]),
+    # v5.3.8: Godsword Blade from Shards + Spirit Shields (Blessed spirit shield + Sigil)
+    ("Godsword blade", "ASSEMBLY_ARB", [("Godsword shard 1", 1), ("Godsword shard 2", 1), ("Godsword shard 3", 1)]),
+    ("Arcane spirit shield", "ASSEMBLY_ARB", [("Blessed spirit shield", 1), ("Arcane sigil", 1)]),
+    ("Elysian spirit shield", "ASSEMBLY_ARB", [("Blessed spirit shield", 1), ("Elysian sigil", 1)]),
+    ("Divine spirit shield", "ASSEMBLY_ARB", [("Blessed spirit shield", 1), ("Divine sigil", 1)]),
+    ("Spectral spirit shield", "ASSEMBLY_ARB", [("Blessed spirit shield", 1), ("Spectral sigil", 1)]),
     ("Masterwork spear of annihilation", "ASSEMBLY_ARB", [("Masterwork spear of annihilation tip", 1), ("Spear of annihilation", 1)]),
     ("Armadyl battlestaff", "ASSEMBLY_ARB", [("Orb of Armadyl", 100), ("Battlestaff", 1)]),
     ("Dragonfire shield", "ASSEMBLY_ARB", [("Anti-dragon shield", 1), ("Draconic visage", 1)]),
@@ -391,6 +397,13 @@ GE_ARMOUR_SETS: List[Tuple[str, List[str]]] = [
     ("Karil's armour set", ["Karil's coif", "Karil's top", "Karil's skirt", "Karil's pistol crossbow"]),
     ("Torag's armour set", ["Torag's helm", "Torag's platebody", "Torag's platelegs", "Torag's hammer"]),
     ("Verac's armour set", ["Verac's helm", "Verac's brassard", "Verac's plateskirt", "Verac's flail"]),
+    # v5.3.8: Modern Crafting/Smithing +5 Sets, Apex Hide, Dragon Plate, Infinity & Rock-shell
+    ("Starbloom robes set + 5", ["Starbloom hat + 5", "Starbloom robe top + 5", "Starbloom robe bottom + 5", "Starbloom gloves + 5", "Starbloom boots + 5"]),
+    ("Primal armour set + 5", ["Primal full helm + 5", "Primal platebody + 5", "Primal platelegs + 5", "Primal kiteshield + 5"]),
+    ("Apex hide armour set", ["Apex hide cowl", "Apex hide body", "Apex hide chaps", "Apex hide vambraces", "Apex hide boots"]),
+    ("Dragon plate armour set (lg)", ["Dragon full helm", "Dragon platebody", "Dragon platelegs"]),
+    ("Infinity robes set", ["Infinity hat", "Infinity top", "Infinity bottoms", "Infinity gloves", "Infinity boots"]),
+    ("Rock-shell armour set", ["Rock-shell helm", "Rock-shell plate", "Rock-shell legs", "Rock-shell boots", "Rock-shell gloves"]),
 ]
 
 # v5.3.4: Patient-hold GWD1 armour sets & Godswords (never chase low undercuts — hold for spike-sell ROI)
@@ -474,6 +487,45 @@ HERB_UNF_RECIPES: List[Tuple[str, str, str]] = [
     ("Grimy avantoe", "Clean avantoe", "Avantoe potion (unf)"),
     ("Grimy irit", "Clean irit", "Irit potion (unf)"),
     ("Grimy ranarr", "Clean ranarr", "Ranarr potion (unf)"),
+]
+
+# v5.3.8: Active-Effort Potion Crafting (1-click bank preset at Portable Well; priced conservatively 1:1 without Well/Cleansing procs)
+# Tuple: (output_name, output_qty_per_batch, [(component_name, qty_per_batch), ...], note)
+# Standard 3-dose potions are priced as 4x (3)-dose -> 3x (4)-dose (1-click Bob Barter decant for max liquidity).
+POTION_CRAFT_RECIPES: List[Tuple[str, int, List[Tuple[str, int]], str]] = [
+    ("Vulnerability bomb", 1, [("Bomb vial", 1), ("Primal extract", 1), ("Clean dwarf weed", 1), ("Bottled dinosaur roar", 2), ("Soul rune", 5), ("Chaos rune", 3)], "Base recipe (107+ Herb uses half roar/fewer runes = extra upside)"),
+    ("Super restore (4)", 3, [("Snapdragon potion (unf)", 4), ("Red spiders' eggs", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Saradomin brew (4)", 3, [("Toadflax potion (unf)", 4), ("Crushed nest", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Super necromancy (4)", 3, [("Spirit weed potion (unf)", 4), ("Congealed blood", 20)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Aggression potion (4)", 3, [("Bloodweed potion (unf)", 4), ("Searing ashes", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Super magic potion (4)", 3, [("Lantadyme potion (unf)", 4), ("Potato cactus", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Super ranging potion (4)", 3, [("Dwarf weed potion (unf)", 4), ("Wine of Zamorak", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Super strength (4)", 3, [("Kwuarm potion (unf)", 4), ("Limpwurt root", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Super defence (4)", 3, [("Cadantine potion (unf)", 4), ("White berries", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Super attack (4)", 3, [("Irit potion (unf)", 4), ("Eye of newt", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Prayer potion (4)", 3, [("Ranarr potion (unf)", 4), ("Snape grass", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+    ("Prayer renewal (4)", 3, [("Fellstalk potion (unf)", 4), ("Morchella mushroom", 4)], "Mix 4x (3) -> Bob Barter decant to 3x (4)"),
+]
+
+# v5.3.8: Zero-Charm Obelisk Pouch/Contract -> Scroll Conversion (1-click at Summoning obelisk; +20% free scrolls during Amlodd VoS!)
+# Tuple: (input_pouch_name, output_scroll_name, scrolls_per_pouch)
+SCROLL_CONVERT_RECIPES: List[Tuple[str, str, int]] = [
+    ("Binding contract (ripper demon)", "Ripper Demon scroll (Death From Above)", 20),
+    ("Binding contract (blood reaver)", "Blood Reaver scroll (Blood Siphon)", 20),
+    ("Binding contract (kal'gerion demon)", "Kal'gerion demon scroll (Crit-i-Kal)", 20),
+    ("Pack yak pouch", "Pack Yak scroll (Winter Storage)", 10),
+    ("Steel titan pouch", "Steel Titan scroll (Steel of Legends)", 10),
+    ("Unicorn stallion pouch", "Unicorn Stallion scroll (Healing Aura)", 10),
+]
+
+# v5.3.8: Summoning Pouch & Blank Binding Contract Crafting (monetizes banked charms at Taverley/Prifddinas obelisk)
+# Tuple: (output_pouch_name, charm_label, [(component_name, qty), ...])
+POUCH_CRAFT_RECIPES: List[Tuple[str, str, List[Tuple[str, int]]]] = [
+    ("Binding contract", "Blue charm", [("Pouch", 1), ("Spirit shards", 200), ("Blood of Orcus", 2), ("Hellfire metal", 2)]),
+    ("Pack yak pouch", "Crimson charm", [("Pouch", 1), ("Spirit shards", 211), ("Yak-hide", 1)]),
+    ("Steel titan pouch", "Crimson charm", [("Pouch", 1), ("Spirit shards", 178), ("Steel platebody", 1)]),
+    ("Geyser titan pouch", "Blue charm", [("Pouch", 1), ("Spirit shards", 222), ("Water talisman", 1)]),
+    ("Unicorn stallion pouch", "Green charm", [("Pouch", 1), ("Spirit shards", 140), ("Unicorn horn", 1)]),
 ]
 
 # All-dose potion & flask decant roster (vials 1/2/3->4, partial flasks 1-5->6, vials+flask->6)
@@ -4021,6 +4073,145 @@ def evaluate_all_conversions(
             finished_low_u=dlo * dust_mult, finished_high_u=dhi * dust_mult,
         )
 
+    # 8. v5.3.8: Active-Effort Potion Crafting (1:1 conservative pricing; Well/Cleansing procs = extra upside)
+    for out_nm, out_mult, comps, pnote in POTION_CRAFT_RECIPES:
+        oid = name_to_id.get(out_nm.lower())
+        if not oid:
+            continue
+        orow = latest.get(str(oid), {})
+        olo = int(orow.get("low") or 0)
+        ohi = int(orow.get("high") or 0)
+        if ohi <= 0 or (not filter_item_lower and not _is_fresh(orow)):
+            continue
+        batch_slow = 0
+        batch_inst = 0
+        max_batches = 2500  # realistic 1-session batch cap
+        ok = True
+        desc_parts = []
+        inv_names = [out_nm]
+        bn_cand = None
+        for cname, cqty in comps:
+            inv_names.append(cname)
+            cid = name_to_id.get(cname.lower())
+            if not cid:
+                ok = False
+                break
+            crow = latest.get(str(cid), {})
+            raw_lo = int(crow.get("low") or 0)
+            raw_hi = int(crow.get("high") or 0)
+            clo = min(raw_lo, raw_hi) if (raw_lo > 0 and raw_hi > 0) else (raw_lo or raw_hi)
+            chi = max(raw_hi, raw_lo) if (raw_hi > 0 and raw_lo > 0) else (raw_hi or raw_lo)
+            if clo <= 0 or chi <= 0 or (not filter_item_lower and not _comp_ok(cid, cqty, crow)):
+                ok = False
+                break
+            clim = int(mapping[cid].get("limit") or 1000)
+            if clim > 0:
+                max_batches = min(max_batches, max(1, clim // max(1, cqty)))
+            batch_slow += clo * cqty
+            batch_inst += chi * cqty
+            cvol_i = resolve_daily_vol(cid, volumes, None, h1)
+            cage = fmt_price_age(crow, cur_ts)
+            if bn_cand is None or cvol_i < bn_cand[0]:
+                bn_cand = (cvol_i, f"{cname} ({fmt_daily_vol(cvol_i)})")
+            desc_parts.append(_fmt_comp_entry(f"{cqty}x {cname}", chi, raw_lo, cqty, fmt_daily_vol(cvol_i), lim=clim, dvol_int=cvol_i, age_s=cage, exact_gp=True))
+        if not ok or batch_inst <= 0:
+            continue
+        unit_slow = int(round(batch_slow / float(out_mult)))
+        unit_inst = int(round(batch_inst / float(out_mult)))
+        total_out_qty = max(1, max_batches * out_mult)
+        _add_play(
+            f"potcraft:{oid}", "🧪 POTION CRAFT", "POTION_CRAFT", f"{out_nm} (Mix + Well Upside)",
+            inv_names,
+            unit_slow, unit_inst,
+            int(ohi * 0.99), ohi, oid, total_out_qty,
+            " + ".join(desc_parts) + f" | {pnote}",
+            finished_low_u=olo, finished_high_u=ohi,
+            bottleneck_hint=bn_cand[1] if bn_cand else "",
+        )
+
+    # 9. v5.3.8: Zero-Charm Obelisk Pouch/Contract -> Scroll Conversion (1x Pouch -> 10x/20x Scrolls)
+    for pouch_nm, scroll_nm, smult in SCROLL_CONVERT_RECIPES:
+        pid = name_to_id.get(pouch_nm.lower())
+        sid = name_to_id.get(scroll_nm.lower())
+        if not pid or not sid:
+            continue
+        prow = latest.get(str(pid), {})
+        srow = latest.get(str(sid), {})
+        raw_plo = int(prow.get("low") or 0)
+        raw_phi = int(prow.get("high") or 0)
+        plo = min(raw_plo, raw_phi) if (raw_plo > 0 and raw_phi > 0) else (raw_plo or raw_phi)
+        phi = max(raw_phi, raw_plo) if (raw_phi > 0 and raw_plo > 0) else (raw_phi or raw_plo)
+        slo = int(srow.get("low") or 0)
+        shi = int(srow.get("high") or 0)
+        if plo <= 0 or phi <= 0 or shi <= 0:
+            continue
+        if not filter_item_lower and (not _is_fresh(srow) or not _comp_ok(pid, 1, prow)):
+            continue
+        plim = min(2000, effective_buy_limit(int(mapping[pid].get("limit") or 1000)))
+        pvol = resolve_daily_vol(pid, volumes, None, h1)
+        page = fmt_price_age(prow, cur_ts)
+        _add_play(
+            f"scroll:{pid}", "📜 SCROLL CRAFT", "SCROLL_CRAFT", f"{pouch_nm} → {smult}× {scroll_nm} (0 Charms)",
+            [pouch_nm, scroll_nm],
+            plo, phi,
+            int(shi * 0.99) * smult, shi * smult, sid, plim,
+            _fmt_comp_entry(f"1x {pouch_nm}", phi, raw_plo, 1, fmt_daily_vol(pvol), lim=int(mapping[pid].get("limit") or 1000), dvol_int=pvol, age_s=page, exact_gp=True) + f" → {smult}x Scrolls (+20% Amlodd VoS)",
+            finished_low_u=slo * smult, finished_high_u=shi * smult,
+        )
+
+    # 10. v5.3.8: Summoning Pouch & Blank Binding Contract Crafting (Banked Charm Monetizer)
+    for out_nm, charm_lbl, comps in POUCH_CRAFT_RECIPES:
+        oid = name_to_id.get(out_nm.lower())
+        if not oid:
+            continue
+        orow = latest.get(str(oid), {})
+        olo = int(orow.get("low") or 0)
+        ohi = int(orow.get("high") or 0)
+        if ohi <= 0 or (not filter_item_lower and not _is_fresh(orow)):
+            continue
+        slow_c = 0
+        inst_c = 0
+        max_qty = 1000  # realistic charm session batch cap
+        ok = True
+        desc_parts = []
+        inv_names = [out_nm]
+        bn_cand = None
+        for cname, cqty in comps:
+            inv_names.append(cname)
+            cid = name_to_id.get(cname.lower())
+            if not cid:
+                ok = False
+                break
+            crow = latest.get(str(cid), {})
+            raw_lo = int(crow.get("low") or 0)
+            raw_hi = int(crow.get("high") or 0)
+            clo = min(raw_lo, raw_hi) if (raw_lo > 0 and raw_hi > 0) else (raw_lo or raw_hi)
+            chi = max(raw_hi, raw_lo) if (raw_hi > 0 and raw_lo > 0) else (raw_hi or raw_lo)
+            if clo <= 0 or chi <= 0 or (not filter_item_lower and not _comp_ok(cid, cqty, crow)):
+                ok = False
+                break
+            clim = int(mapping[cid].get("limit") or 1000)
+            if cname.lower() != "spirit shards" and clim > 0:
+                max_qty = min(max_qty, max(1, clim // max(1, cqty)))
+            slow_c += clo * cqty
+            inst_c += chi * cqty
+            cvol_i = resolve_daily_vol(cid, volumes, None, h1)
+            cage = fmt_price_age(crow, cur_ts)
+            if bn_cand is None or cvol_i < bn_cand[0]:
+                bn_cand = (cvol_i, f"{cname} ({fmt_daily_vol(cvol_i)})")
+            desc_parts.append(_fmt_comp_entry(f"{cqty}x {cname}", chi, raw_lo, cqty, fmt_daily_vol(cvol_i), lim=clim, dvol_int=cvol_i, age_s=cage, exact_gp=True))
+        if not ok or inst_c <= 0:
+            continue
+        _add_play(
+            f"pouch:{oid}", "🐺 POUCH CRAFT", "POUCH_CRAFT", f"{out_nm} (+1 {charm_lbl})",
+            inv_names,
+            slow_c, inst_c,
+            int(ohi * 0.99), ohi, oid, max_qty,
+            " + ".join(desc_parts) + f" + 1x {charm_lbl}",
+            finished_low_u=olo, finished_high_u=ohi,
+            bottleneck_hint=bn_cand[1] if bn_cand else "",
+        )
+
     plays.sort(key=lambda x: -x["inst_net_unit"])
     return plays
 
@@ -6286,12 +6477,13 @@ def main() -> None:
         recipe_craft_buckets = {
             "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT", "ALCH_JEWELRY",
             "T90_CRAFT", "DIVINE_CHARGE", "HERB_UNF", "DUST_CONVERT",
+            "POTION_CRAFT", "SCROLL_CRAFT", "POUCH_CRAFT",
         }
         arb_buckets = set_asm_arb_buckets | recipe_craft_buckets
         min_brief_gp = int(cfg.get("high_ticket_min_net_gp", 3_000_000))
         all_qual = [
             r for r in radar_rows
-            if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️", "⚠️"))
+            if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️", "⚠️", "🧪", "📜", "🐺", "🌿", "🔋"))
             and int(parse_num(r[9], 0)) >= min_brief_gp
         ]
         def _parse_vol_num(vs: Any) -> float:
