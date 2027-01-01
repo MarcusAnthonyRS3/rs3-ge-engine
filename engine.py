@@ -2049,6 +2049,7 @@ def _extract_potion_base(name: str) -> str:
     if not (re.search(r"\(\d\)", s) or "flask" in s or "→" in s or "->" in s or "potion" in s):
         return ""
     s = re.sub(r"\[.*?\]", "", s)  # strip [3->4 ARB] tags
+    s = re.sub(r"\s*\(mix\s*\+.*?\)", "", s)  # strip (Mix + Well Upside) craft tags
     s = re.sub(r"\s*\(\d\)\s*\+\s*flask\s*(?:→|->)\s*\(\d\)", "", s)
     s = re.sub(r"\s*\(\d\)\s*(?:→|->)\s*\(\d\)", "", s)
     s = re.sub(r"\s*flask\s*\(\d\)", "", s)
@@ -2117,24 +2118,32 @@ def update_4h_buy_limit_locks(
             events.append({"name": nm, "qty": qty, "ts": ev_ts})
 
     # 2. Record newly closed trades in Real_Trade_Log (tracks 4h cooldown even after slot clears)
+    # v5.3.9: Convert DECANT_ARB 4-dose (or 6-dose flask) output qty back to equivalent 3-dose bought qty (4/3 or 2x)
     for idx, rt in enumerate(real_trades):
         nm = _norm_ge_item_name(str(rt.get("Item_Name", "")))
         qty = int(parse_num(rt.get("Qty"), 0))
         if not nm or qty <= 0:
             continue
+        bkt_rt = str(rt.get("Bucket", "") or rt.get("Strategy", "") or rt.get("Notes", "")).strip().upper()
+        eff_qty = qty
+        if "DECANT" in bkt_rt or "3->4" in bkt_rt or "3→4" in bkt_rt:
+            if "(4)" in nm:
+                eff_qty = int(math.ceil(qty * 4.0 / 3.0))
+            elif "(6)" in nm or "flask" in nm:
+                eff_qty = int(math.ceil(qty * 2.0))
         closed_raw = str(rt.get("Closed_UTC", "") or rt.get("Date", "")).strip()
         cts = _parse_utc_ts_loose(closed_raw)
-        ek = f"rt:{idx}:{nm}:{qty}:{rt.get('Real_Net_GP', '')}"
+        ek = f"rt:{idx}:{nm}:{eff_qty}:{rt.get('Real_Net_GP', '')}"
         if ek in seen_keys:
             continue
         seen_keys.add(ek)
         # Only start a 4h lock if Closed_UTC is within 4h, OR if it's a brand-new trade row detected after baseline
         if cts is not None:
             if (now_ts - cts) < 14400:
-                events.append({"name": nm, "qty": qty, "ts": cts})
+                events.append({"name": nm, "qty": eff_qty, "ts": cts})
         elif alert_state.get("buy_limit_initialized"):
             # New trade row with date-only string detected on this run -> lock from now_ts
-            events.append({"name": nm, "qty": qty, "ts": now_ts})
+            events.append({"name": nm, "qty": eff_qty, "ts": now_ts})
 
     alert_state["buy_limit_initialized"] = True
     alert_state["buy_limit_events"] = events[-200:]
@@ -2179,8 +2188,27 @@ def update_4h_buy_limit_locks(
             locked.add(_gn)
             unlock_ts_map[_gn] = _gs_ts + 14400
 
-    # v5.3.2: Potion / Flask ARB 4h cooldown — any recent (<4h) potion buy/sell/closed ARB suppresses
-    # redundant re-recommendations of that potion base (whether full 2,500 limit or partial IB-book sweep).
+    # v5.3.9: Shared Torva platebody + platelegs 2/4h buy-limit family
+    _torva_body_legs = {"torva platebody", "torva platelegs"}
+    _torva_bl_qty = sum(q for n, q in qty_4h.items() if n in _torva_body_legs)
+    if _torva_bl_qty >= 2:
+        _tbl_ts = min((earliest_ts_4h[n] for n in qty_4h if n in _torva_body_legs and n in earliest_ts_4h), default=now_ts)
+        for _tn in _torva_body_legs:
+            locked.add(_tn)
+            unlock_ts_map[_tn] = _tbl_ts + 14400
+
+    # v5.3.9: Shared Potion / Flask 4h buy-limit summing across all doses (1)-(6) & flasks
+    # Sums equivalent 3-dose bought qty per base potion family; when >= 95% of GE limit (e.g. 2,500),
+    # locks ALL dose variants in `locked` AND records exact unlock timestamp in `decant_cooldown_bases`.
+    potion_qty_4h: Dict[str, int] = {}
+    potion_earliest_ts: Dict[str, int] = {}
+    potion_limit_map: Dict[str, int] = {}
+    for _nm_m, _lm_m in n2lim.items():
+        if _lm_m > 0:
+            _pb_m = _extract_potion_base(_nm_m)
+            if _pb_m and _pb_m != "potion":
+                potion_limit_map[_pb_m] = max(potion_limit_map.get(_pb_m, 0), _lm_m)
+
     decant_cooldown_bases: Dict[str, int] = {}
     for e in events:
         ets = int(e.get("ts", 0))
@@ -2188,13 +2216,36 @@ def update_4h_buy_limit_locks(
             continue
         pbase = _extract_potion_base(str(e.get("name", "")))
         if pbase and pbase != "potion":
-            u_ts = ets + 14400
-            if pbase not in decant_cooldown_bases or u_ts > decant_cooldown_bases[pbase]:
-                decant_cooldown_bases[pbase] = u_ts
+            potion_qty_4h[pbase] = potion_qty_4h.get(pbase, 0) + int(e.get("qty", 0))
+            if pbase not in potion_earliest_ts or ets < potion_earliest_ts[pbase]:
+                potion_earliest_ts[pbase] = ets
+
+    for pbase, pq in potion_qty_4h.items():
+        plim = potion_limit_map.get(pbase, 2500)
+        eff_plim = effective_buy_limit(plim) if plim >= 10 else plim
+        # Lock if >= 95% of effective limit (prevents 1-2 dose rounding leaks on 4/3 decants)
+        if pq >= max(1, int(math.floor(eff_plim * 0.95))):
+            u_ts = potion_earliest_ts.get(pbase, now_ts) + 14400
+            decant_cooldown_bases[pbase] = u_ts
+            locked.add(pbase)
+            unlock_ts_map[pbase] = u_ts
+            for _suf in (
+                " (1)", " (2)", " (3)", " (4)", " (5)", " (6)",
+                " potion (1)", " potion (2)", " potion (3)", " potion (4)",
+                " flask (1)", " flask (2)", " flask (3)", " flask (4)", " flask (5)", " flask (6)",
+                " potion flask (6)",
+            ):
+                _vnm = f"{pbase}{_suf}"
+                locked.add(_vnm)
+                unlock_ts_map[_vnm] = u_ts
 
     alert_state["buy_limit_locks"] = sorted(locked)
     alert_state["buy_limit_unlock_ts"] = unlock_ts_map
     alert_state["decant_cooldown_bases"] = decant_cooldown_bases
+    alert_state["potion_4h_usage"] = {
+        pb: {"used": pq, "limit": potion_limit_map.get(pb, 2500), "unlock_ts": potion_earliest_ts.get(pb, now_ts) + 14400}
+        for pb, pq in potion_qty_4h.items()
+    }
     return locked
 
 
@@ -6454,7 +6505,9 @@ def main() -> None:
             continue
         if int(d.get("net_fast", 0)) < 5_000_000:
             continue
-        if _norm_ge_item_name(str(d.get("name", ""))) in blocked_buy_names:
+        _d_nm = str(d.get("name", ""))
+        _d_pb = _extract_potion_base(_d_nm)
+        if _norm_ge_item_name(_d_nm) in blocked_buy_names or (_d_pb and _d_pb in blocked_buy_names):
             continue
         if len(fresh_arbs) >= 2:
             break
@@ -6511,7 +6564,9 @@ def main() -> None:
         arb_items: List[Tuple[int, int, str, str]] = []
         recipe_items: List[Tuple[int, int, str, str]] = []
         for r in all_qual:
-            if _norm_ge_item_name(str(r[3])) in blocked_buy_names:
+            _r_nm = str(r[3])
+            _r_pb = _extract_potion_base(_r_nm)
+            if _norm_ge_item_name(_r_nm) in blocked_buy_names or (_r_pb and _r_pb in blocked_buy_names):
                 continue
             dvol_n = _parse_vol_num(r[15])
             net_v = int(parse_num(r[9], 0))
