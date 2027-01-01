@@ -1,28 +1,19 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 20:23 UTC",
+  "last_run_utc": "2027-01-01 20:38 UTC",
   "roster_count": 247,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588653976063312025",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588657730082836595",
   "live_board_message_ids": [
-    "1588653965841793270",
-    "1588653968299524117",
-    "1588653970182770901",
-    "1588653972946686004",
-    "1588653976063312025"
+    "1588657723292000459",
+    "1588657725787873514",
+    "1588657728182558891",
+    "1588657730082836595"
   ],
   "top_price_sigs": {
     "Anima Core legs of Zaros": {
-      "sig": "7293586:8545242",
-      "since": 1798835012
-    },
-    "Anima Core body of Zaros": {
-      "sig": "7360999:8315998",
-      "since": 1798833804
-    },
-    "Alchemical onyx (50 Fort)": {
-      "sig": "38082400:39600000",
-      "since": 1798835012
+      "sig": "7499999:8545242",
+      "since": 1798835909
     },
     "Dragon pickaxe": {
       "sig": "10890880:12548489",
@@ -31,6 +22,14 @@
     "Scrimshaw of sacrifice (inactive)": {
       "sig": "10842321:12189868",
       "since": 1798827810
+    },
+    "Heart of the Warrior": {
+      "sig": "12060003:16361929",
+      "since": 1798835909
+    },
+    "Legatus's emberstaff": {
+      "sig": "36292974:41215034",
+      "since": 1798835909
     }
   }
 }
