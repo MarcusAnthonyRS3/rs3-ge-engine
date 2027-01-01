@@ -1200,39 +1200,6 @@
       "block_reason": "",
       "lane": "DIP_SWING",
       "sector": "PVM_GEAR",
-      "name": "Box of clue scrolls",
-      "id": 41986,
-      "bid": 2522523,
-      "sell": 3465000,
-      "vol": 38,
-      "slope_30d": 179.7,
-      "ofi_1h": 0.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4365885,
-      "roi_pct": 34.62,
-      "min_low": 2522523,
-      "max_high": 8800000,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0,
-      "chk_24h": true,
-      "buy_24h": 0,
-      "sell_24h": 0
-    },
-    {
-      "ts": 1798697310,
-      "snap_utc": "2026-12-31 06:08 UTC",
-      "cst_hour": 0,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
       "name": "Pernix body",
       "id": 20151,
       "bid": 64468399,
@@ -1927,39 +1894,6 @@
       "block_reason": "",
       "lane": "DIP_SWING",
       "sector": "PVM_GEAR",
-      "name": "Box of clue scrolls",
-      "id": 41986,
-      "bid": 2522523,
-      "sell": 3465000,
-      "vol": 38,
-      "slope_30d": 179.7,
-      "ofi_1h": 1.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4365885,
-      "roi_pct": 34.62,
-      "min_low": 2522523,
-      "max_high": 8800000,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0,
-      "chk_24h": true,
-      "buy_24h": 0,
-      "sell_24h": 0
-    },
-    {
-      "ts": 1798705412,
-      "snap_utc": "2026-12-31 08:23 UTC",
-      "cst_hour": 2,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
       "name": "Vestments of havoc robe top",
       "id": 53378,
       "bid": 400170973,
@@ -2175,7 +2109,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2205,7 +2142,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2235,7 +2175,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2265,7 +2208,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2295,7 +2241,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2325,7 +2274,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2355,7 +2307,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2385,7 +2340,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2415,7 +2373,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2445,7 +2406,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2475,7 +2439,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2505,7 +2472,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2535,7 +2505,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2565,7 +2538,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2595,7 +2571,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2625,7 +2604,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2655,7 +2637,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2685,7 +2670,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2715,7 +2703,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2745,7 +2736,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2775,7 +2769,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2805,7 +2802,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2835,7 +2835,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2865,7 +2868,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798713514,
@@ -2895,37 +2901,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798713514,
-      "snap_utc": "2026-12-31 10:38 UTC",
-      "cst_hour": 4,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
-      "name": "Box of clue scrolls",
-      "id": 41986,
-      "bid": 2522523,
-      "sell": 3465000,
-      "vol": 38,
-      "slope_30d": 179.7,
-      "ofi_1h": -1.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4365885,
-      "roi_pct": 34.62,
-      "min_low": 2522523,
-      "max_high": 8800000,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798721612,
@@ -3461,36 +3440,6 @@
       "roi_pct": 14.09,
       "min_low": 50667578,
       "max_high": 63999993,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798721612,
-      "snap_utc": "2026-12-31 12:53 UTC",
-      "cst_hour": 6,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
-      "name": "Box of clue scrolls",
-      "id": 41986,
-      "bid": 2523776,
-      "sell": 3465000,
-      "vol": 38,
-      "slope_30d": 94.8,
-      "ofi_1h": 0.667,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4359620,
-      "roi_pct": 34.55,
-      "min_low": 2523776,
-      "max_high": 8800000,
       "buy_hit": false,
       "sell_hit": false,
       "chk_6h": true,
@@ -4439,36 +4388,6 @@
       "block_reason": "",
       "lane": "DIP_SWING",
       "sector": "PVM_GEAR",
-      "name": "Box of clue scrolls",
-      "id": 41986,
-      "bid": 2523776,
-      "sell": 3465000,
-      "vol": 38,
-      "slope_30d": 94.8,
-      "ofi_1h": -1.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4359620,
-      "roi_pct": 34.55,
-      "min_low": 2523776,
-      "max_high": 8800000,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798729706,
-      "snap_utc": "2026-12-31 15:08 UTC",
-      "cst_hour": 9,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
       "name": "Scripture of Wen",
       "id": 52115,
       "bid": 9628190,
@@ -5219,36 +5138,6 @@
       "block_reason": "",
       "lane": "DIP_SWING",
       "sector": "PVM_GEAR",
-      "name": "Box of clue scrolls",
-      "id": 41986,
-      "bid": 2523776,
-      "sell": 3465000,
-      "vol": 38,
-      "slope_30d": 94.8,
-      "ofi_1h": -1.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4359620,
-      "roi_pct": 34.55,
-      "min_low": 2523776,
-      "max_high": 8800000,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798736907,
-      "snap_utc": "2026-12-31 17:08 UTC",
-      "cst_hour": 11,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
       "name": "Scripture of Wen",
       "id": 52115,
       "bid": 9628190,
@@ -5892,36 +5781,6 @@
       "roi_pct": 29.38,
       "min_low": 6269,
       "max_high": 9776,
-      "buy_hit": false,
-      "sell_hit": false,
-      "chk_6h": true,
-      "buy_6h": 0,
-      "sell_6h": 0
-    },
-    {
-      "ts": 1798744108,
-      "snap_utc": "2026-12-31 19:08 UTC",
-      "cst_hour": 13,
-      "dow": "Thu",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
-      "name": "Box of clue scrolls",
-      "id": 41986,
-      "bid": 2525029,
-      "sell": 3465000,
-      "vol": 38,
-      "slope_30d": 73.4,
-      "ofi_1h": 1.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 4353355,
-      "roi_pct": 34.48,
-      "min_low": 2525029,
-      "max_high": 8800000,
       "buy_hit": false,
       "sell_hit": false,
       "chk_6h": true,
@@ -10117,10 +9976,12 @@
       "floor_dist": "",
       "est_net_gp": 4353355,
       "roi_pct": 34.48,
-      "min_low": 2525029,
+      "min_low": 2267885,
       "max_high": 8800000,
-      "buy_hit": false,
-      "sell_hit": false
+      "buy_hit": true,
+      "sell_hit": true,
+      "buy_hit_h": 5.0,
+      "sell_hit_h": 5.0
     },
     {
       "ts": 1798782809,
@@ -10961,7 +10822,7 @@
       "est_net_gp": 3884378,
       "roi_pct": 9.32,
       "min_low": 20849279,
-      "max_high": 24888888,
+      "max_high": 24944444,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11828,7 +11689,7 @@
       "est_net_gp": 2601944,
       "roi_pct": 11.75,
       "min_low": 11069068,
-      "max_high": 13094269,
+      "max_high": 20000000,
       "buy_hit": false,
       "sell_hit": false
     },

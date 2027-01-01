@@ -1,16 +1,20 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 10:38 UTC",
+  "last_run_utc": "2027-01-01 10:53 UTC",
   "roster_count": 248,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588506727354212389",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588510505486524571",
   "live_board_message_ids": [
-    "1588506719926091807",
-    "1588506722668904459",
-    "1588506724795420784",
-    "1588506727354212389"
+    "1588510497693638821",
+    "1588510500428324958",
+    "1588510502982516910",
+    "1588510505486524571"
   ],
   "top_price_sigs": {
+    "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
+      "sig": "71000000:74744970",
+      "since": 1798800807
+    },
     "Catalyst aura token": {
       "sig": "55265210:69009367",
       "since": 1798784607
@@ -26,10 +30,6 @@
     "Elite Dracolich vambraces": {
       "sig": "77630251:83321780",
       "since": 1798799906
-    },
-    "Grasping rune pouch": {
-      "sig": "53097105:57412261",
-      "since": 1798798124
     }
   }
 }
