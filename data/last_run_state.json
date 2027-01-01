@@ -1,14 +1,13 @@
 {
-  "version": "5.3.17",
-  "last_run_utc": "2027-01-01 18:23 UTC",
+  "version": "5.3.19",
+  "last_run_utc": "2027-01-01 18:28 UTC",
   "roster_count": 250,
   "urgent_dips": 2,
-  "live_board_message_id": "1588623767314366667",
+  "live_board_message_id": "1588625014238740662",
   "live_board_message_ids": [
-    "1588623759420432604",
-    "1588623762364833974",
-    "1588623764797661257",
-    "1588623767314366667"
+    "1588625009817948276",
+    "1588625012062027797",
+    "1588625014238740662"
   ],
   "top_price_sigs": {
     "Virtus armour set (Pack)": {
