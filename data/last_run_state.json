@@ -1,19 +1,23 @@
 {
   "version": "5.3.14",
-  "last_run_utc": "2027-01-01 08:08 UTC",
+  "last_run_utc": "2027-01-01 08:23 UTC",
   "roster_count": 248,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588468977611571292",
+  "urgent_dips": 4,
+  "live_board_message_id": "1588472744385716326",
   "live_board_message_ids": [
-    "1588468970132873360",
-    "1588468972834267207",
-    "1588468975270891531",
-    "1588468977611571292"
+    "1588472737146347676",
+    "1588472739650338828",
+    "1588472741940432929",
+    "1588472744385716326"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
-      "sig": "95033:117200",
-      "since": 1798784607
+      "sig": "95033:117180",
+      "since": 1798791806
+    },
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
+      "sig": "3607:7920",
+      "since": 1798791806
     },
     "Catalyst aura token": {
       "sig": "55265210:69009367",
@@ -23,9 +27,9 @@
       "sig": "3178303:5835787",
       "since": 1798782809
     },
-    "Mimic kill token": {
-      "sig": "190190:289579",
-      "since": 1798790906
+    "Robe bottom of the First Necromancer": {
+      "sig": "133977195:140851017",
+      "since": 1798791806
     }
   }
 }
