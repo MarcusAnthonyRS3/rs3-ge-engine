@@ -1,27 +1,23 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 15:53 UTC",
+  "last_run_utc": "2027-01-01 16:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 5,
-  "live_board_message_id": "1588586064728170568",
+  "urgent_dips": 4,
+  "live_board_message_id": "1588589782626345151",
   "live_board_message_ids": [
-    "1588586055572004895",
-    "1588586058067615745",
-    "1588586060483526790",
-    "1588586064728170568"
+    "1588589775126925424",
+    "1588589777190527030",
+    "1588589780235460791",
+    "1588589782626345151"
   ],
   "top_price_sigs": {
-    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
-      "sig": "95033:117260",
-      "since": 1798817908
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
+      "sig": "3462:7920",
+      "since": 1798819707
     },
     "Anima Core body of Zaros": {
-      "sig": "7390991:8811000",
-      "since": 1798818821
-    },
-    "Anima Core legs of Zaros": {
-      "sig": "7390991:8910000",
-      "since": 1798818821
+      "sig": "7549908:8811000",
+      "since": 1798819707
     },
     "Dragon pickaxe": {
       "sig": "10836185:12548489",
@@ -30,6 +26,10 @@
     "Bandos armour set": {
       "sig": "3178303:5835787",
       "since": 1798810707
+    },
+    "Elite Dracolich vambraces": {
+      "sig": "77646299:89220014",
+      "since": 1798819707
     }
   }
 }
