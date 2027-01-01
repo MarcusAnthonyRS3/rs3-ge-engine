@@ -1,14 +1,14 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 05:23 UTC",
+  "last_run_utc": "2027-01-01 05:27 UTC",
   "roster_count": 239,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588427474218520637",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588428444059041895",
   "live_board_message_ids": [
-    "1588427466823700692",
-    "1588427469332156589",
-    "1588427471613595761",
-    "1588427474218520637"
+    "1588428436878131211",
+    "1588428439310958603",
+    "1588428441714167859",
+    "1588428444059041895"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) (0 Charms)": {
@@ -23,13 +23,13 @@
       "sig": "55155212:69009367",
       "since": 1798762109
     },
-    "Animal furs": {
-      "sig": "3628:6013",
-      "since": 1798781008
-    },
     "Rose petal aura override token": {
       "sig": "185994344:243149549",
       "since": 1798781008
+    },
+    "Rainbow trail aura override token": {
+      "sig": "803999999:990000000",
+      "since": 1798781245
     }
   }
 }
