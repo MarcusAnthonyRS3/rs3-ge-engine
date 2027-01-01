@@ -1,4 +1,6 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798842210,2027-01-01 22:23 UTC,HIGH_TICKET_DIP,White berries,P2P,"Bid 1,463 -> Fast 2,650 / Greedy 3,202 | Qty 4224 | Net +4.79M (77.5%) | Vol 109.6k/d | Reb 100%"
+1798842210,2027-01-01 22:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 2m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
 1798841309,2027-01-01 22:08 UTC,HIGH_TICKET_DIP,Magic frame,P2P,"Bid 29,042 -> Fast 33,221 / Greedy 36,012 | Qty 4089 | Net +14.37M (12.1%) | Vol 27.3k/d | Reb 100%"
 1798841309,2027-01-01 22:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 5m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
 1798840609,2027-01-01 21:56 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 11,375,788 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +7.37M (8.1%) | Vol 95/d | Reb 100%"
@@ -97,5 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798833208,2027-01-01 19:53 UTC,HIGH_TICKET_DIP,Mort myre fungus,P2P,"Bid 1,514 -> Fast 2,087 / Greedy 2,697 | Qty 9998 | Net +5.32M (35.1%) | Vol 117.4k/d | Reb 100%"
 1798833208,2027-01-01 19:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 1] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 4m). Edit Sell → `140,999,999`"
 1798833208,2027-01-01 19:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 4m). Edit Sell → `140,999,999`"
-1798833208,2027-01-01 19:53 UTC,OFFER_CANCEL_BUY,Kal'gerion Demon scroll (Crit-i-Kal),P2P,"[Main 3] Market ran +28.9% above dip bid (IS `4,237` vs yours `3,011` | Vol 95.5k/d) — cancel & redeploy"
-1798833208,2027-01-01 19:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 5] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 4m). Edit Sell → `140,999,999`"
