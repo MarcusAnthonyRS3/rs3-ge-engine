@@ -1,4 +1,14 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798832316,2027-01-01 19:38 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 10,890,880 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +11.25M (12.9%) | Vol 95/d | Reb 100%"
+1798832316,2027-01-01 19:38 UTC,HIGH_TICKET_DIP,Mort myre fungus,P2P,"Bid 1,514 -> Fast 2,087 / Greedy 2,697 | Qty 9998 | Net +5.32M (35.1%) | Vol 117.4k/d | Reb 100%"
+1798832316,2027-01-01 19:38 UTC,ARB_ALERT,Anima Core legs of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,449,908 (1x Dormant Anima Core legs@IB `150k` / IS `150k` *(save 0 slow)* (Vol `218/d` · Lim `10` · `21.8x lim/d` · ⏱️ 9m) + 1x Crest of Zaros@IB `7.30M` / IS `7.14M` *(save 159k slow)* (Vol `182/d` · Lim `10` · `18.2x lim/d` · ⏱️ 17m)) -> Finished Spread IS 8,220,532 / IB 9,000,000 | Qty 6 | Net +7.69M (17.2%) | Vol 149/d"
+1798832316,2027-01-01 19:38 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 1] Undercut at IB `140,999,988` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,987`"
+1798832316,2027-01-01 19:38 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `140,999,988` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,987`"
+1798832316,2027-01-01 19:38 UTC,OFFER_CANCEL_BUY,Kal'gerion Demon scroll (Crit-i-Kal),P2P,"[Main 3] Market ran +28.9% above dip bid (IS `4,237` vs yours `3,011` | Vol 95.5k/d) — cancel & redeploy"
+1798832316,2027-01-01 19:38 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 5] Undercut at IB `140,999,988` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,987`"
+1798832316,2027-01-01 19:38 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 7] Undercut at IB `140,999,988` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,987`"
+1798832316,2027-01-01 19:38 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,679` (yours `3,168` | ⏱️ 1m). ⚠️ Chasing to `2,678` drops below break-even `2,813` (-4.8%) — **HOLD**."
+1798832316,2027-01-01 19:38 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,679 | Vol 109.6k/d) — hold or cut losses?"
 1798831579,2027-01-01 19:26 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 10,890,880 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +11.25M (12.9%) | Vol 95/d | Reb 100%"
 1798831579,2027-01-01 19:26 UTC,HIGH_TICKET_DIP,Mort myre fungus,P2P,"Bid 1,514 -> Fast 2,087 / Greedy 2,697 | Qty 9998 | Net +5.32M (35.1%) | Vol 117.4k/d | Reb 100%"
 1798831579,2027-01-01 19:26 UTC,ARB_ALERT,Anima Core legs of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,433,306 (1x Dormant Anima Core legs@IB `133k` / IS `120k` *(save 13k slow)* (Vol `218/d` · Lim `10` · `21.8x lim/d` · ⏱️ 18m) + 1x Crest of Zaros@IB `7.30M` / IS `7.14M` *(save 159k slow)* (Vol `182/d` · Lim `10` · `18.2x lim/d` · ⏱️ 5m)) -> Finished Spread IS 8,220,532 / IB 9,000,000 | Qty 6 | Net +7.79M (17.5%) | Vol 149/d"
@@ -89,13 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798826341,2027-01-01 17:59 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,429,777 (1x Dormant Anima Core body@IB `130k` / IS `130k` *(save 0 slow)* (Vol `306/d` · Lim `10` · `30.6x lim/d` · ⏱️ 34m) + 1x Crest of Zaros@IB `7.30M` / IS `7.25M` *(save 49k slow)* (Vol `182/d` · Lim `10` · `18.2x lim/d` · ⏱️ 18m)) -> Finished Spread IS 7,800,000 / IB 8,799,999 | Qty 6 | Net +6.65M (14.9%) | Vol 146/d"
 1798826345,2027-01-01 17:59 UTC,FLASH_DUMP,Black chinchompa,P2P,"Dropped -70.3% vs 1h avg | Est Exit 2,025 (IB 2,242) | Low 401 (1h avg 1,350) | Est +5.19M (~3,275 fill of 19,998 lim) | Vol 33.0k/d"
 1798826341,2027-01-01 17:59 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `128,410,185` (yours `141,999,999` | ⏱️ 1m). Edit Sell → `128,410,184`"
-1798826341,2027-01-01 17:59 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 4] Undercut at IB `128,410,185` (yours `141,999,999` | ⏱️ 1m). Edit Sell → `128,410,184`"
-1798826341,2027-01-01 17:59 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 6] Undercut at IB `17,650,000` (yours `18,299,998` | ⏱️ 23m). Edit Sell → `17,649,999` | New Net **9.68M** (+38.9%)"
-1798826341,2027-01-01 17:59 UTC,OFFER_UNDERCUT,Bandos armour set,P2P,"[Main 8] Undercut at IB `4,998,250` (yours `4,999,998` | ⏱️ 39m). Edit Sell → `4,998,249` | New Net **5.24M** (+115.1%)"
-1798826341,2027-01-01 17:59 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,841` (yours `3,168` | ⏱️ 12m). Chasing to `2,840` leaves only +1.0% (<4% floor) — **HOLD**."
-1798826341,2027-01-01 17:59 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,841 | Vol 109.6k/d) — hold or cut losses?"
-1798826341,2027-01-01 17:59 UTC,OFFER_UNDERCUT,Tin ore,F2P,[F2P 3] Undercut at IB `563` (yours `568` | ⏱️ 4m). Edit Sell → `562`
-1798826008,2027-01-01 17:53 UTC,HIGH_TICKET_DIP,Light animica stone spirit,P2P,Bid 360 -> Fast 560 / Greedy 615 | Qty 24998 | Net +4.72M (52.5%) | Vol 289.3k/d | Reb 100%
-1798826008,2027-01-01 17:53 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,429,777 (1x Dormant Anima Core body@IB `130k` / IS `130k` *(save 0 slow)* (Vol `306/d` · Lim `10` · `30.6x lim/d` · ⏱️ 29m) + 1x Crest of Zaros@IB `7.30M` / IS `7.25M` *(save 49k slow)* (Vol `182/d` · Lim `10` · `18.2x lim/d` · ⏱️ 13m)) -> Finished Spread IS 7,800,000 / IB 8,799,999 | Qty 6 | Net +6.65M (14.9%) | Vol 146/d"
-1798826011,2027-01-01 17:53 UTC,FLASH_DUMP,Black chinchompa,P2P,"Dropped -70.3% vs 1h avg | Est Exit 2,025 (IB 2,242) | Low 401 (1h avg 1,350) | Est +5.19M (~3,275 fill of 19,998 lim) | Vol 33.0k/d"
-1798826008,2027-01-01 17:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `128,732,016` (yours `141,999,999` | ⏱️ 1m). Edit Sell → `128,732,015`"
