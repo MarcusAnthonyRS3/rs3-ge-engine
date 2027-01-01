@@ -1,23 +1,23 @@
 {
   "version": "5.3.17",
-  "last_run_utc": "2027-01-01 16:53 UTC",
+  "last_run_utc": "2027-01-01 17:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588601099273904140",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588604888517058571",
   "live_board_message_ids": [
-    "1588601090830762055",
-    "1588601092667871389",
-    "1588601096971096237",
-    "1588601099273904140"
+    "1588604882196103180",
+    "1588604884284997820",
+    "1588604886134825185",
+    "1588604888517058571"
   ],
   "top_price_sigs": {
+    "Anima Core body of Zaros": {
+      "sig": "7423593:8810997",
+      "since": 1798823311
+    },
     "Dragonkin bones": {
       "sig": "10575:11369",
       "since": 1798822268
-    },
-    "Elite Dracolich vambraces": {
-      "sig": "77646299:89220014",
-      "since": 1798819732
     }
   }
 }
