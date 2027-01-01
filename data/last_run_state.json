@@ -1,35 +1,35 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 13:08 UTC",
+  "last_run_utc": "2027-01-01 13:23 UTC",
   "roster_count": 248,
-  "urgent_dips": 5,
-  "live_board_message_id": "1588544493999890545",
+  "urgent_dips": 7,
+  "live_board_message_id": "1588548260031635498",
   "live_board_message_ids": [
-    "1588544482914082869",
-    "1588544485430665337",
-    "1588544491147497637",
-    "1588544493999890545"
+    "1588548252285010042",
+    "1588548254583365794",
+    "1588548257196408953",
+    "1588548260031635498"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
-      "sig": "71000000:74735100",
-      "since": 1798804009
+      "sig": "71000000:74735090",
+      "since": 1798809808
+    },
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
+      "sig": "3607:7920",
+      "since": 1798809808
     },
     "Anima Core legs of Zaros": {
-      "sig": "7549899:9205017",
-      "since": 1798808911
+      "sig": "7549899:9204030",
+      "since": 1798809808
     },
     "Anima Core body of Zamorak": {
       "sig": "5433473:7876437",
       "since": 1798808006
     },
-    "Bandos armour set": {
-      "sig": "3178303:5835787",
-      "since": 1798782809
-    },
-    "Scrimshaw of vampyrism": {
-      "sig": "3576802:4312845",
-      "since": 1798808911
+    "Dragon pickaxe": {
+      "sig": "10836185:12548489",
+      "since": 1798809808
     }
   }
 }
