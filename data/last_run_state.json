@@ -1,14 +1,13 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 21:17 UTC",
-  "roster_count": 247,
+  "last_run_utc": "2027-01-01 21:23 UTC",
+  "roster_count": 245,
   "urgent_dips": 1,
-  "live_board_message_id": "1588667626404446209",
+  "live_board_message_id": "1588669104204816465",
   "live_board_message_ids": [
-    "1588667619374796986",
-    "1588667621719679039",
-    "1588667624068489490",
-    "1588667626404446209"
+    "1588669096793477211",
+    "1588669099708252243",
+    "1588669104204816465"
   ],
   "top_price_sigs": {
     "Anima Core legs of Zaros": {
