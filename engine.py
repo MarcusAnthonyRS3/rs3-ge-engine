@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.15"
+VERSION = "5.3.16"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -5376,6 +5376,69 @@ def format_item_timing_line(iid: int, tm: Optional[Dict[str, Any]] = None) -> st
     )
 
 
+
+
+def load_backtest_item_rules() -> Dict[str, Dict[str, Any]]:
+    """Load data_backtest/item_best_rules.csv produced by backtest_grid.py (zero extra API calls)."""
+    for cand in (ROOT_DIR / "data_backtest" / "item_best_rules.csv", Path("data_backtest/item_best_rules.csv")):
+        if cand.exists():
+            try:
+                out: Dict[str, Dict[str, Any]] = {}
+                with cand.open("r", encoding="utf-8", newline="") as f:
+                    for row in csv.DictReader(f):
+                        iid = str(row.get("item_id") or "").strip()
+                        if iid:
+                            out[iid] = row
+                return out
+            except Exception:
+                continue
+    return {}
+
+
+def format_item_backtest_line(iid: int, rules: Optional[Dict[str, Dict[str, Any]]] = None) -> str:
+    """Return a compact Backtest Playbook line for item_check from data_backtest/item_best_rules.csv."""
+    if rules is None:
+        rules = load_backtest_item_rules()
+    row = rules.get(str(iid)) if isinstance(rules, dict) else None
+    if not isinstance(row, dict):
+        return ""
+    try:
+        wf_pass = str(row.get("item_wf_pass", "")).strip().lower() == "true"
+        e_off = int(round(float(row.get("entry_offset") or 0) * 100))
+        bt_h = int(float(row.get("buy_timeout_h") or 0))
+        x_off = int(round(float(row.get("exit_offset") or 0) * 100))
+        mh_h = int(float(row.get("max_hold_h") or 0))
+        sl_raw = str(row.get("stop_loss_pct") or "").strip()
+        sl_s = f" | SL `-{int(round(float(sl_raw) * 100))}%`" if sl_raw else ""
+        win_raw = str(row.get("window") or "ALL").strip()
+        win_map = {
+            "ALL": "All CST",
+            "OVERNIGHT_00_06": "00-06 CST",
+            "MORNING_06_12": "06-12 CST",
+            "PRIME_12_18": "12-18 CST",
+            "EVENING_18_24": "18-24 CST",
+            "WEEKDAY": "Weekday",
+            "WEEKEND": "Weekend",
+        }
+        win_s = win_map.get(win_raw, win_raw)
+        strict_hr = float(row.get("true_gp_per_slot_hr") or 0)
+        wr = float(row.get("win_rate_pct") or 0)
+        fills = int(float(row.get("filled_trades") or 0))
+        p95_h = float(row.get("p95_hold_h") or 0)
+        val_hr = float(row.get("item_val_gp_hr") or 0)
+        val_fills = int(float(row.get("item_val_trades") or 0))
+
+        badge = "✅ WF Verified" if wf_pass else "⚠️ Early Sample"
+        val_s = f" | Val `{fmt_gp(val_hr)}/hr` ({val_fills})" if wf_pass else " (needs more fills for WF)"
+        return (
+            f"• 🧪 **Backtest Playbook ({badge}):** "
+            f"Bid `{e_off:+d}%` IS · Cancel `{bt_h}h` → Exit `-{x_off}%` IB · Max `{mh_h}h`{sl_s} · `{win_s}` | "
+            f"Strict **`{fmt_gp(strict_hr)}/hr`** · WR `{wr:.0f}%` ({fills} fills) · p95 `{p95_h:.1f}h`{val_s}"
+        )
+    except Exception:
+        return ""
+
+
 def build_timing_window_field(
     now_utc: datetime,
     cfg: Dict[str, Any],
@@ -5822,6 +5885,9 @@ def run_single_item_check(
     _tm_line = format_item_timing_line(iid)
     if _tm_line:
         lines.append(_tm_line)
+    _bt_line = format_item_backtest_line(iid)
+    if _bt_line:
+        lines.append(_bt_line)
     if exposure_lines:
         lines.append("• **Your Exposure:** " + " ; ".join(exposure_lines))
     if alts:
