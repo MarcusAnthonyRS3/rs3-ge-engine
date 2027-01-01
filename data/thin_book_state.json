@@ -1,19 +1,6 @@
 {
   "items": [
     {
-      "ts": 1798788229,
-      "time_utc": "2027-01-01 07:23 UTC",
-      "id": 2297,
-      "name": "Anchovy pizza",
-      "init_is": 500,
-      "init_ib": 8082,
-      "ratio": 16.16,
-      "daily_vol": 34,
-      "check_4h": "",
-      "check_12h": "",
-      "check_24h": ""
-    },
-    {
       "ts": 1798789106,
       "time_utc": "2027-01-01 07:38 UTC",
       "id": 54456,
@@ -1946,6 +1933,19 @@
       "init_ib": 100000,
       "ratio": 2.49,
       "daily_vol": 30,
+      "check_4h": "",
+      "check_12h": "",
+      "check_24h": ""
+    },
+    {
+      "ts": 1798793611,
+      "time_utc": "2027-01-01 08:53 UTC",
+      "id": 49478,
+      "name": "Mark of the Kyzaj",
+      "init_is": 2100,
+      "init_ib": 5399,
+      "ratio": 2.57,
+      "daily_vol": 31437,
       "check_4h": "",
       "check_12h": "",
       "check_24h": ""
