@@ -564,21 +564,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 32000001,
-    "created_ts": 1798790299,
-    "created_utc": "2027-01-01 07:58 UTC",
-    "entry_block_2h": "00-02",
-    "fill_buy_price": 32000001,
-    "fill_buy_ts": 1798812059,
-    "item_id": 64849,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "White Santa hat",
-    "status": "HOLDING",
-    "target_sell": 34092378,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 6319000001,
     "created_ts": 1798792534,
     "created_utc": "2027-01-01 08:35 UTC",
@@ -605,5 +590,18 @@
     "status": "HOLDING",
     "target_sell": 32500000,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 195555556,
+    "created_ts": 1798813238,
+    "created_utc": "2027-01-01 14:20 UTC",
+    "entry_block_2h": "08-10",
+    "item_id": 54138,
+    "lane": "DYE_MOMENTUM",
+    "max_hold_h": 96.0,
+    "name": "Aurora dye",
+    "status": "PENDING_BUY",
+    "target_sell": 202999999,
+    "tier": "DYE"
   }
 ]
