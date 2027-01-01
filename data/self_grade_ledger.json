@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798813409,
+  "last_snap_ts": 1798821508,
   "pending": [
     {
       "id": "30027",
@@ -288,6 +288,168 @@
       "ts": 1798813409,
       "min_low": 482222222,
       "max_high": 508495555
+    },
+    {
+      "id": "50163",
+      "name": "Large crate (historic components)",
+      "buy": 8880299,
+      "sell": 9431145,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 983,
+      "sell": 1051,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43357",
+      "name": "Torn grimoire page",
+      "buy": 2579969,
+      "sell": 2930219,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1747",
+      "name": "Black dragonhide",
+      "buy": 773,
+      "sell": 882,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "989",
+      "name": "Crystal key",
+      "buy": 11381,
+      "sell": 12821,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28627",
+      "name": "Tectonic energy",
+      "buy": 519999,
+      "sell": 573334,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 430122,
+      "sell": 481566,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "50163",
+      "name": "Large crate (historic components)",
+      "buy": 8880299,
+      "sell": 9431145,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43357",
+      "name": "Torn grimoire page",
+      "buy": 2579969,
+      "sell": 2930219,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 983,
+      "sell": 1051,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1747",
+      "name": "Black dragonhide",
+      "buy": 773,
+      "sell": 882,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "28627",
+      "name": "Tectonic energy",
+      "buy": 519999,
+      "sell": 573334,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 430122,
+      "sell": 481566,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1517",
+      "name": "Maple logs",
+      "buy": 228,
+      "sell": 257,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47709",
+      "name": "Kwuarm incense sticks",
+      "buy": 17614,
+      "sell": 19291,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7549908,
+      "sell": 8810997,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15259",
+      "name": "Dragon pickaxe",
+      "buy": 10836185,
+      "sell": 12548489,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "56124",
+      "name": "Elite Dracolich vambraces",
+      "buy": 77646299,
+      "sell": 89220014,
+      "ts": 1798821508,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
