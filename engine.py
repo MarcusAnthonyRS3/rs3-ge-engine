@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.18"
+VERSION = "5.3.19"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -1963,13 +1963,17 @@ def format_components_multiline(comp_str: str, indent: str = "  ") -> str:
     parts = [x.strip() for x in raw.split(" + ") if x.strip()]
     header = f"{indent}↳ **Components (IB {tot_part}):**" if tot_part else f"{indent}↳ **Components (IB):**"
     lines = [header]
+    _compact = len(parts) >= 4
     for pt in parts:
         if "@" in pt:
             nm_p, rest = pt.split("@", 1)
             rest = rest.strip()
-            # Ensure explicit IB label even if legacy format lacks it
             if not rest.startswith("IB "):
                 rest = f"IB {rest}"
+            if _compact:
+                # Trim verbose "(save 0 slow)" and "Xx lim/d" tokens so 5-6 piece sets never clip at 1,024 chars
+                rest = re.sub(r"\s*\*\(save 0 slow\)\*", "", rest)
+                rest = re.sub(r"\s*·\s*`[0-9.,]+x lim/d`", "", rest)
             lines.append(f"{indent}  · `{nm_p.strip()}` — {rest}")
         else:
             lines.append(f"{indent}  · `{pt}`")
@@ -3848,7 +3852,9 @@ def evaluate_all_conversions(
                 qs_net_u = is_floor_after_tax - slow_cost_u
                 qs_roi = qs_net_u / float(slow_cost_u)
                 q_slow_bit = f" (Slow-Comps: **{('+' if qs_net_u >= 0 else '')}{fmt_gp(qs_net_u)}/ea**, {qs_roi*100:+.1f}%)"
-            quick_tag = f"QuickSell: Dump @ IS `{fmt_gp(f_lo)}`: **{q_sign}{fmt_gp(q_net_u)}/ea** ({q_roi*100:+.2f}%){q_slow_bit}"
+            _is_inv = (f_hi > 0 and f_lo > f_hi)
+            _q_lbl = f"Inverted Floor `{fmt_gp(eff_quick_floor)}`" if _is_inv else f"Dump @ IS `{fmt_gp(f_lo)}`"
+            quick_tag = f"QuickSell ({_q_lbl}): **{q_sign}{fmt_gp(q_net_u)}/ea** ({q_roi*100:+.2f}%){q_slow_bit}"
         else:
             quick_tag = "QuickSell: Dump @ IS `N/A`"
         if f_hi > 0 and base_cost_u > 0:
@@ -3865,7 +3871,9 @@ def evaluate_all_conversions(
             slow_tag = "SlowSell: @ IB `N/A`"
         # Auto-generate 1-line Play call (identify biggest slow-buy saving component)
         play_tip = ""
-        if is_floor_safe:
+        if f_lo > 0 and f_hi > 0 and f_lo > f_hi:
+            play_tip = "Play: ⚠️ Inverted finished spread (IS > IB) — price-check set before packing"
+        elif is_floor_safe:
             play_tip = "Play: 💡 IB all comps & insta-dump at IS for instant locked profit"
         else:
             play_tip = "Play: 💡 IB all comps & slow-sell finished @ IB (check volume before scaling)"
@@ -7931,7 +7939,7 @@ def main() -> None:
                 continue
             _prefix = "🔥 READY · " if _is_prio else ""
             _fname = f"{_prefix}{_anm} (+{fmt_gp(_an)}/ea | ~{_aw}% Win)"[:250]
-            _fval = _safe_truncate_md(_link_bold_items_in_text(_atxt, _board_n2id), 1000)
+            _fval = _link_bold_items_in_text(_atxt, _board_n2id)
             _arb_menu_cands.append((1 if _is_prio else 0, _aw, _an, _fname, _fval))
 
         _arb_menu_cands.sort(key=lambda x: (x[0], x[2], x[1]), reverse=True)
@@ -7945,10 +7953,16 @@ def main() -> None:
         )
         if _gwd_cd_fld is not None:
             _arb_fields.append(_gwd_cd_fld)
-        _arb_fields.extend(
-            {"name": x[3], "value": x[4], "inline": False}
-            for x in _arb_menu_cands[:10]
-        )
+        for _x in _arb_menu_cands[:10]:
+            _af_name, _af_val = _x[3], _x[4]
+            if len(_af_val) <= 990:
+                _arb_fields.append({"name": _af_name, "value": _af_val, "inline": False})
+            elif "↳ **Components" in _af_val:
+                _top_part, _comp_part = _af_val.split("↳ **Components", 1)
+                _arb_fields.append({"name": _af_name, "value": _safe_truncate_md(_top_part.strip(), 1000), "inline": False})
+                _arb_fields.append({"name": f"↳ {_af_name.split(' (')[0]} — Components", "value": _safe_truncate_md("↳ **Components" + _comp_part, 1000), "inline": False})
+            else:
+                _arb_fields.append({"name": _af_name, "value": _safe_truncate_md(_af_val, 1000), "inline": False})
 
         # Append compact cooldown notice for any 4h-locked ARBs (repeatable priority + suppressed live ARBs)
         for _pk in sorted(_repeatable_priority):
