@@ -1,27 +1,27 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2026-12-31 23:57 UTC",
+  "last_run_utc": "2027-01-01 00:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588345575022264452",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588348226308804820",
   "live_board_message_ids": [
-    "1588345567745151037",
-    "1588345569712275601",
-    "1588345572492845267",
-    "1588345575022264452"
+    "1588348218859847772",
+    "1588348221497806902",
+    "1588348223951732927",
+    "1588348226308804820"
   ],
   "top_price_sigs": {
-    "Anima Core helm of Zaros": {
-      "sig": "7053757:8019000",
-      "since": 1798761462
+    "Malevolent cuirass": {
+      "sig": "36029460:40589998",
+      "since": 1798762109
     },
     "Zamorak godsword": {
       "sig": "1028553:1692900",
       "since": 1798761462
     },
-    "Elite tectonic mask": {
-      "sig": "25581110:29547067",
-      "since": 1798761206
+    "Catalyst aura token": {
+      "sig": "55155212:69009367",
+      "since": 1798762109
     },
     "Bandos armour set": {
       "sig": "3178303:5835787",
