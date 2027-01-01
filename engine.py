@@ -4180,7 +4180,16 @@ def evaluate_all_conversions(
             bottleneck_hint=bn_cand[1] if bn_cand else "",
         )
 
-    # 9. v5.3.8: Zero-Charm Obelisk Pouch/Contract -> Scroll Conversion (1x Pouch -> 10x/20x Scrolls)
+    # 9. v5.3.11: Zero-Charm Obelisk Pouch/Contract -> Scroll Conversion (1x Pouch -> 10x/20x Scrolls)
+    # Classifies ARB driver (Cheap Pouch -> Stock for Amlodd VoS vs Scroll Spike -> Convert Now) + exact +20% Amlodd net GP.
+    def _h1_mid(iid: int, fallback: int) -> float:
+        row_1h = h1.get(str(iid), {}) if h1 else {}
+        ah = float(row_1h.get("avgHighPrice") or 0)
+        al = float(row_1h.get("avgLowPrice") or 0)
+        if ah > 0 and al > 0:
+            return (ah + al) / 2.0
+        return ah if ah > 0 else (al if al > 0 else float(fallback))
+
     for pouch_nm, scroll_nm, smult in SCROLL_CONVERT_RECIPES:
         pid = name_to_id.get(pouch_nm.lower())
         sid = name_to_id.get(scroll_nm.lower())
@@ -4201,12 +4210,35 @@ def evaluate_all_conversions(
         plim = min(2000, effective_buy_limit(int(mapping[pid].get("limit") or 1000)))
         pvol = resolve_daily_vol(pid, volumes, None, h1)
         page = fmt_price_age(prow, cur_ts)
+
+        # Driver classification: Pouch IB vs 1h avg AND Scroll IS/IB vs 1h avg
+        p_ref = _h1_mid(pid, phi)
+        s_exit_ref_px = slo if slo > 0 else shi
+        s_ref = _h1_mid(sid, s_exit_ref_px)
+        p_delta = (phi - p_ref) / p_ref if p_ref > 0 else 0.0
+        s_delta = (s_exit_ref_px - s_ref) / s_ref if s_ref > 0 else 0.0
+
+        if p_delta <= -0.025 and s_delta >= 0.025:
+            driver_tag = "🔥 DOUBLE EDGE (Stock + Convert NOW)"
+        elif p_delta <= -0.025 or ((-p_delta) > (s_delta + 0.02) and p_delta < -0.01):
+            driver_tag = "📉 CHEAP POUCH → STOCK FOR AMLODD"
+        elif s_delta >= 0.025 or (s_delta > (-p_delta + 0.02) and s_delta > 0.01):
+            driver_tag = "📈 SCROLL SPIKE → CONVERT NOW"
+        else:
+            driver_tag = "⚖️ STEADY SPREAD → WAIT FOR AMLODD"
+
+        amlodd_mult = int(round(smult * 1.2))  # 24 for Binding contracts, 12 for standard pouches
+        amlodd_is_net = int(math.floor(s_exit_ref_px * 0.98)) * amlodd_mult - phi
+        driver_detail = (
+            f" | {driver_tag} (Pouch {p_delta*100:+.1f}% vs 1h · Scroll {s_delta*100:+.1f}% vs 1h)"
+            f" | Amlodd {amlodd_mult}× IS-Net: {fmt_gp(amlodd_is_net)}/ea ({fmt_gp(amlodd_is_net * plim)}/{plim:,})"
+        )
         _add_play(
-            f"scroll:{pid}", "📜 SCROLL CRAFT", "SCROLL_CRAFT", f"{pouch_nm} → {smult}× {scroll_nm} (0 Charms)",
+            f"scroll:{pid}", "📜 SCROLL CRAFT", "SCROLL_CRAFT", f"{pouch_nm} → {smult}× {scroll_nm} [{driver_tag}]",
             [pouch_nm, scroll_nm],
             plo, phi,
             int(shi * 0.99) * smult, shi * smult, sid, plim,
-            _fmt_comp_entry(f"1x {pouch_nm}", phi, raw_plo, 1, fmt_daily_vol(pvol), lim=int(mapping[pid].get("limit") or 1000), dvol_int=pvol, age_s=page, exact_gp=True) + f" → {smult}x Scrolls (+20% Amlodd VoS)",
+            _fmt_comp_entry(f"1x {pouch_nm}", phi, raw_plo, 1, fmt_daily_vol(pvol), lim=int(mapping[pid].get("limit") or 1000), dvol_int=pvol, age_s=page, exact_gp=True) + driver_detail,
             finished_low_u=slo * smult, finished_high_u=shi * smult,
         )
 
