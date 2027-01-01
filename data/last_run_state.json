@@ -1,19 +1,19 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 11:38 UTC",
+  "last_run_utc": "2027-01-01 11:46 UTC",
   "roster_count": 248,
   "urgent_dips": 3,
-  "live_board_message_id": "1588521839116951636",
+  "live_board_message_id": "1588523931680251935",
   "live_board_message_ids": [
-    "1588521831596556542",
-    "1588521834075263029",
-    "1588521836629721259",
-    "1588521839116951636"
+    "1588523924369580196",
+    "1588523926626242633",
+    "1588523929155149996",
+    "1588523931680251935"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
-      "sig": "71000000:74744970",
-      "since": 1798800807
+      "sig": "71000000:74735100",
+      "since": 1798804009
     },
     "Anima Core legs of Zaros": {
       "sig": "7549899:9205017",
