@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.19"
+VERSION = "5.3.20"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -4856,10 +4856,11 @@ def scan_decant_arb(
         h1_out_lo = int((h1.get(str(id_out), {}) or {}).get("lowPriceVolume") or 0)
         is_thin_dose_vial = ("(1)" in nm_in or "(2)" in nm_in) and ("flask" not in nm_in.lower())
         if not filter_item_lower:
-            # v5.3.7: Active volume + 1h order-book depth gate (kills phantom (1)/(2) vials)
+            # v5.3.20: Active volume + 1h order-book depth gate (kills dead flasks <1,500/d & thin vials <1,000/d)
             min_in_dvol = 1000 if is_thin_dose_vial else 500
+            min_out_dvol = 1500 if ("flask" in nm_out.lower()) else 1000
             min_h1_in = 100 if is_thin_dose_vial else 50
-            if in_dvol < min_in_dvol or out_dvol < 500:
+            if in_dvol < min_in_dvol or out_dvol < min_out_dvol:
                 return
             if h1_in_hi < min_h1_in:
                 return
@@ -6405,6 +6406,7 @@ def _optimize_held_potion_exit(
     flask_cost_gp: int,
     volumes: Optional[Dict[str, int]] = None,
     h1: Optional[Dict[str, Any]] = None,
+    now_ts: int = 0,
 ) -> Optional[Dict[str, Any]]:
     """Compare all tradeable exits for a held potion: As-Is vs Vial (3)/(4) vs Flask (6).
     Returns dict with best_name, best_id, best_sell, best_net_per_dose, as_is_net_per_dose,
@@ -6455,6 +6457,7 @@ def _optimize_held_potion_exit(
             continue
         lr = latest.get(str(cid), {})
         hi = int(lr.get("high") or 0)
+        lo = int(lr.get("low") or 0)
         if hi <= 0:
             continue
         sell_p = max(1, hi - 1)
@@ -6467,6 +6470,28 @@ def _optimize_held_potion_exit(
         if out_qty <= 0:
             continue
         vol_d = resolve_daily_vol(cid, volumes or {}, None, h1 or {}) if (volumes or h1) else 0
+        h1_row = (h1 or {}).get(str(cid), {}) if h1 else {}
+        h1_tot_vol = int((h1_row.get("highPriceVolume") or 0) + (h1_row.get("lowPriceVolume") or 0))
+        # v5.3.20: Strict liquidity & anti-trap gate for non-AS_IS decant targets
+        # Never recommend burning Potion flasks or decanting into dead/thin order books (e.g., 209/d flasks)
+        is_liquid_target = True
+        if cmode != "AS_IS":
+            min_vol = 1500 if cmode == "FLASK_DECANT" else 1000
+            if vol_d < min_vol:
+                is_liquid_target = False
+            elif out_qty > max(1, int(vol_d * 0.25)):
+                # Output stack exceeds 25% of daily volume -> guaranteed bag / book crash
+                is_liquid_target = False
+            elif lo <= 0 or hi > int(lo * 1.60):
+                # Thin-book 1-off spiked IB or missing IS floor
+                is_liquid_target = False
+            elif h1 and h1_tot_vol < 15:
+                # Dead 1h order book
+                is_liquid_target = False
+            elif now_ts > 0:
+                ht_age = now_ts - int(lr.get("highTime") or 0)
+                if int(lr.get("highTime") or 0) <= 0 or ht_age > 7200:
+                    is_liquid_target = False
         # Profit over known cost basis (if known), else gross net value
         if cost_per_dose > 0:
             tot_net = int((net_per_dose - cost_per_dose) * out_qty * cdoses)
@@ -6486,6 +6511,7 @@ def _optimize_held_potion_exit(
             "total_net_gp": tot_net,
             "roi": roi,
             "vol_d": vol_d,
+            "is_liquid_target": is_liquid_target,
             "lr": lr,
         })
 
@@ -6493,9 +6519,9 @@ def _optimize_held_potion_exit(
         return None
 
     as_is = next((x for x in evaluated if x["mode"] == "AS_IS"), evaluated[0])
-    # Filter out ultra-illiquid decant targets (< 50/d) when volumes are known
-    viable = [x for x in evaluated if x["mode"] == "AS_IS" or x["vol_d"] == 0 or x["vol_d"] >= 50]
-    best = max(viable or evaluated, key=lambda x: x["net_per_dose"])
+    # Only allow decant targets that pass strict daily volume, stack-ratio, spread, and freshness gates
+    viable = [x for x in evaluated if x["mode"] == "AS_IS" or x["is_liquid_target"]]
+    best = max(viable or [as_is], key=lambda x: x["net_per_dose"])
     gain_vs_asis = int((best["net_per_dose"] - as_is["net_per_dose"]) * total_doses)
     return {
         "best": best,
@@ -6559,7 +6585,7 @@ def build_bank_inventory_sell_lines(
             continue
 
         # Special Check A: Potion 3-way exit optimizer (runs even if cost is unknown when decant beats as-is)
-        pot_opt = _optimize_held_potion_exit(nm, qty, avg_cost, n2id, latest, flask_cost_gp, volumes=volumes, h1=h1)
+        pot_opt = _optimize_held_potion_exit(nm, qty, avg_cost, n2id, latest, flask_cost_gp, volumes=volumes, h1=h1, now_ts=now_ts)
         if pot_opt is not None:
             best = pot_opt["best"]
             as_is = pot_opt["as_is"]
@@ -6567,15 +6593,18 @@ def build_bank_inventory_sell_lines(
             age_s = fmt_price_age(best["lr"], now_ts)
             ib_age_sec = price_age_seconds(best["lr"], now_ts)
             stale_warn = " ⚠️ *stale IB*" if ib_age_sec > 3600 else ""
-            if best["mode"] != "AS_IS" and gain >= 150_000 and best["net_per_dose"] > as_is["net_per_dose"] * 1.04:
-                # Decanting beats selling as-is!
+            min_gain_req = 500_000 if best["mode"] == "FLASK_DECANT" else 250_000
+            min_mult_req = 1.10 if best["mode"] == "FLASK_DECANT" else 1.05
+            if best["mode"] != "AS_IS" and gain >= min_gain_req and best["net_per_dose"] > as_is["net_per_dose"] * min_mult_req:
+                # Decanting beats selling as-is with verified liquidity!
                 if avg_cost <= 0 or best["total_net_gp"] > 0:
                     tag = "🧪 **DECANT→FLASK**" if best["mode"] == "FLASK_DECANT" else "🧪 **DECANT→VIAL**"
                     extra = f" (Net **+{fmt_gp(best['total_net_gp'])}** · **+{fmt_gp(gain)}** vs as-is" if avg_cost > 0 else f" (**+{fmt_gp(gain)}** extra vs as-is"
+                    vol_s = f" · Vol `{fmt_daily_vol(best['vol_d'])}`" if best.get("vol_d", 0) > 0 else ""
                     line = (
                         f"• {tag} ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → `{best['out_qty']:,}×` "
                         f"**{wiki_item_link(best['name'], best['id'])}** @ `{best['sell']:,}`"
-                        f"{extra} · {age_s}){stale_warn}"
+                        f"{extra}{vol_s} · {age_s}){stale_warn}"
                     )
                     profit_hits.append((max(gain, best["total_net_gp"] if avg_cost > 0 else gain), line))
                     seen_opt_keys.add(nm.lower())
@@ -6658,17 +6687,19 @@ def build_bank_inventory_sell_lines(
 
         # Check active potion slots for better decant exit
         if nm.lower() not in seen_opt_keys:
-            pot_opt = _optimize_held_potion_exit(nm, qty, bought_at, n2id, latest, flask_cost_gp, volumes=volumes, h1=h1)
+            pot_opt = _optimize_held_potion_exit(nm, qty, bought_at, n2id, latest, flask_cost_gp, volumes=volumes, h1=h1, now_ts=now_ts)
             if pot_opt is not None:
                 best = pot_opt["best"]
                 as_is = pot_opt["as_is"]
                 gain = pot_opt["gain_vs_asis"]
-                if best["mode"] != "AS_IS" and gain >= 500_000 and best["net_per_dose"] > as_is["net_per_dose"] * 1.05:
+                min_mult_ge = 1.10 if best["mode"] == "FLASK_DECANT" else 1.05
+                if best["mode"] != "AS_IS" and gain >= 500_000 and best["net_per_dose"] > as_is["net_per_dose"] * min_mult_ge:
                     tag = "🧪 **PLAN→FLASK**" if best["mode"] == "FLASK_DECANT" else "🧪 **PLAN→VIAL**"
+                    vol_s = f" · Vol `{fmt_daily_vol(best['vol_d'])}`" if best.get("vol_d", 0) > 0 else ""
                     line = (
                         f"• {tag} ({slot}) `{qty:,}×` **{wiki_item_link(nm, n2id.get(nm.lower(), 0))}** → "
                         f"`{best['out_qty']:,}×` **{wiki_item_link(best['name'], best['id'])}** @ `{best['sell']:,}` "
-                        f"(Est **+{fmt_gp(best['total_net_gp'])}** · **+{fmt_gp(gain)}** vs as-is)"
+                        f"(Est **+{fmt_gp(best['total_net_gp'])}** · **+{fmt_gp(gain)}** vs as-is{vol_s})"
                     )
                     profit_hits.append((gain, line))
                     seen_opt_keys.add(nm.lower())
@@ -7527,7 +7558,7 @@ def main() -> None:
         bag_stats = summarize_bank_bags(bank_inv_rows, mapping, latest)
         bank_sell_lines, bank_profit_lines = build_bank_inventory_sell_lines(
             bank_inv_rows, mapping, latest, now_ts,
-            active_offer_names=active_offer_names, max_items=7,
+            active_offer_names=active_offer_names, max_items=10,
             active_offer_rows=active_offer_rows, volumes=volumes, h1=h1,
         )
         # Push alert for fresh Bag Exit Ready triggers (IB < 60m old, >= 1M net)
@@ -7740,6 +7771,11 @@ def main() -> None:
             main_recs=_main_recs, f2p_recs=_f2p_recs, cfg=cfg, compact_action_only=True,
             volumes=volumes, ts_items=ts_cache.get("items", {}), macro_items=macro_cache.get("items", {}),
         )
+        full_slot_lines = build_all_slots_action_lines(
+            active_offer_rows, mapping, latest, now_ts,
+            main_recs=_main_recs, f2p_recs=_f2p_recs, cfg=cfg, compact_action_only=False,
+            volumes=volumes, ts_items=ts_cache.get("items", {}), macro_items=macro_cache.get("items", {}),
+        )
 
         # v5.3.5 Multi-Horizon Outcome Tracker + Shadow-Grader (includes top 40 active + up to 15 ⛔ blocked calls)
         _out_snaps: List[Dict[str, Any]] = []
@@ -7821,27 +7857,6 @@ def main() -> None:
 
         bond_liq_info = build_bond_liquidation_alert(latest, now_ts, cfg)
         desk_fields: List[Dict[str, Any]] = [
-            *(
-                (lambda _lines: (
-                    [{"name": "⚡ DO THIS NOW (Your Slots)", "value": "✅ All slots on track — no action needed.", "inline": False}]
-                    if not _lines else
-                    (lambda _chunks: [
-                        {
-                            "name": "⚡ DO THIS NOW (Your Slots)" if _ci == 0 else f"⚡ DO THIS NOW (Cont. {_ci + 1})",
-                            "value": _safe_truncate_md("\n".join(_ch), 1000),
-                            "inline": False,
-                        }
-                        for _ci, _ch in enumerate(_chunks)
-                    ])(
-                        (lambda _ls: (
-                            (lambda _res: [
-                                _res.append([_x]) if (not _res or sum(len(z) + 1 for z in _res[-1]) + len(_x) > 960) else _res[-1].append(_x)
-                                for _x in _ls
-                            ] and _res or _res)([])
-                        ))(_lines)
-                    )
-                ))(slot_action_lines)
-            ),
             {
                 "name": "1️⃣ ⚡ INSTANT ARB (<15m)",
                 "value": lane1_val,
@@ -7858,17 +7873,6 @@ def main() -> None:
                 "inline": False,
             },
             *build_timing_window_fields(now_utc, cfg, blocked_names=blocked_buy_names, name_to_id=_board_n2id, volumes=volumes),
-            {
-                "name": "🎒 BAG EXIT TRIGGERS (Bank & Backpack)",
-                "value": _safe_truncate_md(
-                    "\n".join(
-                        ([bond_liq_info["line"]] if bond_liq_info else [])
-                        + [ln for ln in bank_sell_lines if not (bond_liq_info and ln.startswith("✅ No bank/backpack"))]
-                    ),
-                    1000,
-                ) or "✅ No bag exit triggers firing right now.",
-                "inline": False,
-            },
         ]
 
         # v5.2.1: Build Always-On Full Arbitrage Menus (Board 2: Set/Assembly/Dust + Board 3: Decant)
@@ -8005,12 +8009,83 @@ def main() -> None:
             _hfval = _safe_truncate_md(_link_bold_items_in_text(_htxt, _board_n2id), 1000)
             _ht_fields.append({"name": _hfname, "value": _hfval, "inline": False})
 
-        sticky_footer = f"v{VERSION} Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
+        def _chunk_lines_to_fields(lines: List[str], base_name: str, empty_fallback: str) -> List[Dict[str, Any]]:
+            if not lines:
+                return [{"name": base_name, "value": empty_fallback, "inline": False}]
+            chunks: List[List[str]] = []
+            for _x in lines:
+                if not chunks or sum(len(z) + 1 for z in chunks[-1]) + len(_x) > 960:
+                    chunks.append([_x])
+                else:
+                    chunks[-1].append(_x)
+            return [
+                {
+                    "name": base_name if _ci == 0 else f"{base_name} (Cont. {_ci + 1})",
+                    "value": _safe_truncate_md("\n".join(_ch), 1000),
+                    "inline": False,
+                }
+                for _ci, _ch in enumerate(chunks)
+            ]
+
+        # Build dedicated Active GE Offers breakdown fields (Main Slots, F2P Slots, Concentration Warnings)
+        _main_slot_lns = [ln for ln in full_slot_lines if ln.startswith("• **Main ") or ln.startswith("• **Slot ")]
+        _f2p_slot_lns = [ln for ln in full_slot_lines if ln.startswith("• **F2P ")]
+        _other_slot_lns = [ln for ln in full_slot_lines if ln not in _main_slot_lns and ln not in _f2p_slot_lns]
+        _offer_fields: List[Dict[str, Any]] = []
+        if _main_slot_lns:
+            _offer_fields.extend(_chunk_lines_to_fields(_main_slot_lns, "🖥️ Main GE Slots (1–8)", "No Main slots tracked."))
+        if _f2p_slot_lns:
+            _offer_fields.extend(_chunk_lines_to_fields(_f2p_slot_lns, "🆓 F2P Alt GE Slots (1–3)", "No F2P slots tracked."))
+        if _other_slot_lns:
+            _offer_fields.extend(_chunk_lines_to_fields(_other_slot_lns, "⚠️ Alerts & Notes", "None."))
+        if not _offer_fields:
+            _offer_fields = [{"name": "Status", "value": "No active GE offers tracked.", "inline": False}]
+
+        # Build dedicated Bag Exit Triggers fields (very bottom board)
+        _bag_exit_lines = (
+            ([bond_liq_info["line"]] if bond_liq_info else [])
+            + [ln for ln in bank_sell_lines if not (bond_liq_info and ln.startswith("✅ No bank/backpack"))]
+        )
+        _bag_fields = _chunk_lines_to_fields(
+            _bag_exit_lines,
+            "🎒 Sell / Exit Triggers",
+            "✅ No bag exit triggers firing right now.",
+        )
+
+        # v5.3.20 Bottom-First Board Order (Top -> Bottom in Discord):
+        # 1) High-Ticket Flip Menu  ->  2) Action Desk (Weather, Lanes, Timing)
+        # 3) ARBs of All Kinds (Decant + Sets/Assembly/Dust)
+        # 4) Active GE Offers (Full Slot-by-Slot Adjust vs Hold Breakdown)
+        # 5) Bag Exit Triggers (Bank & Backpack) — VERY BOTTOM
+        sticky_footer = f"v{VERSION} Bottom-First Stack: ARBs → Active Offers (Adjust/Hold) → Bag Exit Triggers | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
+        boards_to_post.extend(_pack_fields_into_boards(
+            base_title=f"💎 HIGH-TICKET FLIP MENU: 50M+ P2P & 10M+ 🆓 F2P ({len(_ht_sorted)} live | {now_cst})",
+            base_desc="Non-falling-knife 50M+ P2P gear/codices & 10M+ **🆓 F2P** high-margin items (allows lower vol down to 8/d — flagged **🐢 Low Vol** when <25/d).",
+            fields_list=_ht_fields,
+            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
+            color_hex=0x3498DB,
+        ))
+        if not _arb_menu_cands and _locked_notes:
+            for _df in desk_fields:
+                if _df.get("name", "").startswith("1️⃣"):
+                    _cd_compact = " · ".join(
+                        ln.replace("• ⏳ **", "").replace("** — resets in ~", " ")
+                        for ln in _locked_notes[:6]
+                    )
+                    _df["value"] = _safe_truncate_md(f"{_df['value']}\n⏳ **4h Cooldowns:** {_cd_compact}", 1000)
+                    break
+        boards_to_post.append({
+            "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
+            "description": telemetry_desc,
+            "fields": desk_fields,
+            "footer_text": "Auto-updated every run | 2% RS3 GE tax included",
+            "color": 0x2ECC71,
+        })
         if dec_items:
             boards_to_post.extend(_pack_fields_into_boards(
                 base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
-                base_desc="Instant-buy components only — step-by-step vial & flask decant plays ranked by net GP (Flask decanting unlocked via As a First Resort).",
+                base_desc="Instant-buy components only — step-by-step vial & flask decant plays ranked by net GP (≥1,500/d flasks, ≥1,000/d vials).",
                 fields_list=_dec_fields,
                 footer_txt="Auto-updated every run | 2% RS3 GE tax included",
                 color_hex=0x9B59B6,
@@ -8023,30 +8098,20 @@ def main() -> None:
                 footer_txt="Auto-updated every run | 2% RS3 GE tax included",
                 color_hex=0xF1C40F,
             ))
-        elif _locked_notes:
-            # No live Set/Assembly ARBs — surface compact cooldown summary inside Action Desk instead of spamming an empty embed
-            for _df in desk_fields:
-                if _df.get("name", "").startswith("1️⃣"):
-                    _cd_compact = " · ".join(
-                        ln.replace("• ⏳ **", "").replace("** — resets in ~", " ")
-                        for ln in _locked_notes[:6]
-                    )
-                    _df["value"] = _safe_truncate_md(f"{_df['value']}\n⏳ **4h Cooldowns:** {_cd_compact}", 1000)
-                    break
         boards_to_post.extend(_pack_fields_into_boards(
-            base_title=f"💎 HIGH-TICKET FLIP MENU: 50M+ P2P & 10M+ 🆓 F2P ({len(_ht_sorted)} live | {now_cst})",
-            base_desc="Non-falling-knife 50M+ P2P gear/codices & 10M+ **🆓 F2P** high-margin items (allows lower vol down to 8/d — flagged **🐢 Low Vol** when <25/d).",
-            fields_list=_ht_fields,
+            base_title=f"📊 ACTIVE GE OFFERS — ADJUST vs HOLD ({now_cst})",
+            base_desc="Full slot-by-slot status for every active Main & F2P offer (reprice, cancel, spike-sell, or hold).",
+            fields_list=_offer_fields,
             footer_txt="Auto-updated every run | 2% RS3 GE tax included",
-            color_hex=0x3498DB,
+            color_hex=0x1ABC9C,
         ))
-        boards_to_post.append({
-            "title": f"📋 RS3 GE ACTION DESK — v{VERSION}",
-            "description": telemetry_desc,
-            "fields": desk_fields,
-            "footer_text": sticky_footer,
-            "color": 0x2ECC71,
-        })
+        boards_to_post.extend(_pack_fields_into_boards(
+            base_title=f"🎒 BAG EXIT TRIGGERS (Bank & Backpack | {now_cst})",
+            base_desc=f"{bag_hdr} — sell-ready holdings & verified-liquidity decant upgrades.",
+            fields_list=_bag_fields,
+            footer_txt=sticky_footer,
+            color_hex=0xE67E22,
+        ))
         old_board_ids = prev_state.get("live_board_message_ids") or []
         if not old_board_ids and prev_state.get("live_board_message_id"):
             old_board_ids = [prev_state.get("live_board_message_id")]
