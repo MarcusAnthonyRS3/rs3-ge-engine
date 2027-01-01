@@ -1,23 +1,27 @@
 {
   "version": "5.3.17",
-  "last_run_utc": "2027-01-01 18:08 UTC",
-  "roster_count": 248,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588619973079605269",
+  "last_run_utc": "2027-01-01 18:23 UTC",
+  "roster_count": 250,
+  "urgent_dips": 2,
+  "live_board_message_id": "1588623767314366667",
   "live_board_message_ids": [
-    "1588619966620504219",
-    "1588619968855941191",
-    "1588619970731057435",
-    "1588619973079605269"
+    "1588623759420432604",
+    "1588623762364833974",
+    "1588623764797661257",
+    "1588623767314366667"
   ],
   "top_price_sigs": {
+    "Virtus armour set (Pack)": {
+      "sig": "68257986:77218267",
+      "since": 1798827810
+    },
     "Zamorak godsword": {
       "sig": "1028553:1705665",
       "since": 1798826341
     },
-    "Robe bottom of the First Necromancer": {
-      "sig": "133977195:141060591",
-      "since": 1798824519
+    "Scrimshaw of sacrifice (inactive)": {
+      "sig": "10842321:12189868",
+      "since": 1798827810
     },
     "Heart of the Warrior": {
       "sig": "12060003:16361929",
@@ -25,10 +29,6 @@
     },
     "Nightblood ring": {
       "sig": "46809792:74240442",
-      "since": 1798826908
-    },
-    "Legatus's emberstaff": {
-      "sig": "36292974:41215034",
       "since": 1798826908
     }
   }
