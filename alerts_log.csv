@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798844939,2027-01-01 23:08 UTC,FLASH_DUMP,Raw asciatops meat,P2P,"Dropped -35.7% vs 1h avg | Est Exit 473,720 (IB 522,999) | Low 304,550 (1h avg 473,720) | Est +3.03M (~19 fill of 98 lim) | Vol 223/d"
+1798844907,2027-01-01 23:08 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 4] Undercut at IB `1,689,000` (yours `1,694,998` | ⏱️ 6m). Edit Sell → `1,688,999` | New Net **11.52M** (+57.8%)"
+1798844907,2027-01-01 23:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 5m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
 1798844263,2027-01-01 22:57 UTC,FLASH_DUMP,Black chinchompa,P2P,"Dropped -85.6% vs 1h avg | Est Exit 1,920 (IB 1,920) | Low 401 (1h avg 2,779) | Est +3.03M (~2,048 fill of 19,998 lim) | Vol 33.0k/d"
 1798844261,2027-01-01 22:57 UTC,OFFER_UNDERCUT,Enhanced gloves of passage,P2P,"[Main 1] Undercut at IB `48,999,999` (yours `50,000,000` | ⏱️ 55s). Edit Sell → `48,999,998` | New Net **3.32M** (+7.4%)"
 1798844261,2027-01-01 22:57 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 4] Undercut at IB `1,689,000` (yours `1,694,000` | ⏱️ 22m). Edit Sell → `1,688,999` | New Net **11.52M** (+57.8%)"
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798834123,2027-01-01 20:08 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,360,999 (1x Dormant Anima Core body@IB `220k` / IS `150k` *(save 70k slow)* (Vol `306/d` · Lim `10` · `30.6x lim/d` · ⏱️ 8m) + 1x Crest of Zaros@IB `7.14M` / IS `7.14M` *(save 0 slow)* (Vol `182/d` · Lim `10` · `18.2x lim/d` · ⏱️ 5m)) -> Finished Spread IS 8,344,907 / IB 8,399,998 | Qty 10 | Net +7.89M (10.7%) | Vol 146/d"
 1798834125,2027-01-01 20:08 UTC,FLASH_DUMP,Extra fine sand,P2P,"Dropped -87.4% vs 1h avg | Est Exit 1,870 (IB 1,870) | Low 250 (1h avg 1,986) | Est +3.16M (~1,999 fill of 9,998 lim) | Vol 410.3k/d"
 1798834123,2027-01-01 20:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 1] Undercut at IB `135,168,616` (yours `143,000,000` | ⏱️ 58s). Edit Sell → `135,168,615`"
-1798834123,2027-01-01 20:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `135,168,616` (yours `143,000,000` | ⏱️ 58s). Edit Sell → `135,168,615`"
-1798834123,2027-01-01 20:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 5] Undercut at IB `135,168,616` (yours `143,000,000` | ⏱️ 58s). Edit Sell → `135,168,615`"
-1798834123,2027-01-01 20:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 7] Undercut at IB `135,168,616` (yours `143,000,000` | ⏱️ 58s). Edit Sell → `135,168,615`"
