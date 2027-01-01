@@ -9610,7 +9610,10 @@
       "min_low": 5280928,
       "max_high": 7555998,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9637,7 +9640,10 @@
       "min_low": 7264676,
       "max_high": 8679883,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9664,36 +9670,10 @@
       "min_low": 7270991,
       "max_high": 8249998,
       "buy_hit": false,
-      "sell_hit": false
-    },
-    {
-      "ts": 1798790906,
-      "snap_utc": "2027-01-01 08:08 UTC",
-      "cst_hour": 2,
-      "dow": "Fri",
-      "regime": "NORMAL_CHOP",
-      "news_tag": "NONE",
-      "shadow": false,
-      "block_reason": "",
-      "lane": "DIP_SWING",
-      "sector": "PVM_GEAR",
-      "name": "Catalyst aura token",
-      "id": 59849,
-      "bid": 55265210,
-      "sell": 69009367,
-      "vol": 8,
-      "slope_30d": 8.0,
-      "ofi_1h": -1.0,
-      "zscore": "",
-      "floor_dist": "",
-      "est_net_gp": 12363970,
-      "roi_pct": 22.37,
-      "min_low": 55210000,
-      "max_high": 69098311,
-      "buy_hit": true,
-      "sell_hit": true,
-      "buy_hit_h": 0.25,
-      "sell_hit_h": 0.25
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9720,7 +9700,10 @@
       "min_low": 1101163,
       "max_high": 1852948,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9748,7 +9731,10 @@
       "max_high": 5100000,
       "buy_hit": true,
       "sell_hit": false,
-      "buy_hit_h": 0.25
+      "buy_hit_h": 0.25,
+      "chk_6h": true,
+      "buy_6h": 1,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9775,7 +9761,10 @@
       "min_low": 5274613,
       "max_high": 7955997,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9802,7 +9791,10 @@
       "min_low": 8123685,
       "max_high": 9999997,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9830,7 +9822,10 @@
       "max_high": 225000,
       "buy_hit": true,
       "sell_hit": false,
-      "buy_hit_h": 0.25
+      "buy_hit_h": 0.25,
+      "chk_6h": true,
+      "buy_6h": 1,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9857,7 +9852,10 @@
       "min_low": 12060003,
       "max_high": 16868763,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9884,7 +9882,10 @@
       "min_low": 10842321,
       "max_high": 13995000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9911,7 +9912,10 @@
       "min_low": 46809792,
       "max_high": 82744444,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9938,7 +9942,10 @@
       "min_low": 36291778,
       "max_high": 50000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9965,7 +9972,10 @@
       "min_low": 28228465,
       "max_high": 33600000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -9992,7 +10002,10 @@
       "min_low": 35923492,
       "max_high": 64999999,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10019,7 +10032,10 @@
       "min_low": 423027661,
       "max_high": 514944679,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10046,7 +10062,10 @@
       "min_low": 2518652,
       "max_high": 7999999,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10073,7 +10092,10 @@
       "min_low": 64468399,
       "max_high": 99999311,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10100,7 +10122,10 @@
       "min_low": 28129992,
       "max_high": 43200138,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10127,7 +10152,10 @@
       "min_low": 37885451,
       "max_high": 65000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10154,7 +10182,10 @@
       "min_low": 2804145,
       "max_high": 7928000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10181,7 +10212,10 @@
       "min_low": 25499303,
       "max_high": 39333609,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10208,7 +10242,10 @@
       "min_low": 9630391,
       "max_high": 13057513,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10235,7 +10272,10 @@
       "min_low": 20849279,
       "max_high": 25177795,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10262,7 +10302,10 @@
       "min_low": 20009340,
       "max_high": 25000000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10289,7 +10332,10 @@
       "min_low": 3215999,
       "max_high": 8150000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10316,7 +10362,10 @@
       "min_low": 133977195,
       "max_high": 185900000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10343,7 +10392,10 @@
       "min_low": 86646837,
       "max_high": 99999999,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10370,7 +10422,10 @@
       "min_low": 190386803,
       "max_high": 204899000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798790906,
@@ -10397,7 +10452,10 @@
       "min_low": 1276533,
       "max_high": 2400000,
       "buy_hit": false,
-      "sell_hit": false
+      "sell_hit": false,
+      "chk_6h": true,
+      "buy_6h": 0,
+      "sell_6h": 0
     },
     {
       "ts": 1798798124,

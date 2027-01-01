@@ -1,23 +1,23 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 13:53 UTC",
+  "last_run_utc": "2027-01-01 14:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 6,
-  "live_board_message_id": "1588555858571169906",
+  "urgent_dips": 5,
+  "live_board_message_id": "1588559571708944405",
   "live_board_message_ids": [
-    "1588555849750810726",
-    "1588555852225449985",
-    "1588555856390393989",
-    "1588555858571169906"
+    "1588559565056647190",
+    "1588559567308984321",
+    "1588559569175576659",
+    "1588559571708944405"
   ],
   "top_price_sigs": {
-    "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
-      "sig": "71000000:74002500",
-      "since": 1798811619
-    },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
       "sig": "3607:7920",
       "since": 1798809808
+    },
+    "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
+      "sig": "71000000:73755000",
+      "since": 1798812507
     },
     "Dragon pickaxe": {
       "sig": "10836185:12548489",

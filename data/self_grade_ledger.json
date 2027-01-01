@@ -2,177 +2,6 @@
   "last_snap_ts": 1798806207,
   "pending": [
     {
-      "id": "41811",
-      "name": "Tower skipping ticket",
-      "buy": 952199,
-      "sell": 1081800,
-      "ts": 1798790906,
-      "min_low": 935000,
-      "max_high": 1097999
-    },
-    {
-      "id": "1517",
-      "name": "Maple logs",
-      "buy": 266,
-      "sell": 306,
-      "ts": 1798790906,
-      "min_low": 280,
-      "max_high": 315
-    },
-    {
-      "id": "49979",
-      "name": "XP Capacitor 5000 (charged)",
-      "buy": 1905000,
-      "sell": 2344978,
-      "ts": 1798790906,
-      "min_low": 1808000,
-      "max_high": 2400000
-    },
-    {
-      "id": "36814",
-      "name": "Mimic kill token",
-      "buy": 193000,
-      "sell": 217000,
-      "ts": 1798790906,
-      "min_low": 190000,
-      "max_high": 225000
-    },
-    {
-      "id": "2509",
-      "name": "Black dragon leather",
-      "buy": 1527,
-      "sell": 1716,
-      "ts": 1798790906,
-      "min_low": 1504,
-      "max_high": 1739
-    },
-    {
-      "id": "15317",
-      "name": "Extreme defence (3)",
-      "buy": 8227,
-      "sell": 9888,
-      "ts": 1798790906,
-      "min_low": 8020,
-      "max_high": 10490
-    },
-    {
-      "id": "44768",
-      "name": "Decorated smithing urn (no rune)",
-      "buy": 12497,
-      "sell": 14718,
-      "ts": 1798790906,
-      "min_low": 12220,
-      "max_high": 14995
-    },
-    {
-      "id": "47713",
-      "name": "Lantadyme incense sticks",
-      "buy": 13604,
-      "sell": 15240,
-      "ts": 1798790906,
-      "min_low": 13400,
-      "max_high": 15444
-    },
-    {
-      "id": "41811",
-      "name": "Tower skipping ticket",
-      "buy": 952199,
-      "sell": 1081800,
-      "ts": 1798790906,
-      "min_low": 935000,
-      "max_high": 1097999
-    },
-    {
-      "id": "36814",
-      "name": "Mimic kill token",
-      "buy": 193000,
-      "sell": 217000,
-      "ts": 1798790906,
-      "min_low": 190000,
-      "max_high": 225000
-    },
-    {
-      "id": "49979",
-      "name": "XP Capacitor 5000 (charged)",
-      "buy": 1905000,
-      "sell": 2344978,
-      "ts": 1798790906,
-      "min_low": 1808000,
-      "max_high": 2400000
-    },
-    {
-      "id": "2509",
-      "name": "Black dragon leather",
-      "buy": 1527,
-      "sell": 1716,
-      "ts": 1798790906,
-      "min_low": 1504,
-      "max_high": 1739
-    },
-    {
-      "id": "15317",
-      "name": "Extreme defence (3)",
-      "buy": 8227,
-      "sell": 9888,
-      "ts": 1798790906,
-      "min_low": 8020,
-      "max_high": 10490
-    },
-    {
-      "id": "1517",
-      "name": "Maple logs",
-      "buy": 266,
-      "sell": 306,
-      "ts": 1798790906,
-      "min_low": 280,
-      "max_high": 315
-    },
-    {
-      "id": "44768",
-      "name": "Decorated smithing urn (no rune)",
-      "buy": 12497,
-      "sell": 14718,
-      "ts": 1798790906,
-      "min_low": 12220,
-      "max_high": 14995
-    },
-    {
-      "id": "47713",
-      "name": "Lantadyme incense sticks",
-      "buy": 13604,
-      "sell": 15240,
-      "ts": 1798790906,
-      "min_low": 13400,
-      "max_high": 15444
-    },
-    {
-      "id": "59849",
-      "name": "Catalyst aura token",
-      "buy": 55265210,
-      "sell": 69009367,
-      "ts": 1798790906,
-      "min_low": 55210000,
-      "max_high": 69098311
-    },
-    {
-      "id": "40926",
-      "name": "Bandos armour set",
-      "buy": 3178303,
-      "sell": 5835787,
-      "ts": 1798790906,
-      "min_low": 3175128,
-      "max_high": 5100000
-    },
-    {
-      "id": "36814",
-      "name": "Mimic kill token",
-      "buy": 190190,
-      "sell": 289579,
-      "ts": 1798790906,
-      "min_low": 190000,
-      "max_high": 225000
-    },
-    {
       "id": "49979",
       "name": "XP Capacitor 5000 (charged)",
       "buy": 1867197,
@@ -367,7 +196,7 @@
       "buy": 409,
       "sell": 441,
       "ts": 1798806207,
-      "min_low": 387,
+      "min_low": 385,
       "max_high": 444
     },
     {
@@ -690,6 +519,8 @@
       1
     ],
     "47713": [
+      1,
+      1,
       1,
       1
     ],
@@ -1402,6 +1233,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "1631": [
@@ -1529,7 +1362,10 @@
       1
     ],
     "36814": [
-      1
+      1,
+      1,
+      1,
+      0
     ],
     "29324": [
       1
@@ -1888,6 +1724,8 @@
     ],
     "15317": [
       1,
+      1,
+      1,
       1
     ],
     "440": [
@@ -1955,8 +1793,8 @@
       1,
       1,
       1,
-      1,
       0,
+      1,
       1,
       1,
       1
@@ -2549,10 +2387,23 @@
       1
     ],
     "40926": [
+      0,
       0
     ],
     "55492": [
       0
+    ],
+    "1517": [
+      0,
+      0
+    ],
+    "2509": [
+      1,
+      1
+    ],
+    "44768": [
+      1,
+      1
     ]
   }
 }
