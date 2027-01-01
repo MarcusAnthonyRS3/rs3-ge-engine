@@ -3,19 +3,6 @@
     {
       "ts": 1798776505,
       "time_utc": "2027-01-01 04:08 UTC",
-      "id": 49472,
-      "name": "Stormguard steel",
-      "init_is": 9232,
-      "init_ib": 49967,
-      "ratio": 5.41,
-      "daily_vol": 19834,
-      "check_4h": "",
-      "check_12h": "",
-      "check_24h": ""
-    },
-    {
-      "ts": 1798776505,
-      "time_utc": "2027-01-01 04:08 UTC",
       "id": 32859,
       "name": "Perfect juju woodcutting flask (6)",
       "init_is": 25000,
@@ -1946,6 +1933,19 @@
       "init_ib": 21700,
       "ratio": 4.34,
       "daily_vol": 50,
+      "check_4h": "",
+      "check_12h": "",
+      "check_24h": ""
+    },
+    {
+      "ts": 1798781750,
+      "time_utc": "2027-01-01 05:35 UTC",
+      "id": 43645,
+      "name": "Springsheared ram (unchecked)",
+      "init_is": 40878,
+      "init_ib": 250000,
+      "ratio": 6.12,
+      "daily_vol": 260,
       "check_4h": "",
       "check_12h": "",
       "check_24h": ""
