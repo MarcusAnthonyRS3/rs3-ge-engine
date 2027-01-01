@@ -1,4 +1,6 @@
 Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,Check_24h
+2027-01-01 05:10 UTC,Rune 2h sword,23338,149997,6.43x,141,,,
+2027-01-01 05:10 UTC,Bloated leech pouch,2250,7500,3.33x,5368,,,
 2027-01-01 05:08 UTC,Admiral pie,3007,9999,3.33x,164,,,
 2027-01-01 05:08 UTC,Furniture plans: Zaros altar,10000,200000,20.00x,24,,,
 2027-01-01 05:08 UTC,Wilder pie,8000,35000,4.38x,69,,,
@@ -147,5 +149,3 @@ Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,
 2027-01-01 04:08 UTC,Pirate impling jar,751003,1999999,2.66x,74,,,
 2027-01-01 03:53 UTC,Conjurer's raising amulet,35005,145206,4.15x,21,,,
 2027-01-01 03:53 UTC,Snake hide,750,1746,2.33x,867,,,
-2027-01-01 03:53 UTC,Hardened knot,37421,300000,8.02x,36,,,
-2027-01-01 03:53 UTC,Holy symbol,500,5000,10.00x,146,,,
