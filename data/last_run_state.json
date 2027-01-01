@@ -3,12 +3,12 @@
   "last_run_utc": "2027-01-01 11:08 UTC",
   "roster_count": 248,
   "urgent_dips": 4,
-  "live_board_message_id": "1588514200823668912",
+  "live_board_message_id": "1588514338908676107",
   "live_board_message_ids": [
-    "1588514193525575711",
-    "1588514196088299641",
-    "1588514198579585095",
-    "1588514200823668912"
+    "1588514332906360883",
+    "1588514334957371423",
+    "1588514336899334235",
+    "1588514338908676107"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
@@ -25,7 +25,7 @@
     },
     "Hexhunter bow": {
       "sig": "54054000:66016318",
-      "since": 1798801687
+      "since": 1798801724
     },
     "Robe bottom of the First Necromancer": {
       "sig": "133977195:140851017",

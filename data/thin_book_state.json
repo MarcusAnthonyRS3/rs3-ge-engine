@@ -3,19 +3,6 @@
     {
       "ts": 1798791806,
       "time_utc": "2027-01-01 08:23 UTC",
-      "id": 31401,
-      "name": "Nihil scroll (Annihilate)",
-      "init_is": 2670,
-      "init_ib": 8080,
-      "ratio": 3.03,
-      "daily_vol": 1568,
-      "check_4h": "",
-      "check_12h": "",
-      "check_24h": ""
-    },
-    {
-      "ts": 1798791806,
-      "time_utc": "2027-01-01 08:23 UTC",
       "id": 269,
       "name": "Clean torstol",
       "init_is": 1000,
@@ -1821,7 +1808,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 63901,
       "name": "Fenshell knife",
@@ -1834,7 +1821,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 52386,
       "name": "Super woodcutting flask (6)",
@@ -1847,7 +1834,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 315,
       "name": "Shrimps",
@@ -1860,7 +1847,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 10820,
       "name": "Cured yakhide",
@@ -1873,7 +1860,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 1095,
       "name": "Leather chaps",
@@ -1886,7 +1873,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 54918,
       "name": "Teak wood spirit",
@@ -1899,7 +1886,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 389,
       "name": "Raw manta ray",
@@ -1912,7 +1899,20 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
+      "time_utc": "2027-01-01 11:08 UTC",
+      "id": 45289,
+      "name": "Bane armoured boots + 4",
+      "init_is": 480183,
+      "init_ib": 995000,
+      "ratio": 2.07,
+      "daily_vol": 106,
+      "check_4h": "",
+      "check_12h": "",
+      "check_24h": ""
+    },
+    {
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 27165,
       "name": "Demon slayer gloves",
@@ -1925,7 +1925,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 54725,
       "name": "Greater Sonic Wave ability codex",
@@ -1938,7 +1938,7 @@
       "check_24h": ""
     },
     {
-      "ts": 1798801687,
+      "ts": 1798801724,
       "time_utc": "2027-01-01 11:08 UTC",
       "id": 5416,
       "name": "Bananas (5)",

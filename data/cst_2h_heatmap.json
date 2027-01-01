@@ -22,7 +22,7 @@
     },
     "04-06": {
       "samples": 6,
-      "avg_fresh_15m": 1207.5,
+      "avg_fresh_15m": 1211.5,
       "avg_h1_vol": 21497864.0,
       "outcome_signals": 12,
       "buy_6h_pct": 41.7,
@@ -124,7 +124,7 @@
   "updated_utc": "2027-01-01 11:08 UTC",
   "current_block_2h_cst": "04-06",
   "current_window_badge": "\u2696\ufe0f NORMAL WINDOW",
-  "current_activity_mult": 0.84,
+  "current_activity_mult": 0.85,
   "peak_blocks_cst": [
     "16-18",
     "14-16",
