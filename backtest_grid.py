@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RS3 GE Permutation Grid Backtester (backtest_grid.py) — v1.0.0
+RS3 GE Permutation Grid Backtester (backtest_grid.py) — v1.1.0
 
 Empirically replays every combination of:
   Entry Offset x Buy Timeout (4h/12h/24h/48h/72h) x Exit Offset x Max Hold x Stop-Loss x CST Entry Window
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 CST_TZ = ZoneInfo("America/Chicago")
 GE_TAX_RATE = 0.02
 
@@ -578,6 +578,8 @@ def run_grid_backtest(
     min_prints: int = 12,
     min_filled_trades: int = 3,
     walk_forward_split: float = 0.60,
+    min_item_wf: int = 2,
+    only_wf_items: bool = False,
 ) -> Dict[str, Any]:
     """Execute full permutation grid sweep with Strict/Optimistic + 60/40 Walk-Forward."""
     eligible: Dict[str, List[PricePrint]] = {
@@ -620,24 +622,48 @@ def run_grid_backtest(
                     if params.window == "ALL":
                         regime_agg[(tr.tier, tr.regime, params.rule_id)].append(tr)
 
-                # Track best validated rule per item (on ALL window or specific window)
+                # Track best rule per item with per-item chronological 60/40 walk-forward flag
                 item_s = summarize_outcomes(o_s)
                 if item_s["filled_trades"] >= 2 and item_s["true_gp_per_slot_hr"] > 0:
-                    prev = item_best_map.get(iid)
-                    if prev is None or item_s["true_gp_per_slot_hr"] > prev["true_gp_per_slot_hr"]:
-                        item_best_map[iid] = {
-                            "item_id": iid,
-                            "name": seq[0].name,
-                            "tier": seq[0].tier,
-                            "rule_id": params.rule_id,
-                            "entry_offset": params.entry_offset,
-                            "buy_timeout_h": params.buy_timeout_h,
-                            "exit_offset": params.exit_offset,
-                            "max_hold_h": params.max_hold_h,
-                            "stop_loss_pct": params.stop_loss_pct if params.stop_loss_pct is not None else "",
-                            "window": params.window,
-                            **item_s,
-                        }
+                    item_split_ts = seq[int(len(seq) * walk_forward_split)].ts
+                    i_train = summarize_outcomes([tr for tr in o_s if tr.entry_ts <= item_split_ts])
+                    i_val = summarize_outcomes([tr for tr in o_s if tr.entry_ts > item_split_ts])
+                    item_wf_pass = (
+                        i_train["filled_trades"] >= min_item_wf
+                        and i_val["filled_trades"] >= min_item_wf
+                        and i_train["true_gp_per_slot_hr"] > 0
+                        and i_val["true_gp_per_slot_hr"] > 0
+                    )
+                    if only_wf_items and not item_wf_pass:
+                        pass
+                    else:
+                        prev = item_best_map.get(iid)
+                        cand_rank = (1 if item_wf_pass else 0, item_s["true_gp_per_slot_hr"])
+                        prev_rank = (
+                            (1 if prev["item_wf_pass"] else 0, prev["true_gp_per_slot_hr"])
+                            if prev is not None
+                            else (-1, -1e18)
+                        )
+                        if cand_rank > prev_rank:
+                            item_best_map[iid] = {
+                                "item_id": iid,
+                                "name": seq[0].name,
+                                "tier": seq[0].tier,
+                                "item_wf_pass": item_wf_pass,
+                                "rule_id": params.rule_id,
+                                "entry_offset": params.entry_offset,
+                                "buy_timeout_h": params.buy_timeout_h,
+                                "exit_offset": params.exit_offset,
+                                "max_hold_h": params.max_hold_h,
+                                "stop_loss_pct": params.stop_loss_pct if params.stop_loss_pct is not None else "",
+                                "window": params.window,
+                                **item_s,
+                                "item_train_gp_hr": i_train["true_gp_per_slot_hr"],
+                                "item_train_trades": i_train["filled_trades"],
+                                "item_val_gp_hr": i_val["true_gp_per_slot_hr"],
+                                "item_val_trades": i_val["filled_trades"],
+                                "item_val_wr_pct": i_val["win_rate_pct"],
+                            }
 
             o_o = simulate_item(seq, params, strict=False)
             if o_o:
@@ -712,7 +738,7 @@ def run_grid_backtest(
 
     item_best = sorted(
         item_best_map.values(),
-        key=lambda r: r["true_gp_per_slot_hr"],
+        key=lambda r: (1 if r["item_wf_pass"] else 0, r["true_gp_per_slot_hr"]),
         reverse=True,
     )
     regime_best = sorted(
@@ -729,6 +755,7 @@ def run_grid_backtest(
         "permutations_tested": len(grid),
         "qualifying_rules": len(leaderboard_rows),
         "wf_passed_rules": sum(1 for r in leaderboard_rows if r["wf_pass"]),
+        "item_wf_passed": sum(1 for r in item_best if r["item_wf_pass"]),
         "leaderboard": leaderboard_rows,
         "item_best": item_best,
         "regime_best": regime_best,
@@ -762,6 +789,7 @@ def export_results(results: Dict[str, Any], out_dir: Path) -> None:
         "permutations_tested": results.get("permutations_tested", 0),
         "qualifying_rules": results.get("qualifying_rules", 0),
         "wf_passed_rules": results.get("wf_passed_rules", 0),
+        "item_wf_passed": results.get("item_wf_passed", 0),
         "top_10_rules": results["leaderboard"][:10],
         "top_10_items": results["item_best"][:10],
         "regime_best": results["regime_best"],
@@ -788,7 +816,8 @@ def print_console_report(results: Dict[str, Any], top_n: int = 12) -> None:
         f"=== RS3 GE Permutation Grid Backtester v{VERSION} ===\n"
         f"Items: {results['items_tested']} | Prints: {results['prints_tested']} | "
         f"Permutations: {results['permutations_tested']} | "
-        f"WF Passed: {results['wf_passed_rules']}/{results['qualifying_rules']} "
+        f"WF Rules: {results['wf_passed_rules']}/{results['qualifying_rules']} | "
+        f"WF Items: {results.get('item_wf_passed', 0)}/{len(results.get('item_best', []))} "
         f"(60/40 split @ {results.get('split_utc', 'N/A')})\n"
     )
     lb = results["leaderboard"][:top_n]
@@ -830,6 +859,8 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     p.add_argument("--exclude-tiers", type=str, default="", help="Comma-separated tiers to exclude (e.g. APEX_RARE)")
     p.add_argument("--min-prints", type=int, default=12, help="Min prints per item to include")
     p.add_argument("--min-trades", type=int, default=3, help="Min strict filled trades per rule")
+    p.add_argument("--min-item-wf", type=int, default=2, help="Min strict fills in BOTH train & val to pass per-item walk-forward (default: 2)")
+    p.add_argument("--only-wf-items", action="store_true", help="Export only individual items that pass per-item walk-forward")
     p.add_argument("--top", type=int, default=12, help="Rows to display in console report")
     return p.parse_args(argv)
 
@@ -864,6 +895,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         grid,
         min_prints=args.min_prints,
         min_filled_trades=args.min_trades,
+        min_item_wf=args.min_item_wf,
+        only_wf_items=args.only_wf_items,
     )
     export_results(results, args.out_dir)
     print_console_report(results, top_n=args.top)
