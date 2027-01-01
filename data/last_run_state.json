@@ -1,14 +1,14 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 15:38 UTC",
+  "last_run_utc": "2027-01-01 15:53 UTC",
   "roster_count": 248,
   "urgent_dips": 5,
-  "live_board_message_id": "1588582229985071177",
+  "live_board_message_id": "1588586064728170568",
   "live_board_message_ids": [
-    "1588582223404077138",
-    "1588582225543168092",
-    "1588582227401510926",
-    "1588582229985071177"
+    "1588586055572004895",
+    "1588586058067615745",
+    "1588586060483526790",
+    "1588586064728170568"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
@@ -16,12 +16,12 @@
       "since": 1798817908
     },
     "Anima Core body of Zaros": {
-      "sig": "7390991:9349558",
-      "since": 1798817908
+      "sig": "7390991:8811000",
+      "since": 1798818821
     },
     "Anima Core legs of Zaros": {
-      "sig": "7390991:9009000",
-      "since": 1798817026
+      "sig": "7390991:8910000",
+      "since": 1798818821
     },
     "Dragon pickaxe": {
       "sig": "10836185:12548489",
