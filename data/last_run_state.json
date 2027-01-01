@@ -1,14 +1,14 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 10:53 UTC",
+  "last_run_utc": "2027-01-01 11:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588510505486524571",
+  "urgent_dips": 4,
+  "live_board_message_id": "1588514200823668912",
   "live_board_message_ids": [
-    "1588510497693638821",
-    "1588510500428324958",
-    "1588510502982516910",
-    "1588510505486524571"
+    "1588514193525575711",
+    "1588514196088299641",
+    "1588514198579585095",
+    "1588514200823668912"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
@@ -23,13 +23,13 @@
       "sig": "3178303:5835787",
       "since": 1798782809
     },
+    "Hexhunter bow": {
+      "sig": "54054000:66016318",
+      "since": 1798801687
+    },
     "Robe bottom of the First Necromancer": {
       "sig": "133977195:140851017",
       "since": 1798796307
-    },
-    "Elite Dracolich vambraces": {
-      "sig": "77630251:83321780",
-      "since": 1798799906
     }
   }
 }
