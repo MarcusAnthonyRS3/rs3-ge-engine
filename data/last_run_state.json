@@ -1,12 +1,13 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 21:53 UTC",
+  "last_run_utc": "2027-01-01 21:56 UTC",
   "roster_count": 248,
   "urgent_dips": 3,
-  "live_board_message_id": "1588676599912595539",
+  "live_board_message_id": "1588677437233958913",
   "live_board_message_ids": [
-    "1588676597693816894",
-    "1588676599912595539"
+    "1588677432272093307",
+    "1588677435136933959",
+    "1588677437233958913"
   ],
   "top_price_sigs": {
     "Anima Core legs of Zaros": {
@@ -25,9 +26,9 @@
       "sig": "12060003:16361929",
       "since": 1798835909
     },
-    "Soulbound lantern": {
-      "sig": "423027661:456828157",
-      "since": 1798840408
+    "Nightblood ring": {
+      "sig": "46809792:74240442",
+      "since": 1798840609
     }
   }
 }
