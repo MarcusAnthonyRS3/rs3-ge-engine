@@ -346,20 +346,6 @@
     "tier": "MID_RARE"
   },
   {
-    "bid": 81013557,
-    "created_ts": 1798673737,
-    "created_utc": "2026-12-30 23:35 UTC",
-    "fill_buy_price": 81013557,
-    "fill_buy_ts": 1798758779,
-    "item_id": 53982,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Purple hallowe'en mask",
-    "status": "HOLDING",
-    "target_sell": 85999310,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 386772788,
     "created_ts": 1798674640,
     "created_utc": "2026-12-30 23:50 UTC",
