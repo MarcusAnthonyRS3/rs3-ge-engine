@@ -1,20 +1,16 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 09:53 UTC",
+  "last_run_utc": "2027-01-01 10:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588495421364371563",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588499250499682355",
   "live_board_message_ids": [
-    "1588495413349187735",
-    "1588495416138404025",
-    "1588495419036405932",
-    "1588495421364371563"
+    "1588499242551484538",
+    "1588499244971597885",
+    "1588499247664210053",
+    "1588499250499682355"
   ],
   "top_price_sigs": {
-    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
-      "sig": "95033:117180",
-      "since": 1798791806
-    },
     "Anima Core body of Zaros": {
       "sig": "7326518:8583300",
       "since": 1798797211
@@ -30,6 +26,10 @@
     "Robe bottom of the First Necromancer": {
       "sig": "133977195:140851017",
       "since": 1798796307
+    },
+    "Grasping rune pouch": {
+      "sig": "53097105:57412261",
+      "since": 1798798124
     }
   }
 }
