@@ -580,5 +580,18 @@
     "status": "HOLDING",
     "target_sell": 46887999,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 24000002,
+    "created_ts": 1798761935,
+    "created_utc": "2027-01-01 00:05 UTC",
+    "entry_block_2h": "18-20",
+    "item_id": 56222,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Purple Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 25703815,
+    "tier": "SEASONAL_RARE"
   }
 ]
