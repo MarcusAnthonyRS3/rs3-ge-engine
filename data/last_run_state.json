@@ -1,36 +1,37 @@
 {
   "version": "5.3.20",
-  "last_run_utc": "2027-01-01 23:08 UTC",
-  "roster_count": 247,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588695598230540432",
+  "last_run_utc": "2027-01-01 23:23 UTC",
+  "roster_count": 245,
+  "urgent_dips": 4,
+  "live_board_message_id": "1588699271195009177",
   "live_board_message_ids": [
-    "1588695587874808030",
-    "1588695590710280213",
-    "1588695593167880194",
-    "1588695595680534789",
-    "1588695598230540432"
+    "1588699259644158215",
+    "1588699261682327586",
+    "1588699264324739244",
+    "1588699266698973326",
+    "1588699269009776733",
+    "1588699271195009177"
   ],
   "top_price_sigs": {
+    "Anima Core body of Zaros": {
+      "sig": "7499999:8702100",
+      "since": 1798845808
+    },
+    "Anima Core legs of Zaros": {
+      "sig": "7499999:8545241",
+      "since": 1798845808
+    },
+    "Anima Core helm of Zaros": {
+      "sig": "7401520:8662500",
+      "since": 1798845808
+    },
     "Scrimshaw of sacrifice (inactive)": {
-      "sig": "10842321:12189868",
-      "since": 1798827810
+      "sig": "10842321:12245430",
+      "since": 1798845808
     },
-    "Heart of the Warrior": {
-      "sig": "12060003:16361929",
-      "since": 1798835909
-    },
-    "Nightblood ring": {
-      "sig": "46809792:74240442",
-      "since": 1798844008
-    },
-    "Soulbound lantern": {
-      "sig": "423027661:456828157",
-      "since": 1798844008
-    },
-    "Scripture of Jas": {
-      "sig": "2518652:4991644",
-      "since": 1798841309
+    "Mimic kill token": {
+      "sig": "191591:289579",
+      "since": 1798845808
     }
   }
 }
