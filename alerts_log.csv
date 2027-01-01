@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798768411,2027-01-01 01:53 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,155,212 -> Fast 69,009,367 / Greedy 73,259,591 | Qty 1 | Net +12.47M (22.6%) | Vol 8/d | Reb 100%"
+1798768414,2027-01-01 01:53 UTC,FLASH_DUMP,Felt,P2P,"Dropped -46.2% vs 1h avg | Est Exit 6,163 (IB 10,995) | Low 2,210 (1h avg 4,109) | Est +3.83M (~999 fill of 4,998 lim) | Vol 52.5k/d"
+1798768411,2027-01-01 01:53 UTC,OFFER_UNDERCUT,Aurora Santa hat,F2P,"[Main 4] Undercut at IB `886,800,000` (yours `886,980,000` | ⏱️ 8m). Edit Sell → `886,799,999` | New Net **36.06M** (+4.3%)"
+1798768411,2027-01-01 01:53 UTC,OFFER_UNDERCUT,Anima Core body of Seren,P2P,"[Main 6] Undercut at IB `9,839,996` (yours `9,983,541` | ⏱️ 1m). Edit Sell → `9,839,995` | New Net **1.55M** (+4.2%)"
+1798768411,2027-01-01 01:53 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `3,169` (yours `3,179` | ⏱️ 5m). Edit Sell → `3,168` | New Net **17.42M** (+12.7%)"
 1798768195,2027-01-01 01:49 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,155,212 -> Fast 69,009,367 / Greedy 73,259,591 | Qty 1 | Net +12.47M (22.6%) | Vol 8/d | Reb 100%"
 1798768197,2027-01-01 01:49 UTC,FLASH_DUMP,Felt,P2P,"Dropped -46.2% vs 1h avg | Est Exit 6,163 (IB 10,995) | Low 2,210 (1h avg 4,109) | Est +3.83M (~999 fill of 4,998 lim) | Vol 52.5k/d"
 1798768195,2027-01-01 01:49 UTC,OFFER_UNDERCUT,Aurora Santa hat,F2P,"[Main 4] Undercut at IB `886,800,000` (yours `886,980,000` | ⏱️ 4m). Edit Sell → `886,799,999` | New Net **36.06M** (+4.3%)"
@@ -94,8 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798754918,2026-12-31 22:08 UTC,FLASH_DUMP,Hand cannon,P2P,"Dropped -59.7% vs 1h avg | Est Exit 1,997,584 (IB 2,000,000) | Low 745,089 (1h avg 1,850,000) | Est +10.91M (~9 fill of 48 lim) | Vol 726/d"
 1798754916,2026-12-31 22:08 UTC,OFFER_UNDERCUT,Anima Core body of Seren,P2P,"[Main 6] Undercut at IB `9,983,542` (yours `10,899,997` | ⏱️ 10m). Edit Sell → `9,983,541` | New Net **4.76M** (+5.7%)"
 1798754916,2026-12-31 22:08 UTC,OFFER_UNDERCUT,Green Santa hat,F2P,"[F2P 1] Undercut at IB `229,500,000` (yours `233,999,998` | ⏱️ 29m). Chasing to `229,499,999` leaves only +2.2% (<4% floor) — **HOLD**."
-1798754916,2026-12-31 22:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `3,180` (yours `3,638` | ⏱️ 2m). Edit Sell → `3,179` | New Net **17.97M** (+13.1%)"
-1798754007,2026-12-31 21:53 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,123,685 (1x Dormant Anima Core body@IB `124k` / IS `117k` *(save 7k slow)* (Vol `242/d` · Lim `10` · `24.2x lim/d` · ⏱️ 27m) + 1x Crest of Zaros@IB `7.00M` / IS `6.56M` *(save 444k slow)* (Vol `226/d` · Lim `10` · `22.6x lim/d` · ⏱️ 9m)) -> Finished Spread IS 8,050,025 / IB 8,149,998 | Qty 10 | Net +7.83M (11.0%) | Vol 161/d"
-1798754009,2026-12-31 21:53 UTC,FLASH_DUMP,Hand cannon,P2P,"Dropped -59.7% vs 1h avg | Est Exit 1,997,584 (IB 2,000,000) | Low 745,089 (1h avg 1,850,000) | Est +10.91M (~9 fill of 48 lim) | Vol 726/d"
-1798754007,2026-12-31 21:53 UTC,OFFER_UNDERCUT,Anima Core body of Seren,P2P,"[Main 6] Undercut at IB `9,983,542` (yours `10,899,997` | ⏱️ 21m). Edit Sell → `9,983,541` | New Net **4.76M** (+5.7%)"
-1798754007,2026-12-31 21:53 UTC,OFFER_UNDERCUT,Green Santa hat,F2P,"[F2P 1] Undercut at IB `229,500,000` (yours `233,999,998` | ⏱️ 14m). Chasing to `229,499,999` leaves only +2.2% (<4% floor) — **HOLD**."
