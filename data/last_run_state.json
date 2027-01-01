@@ -1,14 +1,14 @@
 {
   "version": "5.3.14",
-  "last_run_utc": "2027-01-01 06:31 UTC",
+  "last_run_utc": "2027-01-01 06:38 UTC",
   "roster_count": 248,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588444542552514641",
+  "urgent_dips": 5,
+  "live_board_message_id": "1588446336439681028",
   "live_board_message_ids": [
-    "1588444535128723538",
-    "1588444537725001973",
-    "1588444540199510078",
-    "1588444542552514641"
+    "1588446329611223163",
+    "1588446331985469514",
+    "1588446334497849356",
+    "1588446336439681028"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -16,8 +16,8 @@
       "since": 1798784607
     },
     "Anima Core body of Zaros": {
-      "sig": "7260991:8593084",
-      "since": 1798785082
+      "sig": "7264676:8593084",
+      "since": 1798785509
     },
     "Catalyst aura token": {
       "sig": "55265210:69009367",
@@ -27,9 +27,9 @@
       "sig": "3178303:5835787",
       "since": 1798782809
     },
-    "Soulbound lantern": {
-      "sig": "423027661:456828157",
-      "since": 1798784607
+    "Robe bottom of the First Necromancer": {
+      "sig": "133977195:140851017",
+      "since": 1798785509
     }
   }
 }
