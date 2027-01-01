@@ -1,14 +1,14 @@
 {
   "version": "5.3.14",
-  "last_run_utc": "2027-01-01 06:53 UTC",
+  "last_run_utc": "2027-01-01 07:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 4,
-  "live_board_message_id": "1588450104946462731",
+  "urgent_dips": 5,
+  "live_board_message_id": "1588453875373842564",
   "live_board_message_ids": [
-    "1588450097857957889",
-    "1588450099791396917",
-    "1588450102551380300",
-    "1588450104946462731"
+    "1588453867983478957",
+    "1588453870449983549",
+    "1588453872731562068",
+    "1588453875373842564"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
