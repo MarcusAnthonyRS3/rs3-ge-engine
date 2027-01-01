@@ -334,34 +334,6 @@
     "tier": "MID_RARE"
   },
   {
-    "bid": 20205001,
-    "created_ts": 1798642240,
-    "created_utc": "2026-12-30 14:50 UTC",
-    "fill_buy_price": 20205001,
-    "fill_buy_ts": 1798646266,
-    "item_id": 57903,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Black Christmas scythe",
-    "status": "HOLDING",
-    "target_sell": 21999994,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 20205001,
-    "created_ts": 1798642240,
-    "created_utc": "2026-12-30 14:50 UTC",
-    "fill_buy_price": 20205001,
-    "fill_buy_ts": 1798646266,
-    "item_id": 57903,
-    "lane": "RARE_DIP_SWING",
-    "max_hold_h": 336.0,
-    "name": "Black Christmas scythe",
-    "status": "HOLDING",
-    "target_sell": 21999995,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 1516000070,
     "created_ts": 1798656639,
     "created_utc": "2026-12-30 18:50 UTC",
