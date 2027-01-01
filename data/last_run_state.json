@@ -1,14 +1,14 @@
 {
-  "version": "5.3.7",
-  "last_run_utc": "2027-01-01 05:38 UTC",
+  "version": "5.3.12",
+  "last_run_utc": "2027-01-01 05:46 UTC",
   "roster_count": 239,
   "urgent_dips": 3,
-  "live_board_message_id": "1588431234474709179",
+  "live_board_message_id": "1588433366867255427",
   "live_board_message_ids": [
-    "1588431227264704613",
-    "1588431229408116748",
-    "1588431232100995186",
-    "1588431234474709179"
+    "1588433357472276683",
+    "1588433361217519678",
+    "1588433363906338849",
+    "1588433366867255427"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\ud83d\udcc9 CHEAP POUCH \u2192 STOCK FOR AMLODD]": {
@@ -23,13 +23,9 @@
       "sig": "55155212:69009367",
       "since": 1798762109
     },
-    "Rose petal aura override token": {
-      "sig": "185994344:243149549",
-      "since": 1798781008
-    },
-    "Rainbow trail aura override token": {
-      "sig": "803999999:990000000",
-      "since": 1798781245
+    "Robe bottom of the First Necromancer": {
+      "sig": "133977195:140851017",
+      "since": 1798782417
     }
   }
 }
