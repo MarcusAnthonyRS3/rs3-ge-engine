@@ -594,11 +594,13 @@
     "created_ts": 1798798854,
     "created_utc": "2027-01-01 10:20 UTC",
     "entry_block_2h": "04-06",
+    "fill_buy_price": 30333334,
+    "fill_buy_ts": 1798808561,
     "item_id": 64135,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "Pink hallowe'en mask",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 32500000,
     "tier": "SEASONAL_RARE"
   }
