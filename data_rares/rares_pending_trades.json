@@ -566,11 +566,13 @@
     "created_ts": 1798775002,
     "created_utc": "2027-01-01 03:43 UTC",
     "entry_block_2h": "20-22",
+    "fill_buy_price": 31500001,
+    "fill_buy_ts": 1798781627,
     "item_id": 64849,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "White Santa hat",
-    "status": "PENDING_BUY",
+    "status": "HOLDING",
     "target_sell": 35450000,
     "tier": "SEASONAL_RARE"
   }
