@@ -1,14 +1,14 @@
 {
   "version": "5.3.14",
-  "last_run_utc": "2027-01-01 06:23 UTC",
+  "last_run_utc": "2027-01-01 06:31 UTC",
   "roster_count": 248,
   "urgent_dips": 4,
-  "live_board_message_id": "1588442552028364883",
+  "live_board_message_id": "1588444542552514641",
   "live_board_message_ids": [
-    "1588442545405431920",
-    "1588442547498389636",
-    "1588442549939339446",
-    "1588442552028364883"
+    "1588444535128723538",
+    "1588444537725001973",
+    "1588444540199510078",
+    "1588444542552514641"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -16,8 +16,8 @@
       "since": 1798784607
     },
     "Anima Core body of Zaros": {
-      "sig": "7260991:8405100",
-      "since": 1798784607
+      "sig": "7260991:8593084",
+      "since": 1798785082
     },
     "Catalyst aura token": {
       "sig": "55265210:69009367",
