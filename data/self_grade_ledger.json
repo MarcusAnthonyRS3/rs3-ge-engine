@@ -2,177 +2,6 @@
   "last_snap_ts": 1798798124,
   "pending": [
     {
-      "id": "566",
-      "name": "Soul rune",
-      "buy": 913,
-      "sell": 994,
-      "ts": 1798782809,
-      "min_low": 898,
-      "max_high": 1053
-    },
-    {
-      "id": "36391",
-      "name": "Mechanised chinchompa",
-      "buy": 4272,
-      "sell": 5538,
-      "ts": 1798782809,
-      "min_low": 4114,
-      "max_high": 5696
-    },
-    {
-      "id": "6573",
-      "name": "Onyx",
-      "buy": 1015827,
-      "sell": 1090023,
-      "ts": 1798782809,
-      "min_low": 1006553,
-      "max_high": 1241279
-    },
-    {
-      "id": "45991",
-      "name": "Glorious bar",
-      "buy": 6207500,
-      "sell": 6623054,
-      "ts": 1798782809,
-      "min_low": 6155555,
-      "max_high": 6674998
-    },
-    {
-      "id": "57174",
-      "name": "Primal stone spirit",
-      "buy": 14179,
-      "sell": 15376,
-      "ts": 1798782809,
-      "min_low": 14029,
-      "max_high": 15525
-    },
-    {
-      "id": "2442",
-      "name": "Super defence (4)",
-      "buy": 8352,
-      "sell": 10408,
-      "ts": 1798782809,
-      "min_low": 7645,
-      "max_high": 10666
-    },
-    {
-      "id": "32843",
-      "name": "Crystal flask",
-      "buy": 6817,
-      "sell": 9113,
-      "ts": 1798782809,
-      "min_low": 6530,
-      "max_high": 9945
-    },
-    {
-      "id": "47972",
-      "name": "Raw oculi apoterrasaur meat",
-      "buy": 365000,
-      "sell": 485000,
-      "ts": 1798782809,
-      "min_low": 350000,
-      "max_high": 500000
-    },
-    {
-      "id": "36391",
-      "name": "Mechanised chinchompa",
-      "buy": 4272,
-      "sell": 5538,
-      "ts": 1798782809,
-      "min_low": 4114,
-      "max_high": 5696
-    },
-    {
-      "id": "6573",
-      "name": "Onyx",
-      "buy": 1015827,
-      "sell": 1090023,
-      "ts": 1798782809,
-      "min_low": 1006553,
-      "max_high": 1241279
-    },
-    {
-      "id": "45991",
-      "name": "Glorious bar",
-      "buy": 6207500,
-      "sell": 6623054,
-      "ts": 1798782809,
-      "min_low": 6155555,
-      "max_high": 6674998
-    },
-    {
-      "id": "57174",
-      "name": "Primal stone spirit",
-      "buy": 14179,
-      "sell": 15376,
-      "ts": 1798782809,
-      "min_low": 14029,
-      "max_high": 15525
-    },
-    {
-      "id": "566",
-      "name": "Soul rune",
-      "buy": 913,
-      "sell": 994,
-      "ts": 1798782809,
-      "min_low": 898,
-      "max_high": 1053
-    },
-    {
-      "id": "2442",
-      "name": "Super defence (4)",
-      "buy": 8352,
-      "sell": 10408,
-      "ts": 1798782809,
-      "min_low": 7645,
-      "max_high": 10666
-    },
-    {
-      "id": "32843",
-      "name": "Crystal flask",
-      "buy": 6817,
-      "sell": 9113,
-      "ts": 1798782809,
-      "min_low": 6530,
-      "max_high": 9945
-    },
-    {
-      "id": "47972",
-      "name": "Raw oculi apoterrasaur meat",
-      "buy": 365000,
-      "sell": 485000,
-      "ts": 1798782809,
-      "min_low": 350000,
-      "max_high": 500000
-    },
-    {
-      "id": "59849",
-      "name": "Catalyst aura token",
-      "buy": 55155212,
-      "sell": 69009367,
-      "ts": 1798782809,
-      "min_low": 55100112,
-      "max_high": 69098311
-    },
-    {
-      "id": "40926",
-      "name": "Bandos armour set",
-      "buy": 3178303,
-      "sell": 5835787,
-      "ts": 1798782809,
-      "min_low": 3175128,
-      "max_high": 5612271
-    },
-    {
-      "id": "55492",
-      "name": "Robe bottom of the First Necromancer",
-      "buy": 133977195,
-      "sell": 140851017,
-      "ts": 1798782809,
-      "min_low": 174500000,
-      "max_high": 185900000
-    },
-    {
       "id": "41811",
       "name": "Tower skipping ticket",
       "buy": 952199,
@@ -1529,6 +1358,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "29448": [
@@ -1543,6 +1374,7 @@
       0
     ],
     "32843": [
+      1,
       1,
       1,
       1,
@@ -1648,6 +1480,8 @@
       0
     ],
     "566": [
+      1,
+      1,
       1,
       1,
       1,
@@ -2023,8 +1857,8 @@
       1,
       1,
       1,
-      1,
       0,
+      1,
       1,
       1
     ],
@@ -2104,6 +1938,8 @@
       0
     ],
     "47972": [
+      1,
+      1,
       1,
       1
     ],
@@ -2421,6 +2257,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "4699": [
@@ -2570,6 +2408,8 @@
     ],
     "6573": [
       1,
+      1,
+      1,
       1
     ],
     "536": [
@@ -2603,6 +2443,16 @@
       1
     ],
     "56222": [
+      0
+    ],
+    "57174": [
+      1,
+      1
+    ],
+    "40926": [
+      0
+    ],
+    "55492": [
       0
     ]
   }
