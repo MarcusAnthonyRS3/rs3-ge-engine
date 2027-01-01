@@ -1,16 +1,20 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 01:53 UTC",
+  "last_run_utc": "2027-01-01 02:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588374615712075777",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588378407580733471",
   "live_board_message_ids": [
-    "1588374608900263990",
-    "1588374611349741731",
-    "1588374613392363684",
-    "1588374615712075777"
+    "1588378401063051496",
+    "1588378403193491488",
+    "1588378405315809362",
+    "1588378407580733471"
   ],
   "top_price_sigs": {
+    "Torva armour set (Pack)": {
+      "sig": "123506170:145806509",
+      "since": 1798769314
+    },
     "Catalyst aura token": {
       "sig": "55155212:69009367",
       "since": 1798762109
@@ -23,13 +27,9 @@
       "sig": "206938482:272311704",
       "since": 1798766607
     },
-    "Ancient elven ritual shard": {
-      "sig": "5029763:5741113",
-      "since": 1798767517
-    },
-    "Grasping rune pouch": {
-      "sig": "53097105:57412261",
-      "since": 1798768195
+    "Vestments of havoc robe top": {
+      "sig": "400170973:447335096",
+      "since": 1798769314
     }
   }
 }

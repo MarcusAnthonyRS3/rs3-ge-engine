@@ -1,13 +1,14 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2027-01-01 01:53 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1072769,6646,2392560,16747920,2703377880,1 Lim (100) | 1h Vol 68
-2027-01-01 01:53 UTC,1x Alchemiser mk. II (15/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118055,6360,2289600,16027200,297498600,"1 Lim (25,000) | 1h Vol 167"
-2027-01-01 01:53 UTC,1x Alchemiser mk. II (15/hr),Large bladed rune salvage,"High Alch (32,000, 0% tax)",25447,5968,2148480,15039360,64126440,"1 Lim (25,000) | 1h Vol 2,262"
-2027-01-01 01:53 UTC,1x Alchemiser mk. II (15/hr),Dragon helm,"High Alch (60,000, 0% tax)",53505,5910,2127600,14893200,134832600,1 Lim (100) | 1h Vol 401
-2027-01-01 01:53 UTC,1x Alchemiser mk. II (15/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17743,5672,2041920,14293440,44712360,1 Lim (100) | 1h Vol 198
-2027-01-01 01:53 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2090,697.0,2007360,14051520,54340000,Arch triple-dip candidate
-2027-01-01 01:53 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2301,527.0,1517760,10624320,59826000,2 mats/DA; very liquid Arch material
-2027-01-01 01:53 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2401,509.0,1465920,10261440,62426000,2 mats/DA; very liquid Arch material
-2027-01-01 01:53 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2320,490.0,1411200,9878400,60320000,Arch triple-dip + bonus Living components
-2027-01-01 01:53 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2277,448.0,1290240,9031680,59202000,Arch triple-dip candidate
-2027-01-01 01:53 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2250,347.0,999360,6995520,58500000,Self-funds Padded parts for Large crates
-2027-01-01 01:53 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,3000,151.0,434880,3044160,78000000,Conservative eff junk; verify 0% junk in-game
+2027-01-01 02:08 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1072769,6646,2392560,16747920,2703377880,1 Lim (100) | 1h Vol 311
+2027-01-01 02:08 UTC,1x Alchemiser mk. II (15/hr),Large bladed rune salvage,"High Alch (32,000, 0% tax)",25447,5968,2148480,15039360,64126440,"1 Lim (25,000) | 1h Vol 2,995"
+2027-01-01 02:08 UTC,1x Alchemiser mk. II (15/hr),Dragon helm,"High Alch (60,000, 0% tax)",53505,5910,2127600,14893200,134832600,1 Lim (100) | 1h Vol 321
+2027-01-01 02:08 UTC,1x Alchemiser mk. II (15/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17743,5672,2041920,14293440,44712360,1 Lim (100) | 1h Vol 58
+2027-01-01 02:08 UTC,1x Alchemiser mk. II (15/hr),Large blunt orikalkum salvage,"High Alch (100,000, 0% tax)",93824,5591,2012760,14089320,236436480,"1 Lim (25,000) | 1h Vol 136"
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,White oak,Historic+Classic+EmptyChg,2160,650.0,1872000,13104000,56160000,Arch triple-dip + bonus Living components
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,Orthenglass,Historic+Classic+EmptyChg,2206,581.0,1673280,11712960,57356000,Arch triple-dip candidate
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,Third Age iron,Historic+Classic+EmptyChg,2283,545.0,1569600,10987200,59358000,2 mats/DA; very liquid Arch material
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,Imperial steel,Historic+Classic+EmptyChg,2401,509.0,1465920,10261440,62426000,2 mats/DA; very liquid Arch material
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,Ancient vis,Historic+Classic+EmptyChg,2277,448.0,1290240,9031680,59202000,Arch triple-dip candidate
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,Samite silk,Historic+Classic+EmptyChg,2250,347.0,999360,6995520,58500000,Self-funds Padded parts for Large crates
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,Goldrune,Historic+Classic+EmptyChg,2739,164.0,472320,3306240,71214000,Arch triple-dip candidate
+2027-01-01 02:08 UTC,2x Auto Disassembler mk. II,Soapstone,Historic+Classic+EmptyChg,3000,151.0,434880,3044160,78000000,Conservative eff junk; verify 0% junk in-game
