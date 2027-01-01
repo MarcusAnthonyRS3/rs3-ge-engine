@@ -1,23 +1,28 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 19:53 UTC",
+  "last_run_utc": "2027-01-01 20:03 UTC",
   "roster_count": 247,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588646402073034896",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588648910195392694",
   "live_board_message_ids": [
-    "1588646394804174920",
-    "1588646397345800375",
-    "1588646399803920475",
-    "1588646402073034896"
+    "1588648900414283838",
+    "1588648902762959050",
+    "1588648905267089531",
+    "1588648907871625289",
+    "1588648910195392694"
   ],
   "top_price_sigs": {
+    "Anima Core body of Zaros": {
+      "sig": "7360999:8315998",
+      "since": 1798833804
+    },
+    "Uncut dragonstone": {
+      "sig": "4815:5292",
+      "since": 1798833804
+    },
     "Dragon pickaxe": {
       "sig": "10890880:12548489",
       "since": 1798828489
-    },
-    "Mort myre fungus": {
-      "sig": "1514:2087",
-      "since": 1798830511
     },
     "Scrimshaw of sacrifice (inactive)": {
       "sig": "10842321:12189868",
@@ -26,10 +31,6 @@
     "Heart of the Warrior": {
       "sig": "12060003:16361929",
       "since": 1798829609
-    },
-    "Nightblood ring": {
-      "sig": "46809792:74240442",
-      "since": 1798833208
     }
   }
 }
