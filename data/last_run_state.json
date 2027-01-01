@@ -1,19 +1,19 @@
 {
-  "version": "5.3.12",
-  "last_run_utc": "2027-01-01 05:46 UTC",
-  "roster_count": 239,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588433366867255427",
+  "version": "5.3.13",
+  "last_run_utc": "2027-01-01 05:53 UTC",
+  "roster_count": 249,
+  "urgent_dips": 4,
+  "live_board_message_id": "1588435018093428900",
   "live_board_message_ids": [
-    "1588433357472276683",
-    "1588433361217519678",
-    "1588433363906338849",
-    "1588433366867255427"
+    "1588435010728366224",
+    "1588435013232238654",
+    "1588435015769915463",
+    "1588435018093428900"
   ],
   "top_price_sigs": {
-    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\ud83d\udcc9 CHEAP POUCH \u2192 STOCK FOR AMLODD]": {
+    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "93000:117200",
-      "since": 1798781910
+      "since": 1798782809
     },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "3607:7920",
@@ -22,6 +22,10 @@
     "Catalyst aura token": {
       "sig": "55155212:69009367",
       "since": 1798762109
+    },
+    "Bandos armour set": {
+      "sig": "3178303:5835787",
+      "since": 1798782809
     },
     "Robe bottom of the First Necromancer": {
       "sig": "133977195:140851017",
