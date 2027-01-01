@@ -1,23 +1,27 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 00:53 UTC",
+  "last_run_utc": "2027-01-01 01:08 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588359529966346396",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588363278088929411",
   "live_board_message_ids": [
-    "1588359522492096696",
-    "1588359525071724646",
-    "1588359527601020929",
-    "1588359529966346396"
+    "1588363270736052328",
+    "1588363273303236609",
+    "1588363275693727796",
+    "1588363278088929411"
   ],
   "top_price_sigs": {
+    "Luck of the dwarves": {
+      "sig": "39797718:42272995",
+      "since": 1798765708
+    },
     "Torva armour set (Pack)": {
       "sig": "123524086:145806509",
       "since": 1798764813
     },
     "Zamorak godsword": {
-      "sig": "1028553:1692900",
-      "since": 1798761462
+      "sig": "1028553:1705665",
+      "since": 1798765708
     },
     "Catalyst aura token": {
       "sig": "55155212:69009367",
@@ -26,10 +30,6 @@
     "Erethdor's grimoire": {
       "sig": "107547496:120738536",
       "since": 1798759412
-    },
-    "Greater Death's Swiftness ability codex": {
-      "sig": "65288989:77532128",
-      "since": 1798763879
     }
   }
 }
