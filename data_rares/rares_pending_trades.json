@@ -603,5 +603,18 @@
     "status": "PENDING_BUY",
     "target_sell": 34092378,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 6319000001,
+    "created_ts": 1798792534,
+    "created_utc": "2027-01-01 08:35 UTC",
+    "entry_block_2h": "02-04",
+    "item_id": 56161,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Black partyhat",
+    "status": "PENDING_BUY",
+    "target_sell": 6614999999,
+    "tier": "MID_RARE"
   }
 ]
