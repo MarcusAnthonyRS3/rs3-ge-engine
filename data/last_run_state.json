@@ -1,26 +1,22 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 18:53 UTC",
+  "last_run_utc": "2027-01-01 19:08 UTC",
   "roster_count": 250,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588631300275835046",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588635095324164198",
   "live_board_message_ids": [
-    "1588631295695790182",
-    "1588631298191392822",
-    "1588631300275835046"
+    "1588635090009985206",
+    "1588635092622905456",
+    "1588635095324164198"
   ],
   "top_price_sigs": {
-    "Zamorak godsword": {
-      "sig": "1020488:1707750",
-      "since": 1798829609
-    },
     "Dragon pickaxe": {
       "sig": "10890880:12548489",
       "since": 1798828489
     },
-    "Dragonkin bones": {
-      "sig": "10429:11289",
-      "since": 1798828489
+    "Mort myre fungus": {
+      "sig": "1514:2087",
+      "since": 1798830511
     },
     "Scrimshaw of sacrifice (inactive)": {
       "sig": "10842321:12189868",
@@ -29,6 +25,10 @@
     "Heart of the Warrior": {
       "sig": "12060003:16361929",
       "since": 1798829609
+    },
+    "Nightblood ring": {
+      "sig": "46809792:74240442",
+      "since": 1798830511
     }
   }
 }

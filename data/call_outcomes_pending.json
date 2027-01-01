@@ -2109,7 +2109,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2139,7 +2142,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2169,7 +2175,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2199,7 +2208,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2229,7 +2241,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2259,7 +2274,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2289,7 +2307,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2319,7 +2340,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2349,7 +2373,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2379,7 +2406,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2409,7 +2439,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2439,7 +2472,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2469,7 +2505,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2499,7 +2538,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2529,7 +2571,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2559,7 +2604,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2589,7 +2637,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2619,7 +2670,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2649,7 +2703,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2679,7 +2736,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2709,7 +2769,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2739,7 +2802,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2769,7 +2835,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2799,7 +2868,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2829,7 +2901,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2859,7 +2934,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798744108,
@@ -2889,7 +2967,10 @@
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "chk_24h": true,
+      "buy_24h": 0,
+      "sell_24h": 0
     },
     {
       "ts": 1798752212,
@@ -5944,7 +6025,7 @@
       "est_net_gp": 9880900,
       "roi_pct": 94.21,
       "min_low": 5243899,
-      "max_high": 12072101,
+      "max_high": 13000000,
       "buy_hit": false,
       "sell_hit": false,
       "chk_6h": true,
@@ -10091,7 +10172,7 @@
       "est_net_gp": 9944824,
       "roi_pct": 94.82,
       "min_low": 5243899,
-      "max_high": 12072101,
+      "max_high": 13000000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -10525,7 +10606,7 @@
       "est_net_gp": 57395000,
       "roi_pct": 10.18,
       "min_low": 10842321,
-      "max_high": 13349694,
+      "max_high": 13489999,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11310,7 +11391,7 @@
       "est_net_gp": 57395000,
       "roi_pct": 10.18,
       "min_low": 10842321,
-      "max_high": 13225981,
+      "max_high": 13489999,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11499,7 +11580,7 @@
       "est_net_gp": 10996848,
       "roi_pct": 51.72,
       "min_low": 10630669,
-      "max_high": 17300000,
+      "max_high": 17339999,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11796,7 +11877,7 @@
       "est_net_gp": 1800902,
       "roi_pct": 17.26,
       "min_low": 5217676,
-      "max_high": 7549058,
+      "max_high": 7946377,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11877,7 +11958,7 @@
       "est_net_gp": 1702758,
       "roi_pct": 19.23,
       "min_low": 4428202,
-      "max_high": 5343887,
+      "max_high": 5625145,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11904,10 +11985,11 @@
       "est_net_gp": 874871,
       "roi_pct": 32.19,
       "min_low": 3010,
-      "max_high": 4000,
+      "max_high": 4594,
       "buy_hit": true,
-      "sell_hit": false,
-      "buy_hit_h": 0.25
+      "sell_hit": true,
+      "buy_hit_h": 0.25,
+      "sell_hit_h": 0.5
     },
     {
       "ts": 1798828711,
