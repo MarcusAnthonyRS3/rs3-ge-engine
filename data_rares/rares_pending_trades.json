@@ -591,5 +591,18 @@
     "status": "PENDING_BUY",
     "target_sell": 33799999,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 20100001,
+    "created_ts": 1798830342,
+    "created_utc": "2027-01-01 19:05 UTC",
+    "entry_block_2h": "12-14",
+    "item_id": 57903,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Black Christmas scythe",
+    "status": "PENDING_BUY",
+    "target_sell": 21999994,
+    "tier": "SEASONAL_RARE"
   }
 ]
