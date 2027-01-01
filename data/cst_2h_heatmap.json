@@ -1,9 +1,9 @@
 {
   "blocks": {
     "00-02": {
-      "samples": 0,
-      "avg_fresh_15m": 0.0,
-      "avg_h1_vol": 0.0,
+      "samples": 1,
+      "avg_fresh_15m": 1423.0,
+      "avg_h1_vol": 26383694.0,
       "outcome_signals": 22,
       "buy_6h_pct": 86.4,
       "sell_24h_pct": 95.5,
@@ -121,18 +121,18 @@
       "avg_sim_gp_slot_hr": 7600179.0
     }
   },
-  "updated_utc": "2027-01-01 05:56 UTC",
-  "current_block_2h_cst": "22-24",
+  "updated_utc": "2027-01-01 06:08 UTC",
+  "current_block_2h_cst": "00-02",
   "current_window_badge": "\u2696\ufe0f NORMAL WINDOW",
-  "current_activity_mult": 0.86,
+  "current_activity_mult": 0.95,
   "peak_blocks_cst": [
     "16-18",
     "14-16",
     "10-12"
   ],
   "slow_blocks_cst": [
-    "18-20",
     "20-22",
+    "00-02",
     "22-24"
   ]
 }
