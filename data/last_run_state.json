@@ -1,20 +1,15 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 20:44 UTC",
+  "last_run_utc": "2027-01-01 20:53 UTC",
   "roster_count": 247,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588659229416489154",
+  "urgent_dips": 0,
+  "live_board_message_id": "1588661516700483598",
   "live_board_message_ids": [
-    "1588659222956998789",
-    "1588659225028993155",
-    "1588659227080007752",
-    "1588659229416489154"
+    "1588661511780569179",
+    "1588661514548543530",
+    "1588661516700483598"
   ],
   "top_price_sigs": {
-    "Dragon pickaxe": {
-      "sig": "10890880:12548489",
-      "since": 1798828489
-    },
     "Scrimshaw of sacrifice (inactive)": {
       "sig": "10842321:12189868",
       "since": 1798827810
@@ -30,6 +25,10 @@
     "Legatus's emberstaff": {
       "sig": "36292974:41215034",
       "since": 1798835909
+    },
+    "Ancient scale": {
+      "sig": "542676:662613",
+      "since": 1798836809
     }
   }
 }
