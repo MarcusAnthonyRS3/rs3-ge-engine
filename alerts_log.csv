@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798847610,2027-01-01 23:53 UTC,HIGH_TICKET_DIP,Large crate (classic components),P2P,"Bid 29,140,111 -> Fast 31,666,467 / Greedy 32,224,323 | Qty 8 | Net +15.14M (6.5%) | Vol 55/d | Reb 100%"
+1798847610,2027-01-01 23:53 UTC,ARB_ALERT,Anima Core body of Seren (⚡ INSTANT ARB),P2P,"Comps IB 9,006,888 (1x Dormant Anima Core body@IB `250k` / IS `150k` *(save 100k slow)* (Vol `306/d` · Lim `10` · `30.6x lim/d` · ⏱️ 17m) + 1x Crest of Seren@IB `8.76M` / IS `8.19M` *(save 572k slow)* (Vol `88/d` · Lim `10` · `8.8x lim/d` · ⏱️ 7m)) -> Finished Spread IS 12,135,055 / IB 11,995,000 ⚠️inv | Qty 2 | Net +5.26M (29.2%) | Vol 24/d"
+1798847610,2027-01-01 23:53 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 4] Undercut at IB `1,690,000` (yours `1,694,998` | ⏱️ 41m). Edit Sell → `1,689,999` | New Net **11.54M** (+57.9%)"
+1798847610,2027-01-01 23:53 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 6] Undercut at IB `17,888,888` (yours `18,049,999` | ⏱️ 51s). Edit Sell → `17,888,887` | New Net **3.84M** (+28.1%)"
 1798846708,2027-01-01 23:38 UTC,HIGH_TICKET_DIP,Large crate (classic components),P2P,"Bid 29,140,111 -> Fast 31,666,467 / Greedy 32,224,323 | Qty 8 | Net +15.14M (6.5%) | Vol 55/d | Reb 100%"
 1798846708,2027-01-01 23:38 UTC,ARB_ALERT,Anima Core body of Seren (⚡ INSTANT ARB),P2P,"Comps IB 9,006,888 (1x Dormant Anima Core body@IB `250k` / IS `150k` *(save 100k slow)* (Vol `306/d` · Lim `10` · `30.6x lim/d` · ⏱️ 2m) + 1x Crest of Seren@IB `8.76M` / IS `8.19M` *(save 572k slow)* (Vol `88/d` · Lim `10` · `8.8x lim/d` · ⏱️ 19m)) -> Finished Spread IS 12,741,807 / IB 11,995,000 ⚠️inv | Qty 2 | Net +5.26M (29.2%) | Vol 24/d"
 1798846708,2027-01-01 23:38 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 4] Undercut at IB `1,690,000` (yours `1,694,998` | ⏱️ 26m). Edit Sell → `1,689,999` | New Net **11.54M** (+57.9%)"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798836268,2027-01-01 20:44 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 1] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,999`"
 1798836268,2027-01-01 20:44 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,999`"
 1798836268,2027-01-01 20:44 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 5] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,999`"
-1798836268,2027-01-01 20:44 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 7] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,999`"
-1798836268,2027-01-01 20:44 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 1m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
-1798836268,2027-01-01 20:44 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,821 | Vol 109.6k/d) — hold or cut losses?"
-1798835909,2027-01-01 20:38 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 10,890,880 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +11.25M (12.9%) | Vol 95/d | Reb 100%"
