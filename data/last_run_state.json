@@ -1,14 +1,14 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 03:08 UTC",
+  "last_run_utc": "2027-01-01 03:23 UTC",
   "roster_count": 239,
   "urgent_dips": 1,
-  "live_board_message_id": "1588393490436456530",
+  "live_board_message_id": "1588397251485638688",
   "live_board_message_ids": [
-    "1588393482748301406",
-    "1588393486019862731",
-    "1588393488180052080",
-    "1588393490436456530"
+    "1588397243298353226",
+    "1588397245844426933",
+    "1588397248675586099",
+    "1588397251485638688"
   ],
   "top_price_sigs": {
     "Catalyst aura token": {
@@ -19,6 +19,10 @@
       "sig": "65288989:77532128",
       "since": 1798766607
     },
+    "Mask of Tumeken's resplendence": {
+      "sig": "189263468:200068777",
+      "since": 1798773808
+    },
     "Zombie walk override token": {
       "sig": "206938482:272311704",
       "since": 1798766607
@@ -26,10 +30,6 @@
     "Grasping rune pouch": {
       "sig": "53097105:57412261",
       "since": 1798772006
-    },
-    "Purple Santa hat": {
-      "sig": "20849279:23204920",
-      "since": 1798772909
     }
   }
 }

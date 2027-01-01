@@ -1,4 +1,12 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798773808,2027-01-01 03:23 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,155,212 -> Fast 69,009,367 / Greedy 73,259,591 | Qty 1 | Net +12.47M (22.6%) | Vol 8/d | Reb 100%"
+1798773808,2027-01-01 03:23 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 2] Undercut at IB `18,099,999` (yours `18,499,992` | ⏱️ 31m). Edit Sell → `18,099,998` | New Net **7.90M** (+17.4%)"
+1798773808,2027-01-01 03:23 UTC,OFFER_CANCEL_BUY,Ensouled pumpkin mask,F2P,[Main 3] Unfilled 6.5h (>6h limit | Vol 11/d) — cancel & redeploy slot
+1798773808,2027-01-01 03:23 UTC,OFFER_UNDERCUT,White Santa hat,F2P,"[Main 4] Undercut at IB `33,066,008` (yours `36,500,000` | ⏱️ 9m). ⚠️ Chasing to `33,066,007` drops below break-even `33,418,369` (-1.1%) — **HOLD**."
+1798773808,2027-01-01 03:23 UTC,OFFER_UNDERCUT,Airut bones,P2P,"[Main 6] Undercut at IB `6,940` (yours `9,000` | ⏱️ 15m). ⚠️ Chasing to `6,939` drops below break-even `7,097` (-2.2%) — **HOLD**."
+1798773808,2027-01-01 03:23 UTC,OFFER_PRICE_DROPPING,Airut bones,P2P,"[Main 6] Price dropping (-5.2% below your 6,955 cost | Live IS 6,593 / IB 6,940 | Vol 16.3k/d) — hold or cut losses?"
+1798773808,2027-01-01 03:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,800` (yours `3,168` | ⏱️ 4m). ⚠️ Chasing to `2,799` drops below break-even `2,813` (-0.4%) — **HOLD**."
+1798773808,2027-01-01 03:23 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,800 | Vol 109.6k/d) — hold or cut losses?"
 1798772909,2027-01-01 03:08 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,155,212 -> Fast 69,009,367 / Greedy 73,259,591 | Qty 1 | Net +12.47M (22.6%) | Vol 8/d | Reb 100%"
 1798772909,2027-01-01 03:08 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 2] Undercut at IB `18,099,999` (yours `18,499,992` | ⏱️ 16m). Edit Sell → `18,099,998` | New Net **7.90M** (+17.4%)"
 1798772909,2027-01-01 03:08 UTC,OFFER_CANCEL_BUY,Ensouled pumpkin mask,F2P,[Main 3] Unfilled 6.3h (>6h limit | Vol 11/d) — cancel & redeploy slot
@@ -91,11 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798763012,2027-01-01 00:23 UTC,FLASH_DUMP,Ring of Fortune,P2P,"Dropped -44.8% vs 1h avg | Est Exit 952,521 (IB 952,521) | Low 525,987 (1h avg 952,521) | Est +4.89M (~12 fill of 98 lim) | Vol 171/d"
 1798763012,2027-01-01 00:23 UTC,FLASH_DUMP,Ring of respawn (new),P2P,"Dropped -99.9% vs 1h avg | Est Exit 40,933 (IB 49,990) | Low 25 (1h avg 29,657) | Est +3.73M (~93 fill of 9,998 lim) | Vol 3,896/d"
 1798763012,2027-01-01 00:23 UTC,FLASH_DUMP,Super necromancy (3),P2P,"Dropped -97.7% vs 1h avg | Est Exit 6,751 (IB 6,752) | Low 151 (1h avg 6,500) | Est +3.23M (~499 fill of 2,498 lim) | Vol 91.9k/d"
-1798763008,2027-01-01 00:23 UTC,OFFER_UNDERCUT,Aurora Santa hat,F2P,"[Main 4] Undercut at IB `886,989,000` (yours `889,999,999` | ⏱️ 21m). Edit Sell → `886,988,999` | New Net **36.25M** (+4.4%)"
-1798762109,2027-01-01 00:08 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,155,212 -> Fast 69,009,367 / Greedy 73,259,591 | Qty 1 | Net +12.47M (22.6%) | Vol 8/d | Reb 100%"
-1798762109,2027-01-01 00:08 UTC,HIGH_TICKET_DIP,Bandos armour set,P2P,"Bid 3,178,303 -> Fast 5,835,787 / Greedy 6,176,977 | Qty 2 | Net +5.08M (79.9%) | Vol 45/d | Reb 86%"
-1798762109,2027-01-01 00:08 UTC,ARB_ALERT,Malevolent cuirass (⚡ INSTANT ARB),P2P,"Comps IB 36,029,460 (42x Malevolent energy@IB `828k` / IS `756k` *(save 3.03M slow)* (Vol `1,663/d` · Lim `100` · `16.6x lim/d` · ⏱️ 16m) + 3x Reinforcing plate@IB `421k` / IS `410k` *(save 33k slow)* (Vol `43/d` · Lim `10` · `4.3x lim/d` · ⏱️ 1.3h)) -> Finished Spread IS 39,343,749 / IB 40,999,998 | Qty 2 | Net +7.50M (10.4%) | Vol 22/d"
-1798762120,2027-01-01 00:08 UTC,FLASH_DUMP,Ring of Fortune,P2P,"Dropped -44.8% vs 1h avg | Est Exit 1,012,062 (IB 1,050,000) | Low 525,987 (1h avg 952,521) | Est +5.59M (~12 fill of 98 lim) | Vol 171/d"
-1798762120,2027-01-01 00:08 UTC,FLASH_DUMP,Ring of respawn (new),P2P,"Dropped -99.9% vs 1h avg | Est Exit 40,933 (IB 49,990) | Low 25 (1h avg 29,657) | Est +3.73M (~93 fill of 9,998 lim) | Vol 3,896/d"
-1798762109,2027-01-01 00:08 UTC,OFFER_UNDERCUT,Aurora Santa hat,F2P,"[Main 4] Undercut at IB `886,989,000` (yours `889,999,999` | ⏱️ 6m). Edit Sell → `886,988,999` | New Net **36.25M** (+4.4%)"
-1798762109,2027-01-01 00:08 UTC,OFFER_UNDERCUT,Super magic potion (4),P2P,"[Main 7] Undercut at IB `6,640` (yours `7,685` | ⏱️ 7m). Chasing to `6,639` leaves only +2.9% (<4% floor) — **HOLD**."
