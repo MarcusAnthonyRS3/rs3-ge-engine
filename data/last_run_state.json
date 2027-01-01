@@ -1,27 +1,27 @@
 {
   "version": "5.3.15",
-  "last_run_utc": "2027-01-01 09:08 UTC",
+  "last_run_utc": "2027-01-01 09:23 UTC",
   "roster_count": 248,
   "urgent_dips": 5,
-  "live_board_message_id": "1588484087516102747",
+  "live_board_message_id": "1588487866508378215",
   "live_board_message_ids": [
-    "1588484079832137739",
-    "1588484082134679637",
-    "1588484084890607767",
-    "1588484087516102747"
+    "1588487859256696945",
+    "1588487861764624427",
+    "1588487863735943283",
+    "1588487866508378215"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "95033:117180",
       "since": 1798791806
     },
+    "Anima Core body of Zaros": {
+      "sig": "7336871:8593084",
+      "since": 1798795409
+    },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "3607:7920",
       "since": 1798791806
-    },
-    "Anima Core body of Zaros": {
-      "sig": "7327735:8593084",
-      "since": 1798794508
     },
     "Catalyst aura token": {
       "sig": "55265210:69009367",
