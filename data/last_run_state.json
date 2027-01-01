@@ -3,21 +3,21 @@
   "last_run_utc": "2027-01-01 16:08 UTC",
   "roster_count": 248,
   "urgent_dips": 4,
-  "live_board_message_id": "1588589782626345151",
+  "live_board_message_id": "1588589872757604433",
   "live_board_message_ids": [
-    "1588589775126925424",
-    "1588589777190527030",
-    "1588589780235460791",
-    "1588589782626345151"
+    "1588589863916019805",
+    "1588589867338563840",
+    "1588589870614446195",
+    "1588589872757604433"
   ],
   "top_price_sigs": {
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2728 AMLODD LIVE \u2192 CONVERT NOW (+20%)]": {
       "sig": "3462:7920",
-      "since": 1798819707
+      "since": 1798819732
     },
     "Anima Core body of Zaros": {
       "sig": "7549908:8811000",
-      "since": 1798819707
+      "since": 1798819732
     },
     "Dragon pickaxe": {
       "sig": "10836185:12548489",
@@ -29,7 +29,7 @@
     },
     "Elite Dracolich vambraces": {
       "sig": "77646299:89220014",
-      "since": 1798819707
+      "since": 1798819732
     }
   }
 }
