@@ -1,20 +1,16 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 15:08 UTC",
+  "last_run_utc": "2027-01-01 15:17 UTC",
   "roster_count": 248,
   "urgent_dips": 2,
-  "live_board_message_id": "1588574692225196146",
+  "live_board_message_id": "1588576850865819719",
   "live_board_message_ids": [
-    "1588574685124366428",
-    "1588574687196094487",
-    "1588574690157400135",
-    "1588574692225196146"
+    "1588576843144101972",
+    "1588576845824139265",
+    "1588576848521072905",
+    "1588576850865819719"
   ],
   "top_price_sigs": {
-    "Anima Core body of Seren": {
-      "sig": "8569044:10377891",
-      "since": 1798815212
-    },
     "Dragon pickaxe": {
       "sig": "10836185:12548489",
       "since": 1798809808
@@ -30,6 +26,10 @@
     "Elite Dracolich vambraces": {
       "sig": "77646299:89220014",
       "since": 1798813409
+    },
+    "Masterwork magic robe top": {
+      "sig": "173403604:186120127",
+      "since": 1798816625
     }
   }
 }
