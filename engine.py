@@ -4923,52 +4923,108 @@ def scan_decant_arb(
 
 
 def scan_machine_arb(now_str: str, mapping: Dict[int, Dict[str, Any]], latest: Dict[str, Any], h1: Dict[str, Any]) -> List[List[Any]]:
-    rows: List[Tuple[float, List[Any]]] = []
-    alch_overhead = 585  # Nature rune + divine charge estimate
-
-    # 1x Alchemiser mk. II (15/hr = 360/day = 2,520/wk; 0% GE tax on alch coins)
-    for iid, info in mapping.items():
-        ha = int(info.get("highalch") or 0)
-        if ha < 15000:
-            continue
-        if int(info.get("limit") or 0) < 60:
-            continue  # v5.0.0: Alchemiser mk. II needs >=60/4h (15/hr) to run 24/7
-        buy = int(latest.get(str(iid), {}).get("high") or 0)
-        vol = int((h1.get(str(iid), {}).get("highPriceVolume") or 0) + (h1.get(str(iid), {}).get("lowPriceVolume") or 0))
-        if buy <= 0 or vol < 25:
-            continue
-        net_item = ha - buy - alch_overhead
-        if net_item >= 2500:
-            daily = net_item * 360
-            weekly = daily * 7
-            rows.append((weekly, [
-                now_str, "1x Alchemiser mk. II (15/hr)", info["name"], f"High Alch ({ha:,}, 0% tax)",
-                buy, net_item, daily, weekly, buy * 2520, f"1 Lim ({info.get('limit', 100):,}) | 1h Vol {vol:,}"
-            ]))
-
-    rows.sort(key=lambda x: -x[0])
-    alch_top = [r[1] for r in rows[:5]]
-
-    # 2x Auto Disassembler mk. II (120/hr = 2,880/day)
+    """v5.3.10: Primary 4x Auto Disassembler mk. II (160/160 power, 240/hr = 40,320/wk) with live
+    Historic/Classic Crate + Empty Divine Charge pricing, plus true 25/hr Alchemiser mk. II benchmark."""
     by_name = {info["name"].strip().lower(): iid for iid, info in mapping.items() if info.get("name")}
+
+    def _live_sell(item_nm: str, fallback: int) -> int:
+        iid = by_name.get(item_nm.lower())
+        if not iid:
+            return fallback
+        row = latest.get(str(iid), {})
+        lo = int(row.get("low") or 0)
+        hi = int(row.get("high") or 0)
+        return lo if lo > 0 else (hi if hi > 0 else fallback)
+
+    def _live_buy(item_nm: str, fallback: int) -> int:
+        iid = by_name.get(item_nm.lower())
+        if not iid:
+            return fallback
+        row = latest.get(str(iid), {})
+        hi = int(row.get("high") or 0)
+        lo = int(row.get("low") or 0)
+        return hi if hi > 0 else (lo if lo > 0 else fallback)
+
+    # Live net-of-2%-tax component values from GE crates & empty divine charges
+    hist_crate_px = _live_sell("Large crate (historic components)", 8_600_000)
+    clas_crate_px = _live_sell("Large crate (classic components)", 14_000_000)
+    empty_chg_px = _live_sell("Divine charge (empty)", 20_000)
+    div_chg_px = _live_buy("Divine charge", 58_500)
+    nat_rune_px = _live_buy("Nature rune", 340)
+
+    hist_val = (hist_crate_px * 0.98) / 1000.0
+    clas_val = (clas_crate_px * 0.98) / 1000.0
+    simp_val = (empty_chg_px * 0.98) / 20.0
+    charge_gp = div_chg_px / 3000.0  # 1 Divine charge = 3,000 machine charges
+
+    # 4x Auto Disassembler mk. II (160/160 power): 240/hr = 5,760/day = 40,320/wk
+    # Conservative charge drain: 100 gen + 4*250 DA = 1,100 charges/hr => ~4.583 charges/item
+    da_charge_per_item = (1100.0 / 240.0) * charge_gp
+
+    # Expected yield per disassembly at 99+ Invention (effective after junk reduction):
+    # (item_name, historic_per_da, classic_per_da, simple_per_da, fallback_gross_gp, note)
+    da_specs: List[Tuple[str, float, float, float, float, str]] = [
+        ("White marble", 0.16, 0.04, 0.90, 3010.0, "High Simple + Historic/Classic triple-dip"),
+        ("Soapstone", 0.16, 0.04, 0.90, 3151.0, "Arch triple-dip (verify 0% junk in-game)"),
+        ("Third Age iron", 0.14, 0.035, 0.90, 2828.0, "Very liquid Arch material triple-dip"),
+        ("Imperial steel", 0.14, 0.035, 0.90, 2910.0, "Liquid Arch material triple-dip"),
+        ("Goldrune", 0.14, 0.035, 0.90, 2903.0, "Arch triple-dip candidate"),
+        ("White oak", 0.14, 0.035, 0.85, 2810.0, "Arch triple-dip + bonus Living comps"),
+        ("Orthenglass", 0.14, 0.035, 0.85, 2787.0, "Arch triple-dip candidate"),
+        ("Samite silk", 0.12, 0.03, 0.80, 2597.0, "Self-funds Padded parts for Large crates"),
+        ("Ancient vis", 0.14, 0.035, 0.85, 2725.0, "Arch triple-dip candidate"),
+        ("Magic logs", 0.0, 0.0, 0.85, 830.0, "Simple parts -> Empty Divine Charges benchmark"),
+    ]
+
     da_rows: List[Tuple[float, List[Any]]] = []
-    for item_name, est_output, note in DISASSEMBLER_CANDIDATES:
+    for item_name, h_y, c_y, s_y, fb_gross, note in da_specs:
         iid = by_name.get(item_name.lower())
         if not iid:
             continue
         buy = int(latest.get(str(iid), {}).get("high") or 0)
         if buy <= 0:
             continue
-        net_item = round(est_output - buy, 1)
-        if net_item > 100:
-            daily = round(net_item * 2880)
-            weekly = daily * 7
+        live_gross = (h_y * hist_val) + (c_y * clas_val) + (s_y * simp_val)
+        gross_used = live_gross if live_gross > 0 else fb_gross
+        net_item = round(gross_used - buy - da_charge_per_item, 1)
+        if net_item > 50:
+            daily = round(net_item * 5760)
+            weekly = daily * 7  # 40,320 items/wk across 4x DA mk. II
+            out_lbl = (
+                f"Hist({hist_crate_px/1e6:.1f}M)+Clas({clas_crate_px/1e6:.1f}M)+Chg({empty_chg_px/1e3:.0f}k)"
+                if h_y > 0 else f"EmptyChg({empty_chg_px/1e3:.0f}k)"
+            )
             da_rows.append((weekly, [
-                now_str, "2x Auto Disassembler mk. II", item_name, "Historic+Classic+EmptyChg",
-                buy, net_item, daily, weekly, buy * 26000, note
+                now_str, "4x Auto Disassembler mk. II (240/hr)", item_name, out_lbl,
+                buy, net_item, daily, weekly, buy * 40320,
+                f"ChgDrain ~{int(round(da_charge_per_item))}gp/ea | {note}"
             ]))
     da_rows.sort(key=lambda x: -x[0])
-    return alch_top + [r[1] for r in da_rows[:8]]
+
+    # Benchmark: 1x Alchemiser mk. II (true 25/hr = 600/day = 4,200/wk; 0% GE tax on alch coins)
+    alch_charge_per_item = (150.0 / 25.0) * charge_gp  # 150 machine charges/hr / 25 alchs/hr
+    alch_overhead = int(round(nat_rune_px + alch_charge_per_item))
+    alch_rows: List[Tuple[float, List[Any]]] = []
+    for iid, info in mapping.items():
+        ha = int(info.get("highalch") or 0)
+        if ha < 5000:
+            continue
+        if int(info.get("limit") or 0) < 100:
+            continue  # 25/hr * 4h = 100/4h needed to run 24/7
+        buy = int(latest.get(str(iid), {}).get("high") or 0)
+        vol = int((h1.get(str(iid), {}).get("highPriceVolume") or 0) + (h1.get(str(iid), {}).get("lowPriceVolume") or 0))
+        if buy <= 0 or vol < 25:
+            continue
+        net_item = ha - buy - alch_overhead
+        if net_item >= 1500:
+            daily = net_item * 600
+            weekly = daily * 7  # 4,200 alchs/wk per Alchemiser mk. II
+            alch_rows.append((weekly, [
+                now_str, "Ref: 1x Alchemiser mk. II (25/hr)", info["name"], f"High Alch ({ha:,}, 0% tax)",
+                buy, net_item, daily, weekly, buy * 4200, f"1 Lim ({info.get('limit', 100):,}) | 1h Vol {vol:,}"
+            ]))
+    alch_rows.sort(key=lambda x: -x[0])
+    return [r[1] for r in da_rows[:10]] + [r[1] for r in alch_rows[:5]]
 
 
 # =============================================================================
