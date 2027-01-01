@@ -1,19 +1,19 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 00:23 UTC",
+  "last_run_utc": "2027-01-01 00:37 UTC",
   "roster_count": 239,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588351963266023546",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588355619432440002",
   "live_board_message_ids": [
-    "1588351955896369355",
-    "1588351958371008535",
-    "1588351960942383206",
-    "1588351963266023546"
+    "1588355611521851534",
+    "1588355614046945341",
+    "1588355616726974516",
+    "1588355619432440002"
   ],
   "top_price_sigs": {
     "Malevolent cuirass": {
-      "sig": "35072868:40589998",
-      "since": 1798763008
+      "sig": "36029586:40589998",
+      "since": 1798763879
     },
     "Zamorak godsword": {
       "sig": "1028553:1692900",
@@ -23,13 +23,13 @@
       "sig": "55155212:69009367",
       "since": 1798762109
     },
-    "Bandos armour set": {
-      "sig": "3178303:5835787",
-      "since": 1798761462
-    },
     "Erethdor's grimoire": {
       "sig": "107547496:120738536",
       "since": 1798759412
+    },
+    "Greater Death's Swiftness ability codex": {
+      "sig": "65288989:77532128",
+      "since": 1798763879
     }
   }
 }
