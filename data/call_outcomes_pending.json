@@ -11668,7 +11668,7 @@
       "est_net_gp": 2001210,
       "roi_pct": 31.3,
       "min_low": 1278583,
-      "max_high": 2300000,
+      "max_high": 2500000,
       "buy_hit": false,
       "sell_hit": false
     },
@@ -11834,7 +11834,7 @@
       "est_net_gp": 1800902,
       "roi_pct": 17.26,
       "min_low": 5217676,
-      "max_high": 7500000,
+      "max_high": 8364608,
       "buy_hit": false,
       "sell_hit": false
     },
