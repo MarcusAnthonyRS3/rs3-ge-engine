@@ -1,14 +1,13 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),White marble,Hist(9.2M)+Clas(30.0M)+Chg(17k),2597,678.0,3905280,27336960,104711040,ChgDrain ~100gp/ea | High Simple + Historic/Classic triple-dip
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),Third Age iron,Hist(9.2M)+Clas(30.0M)+Chg(17k),2293,653.8,3765888,26361216,92453760,ChgDrain ~100gp/ea | Very liquid Arch material triple-dip
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),Imperial steel,Hist(9.2M)+Clas(30.0M)+Chg(17k),2401,545.8,3143808,22006656,96808320,ChgDrain ~100gp/ea | Liquid Arch material triple-dip
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),White oak,Hist(9.2M)+Clas(30.0M)+Chg(17k),2407,498.2,2869632,20087424,97050240,ChgDrain ~100gp/ea | Arch triple-dip + bonus Living comps
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),Ancient vis,Hist(9.2M)+Clas(30.0M)+Chg(17k),2462,443.2,2552832,17869824,99267840,ChgDrain ~100gp/ea | Arch triple-dip candidate
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),Soapstone,Hist(9.2M)+Clas(30.0M)+Chg(17k),2863,412.0,2373120,16611840,115436160,ChgDrain ~100gp/ea | Arch triple-dip (verify 0% junk in-game)
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),Samite silk,Hist(9.2M)+Clas(30.0M)+Chg(17k),2173,362.4,2087424,14611968,87615360,ChgDrain ~100gp/ea | Self-funds Padded parts for Large crates
-2027-01-01 20:08 UTC,4x Auto Disassembler mk. II (240/hr),Orthenglass,Hist(9.2M)+Clas(30.0M)+Chg(17k),2672,233.2,1343232,9402624,107735040,ChgDrain ~100gp/ea | Arch triple-dip candidate
-2027-01-01 20:08 UTC,Ref: 1x Alchemiser mk. II (25/hr),Splitbark body,"High Alch (27,000, 0% tax)",17326,9173,5503800,38526600,72769200,1 Lim (100) | 1h Vol 384
-2027-01-01 20:08 UTC,Ref: 1x Alchemiser mk. II (25/hr),Royal dragonhide body,"High Alch (11,520, 0% tax)",4320,6699,4019400,28135800,18144000,"1 Lim (5,000) | 1h Vol 9,006"
-2027-01-01 20:08 UTC,Ref: 1x Alchemiser mk. II (25/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1073025,6474,3884400,27190800,4506705000,1 Lim (100) | 1h Vol 196
-2027-01-01 20:08 UTC,Ref: 1x Alchemiser mk. II (25/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17743,5756,3453600,24175200,74520600,1 Lim (100) | 1h Vol 46
-2027-01-01 20:08 UTC,Ref: 1x Alchemiser mk. II (25/hr),Dragon helm,"High Alch (60,000, 0% tax)",53817,5682,3409200,23864400,226031400,1 Lim (100) | 1h Vol 606
+2027-01-01 20:23 UTC,4x Auto Disassembler mk. II (240/hr),Ancient vis,Hist(8.8M)+Clas(30.0M)+Chg(17k),2175,676.8,3898368,27288576,87696000,ChgDrain ~101gp/ea | Arch triple-dip candidate
+2027-01-01 20:23 UTC,4x Auto Disassembler mk. II (240/hr),Third Age iron,Hist(8.8M)+Clas(30.0M)+Chg(17k),2290,603.4,3475584,24329088,92332800,ChgDrain ~101gp/ea | Very liquid Arch material triple-dip
+2027-01-01 20:23 UTC,4x Auto Disassembler mk. II (240/hr),Imperial steel,Hist(8.8M)+Clas(30.0M)+Chg(17k),2401,492.4,2836224,19853568,96808320,ChgDrain ~101gp/ea | Liquid Arch material triple-dip
+2027-01-01 20:23 UTC,4x Auto Disassembler mk. II (240/hr),White oak,Hist(8.8M)+Clas(30.0M)+Chg(17k),2407,444.8,2562048,17934336,97050240,ChgDrain ~101gp/ea | Arch triple-dip + bonus Living comps
+2027-01-01 20:23 UTC,4x Auto Disassembler mk. II (240/hr),Soapstone,Hist(8.8M)+Clas(30.0M)+Chg(17k),2863,351.0,2021760,14152320,115436160,ChgDrain ~101gp/ea | Arch triple-dip (verify 0% junk in-game)
+2027-01-01 20:23 UTC,4x Auto Disassembler mk. II (240/hr),Samite silk,Hist(8.8M)+Clas(30.0M)+Chg(17k),2173,316.5,1823040,12761280,87615360,ChgDrain ~101gp/ea | Self-funds Padded parts for Large crates
+2027-01-01 20:23 UTC,4x Auto Disassembler mk. II (240/hr),Orthenglass,Hist(8.8M)+Clas(30.0M)+Chg(17k),2672,179.8,1035648,7249536,107735040,ChgDrain ~101gp/ea | Arch triple-dip candidate
+2027-01-01 20:23 UTC,Ref: 1x Alchemiser mk. II (25/hr),Splitbark body,"High Alch (27,000, 0% tax)",17326,9172,5503200,38522400,72769200,1 Lim (100) | 1h Vol 384
+2027-01-01 20:23 UTC,Ref: 1x Alchemiser mk. II (25/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1073025,6473,3883800,27186600,4506705000,1 Lim (100) | 1h Vol 196
+2027-01-01 20:23 UTC,Ref: 1x Alchemiser mk. II (25/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17743,5755,3453000,24171000,74520600,1 Lim (100) | 1h Vol 46
+2027-01-01 20:23 UTC,Ref: 1x Alchemiser mk. II (25/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118876,5622,3373200,23612400,499279200,"1 Lim (25,000) | 1h Vol 60"
+2027-01-01 20:23 UTC,Ref: 1x Alchemiser mk. II (25/hr),Dragon helm,"High Alch (60,000, 0% tax)",54000,5498,3298800,23091600,226800000,1 Lim (100) | 1h Vol 606
