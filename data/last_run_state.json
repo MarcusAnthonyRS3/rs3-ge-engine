@@ -1,31 +1,23 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 03:31 UTC",
+  "last_run_utc": "2027-01-01 03:38 UTC",
   "roster_count": 239,
   "urgent_dips": 1,
-  "live_board_message_id": "1588399408368586844",
+  "live_board_message_id": "1588401024035463271",
   "live_board_message_ids": [
-    "1588399400374505616",
-    "1588399403503198371",
-    "1588399406229491814",
-    "1588399408368586844"
+    "1588401017496674377",
+    "1588401019564326945",
+    "1588401021539848328",
+    "1588401024035463271"
   ],
   "top_price_sigs": {
     "Catalyst aura token": {
       "sig": "55155212:69009367",
       "since": 1798762109
     },
-    "Greater Death's Swiftness ability codex": {
-      "sig": "65288989:77532128",
-      "since": 1798766607
-    },
     "Mask of Tumeken's resplendence": {
       "sig": "189263468:200068777",
       "since": 1798773808
-    },
-    "Zombie walk override token": {
-      "sig": "206938482:272311704",
-      "since": 1798766607
     },
     "Purple Santa hat": {
       "sig": "20849279:23204920",
