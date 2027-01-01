@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.17"
+VERSION = "5.3.18"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -5439,13 +5439,89 @@ def format_item_backtest_line(iid: int, rules: Optional[Dict[str, Dict[str, Any]
         return ""
 
 
+def _sanitize_timing_play(
+    p: Dict[str, Any],
+    cfg: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    """
+    Recompute realistic fillable qty, exact Bid->Sell net GP (2% RS3 GE tax), and true ROI
+    so Timing Matrix never displays 3.9B bankroll-overflow plays or mismatched GP/ROI math.
+    """
+    buy_gp = int(p.get("est_buy_gp") or 0)
+    sell_gp = int(p.get("est_sell_gp") or 0)
+    if buy_gp <= 0 or sell_gp <= 0:
+        return None
+    track = str(p.get("track", ""))
+    is_f2p = str(p.get("f2p", "")).upper() == "F2P"
+    raw_qty = max(1, int(p.get("fillable_qty") or 1))
+    lim_4h = int(p.get("limit_4h") or 0)
+    tr_vol = int(p.get("trough_med_vol") or 0)
+    pk_vol = int(p.get("peak_med_vol") or 0)
+
+    # Realistic capital cap: max 25% of Main bankroll per timed slot (or 100M for F2P alt)
+    bankroll = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000))
+    max_slot_cap = 100_000_000 if is_f2p else max(250_000_000, int(bankroll * 0.25))
+    cap_qty = max(1, max_slot_cap // buy_gp)
+    if buy_gp > max_slot_cap:
+        return None  # Item unit price exceeds slot capital budget (e.g. 6.3B Black partyhat)
+
+    # Realistic hourly liquidity cap (can't fill 98x in a 6/h trough window)
+    eff_qty = min(raw_qty, cap_qty)
+    if lim_4h > 0:
+        eff_qty = min(eff_qty, lim_4h)
+    if tr_vol > 0:
+        eff_qty = min(eff_qty, max(1, tr_vol * 2))
+    if pk_vol > 0 and track != "ARB_STAPLE":
+        eff_qty = min(eff_qty, max(1, pk_vol * 2))
+    eff_qty = max(1, eff_qty)
+
+    # Exact post-tax flip math from displayed Bid -> Sell
+    iid = int(p.get("id") or 0)
+    tax_ea = rs3_ge_tax(sell_gp, iid) if iid else int(sell_gp * 0.02)
+    net_ea = sell_gp - tax_ea - buy_gp
+    true_roi_pct = (net_ea / float(buy_gp)) * 100.0
+    true_net_gp = net_ea * eff_qty
+
+    # Sanity filter: reject outlier print glitches (>250% ROI) and razor-thin traps
+    if true_roi_pct > 250.0:
+        return None
+    if track == "ARB_STAPLE":
+        # ARB staples: require either >=1.5% net flip ROI OR >=1.0% trough discount saving >=250k
+        dip_pct = abs(float(p.get("avg_dip_pct") or 0.0))
+        save_gp = int(buy_gp * (dip_pct / 100.0) * eff_qty)
+        if true_roi_pct >= 1.5 and true_net_gp >= 250_000:
+            mode = "FLIP"
+        elif dip_pct >= 1.0 and save_gp >= 250_000:
+            mode = "PREBUY"
+        else:
+            return None
+        return {
+            **p,
+            "_eff_qty": eff_qty,
+            "_true_net_gp": true_net_gp if mode == "FLIP" else save_gp,
+            "_true_roi_pct": true_roi_pct if mode == "FLIP" else dip_pct,
+            "_staple_mode": mode,
+        }
+    else:
+        min_roi = float(cfg.get("timing_min_roi_pct", 2.5) or 2.5)
+        if true_roi_pct < min_roi or true_net_gp <= 0:
+            return None
+        return {
+            **p,
+            "_eff_qty": eff_qty,
+            "_true_net_gp": true_net_gp,
+            "_true_roi_pct": true_roi_pct,
+            "_staple_mode": "FLIP",
+        }
+
+
 def _format_timing_play_entry(
     p: Dict[str, Any],
     when_tag: str,
     name_to_id: Optional[Dict[str, int]] = None,
     volumes: Optional[Dict[str, int]] = None,
 ) -> str:
-    """Format a rich 2-line Timing Matrix entry with Bid->Sell, ROI, Vol/h + Daily Vol, Limit, Trend & Best Day."""
+    """Format a rich 2-line Timing Matrix entry with Bid->Sell, exact ROI, Vol/h + Daily Vol, Limit, Trend & Best Day."""
     nm = str(p.get("name", "")).strip()
     iid_str = str(p.get("id") or "")
     hit_pct = int(round(float(p.get("hit_rate_pct") or 0)))
@@ -5455,10 +5531,11 @@ def _format_timing_play_entry(
 
     buy_gp = int(p.get("est_buy_gp") or 0)
     sell_gp = int(p.get("est_sell_gp") or 0)
-    qty = int(p.get("fillable_qty") or 1)
+    qty = int(p.get("_eff_qty") or p.get("fillable_qty") or 1)
     lim_4h = int(p.get("limit_4h") or 0)
-    net_gp = int(p.get("est_net_gp") or 0)
-    roi_pct = float(p.get("est_roi_pct") or 0.0)
+    net_gp = int(p.get("_true_net_gp") if "_true_net_gp" in p else (p.get("est_net_gp") or 0))
+    roi_pct = float(p.get("_true_roi_pct") if "_true_roi_pct" in p else (p.get("est_roi_pct") or 0.0))
+    staple_mode = str(p.get("_staple_mode") or "FLIP")
     dip_s = f"{float(p.get('avg_dip_pct') or 0):+.1f}%"
     pk_s = f"{float(p.get('avg_peak_pct') or 0):+.1f}%"
     tr_vol = int(p.get("trough_med_vol") or 0)
@@ -5467,7 +5544,6 @@ def _format_timing_play_entry(
     best_dow = str(p.get("best_buy_dow") or "Any")
     dow_s = f" | Best `{best_dow}`" if best_dow and best_dow != "Any" else ""
 
-    # Daily volume from live Wiki /volumes if available
     d_vol = int((volumes or {}).get(iid_str) or 0)
     if d_vol >= 1000:
         dvol_s = f" · `{d_vol / 1000.0:.1f}k/d`"
@@ -5477,10 +5553,16 @@ def _format_timing_play_entry(
         dvol_s = ""
 
     lim_s = f" (Lim `{lim_4h:,}`)" if lim_4h > 0 else ""
-    price_s = f"Bid `{buy_gp:,}` → Sell `{sell_gp:,}` | " if (buy_gp > 0 and sell_gp > 0) else ""
+    if staple_mode == "PREBUY":
+        price_s = f"Pre-Buy `{buy_gp:,}` | " if buy_gp > 0 else ""
+        gain_s = f"**Save ~{fmt_gp(net_gp)}** (`-{roi_pct:.1f}%` trough)"
+    else:
+        price_s = f"Bid `{buy_gp:,}` → Sell `{sell_gp:,}` | " if (buy_gp > 0 and sell_gp > 0) else ""
+        gain_s = f"**+{fmt_gp(net_gp)}** (`+{roi_pct:.1f}%`)"
+
     line1 = (
         f"• {conf_short} **{nm}** (`{when_tag}` · `{hit_pct}%` hit): "
-        f"{price_s}`×{qty:,}`{lim_s} · **+{fmt_gp(net_gp)}** (`+{roi_pct:.1f}%`)"
+        f"{price_s}`×{qty:,}`{lim_s} · {gain_s}"
     )
     if name_to_id:
         line1 = _link_bold_items_in_text(line1, name_to_id)
@@ -5500,8 +5582,11 @@ def build_timing_window_fields(
     volumes: Optional[Dict[str, int]] = None,
 ) -> List[Dict[str, Any]]:
     """
-    Build 1-2 rich, non-truncated Discord embed fields for the Timing Matrix
-    (Main & ARB Windows + dedicated F2P Alt Windows when active).
+    Build up to 3 dedicated, non-truncated Discord embed fields for the Timing Matrix:
+      1) ARB Staples (Pre-Buy Cheaper)
+      2) Main Guaranteed Windows
+      3) F2P Alt Windows
+    Splitting into dedicated fields guarantees zero 1,024-char truncation.
     """
     if tm is None:
         tm = load_timing_matrix()
@@ -5532,27 +5617,35 @@ def build_timing_window_fields(
     staples_now: List[str] = []
     main_now: List[str] = []
     f2p_now: List[str] = []
+    f2p_upcoming: List[Dict[str, Any]] = []
 
-    for p in tm.get("top_plays", []):
-        if p.get("falling_knife"):
+    for raw_p in tm.get("top_plays", []):
+        if raw_p.get("falling_knife"):
             continue
-        nm = str(p.get("name", "")).strip()
+        nm = str(raw_p.get("name", "")).strip()
         if not nm or nm.lower() in blocked:
             continue
+        p = _sanitize_timing_play(raw_p, cfg)
+        if p is None:
+            continue
+
+        track = str(p.get("track", ""))
+        is_f2p = str(p.get("f2p", "")).upper() == "F2P"
+        net_gp = int(p.get("_true_net_gp") or 0)
+
         hrs = p.get("active_buy_hours_cst") or []
         is_now = cur_hr in hrs
         is_next = (not is_now) and (next_hr in hrs)
         if not (is_now or is_next):
+            if is_f2p and net_gp >= min_f2p and len(f2p_upcoming) < 1:
+                f2p_upcoming.append(p)
             continue
-        when_tag = "NOW" if is_now else "NEXT HR"
-        track = str(p.get("track", ""))
-        is_f2p = str(p.get("f2p", "")).upper() == "F2P"
-        net_gp = int(p.get("est_net_gp") or 0)
 
+        when_tag = "NOW" if is_now else "NEXT HR"
         entry = _format_timing_play_entry(p, when_tag, name_to_id=name_to_id, volumes=volumes)
 
         if track == "ARB_STAPLE":
-            if len(staples_now) < 2 and net_gp >= 250_000:
+            if len(staples_now) < 3:
                 staples_now.append(entry)
         elif is_f2p:
             if len(f2p_now) < 3 and net_gp >= min_f2p:
@@ -5561,44 +5654,71 @@ def build_timing_window_fields(
             if len(main_now) < 3 and net_gp >= min_main:
                 main_now.append(entry)
 
-        if len(staples_now) >= 2 and len(main_now) >= 3 and len(f2p_now) >= 3:
+        if len(staples_now) >= 3 and len(main_now) >= 3 and len(f2p_now) >= 3:
             break
 
     fields: List[Dict[str, Any]] = []
     hdr = (
-        f"_Archive: `{tm.get('global_days', 0)}d` · `{tm.get('items_profiled', 0):,}` items profiled · "
-        f"Floors: Main `≥{fmt_gp(min_main)}` / F2P `≥{fmt_gp(min_f2p)}`_"
+        f"_Archive: `{tm.get('global_days', 0)}d` · `{tm.get('items_profiled', 0):,}` items · "
+        f"Floors: Main `≥{fmt_gp(min_main)}` / F2P `≥{fmt_gp(min_f2p)}` · Cap- & Vol-checked_"
     )
-    main_sections: List[str] = [hdr]
-    if staples_now:
-        main_sections.append("**🧱 ARB Staples (Pre-Buy Cheaper)**\n" + "\n".join(staples_now))
-    if main_now:
-        main_sections.append("**⚡ Top Guaranteed Main Windows**\n" + "\n".join(main_now))
 
-    if not (staples_now or main_now):
-        upcoming = [
-            p for p in tm.get("top_plays", [])
-            if not p.get("falling_knife") and int(p.get("est_net_gp") or 0) >= min_main
-        ][:2]
+    if staples_now:
+        fields.append({
+            "name": f"🧱 TIMING MATRIX — ARB STAPLES ({hr_lbl})",
+            "value": _safe_truncate_md("\n".join([hdr] + staples_now), 1000),
+            "inline": False,
+        })
+
+    if main_now:
+        main_body = ([hdr] if not staples_now else []) + main_now
+        fields.append({
+            "name": f"⏰ TIMING MATRIX — MAIN WINDOWS ({hr_lbl})",
+            "value": _safe_truncate_md("\n".join(main_body), 1000),
+            "inline": False,
+        })
+    elif not staples_now:
+        upcoming = []
+        for raw_u in tm.get("top_plays", []):
+            if raw_u.get("falling_knife"):
+                continue
+            su = _sanitize_timing_play(raw_u, cfg)
+            if su and str(su.get("f2p", "")).upper() != "F2P" and int(su.get("_true_net_gp") or 0) >= min_main:
+                upcoming.append(su)
+                if len(upcoming) >= 2:
+                    break
         if upcoming:
             up_lines = [
                 _format_timing_play_entry(u, "UPCOMING", name_to_id=name_to_id, volumes=volumes)
                 for u in upcoming
             ]
-            main_sections.append("No high-confidence trough open this hour. **Next top windows:**\n" + "\n".join(up_lines))
+            fields.append({
+                "name": f"⏰ TIMING MATRIX — MAIN WINDOWS ({hr_lbl})",
+                "value": _safe_truncate_md("\n".join([hdr, "No Main trough open this hour. **Next top windows:**"] + up_lines), 1000),
+                "inline": False,
+            })
         else:
-            main_sections.append("No qualifying Main timed buy windows open this hour.")
-
-    fields.append({
-        "name": f"⏰ TIMING MATRIX — MAIN & ARB WINDOWS ({hr_lbl})",
-        "value": _safe_truncate_md("\n".join(main_sections), 1000),
-        "inline": False,
-    })
+            fields.append({
+                "name": f"⏰ TIMING MATRIX — MAIN WINDOWS ({hr_lbl})",
+                "value": f"{hdr}\nNo qualifying Main timed buy windows open this hour.",
+                "inline": False,
+            })
 
     if f2p_now:
         fields.append({
             "name": f"🆓 TIMING MATRIX — F2P ALT WINDOWS ({hr_lbl})",
             "value": _safe_truncate_md("\n".join(f2p_now), 1000),
+            "inline": False,
+        })
+    elif f2p_upcoming:
+        u_f2p = f2p_upcoming[0]
+        fields.append({
+            "name": f"🆓 TIMING MATRIX — F2P ALT WINDOWS ({hr_lbl})",
+            "value": _safe_truncate_md(
+                "No F2P window open this hour. **Next F2P window:**\n"
+                + _format_timing_play_entry(u_f2p, "UPCOMING", name_to_id=name_to_id, volumes=volumes),
+                1000,
+            ),
             "inline": False,
         })
 
@@ -6197,8 +6317,11 @@ def build_all_slots_action_lines(
             tax_op = rs3_ge_tax(op, sid) if sid else int(op * 0.02)
             be = rs3_breakeven_sell(ba, sid) if ba > 0 else 0
             net_op = (op - tax_op - ba) * max(1, qty) if ba > 0 else 0
+            bond_target_gp = int(parse_num(cfg.get("bond_sell_target_gp"), 140_000_000))
             if l_ib > 0:
-                if is_patient_gwd_set and op > 0 and l_ib >= int(op * 1.03):
+                if nm.lower() == "bond" and l_ib < bond_target_gp:
+                    act = f"🛡️ **HOLD BOND (Patient Target `{fmt_gp(bond_target_gp)}`)** — live IB `{l_ib:,}` below target; handled by Bond Watch"
+                elif is_patient_gwd_set and op > 0 and l_ib >= int(op * 1.03):
                     sp_sell = max(1, l_ib - 1)
                     sp_net = rs3_net_per_item(ba, sp_sell, sid) * max(1, qty) if ba > 0 else 0
                     sp_roi = rs3_net_roi(ba, sp_sell, sid) if ba > 0 else 0.0
@@ -7550,7 +7673,8 @@ def main() -> None:
             if _is_f2p_ht:
                 if _fnet_ea >= 1_500_000 and _fnm.lower() not in _f2p_ht_seen:
                     _f2p_ht_seen.add(_fnm.lower())
-                    _fht_qty = max(1, min(effective_buy_limit(_flim), max(1, int(_fvol * 0.25))))
+                    _fht_cap_q = 1 if _fbuy >= 40_000_000 else max(1, int(100_000_000 // max(1, _fbuy)))
+                    _fht_qty = max(1, min(effective_buy_limit(_flim), max(1, int(_fvol * 0.25)), _fht_cap_q))
                     _fht_tot = _fnet_ea * _fht_qty
                     _f_lv = " · 🐢 Low Vol" if _fvol < 25 else ""
                     _f_win = 74 if _fvol >= 25 else 64
@@ -7689,11 +7813,27 @@ def main() -> None:
 
         bond_liq_info = build_bond_liquidation_alert(latest, now_ts, cfg)
         desk_fields: List[Dict[str, Any]] = [
-            {
-                "name": "⚡ DO THIS NOW (Your Slots)",
-                "value": _safe_truncate_md("\n".join(slot_action_lines), 1000) or "✅ All slots on track — no action needed.",
-                "inline": False,
-            },
+            *(
+                (lambda _lines: (
+                    [{"name": "⚡ DO THIS NOW (Your Slots)", "value": "✅ All slots on track — no action needed.", "inline": False}]
+                    if not _lines else
+                    (lambda _chunks: [
+                        {
+                            "name": "⚡ DO THIS NOW (Your Slots)" if _ci == 0 else f"⚡ DO THIS NOW (Cont. {_ci + 1})",
+                            "value": _safe_truncate_md("\n".join(_ch), 1000),
+                            "inline": False,
+                        }
+                        for _ci, _ch in enumerate(_chunks)
+                    ])(
+                        (lambda _ls: (
+                            (lambda _res: [
+                                _res.append([_x]) if (not _res or sum(len(z) + 1 for z in _res[-1]) + len(_x) > 960) else _res[-1].append(_x)
+                                for _x in _ls
+                            ] and _res or _res)([])
+                        ))(_lines)
+                    )
+                ))(slot_action_lines)
+            ),
             {
                 "name": "1️⃣ ⚡ INSTANT ARB (<15m)",
                 "value": lane1_val,
@@ -7853,20 +7993,32 @@ def main() -> None:
 
         sticky_footer = f"v{VERSION} Quant Action Desk (Bottom-First) + Dip-Bid Watchdog + P2P/F2P High-Ticket Menu + IB-Only ARBs | OFI+Z+Floor+EV"
         boards_to_post: List[Dict[str, Any]] = []
-        boards_to_post.extend(_pack_fields_into_boards(
-            base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
-            base_desc="Instant-buy components only — step-by-step vial & flask decant plays ranked by net GP (Flask decanting unlocked via As a First Resort).",
-            fields_list=_dec_fields,
-            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
-            color_hex=0x9B59B6,
-        ))
-        boards_to_post.extend(_pack_fields_into_boards(
-            base_title=f"⚡ ARB MENU: SETS, ASSEMBLY & DUST ({len(_arb_menu_cands)} live | {now_cst})",
-            base_desc="Instant-buy components only — ranked by **per-1-item/set** net GP with full component prices & spreads (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
-            fields_list=_arb_fields,
-            footer_txt="Auto-updated every run | 2% RS3 GE tax included",
-            color_hex=0xF1C40F,
-        ))
+        if dec_items:
+            boards_to_post.extend(_pack_fields_into_boards(
+                base_title=f"🧪 ARB MENU: POTION & FLASK DECANTING ({len(dec_items)} live ≥ 500k | {now_cst})",
+                base_desc="Instant-buy components only — step-by-step vial & flask decant plays ranked by net GP (Flask decanting unlocked via As a First Resort).",
+                fields_list=_dec_fields,
+                footer_txt="Auto-updated every run | 2% RS3 GE tax included",
+                color_hex=0x9B59B6,
+            ))
+        if _arb_menu_cands:
+            boards_to_post.extend(_pack_fields_into_boards(
+                base_title=f"⚡ ARB MENU: SETS, ASSEMBLY & DUST ({len(_arb_menu_cands)} live | {now_cst})",
+                base_desc="Instant-buy components only — ranked by **per-1-item/set** net GP with full component prices & spreads (repeatable GWD1 sets/godswords pinned **🔥 READY** when off 4h limit).",
+                fields_list=_arb_fields,
+                footer_txt="Auto-updated every run | 2% RS3 GE tax included",
+                color_hex=0xF1C40F,
+            ))
+        elif _locked_notes:
+            # No live Set/Assembly ARBs — surface compact cooldown summary inside Action Desk instead of spamming an empty embed
+            for _df in desk_fields:
+                if _df.get("name", "").startswith("1️⃣"):
+                    _cd_compact = " · ".join(
+                        ln.replace("• ⏳ **", "").replace("** — resets in ~", " ")
+                        for ln in _locked_notes[:6]
+                    )
+                    _df["value"] = _safe_truncate_md(f"{_df['value']}\n⏳ **4h Cooldowns:** {_cd_compact}", 1000)
+                    break
         boards_to_post.extend(_pack_fields_into_boards(
             base_title=f"💎 HIGH-TICKET FLIP MENU: 50M+ P2P & 10M+ 🆓 F2P ({len(_ht_sorted)} live | {now_cst})",
             base_desc="Non-falling-knife 50M+ P2P gear/codices & 10M+ **🆓 F2P** high-margin items (allows lower vol down to 8/d — flagged **🐢 Low Vol** when <25/d).",
