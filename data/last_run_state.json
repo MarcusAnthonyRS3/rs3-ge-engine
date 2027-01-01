@@ -1,20 +1,23 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 20:03 UTC",
+  "last_run_utc": "2027-01-01 20:08 UTC",
   "roster_count": 247,
   "urgent_dips": 3,
-  "live_board_message_id": "1588648910195392694",
+  "live_board_message_id": "1588650238456111250",
   "live_board_message_ids": [
-    "1588648900414283838",
-    "1588648902762959050",
-    "1588648905267089531",
-    "1588648907871625289",
-    "1588648910195392694"
+    "1588650232328224789",
+    "1588650234379116626",
+    "1588650236426068041",
+    "1588650238456111250"
   ],
   "top_price_sigs": {
     "Anima Core body of Zaros": {
       "sig": "7360999:8315998",
       "since": 1798833804
+    },
+    "Alchemical onyx (50 Fort)": {
+      "sig": "38082606:39600000",
+      "since": 1798834123
     },
     "Uncut dragonstone": {
       "sig": "4815:5292",
@@ -27,10 +30,6 @@
     "Scrimshaw of sacrifice (inactive)": {
       "sig": "10842321:12189868",
       "since": 1798827810
-    },
-    "Heart of the Warrior": {
-      "sig": "12060003:16361929",
-      "since": 1798829609
     }
   }
 }
