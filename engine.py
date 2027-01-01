@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.7"
+VERSION = "5.3.12"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -136,6 +136,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "high_ticket_max_30d_drop_pct": -0.02,
     "high_ticket_max_90d_drop_pct": -0.20,
     "high_ticket_min_daily_vol": 30,
+    "high_ticket_max_buy_stale_hours": 24.0,
     "high_ticket_min_rebound_rate": 0.50,
     "stop_loss_pct": 0.04,
     "watchdog_min_roi": 0.04,
@@ -2738,14 +2739,18 @@ def fetch_daily_volumes() -> Dict[str, int]:
     return out
 
 
+_VOL_WINDOWS_CACHE: Dict[str, Dict[str, int]] = {}
+
+
 def resolve_daily_vol(
     iid: int,
     volumes: Dict[str, int],
     macro_items: Optional[Dict[str, Any]] = None,
     h1: Optional[Dict[str, Any]] = None,
     wg_avg_vol: float = 0.0,
+    vol_windows: Optional[Dict[str, Dict[str, int]]] = None,
 ) -> int:
-    """Resolve best available typical daily trade volume for an item."""
+    """v5.3.12: Resolve typical daily trade volume without phantom 1h*24 extrapolation."""
     sk = str(iid)
     v = int(volumes.get(sk, 0) or 0)
     if v > 0:
@@ -2756,11 +2761,15 @@ def resolve_daily_vol(
         mv = float(macro_items.get(sk, {}).get("avg_daily_vol_30d") or 0.0)
         if mv > 0:
             return int(round(mv))
+    vw = (vol_windows if vol_windows is not None else _VOL_WINDOWS_CACHE).get(sk, {})
+    v24 = int(vw.get("24h") or 0)
+    if v24 > 0:
+        return v24
     if h1:
         hr = h1.get(sk, {})
         v1h = int((hr.get("highPriceVolume") or 0) + (hr.get("lowPriceVolume") or 0))
         if v1h > 0:
-            return v1h * 24
+            return v1h
     return 0
 
 
@@ -3342,6 +3351,12 @@ def build_high_ticket_radar(
         # v5.2.4: Allow lower daily vol (down to 8/d) on 50M+ high-value items with strong live margins
         eff_min_vol = 8.0 if (semi_bid >= 50_000_000 and net_gp_fast >= 5_000_000 and net_roi_fast >= 0.03) else min_daily_vol
         low_vol = (avg_vol < eff_min_vol)
+        # v5.3.12: Guard against stale buy-side (highTime > 24h) hidden by a recent instasell
+        now_ts_r = int(now_utc.timestamp())
+        high_ts = int(l_row.get("highTime") or 0)
+        high_age_h = (max(0, now_ts_r - high_ts) / 3600.0) if high_ts > 0 else 9999.0
+        max_buy_stale_h = float(cfg.get("high_ticket_max_buy_stale_hours", 24.0))
+        stale_buy_side = (high_age_h > max_buy_stale_h)
         in_dip_zone = (live_low > 0 and p10_low > 0 and live_low <= p10_low * 1.02)
         near_dip = (live_low > 0 and p10_low > 0 and live_low <= p10_low * 1.05)
         live_spread_net_ea = (live_high - rs3_ge_tax(live_high, iid) - live_low) if (live_low > 0 and live_high > live_low) else 0
@@ -3365,6 +3380,10 @@ def build_high_ticket_radar(
             rank_tier = 4
         elif low_vol:
             signal = "⛔ LOW VOL"
+            rank_tier = 4
+        elif stale_buy_side:
+            _stale_lbl = f"{high_age_h/24.0:.1f}d" if high_age_h >= 24.0 else f"{high_age_h:.0f}h"
+            signal = f"⛔ STALE BUY ({_stale_lbl})"
             rank_tier = 4
         elif in_dip_zone and net_gp_fast >= min_net_gp and net_roi_fast >= min_net_roi and (reb_rate >= min_reb_rate or ts_st.get("dip_events", 0) == 0):
             signal = "🔥 BUY DIP NOW" + (" [WKND]" if wknd_active else "")
@@ -3397,7 +3416,6 @@ def build_high_ticket_radar(
             rank_tier = 3
 
         dvol_int = int(round(avg_vol))
-        now_ts_r = int(now_utc.timestamp())
         low_30d_v = float(ts_st.get("low_30d") or p10_low or 0)
         high_30d_v = float(ts_st.get("high_30d") or p80_high or 0)
         rpos = calc_range_pos_pct(live_low if live_low > 0 else med, low_30d_v, high_30d_v)
@@ -3410,6 +3428,9 @@ def build_high_ticket_radar(
         is_thin_ht = (live_low > 0 and live_high > int(live_low * 2.0))
         hmode = classify_horizon(est_h, is_thin=is_thin_ht)
         age_s = fmt_price_age(l_row, now_ts_r)
+        if high_age_h >= 12.0 and high_age_h < 9000.0:
+            _ib_lbl = f"{high_age_h/24.0:.1f}d" if high_age_h >= 24.0 else f"{high_age_h:.0f}h"
+            age_s = f"{age_s} (IB {_ib_lbl})"
         z_tok = f"Z {z_14d:+.1f}σ" if z_14d is not None else "Z N/A"
         ofi_tok = f"OFI {ofi_1h:+.2f}" + (" ⚠️dump" if ofi_1h < -0.5 else "")
         fl_tok = f" | Floor +{fl_dist_pct:.1f}% ({fl_type})" if (fl_dist_pct is not None and fl_dist_pct <= 15.0) else ""
@@ -6392,7 +6413,9 @@ def main() -> None:
     h5m = h5m_raw.get("data", {}) if isinstance(h5m_raw, dict) else {}
     h1 = h1_raw.get("data", {}) if isinstance(h1_raw, dict) else {}
     volumes = fetch_daily_volumes()
+    global _VOL_WINDOWS_CACHE
     vol_windows = update_vol_history(now_ts, h5m, h1)
+    _VOL_WINDOWS_CACHE = vol_windows
     fresh_2h_count = sum(1 for r in latest.values() if price_age_seconds(r, now_ts) <= 7200)
     print(f"[INFO] Loaded {len(mapping):,} items ({fresh_2h_count:,} fresh <2h), {len(volumes):,} daily vols, {len(vol_windows):,} rolling vol windows.")
 
