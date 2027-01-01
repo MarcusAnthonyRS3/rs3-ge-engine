@@ -1,19 +1,23 @@
 {
   "version": "5.3.16",
-  "last_run_utc": "2027-01-01 12:53 UTC",
+  "last_run_utc": "2027-01-01 13:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588540693129723986",
+  "urgent_dips": 5,
+  "live_board_message_id": "1588544493999890545",
   "live_board_message_ids": [
-    "1588540686787936307",
-    "1588540688839217165",
-    "1588540691091300525",
-    "1588540693129723986"
+    "1588544482914082869",
+    "1588544485430665337",
+    "1588544491147497637",
+    "1588544493999890545"
   ],
   "top_price_sigs": {
     "Alchemical hydrix \u2192 10\u00d7 Alchemical hydrix dust (\u26a0\ufe0f IRREVERSIBLE)": {
       "sig": "71000000:74735100",
       "since": 1798804009
+    },
+    "Anima Core legs of Zaros": {
+      "sig": "7549899:9205017",
+      "since": 1798808911
     },
     "Anima Core body of Zamorak": {
       "sig": "5433473:7876437",
@@ -23,13 +27,9 @@
       "sig": "3178303:5835787",
       "since": 1798782809
     },
-    "Robe bottom of the First Necromancer": {
-      "sig": "133977195:141060591",
-      "since": 1798802607
-    },
-    "Hexhunter bow": {
-      "sig": "54054000:65587500",
-      "since": 1798805308
+    "Scrimshaw of vampyrism": {
+      "sig": "3576802:4312845",
+      "since": 1798808911
     }
   }
 }
