@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798782809,
+  "last_snap_ts": 1798790906,
   "pending": [
     {
       "id": "49979",
@@ -160,7 +160,7 @@
       "buy": 189263468,
       "sell": 200068777,
       "ts": 1798775608,
-      "min_low": 194355125,
+      "min_low": 194111222,
       "max_high": 204899311
     },
     {
@@ -341,7 +341,178 @@
       "sell": 140851017,
       "ts": 1798782809,
       "min_low": 174500000,
-      "max_high": 185660000
+      "max_high": 185900000
+    },
+    {
+      "id": "41811",
+      "name": "Tower skipping ticket",
+      "buy": 952199,
+      "sell": 1081800,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1517",
+      "name": "Maple logs",
+      "buy": 266,
+      "sell": 306,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1905000,
+      "sell": 2344978,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36814",
+      "name": "Mimic kill token",
+      "buy": 193000,
+      "sell": 217000,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2509",
+      "name": "Black dragon leather",
+      "buy": 1527,
+      "sell": 1716,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15317",
+      "name": "Extreme defence (3)",
+      "buy": 8227,
+      "sell": 9888,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44768",
+      "name": "Decorated smithing urn (no rune)",
+      "buy": 12497,
+      "sell": 14718,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47713",
+      "name": "Lantadyme incense sticks",
+      "buy": 13604,
+      "sell": 15240,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "41811",
+      "name": "Tower skipping ticket",
+      "buy": 952199,
+      "sell": 1081800,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36814",
+      "name": "Mimic kill token",
+      "buy": 193000,
+      "sell": 217000,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49979",
+      "name": "XP Capacitor 5000 (charged)",
+      "buy": 1905000,
+      "sell": 2344978,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "2509",
+      "name": "Black dragon leather",
+      "buy": 1527,
+      "sell": 1716,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15317",
+      "name": "Extreme defence (3)",
+      "buy": 8227,
+      "sell": 9888,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "1517",
+      "name": "Maple logs",
+      "buy": 266,
+      "sell": 306,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44768",
+      "name": "Decorated smithing urn (no rune)",
+      "buy": 12497,
+      "sell": 14718,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "47713",
+      "name": "Lantadyme incense sticks",
+      "buy": 13604,
+      "sell": 15240,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59849",
+      "name": "Catalyst aura token",
+      "buy": 55265210,
+      "sell": 69009367,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40926",
+      "name": "Bandos armour set",
+      "buy": 3178303,
+      "sell": 5835787,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "36814",
+      "name": "Mimic kill token",
+      "buy": 190190,
+      "sell": 289579,
+      "ts": 1798790906,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

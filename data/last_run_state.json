@@ -1,23 +1,19 @@
 {
   "version": "5.3.14",
-  "last_run_utc": "2027-01-01 07:53 UTC",
+  "last_run_utc": "2027-01-01 08:08 UTC",
   "roster_count": 248,
-  "urgent_dips": 5,
-  "live_board_message_id": "1588465203920506957",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588468977611571292",
   "live_board_message_ids": [
-    "1588465197075529860",
-    "1588465199344525394",
-    "1588465201835937814",
-    "1588465203920506957"
+    "1588468970132873360",
+    "1588468972834267207",
+    "1588468975270891531",
+    "1588468977611571292"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "95033:117200",
       "since": 1798784607
-    },
-    "Anima Core body of Zaros": {
-      "sig": "7264676:8593084",
-      "since": 1798785509
     },
     "Catalyst aura token": {
       "sig": "55265210:69009367",
@@ -26,6 +22,10 @@
     "Bandos armour set": {
       "sig": "3178303:5835787",
       "since": 1798782809
+    },
+    "Mimic kill token": {
+      "sig": "190190:289579",
+      "since": 1798790906
     }
   }
 }
