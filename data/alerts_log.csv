@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798772006,2027-01-01 02:53 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,155,212 -> Fast 69,009,367 / Greedy 73,259,591 | Qty 1 | Net +12.47M (22.6%) | Vol 8/d | Reb 100%"
+1798772006,2027-01-01 02:53 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 2] Undercut at IB `18,099,999` (yours `18,499,992` | ⏱️ 1m). Edit Sell → `18,099,998` | New Net **7.90M** (+17.4%)"
+1798772006,2027-01-01 02:53 UTC,OFFER_CANCEL_BUY,Ensouled pumpkin mask,F2P,[Main 3] Unfilled 6.0h (>6h limit | Vol 11/d) — cancel & redeploy slot
+1798772006,2027-01-01 02:53 UTC,OFFER_UNDERCUT,White Santa hat,F2P,"[Main 4] Undercut at IB `33,066,008` (yours `36,500,000` | ⏱️ 1m). ⚠️ Chasing to `33,066,007` drops below break-even `33,418,369` (-1.1%) — **HOLD**."
 1798771253,2027-01-01 02:40 UTC,HIGH_TICKET_DIP,Ripper Demon scroll (Death From Above),P2P,"Bid 2,204 -> Fast 4,188 / Greedy 4,542 | Qty 4998 | Net +9.50M (86.3%) | Vol 337.1k/d | Reb 100%"
 1798771253,2027-01-01 02:40 UTC,HIGH_TICKET_DIP,Catalyst aura token,P2P,"Bid 55,155,212 -> Fast 69,009,367 / Greedy 73,259,591 | Qty 1 | Net +12.47M (22.6%) | Vol 8/d | Reb 100%"
 1798771253,2027-01-01 02:40 UTC,ARB_ALERT,Torva armour set (Pack) (⚡ INSTANT ARB),P2P,"Comps IB 123,542,778 (1x Torva full helm@IB `19.80M` / IS `18.10M` *(save 1.70M slow)* (Vol `26/d` · Lim `2` · `13.0x lim/d` · ⏱️ 5m) + 1x Torva platebody@IB `54.46M` / IS `53.00M` *(save 1.46M slow)* (Vol `20/d` · Lim `2` · `10.0x lim/d` · ⏱️ 50m) + 1x Torva platelegs@IB `30.75M` / IS `30.33M` *(save 419k slow)* (Vol `23/d` · Lim `2` · `11.5x lim/d` · ⏱️ 2.0h) + 1x Torva gloves@IB `9.22M` / IS `9.18M` *(save 37k slow)* (Vol `27/d` · Lim `1` · `27.0x lim/d` · ⏱️ 4m) + 1x Torva boots@IB `9.31M` / IS `9.00M` *(save 311k slow)* (Vol `24/d` · Lim `1` · `24.0x lim/d` · ⏱️ 47m)) -> Finished Spread IS 130,000,000 / IB 147,279,303 | Qty 1 | Net +19.35M (15.7%) | Vol 12/d"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798761490,2026-12-31 23:57 UTC,FLASH_DUMP,Sanguine spines,P2P,"Dropped -82.8% vs 1h avg | Est Exit 2,931 (IB 2,931) | Low 500 (1h avg 2,905) | Est +4.74M (~1,999 fill of 9,998 lim) | Vol 38.4k/d"
 1798761206,2026-12-31 23:53 UTC,HIGH_TICKET_DIP,Elite tectonic mask,P2P,"Bid 25,581,110 -> Fast 29,547,067 / Greedy 32,688,857 | Qty 2 | Net +6.75M (13.2%) | Vol 32/d | Reb 100%"
 1798761208,2026-12-31 23:53 UTC,FLASH_DUMP,Sanguine spines,P2P,"Dropped -82.8% vs 1h avg | Est Exit 2,931 (IB 2,931) | Low 500 (1h avg 2,905) | Est +4.74M (~1,999 fill of 9,998 lim) | Vol 38.4k/d"
-1798760310,2026-12-31 23:38 UTC,FLASH_DUMP,Sanguine spines,P2P,"Dropped -82.8% vs 1h avg | Est Exit 2,931 (IB 2,931) | Low 500 (1h avg 2,905) | Est +4.74M (~1,999 fill of 9,998 lim) | Vol 38.4k/d"
-1798760309,2026-12-31 23:38 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,781` (yours `3,179` | ⏱️ 7m). ⚠️ Chasing to `2,780` drops below break-even `2,813` (-1.1%) — **HOLD**."
-1798760309,2026-12-31 23:38 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,781 | Vol 65.8k/d) — hold or cut losses?"
-1798759665,2026-12-31 23:27 UTC,FLASH_DUMP,Sanguine spines,P2P,"Dropped -82.8% vs 1h avg | Est Exit 2,824 (IB 2,824) | Low 500 (1h avg 2,905) | Est +4.53M (~1,999 fill of 9,998 lim) | Vol 38.4k/d"
