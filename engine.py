@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.20"
+VERSION = "5.3.21"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -123,15 +123,22 @@ BOND_ITEM_ID = 29492
 DEFAULT_CONFIG: Dict[str, Any] = {
     "github_username": "MarcusAnthonyRS3",
     "github_repo": "rs3-ge-engine",
-    "bankroll_gp": 2_000_000_000,
+    "bankroll_gp": 4_000_000_000,
     "cash_reserve_pct": 0.0,
     "ge_slots": 8,
     "vol_cap_pct": 0.25,
     "liquid_min_net_roi": 0.025,
-    "liquid_min_net_gp": 1_500_000,
+    "liquid_min_net_gp": 3_000_000,
     "swing_min_net_roi": 0.04,
-    "swing_min_net_gp": 2_500_000,
-    "high_ticket_min_net_gp": 3_000_000,
+    "swing_min_net_gp": 4_000_000,
+    "high_ticket_min_net_gp": 5_000_000,
+    "directional_min_capital_gp": 15_000_000,
+    "instant_arb_min_net_gp": 1_000_000,
+    "slow_arb_min_net_gp": 5_000_000,
+    "stale_sell_reprice_hours": 24.0,
+    "hard_exit_sell_hours": 72.0,
+    "high_vol_commodity_daily_vol": 50_000,
+    "high_vol_commodity_max_target_pct": 0.05,
     "high_ticket_min_net_roi": 0.04,
     "high_ticket_max_30d_drop_pct": -0.02,
     "high_ticket_max_90d_drop_pct": -0.20,
@@ -157,7 +164,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "discord_ping_user_id": "324655294321786881",
     "overnight_limit_multiplier_max": 3.0,
     "flash_dump_min_drop_pct": 0.25,
-    "flash_dump_min_net_gp": 3_000_000,
+    "flash_dump_min_net_gp": 4_000_000,
     "remote_config_csv_url": "",
     "active_offers_csv_url": "",
     "real_trade_log_csv_url": "",
@@ -3325,6 +3332,14 @@ def build_high_ticket_radar(
 
         fast_sell = int(med * 0.99)
         greedy_sell = int((p80_high if p80_high > med else med * 1.05) * 0.99)
+        # v5.3.21: Cap sell targets on >50k/d high-volume commodities to realistic live IB / +5% Fast Exit
+        _hv_vol = float(cfg.get("high_vol_commodity_daily_vol", 50_000))
+        _hv_pct = float(cfg.get("high_vol_commodity_max_target_pct", 0.05))
+        if avg_vol >= _hv_vol:
+            _hv_cap = int(max(live_high if live_high > 0 else semi_bid, semi_bid) * (1.0 + _hv_pct))
+            if _hv_cap > 0:
+                fast_sell = min(fast_sell, _hv_cap)
+                greedy_sell = min(greedy_sell, _hv_cap)
 
         # Realistic fill qty — bounded by bankroll, 4h buy limit, daily vol, AND live 1h two-sided liquidity for bulk items
         max_afford = bankroll // semi_bid if semi_bid > 0 else 0
@@ -3338,6 +3353,9 @@ def build_high_ticket_radar(
             continue
 
         cap_gp = qty * semi_bid
+        # v5.3.21: 4B directional min capital floor (cuts sub-15M clutter; ARBs are evaluated separately)
+        if cap_gp < int(cfg.get("directional_min_capital_gp", 15_000_000)):
+            continue
         net_per_fast = rs3_net_per_item(semi_bid, fast_sell, iid)
         net_gp_fast = net_per_fast * qty
         net_roi_fast = rs3_net_roi(semi_bid, fast_sell, iid)
@@ -3825,19 +3843,22 @@ def evaluate_all_conversions(
         _q_net_unit_raw = (is_floor_after_tax - inst_cost_u) if (eff_quick_floor > 0 and inst_cost_u > 0) else -1
         _q_roi_raw = (_q_net_unit_raw / float(inst_cost_u)) if inst_cost_u > 0 else -1.0
         is_floor_safe = (eff_quick_floor > 0 and inst_cost_u > 0 and (is_floor_after_tax - _slip_cost_u) > 0)
+        # v5.3.21: Guaranteed IS-safe Instant ARB carve-out (>= 1M net GP, no min capital floor)
+        _inst_arb_min = int(cfg.get("instant_arb_min_net_gp", 1_000_000))
+        _slow_arb_min = int(cfg.get("slow_arb_min_net_gp", 5_000_000))
         is_quick_safe = (
             _out_is_fresh
             and is_floor_safe
-            and (_q_net_unit_raw >= 250_000 or (_q_net_unit_raw * qty >= 500_000))
+            and (_q_net_unit_raw * qty >= _inst_arb_min)
             and (_q_roi_raw >= 0.025)
         )
-        # Tier 2 Exception: Big Slow-Sell ARB (>= 15% ROI and >= 3M net GP, fresh output highTime)
+        # Tier 2 Exception: Big Slow-Sell ARB (>= 15% ROI and >= 5M net GP, fresh output highTime)
         _out_ib_fresh = _is_fresh_buy(latest.get(str(sell_out_id), {}), max(max_age_sec * 2, 7200)) if sell_out_id else True
         is_big_slow_sell = (
             (not thin_spread)
             and _out_ib_fresh
             and (inst_cost_u > 0)
-            and (inst_net_u * qty >= 3_000_000)
+            and (inst_net_u * qty >= _slow_arb_min)
             and (inst_roi >= 0.15)
         )
 
@@ -4432,6 +4453,8 @@ def run_active_offer_watchdog(
     dip_gap_pct = float(cfg.get("dip_bid_gap_pct", 0.035))
     dip_runaway_pct = float(cfg.get("dip_bid_runaway_pct", 0.18))
     underwater_sell_h = float(cfg.get("underwater_sell_review_hours", 48.0))
+    stale_sell_h = float(cfg.get("stale_sell_reprice_hours", 24.0))
+    hard_exit_h = float(cfg.get("hard_exit_sell_hours", 72.0))
 
     brief_rows: List[List[Any]] = []
     alert_rows: List[List[Any]] = []
@@ -4532,6 +4555,31 @@ def run_active_offer_watchdog(
                 if not action.startswith("🛡️ HOLD SET"):
                     alert_rows.append([now_ts, now_str, "OFFER_UNDERCUT", item_name, is_f2p, f"[{slot}] {detail}"])
                     discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
+
+            # 1b. v5.3.21: 24h/72h Hold-Time Exit Triggers (empirical >72h holds avg negative EV)
+            _is_rare_or_bond = any(k in item_name.lower() for k in ("santa hat", "partyhat", "h'ween", "halloween", "pumpkin", "dye", "bond", "black nails"))
+            if (not is_patient_gwd_set) and (not _is_rare_or_bond) and age_h >= hard_exit_h:
+                _hx_p = max(1, live_high - 1) if live_high > 0 else offer_price
+                _hx_be = rs3_breakeven_sell(bought_at, iid) if bought_at > 0 else 0
+                action = "🛑 >72h DEAD SLOT — EXIT"
+                detail = (
+                    f"Held {age_h:.0f}h (>{hard_exit_h:.0f}h hard cap | Live IB `{live_high:,}`"
+                    + (f" vs BE `{_hx_be:,}`" if _hx_be > 0 else "")
+                    + f"). Exit @ `{_hx_p:,}` to recycle slot & capital."
+                )
+                alert_rows.append([now_ts, now_str, "OFFER_TIME_STOP_72H", item_name, is_f2p, f"[{slot}] {detail}"])
+                discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
+            elif (not is_patient_gwd_set) and (not _is_rare_or_bond) and age_h >= stale_sell_h and live_high > 0 and offer_price > live_high and not action.startswith("⬇️") and not action.startswith("🛑"):
+                _st_p = max(1, live_high - 1)
+                _st_be = rs3_breakeven_sell(bought_at, iid) if bought_at > 0 else 0
+                action = "⏱️ >24h STALE SELL — TRIM TO IB"
+                detail = (
+                    f"Sitting {age_h:.0f}h above live IB `{live_high:,}` (yours `{offer_price:,}`"
+                    + (f" | BE `{_st_be:,}`" if _st_be > 0 else "")
+                    + f"). Trim to `{_st_p:,}` to recycle slot before 72h cliff."
+                )
+                alert_rows.append([now_ts, now_str, "OFFER_STALE_24H", item_name, is_f2p, f"[{slot}] {detail}"])
+                discord_lines.append(f"• **{slot} — {action}** | {item_name} (×{qty:,}): {detail}")
 
             # 2. Only trigger STOP LOSS when real Bought_At cost basis is entered (skip patient GWD1 sets)!
             if bought_at > 0 and live_low > 0 and not is_patient_gwd_set:
@@ -4662,7 +4710,7 @@ def scan_fast_and_swing(
         limit_4h = effective_buy_limit(raw_limit_4h)
         is_f2p = "F2P" if info.get("members") is False else "P2P"
 
-        if lo <= 0 or hi <= lo or vol_1h < 20:
+        if lo <= 0 or hi <= lo or vol_1h < 50:
             continue
         if is_single_print_spike(l_row, h_row):
             continue  # v5.1.0: block 1-unit instabuy traps
@@ -4708,14 +4756,24 @@ def scan_fast_and_swing(
         flow = v_hi / float(v_lo)
         thin_vol = min(v_lo, v_hi)
 
+        # v5.3.21: Enforce 4B min directional capital (15M), <=25% daily vol cap, and >50k/d commodity target cap
+        dvol_i = resolve_daily_vol(iid, volumes, None, h1)
+        _min_dir_cap = int(cfg.get("directional_min_capital_gp", 15_000_000))
+        _hv_vol_f = float(cfg.get("high_vol_commodity_daily_vol", 50_000))
+        _hv_pct_f = float(cfg.get("high_vol_commodity_max_target_pct", 0.05))
+        if dvol_i >= _hv_vol_f and buy_t > 0:
+            sell_t = min(sell_t, int(buy_t * (1.0 + _hv_pct_f)))
+            net_item = rs3_net_per_item(buy_t, sell_t, iid)
+            roi = rs3_net_roi(buy_t, sell_t, iid)
+        _dvol_cap_qty = max(1, int(dvol_i * vol_cap)) if dvol_i > 0 else limit_4h
+
         # Fast 4h sizing
-        qty_fast = min(limit_4h, int(thin_vol * 4 * vol_cap), bankroll // buy_t)
-        if qty_fast > 0:
+        qty_fast = min(limit_4h, int(thin_vol * 4 * vol_cap), _dvol_cap_qty, bankroll // buy_t)
+        if qty_fast > 0 and (qty_fast * buy_t) >= _min_dir_cap:
             net_fast = qty_fast * net_item
             if net_fast >= f_min_gp and roi >= f_min_roi:
                 est_fill_h = max(0.5, min(4.0, qty_fast / max(1.0, thin_vol * vol_cap)))
                 gp_hr = net_fast / est_fill_h
-                dvol_i = resolve_daily_vol(iid, volumes, None, h1)
                 is_thin_f = (lo > 0 and hi > int(lo * 2.0))
                 hmode = classify_horizon(est_fill_h, is_thin=is_thin_f)
                 age_s = fmt_price_age(l_row, now_ts)
@@ -4726,15 +4784,14 @@ def scan_fast_and_swing(
                     net_fast, f"{roi*100:.2f}%", f"{fmt_gp(gp_hr)}/slot-hr | {fmt_vol_lim(dvol_i, raw_limit_4h)} | {age_s} | Flow:{flow:.2f}x | EstFill:{est_fill_h:.1f}h"
                 ]))
 
-        # Swing 8-12h sizing (uncapped slot GP)
+        # Swing 8-12h sizing (uncapped slot GP, <=25% daily vol & >=15M directional capital)
         mult = float(cfg.get("overnight_limit_multiplier_max", 3.0))
-        qty_swing = min(int(limit_4h * mult), int(thin_vol * 10 * vol_cap), bankroll // buy_t)
-        if qty_swing > 0:
+        qty_swing = min(int(limit_4h * mult), int(thin_vol * 10 * vol_cap), _dvol_cap_qty, bankroll // buy_t)
+        if qty_swing > 0 and (qty_swing * buy_t) >= _min_dir_cap:
             net_swing = qty_swing * net_item
             if net_swing >= s_min_gp and roi >= s_min_roi:
                 est_fill_h = max(1.5, min(10.0, qty_swing / max(1.0, thin_vol * vol_cap)))
                 gp_hr = net_swing / est_fill_h
-                dvol_i = resolve_daily_vol(iid, volumes, None, h1)
                 is_thin_s = (lo > 0 and hi > int(lo * 2.0))
                 hmode_s = classify_horizon(est_fill_h, is_thin=is_thin_s)
                 age_s = fmt_price_age(l_row, now_ts)
@@ -4786,6 +4843,7 @@ def scan_decant_arb(
     h1: Dict[str, Any],
     filter_item_lower: Optional[str] = None,
     volumes: Optional[Dict[str, int]] = None,
+    cfg: Optional[Dict[str, Any]] = None,
 ) -> List[List[Any]]:
     """All-dose decant arbitrage: (1)/(2)/(3)->(4) vials, (1)-(5)->(6) flasks, and (1)-(4) vials + Potion flask -> (6) flasks."""
     volumes = volumes or {}
@@ -4888,16 +4946,19 @@ def scan_decant_arb(
         inst_roi = inst_net / float(inst_cap) if inst_cap > 0 else -1.0
         quick_net = (gross_lo - inst_cap) if gross_lo > 0 else -1
         quick_roi = (quick_net / float(inst_cap)) if (gross_lo > 0 and inst_cap > 0) else -1.0
+        _dec_cfg = cfg or DEFAULT_CONFIG
+        _dec_inst_min = int(_dec_cfg.get("instant_arb_min_net_gp", 1_000_000))
+        _dec_slow_min = int(_dec_cfg.get("slow_arb_min_net_gp", 5_000_000))
         floor_safe = (
             _fresh_sell(out_row)
             and (h1_out_lo >= 50 or bool(filter_item_lower))
             and (gross_lo > slip_cap)
-            and (quick_net >= 250_000)
+            and (quick_net >= _dec_inst_min)
             and (quick_roi >= 0.025)
         )
         big_slow_ok = (
             _fresh_buy(out_row)
-            and (inst_net >= 1_500_000)
+            and (inst_net >= _dec_slow_min)
             and (inst_roi >= 0.18)
         )
 
@@ -6059,7 +6120,7 @@ def run_single_item_check(
     ])
     # Craft / Convert / Set / Shard / All-Dose Decant Breakdown for this item
     conv_hits = evaluate_all_conversions(now_str, cfg, mapping, latest, h1, filter_item_lower=name.lower(), volumes=volumes)
-    dec_hits = scan_decant_arb(now_str, mapping, latest, h1, filter_item_lower=name.lower(), volumes=volumes)
+    dec_hits = scan_decant_arb(now_str, mapping, latest, h1, filter_item_lower=name.lower(), volumes=volumes, cfg=cfg)
     arb_lines: List[str] = []
     for cp in conv_hits[:3]:
         comp_ib_tot = cp["inst_cost_unit"] if cp["inst_cost_unit"] > 0 else cp["slow_cost_unit"]
@@ -6216,7 +6277,9 @@ def build_all_slots_action_lines(
     dip_gap_pct = float(cfg.get("dip_bid_gap_pct", 0.035))
     dip_runaway_pct = float(cfg.get("dip_bid_runaway_pct", 0.18))
     underwater_sell_h = float(cfg.get("underwater_sell_review_hours", 48.0))
-    bankroll_gp = int(parse_num(cfg.get("bankroll_gp"), 2_000_000_000))
+    stale_sell_h = float(cfg.get("stale_sell_reprice_hours", 24.0))
+    hard_exit_h = float(cfg.get("hard_exit_sell_hours", 72.0))
+    bankroll_gp = int(parse_num(cfg.get("bankroll_gp"), 4_000_000_000))
     max_conc_pct = float(cfg.get("max_concentration_pct", 0.30))
     now_utc_s = dt.datetime.fromtimestamp(now_ts, tz=dt.timezone.utc)
     m_recs = list(main_recs or [])
@@ -6337,6 +6400,11 @@ def build_all_slots_action_lines(
                     extra_sp = f"; locks +{fmt_gp(sp_net)} ({sp_roi*100:.1f}%)" if ba > 0 else ""
                     act = f"🚀 **SPIKE SELL → `{sp_sell:,}`** — set IB jumped to `{l_ib:,}`{extra_sp}"
                     is_action = True
+                elif (not is_patient_gwd_set) and (not any(k in nm.lower() for k in ("santa hat", "partyhat", "h'ween", "halloween", "pumpkin", "dye", "bond", "black nails"))) and age_h >= hard_exit_h:
+                    hx_p = max(1, l_ib - 1)
+                    be_bit = f" vs BE `{be:,}`" if be > 0 else ""
+                    act = f"🛑 **>72h DEAD SLOT ({age_h:.0f}h) — EXIT → `{hx_p:,}`** — live IB `{l_ib:,}`{be_bit}; recycle slot"
+                    is_action = True
                 elif l_ib < op:
                     new_sell = max(1, l_ib - 1)
                     tax_ns = rs3_ge_tax(new_sell, sid) if sid else int(new_sell * 0.02)
@@ -6359,12 +6427,15 @@ def build_all_slots_action_lines(
                     else:
                         act = f"⬇️ **LOWER SELL → `{new_sell:,}`** — undercut @ IB `{l_ib:,}`"
                         is_action = True
-                elif (not is_patient_gwd_set) and ba > 0 and age_h >= 24.0 and l_ib >= int(be * 1.02):
-                    step_p = max(int(be * 1.02), l_ib - 1)
+                elif (not is_patient_gwd_set) and (not any(k in nm.lower() for k in ("santa hat", "partyhat", "h'ween", "halloween", "pumpkin", "dye", "bond", "black nails"))) and age_h >= stale_sell_h and (l_ib < op or (ba > 0 and l_ib >= int(be * 1.02))):
+                    step_p = max(1, l_ib - 1)
                     tax_st = rs3_ge_tax(step_p, sid) if sid else int(step_p * 0.02)
-                    net_st = (step_p - tax_st - ba) * max(1, qty)
-                    roi_st = (step_p - tax_st - ba) / float(ba)
-                    act = f"⏱️ **STEP SELL ({age_h:.0f}h+) → `{step_p:,}`** — free slot before bagging (+{fmt_gp(net_st)} / {roi_st*100:.1f}%)"
+                    if ba > 0:
+                        net_st = (step_p - tax_st - ba) * max(1, qty)
+                        roi_st = (step_p - tax_st - ba) / float(ba)
+                        act = f"⏱️ **>24h REPRICE TO IB ({age_h:.0f}h) → `{step_p:,}`** — recycle slot ({'+' if net_st >= 0 else ''}{fmt_gp(net_st)} / {roi_st*100:+.1f}%)"
+                    else:
+                        act = f"⏱️ **>24h REPRICE TO IB ({age_h:.0f}h) → `{step_p:,}`** — sitting above IB `{l_ib:,}`; recycle slot"
                     is_action = True
                 else:
                     profit_s = f" (est +{fmt_gp(net_op)})" if (ba > 0 and net_op > 0) else ""
@@ -7051,7 +7122,7 @@ def main() -> None:
 
     # 5. Run Fast/Swing/Flash/Decant/Machine Scanners
     fast_rows, swing_rows, flash_alerts, cat_rows = scan_fast_and_swing(now_str, cfg, mapping, latest, h1, volumes=volumes)
-    decant_rows = scan_decant_arb(now_str, mapping, latest, h1, volumes=volumes)
+    decant_rows = scan_decant_arb(now_str, mapping, latest, h1, volumes=volumes, cfg=cfg)
     machine_rows = scan_machine_arb(now_str, mapping, latest, h1)
 
     write_csv(CATEGORY_SCANNER_CSV, [
