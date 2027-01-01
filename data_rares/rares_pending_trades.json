@@ -573,21 +573,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 44000001,
-    "created_ts": 1798760135,
-    "created_utc": "2026-12-31 23:35 UTC",
-    "entry_block_2h": "16-18",
-    "fill_buy_price": 44000001,
-    "fill_buy_ts": 1798760539,
-    "item_id": 55968,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Orange hallowe'en mask",
-    "status": "HOLDING",
-    "target_sell": 46887999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 24000002,
     "created_ts": 1798761935,
     "created_utc": "2027-01-01 00:05 UTC",
