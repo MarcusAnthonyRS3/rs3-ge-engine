@@ -1,4 +1,12 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798815212,2027-01-01 14:53 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 10,836,185 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +11.69M (13.5%) | Vol 95/d | Reb 100%"
+1798815212,2027-01-01 14:53 UTC,HIGH_TICKET_DIP,Bandos armour set,P2P,"Bid 3,178,303 -> Fast 5,835,787 / Greedy 6,176,977 | Qty 2 | Net +5.08M (79.9%) | Vol 45/d | Reb 67%"
+1798815216,2027-01-01 14:53 UTC,FLASH_DUMP,Extra fine sand,P2P,"Dropped -95.0% vs 1h avg | Est Exit 1,935 (IB 1,935) | Low 100 (1h avg 2,015) | Est +3.59M (~1,999 fill of 9,998 lim) | Vol 410.3k/d"
+1798815212,2027-01-01 14:53 UTC,OFFER_UNDERCUT,Tower skipping ticket,P2P,"[Main 4] Undercut at IB `990,468` (yours `1,097,998` | ⏱️ 20m). Chasing to `990,467` leaves only +2.0% (<4% floor) — **HOLD**."
+1798815212,2027-01-01 14:53 UTC,OFFER_CANCEL_BUY,Torva platelegs,P2P,[Main 6] Unfilled 6.8h (>6h limit | Vol 23/d) — cancel & redeploy slot
+1798815212,2027-01-01 14:53 UTC,OFFER_UNDERCUT,Green Santa hat,F2P,"[F2P 1] Undercut at IB `229,000,000` (yours `229,500,000` | ⏱️ 1.7h). Chasing to `228,999,999` leaves only +2.0% (<4% floor) — **HOLD**."
+1798815212,2027-01-01 14:53 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,800` (yours `3,168` | ⏱️ 3m). ⚠️ Chasing to `2,799` drops below break-even `2,813` (-0.4%) — **HOLD**."
+1798815212,2027-01-01 14:53 UTC,OFFER_CANCEL_BUY,Golden cape,F2P,[F2P 3] Unfilled 6.1h (>6h limit | Vol 12/d) — cancel & redeploy slot
 1798814308,2027-01-01 14:38 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 10,836,185 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +11.69M (13.5%) | Vol 95/d | Reb 100%"
 1798814308,2027-01-01 14:38 UTC,HIGH_TICKET_DIP,Bandos armour set,P2P,"Bid 3,178,303 -> Fast 5,835,787 / Greedy 6,176,977 | Qty 2 | Net +5.08M (79.9%) | Vol 45/d | Reb 67%"
 1798814312,2027-01-01 14:38 UTC,FLASH_DUMP,Extra fine sand,P2P,"Dropped -95.0% vs 1h avg | Est Exit 1,935 (IB 1,935) | Low 100 (1h avg 2,015) | Est +3.59M (~1,999 fill of 9,998 lim) | Vol 410.3k/d"
@@ -91,11 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798808911,2027-01-01 13:08 UTC,OFFER_UNDERCUT,Tower skipping ticket,P2P,"[Main 4] Undercut at IB `990,468` (yours `1,097,998` | ⏱️ 1m). Chasing to `990,467` leaves only +2.0% (<4% floor) — **HOLD**."
 1798808911,2027-01-01 13:08 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 7] Undercut at IB `6,321,818` (yours `6,499,999` | ⏱️ 20m). Chasing to `6,321,817` leaves only +2.6% (<4% floor) — **HOLD**."
 1798808911,2027-01-01 13:08 UTC,OFFER_UNDERCUT,Green Santa hat,F2P,"[F2P 1] Undercut at IB `229,000,000` (yours `229,500,000` | ⏱️ 44m). Chasing to `228,999,999` leaves only +2.0% (<4% floor) — **HOLD**."
-1798808911,2027-01-01 13:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,800` (yours `3,168` | ⏱️ 3m). ⚠️ Chasing to `2,799` drops below break-even `2,813` (-0.4%) — **HOLD**."
-1798808006,2027-01-01 12:53 UTC,HIGH_TICKET_DIP,Bandos armour set,P2P,"Bid 3,178,303 -> Fast 5,835,787 / Greedy 6,176,977 | Qty 2 | Net +5.08M (79.9%) | Vol 45/d | Reb 67%"
-1798808006,2027-01-01 12:53 UTC,ARB_ALERT,Anima Core body of Zamorak (⚡ INSTANT ARB),P2P,"Comps IB 5,433,473 (1x Dormant Anima Core body@IB `250k` / IS `186k` *(save 64k slow)* (Vol `306/d` · Lim `10` · `30.6x lim/d` · ⏱️ 25m) + 1x Crest of Zamorak@IB `5.18M` / IS `5.00M` *(save 178k slow)* (Vol `84/d` · Lim `10` · `8.4x lim/d` · ⏱️ 1.3h)) -> Finished Spread IS 7,125,102 / IB 7,955,997 | Qty 3 | Net +6.86M (42.1%) | Vol 31/d"
-1798808006,2027-01-01 12:53 UTC,ARB_ALERT,Alchemical hydrix → 10× Alchemical hydrix dust (⚠️ IRREVERSIBLE) (⚡ INSTANT ARB),P2P,"Comps IB 71,000,000 (1x Alchemical hydrix@IB `71.00M` / IS `70.88M` *(save 118k slow)* (Vol `110/d` · Lim `10` · `11.0x lim/d` · ⏱️ 42m)) -> Finished Spread IS 75,383,270 / IB 75,490,000 | Qty 4 | Net +8.96M (3.2%) | Vol 522/d"
-1798808006,2027-01-01 12:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 1] Undercut at IB `128,732,016` (yours `137,635,522` | ⏱️ 7m). Edit Sell → `128,732,015`"
-1798808006,2027-01-01 12:53 UTC,OFFER_UNDERCUT,Tower skipping ticket,P2P,"[Main 4] Undercut at IB `990,468` (yours `1,097,998` | ⏱️ 2m). Chasing to `990,467` leaves only +2.0% (<4% floor) — **HOLD**."
-1798808006,2027-01-01 12:53 UTC,OFFER_UNDERCUT,Glorious bar,P2P,"[Main 7] Undercut at IB `6,321,818` (yours `6,499,999` | ⏱️ 5m). Chasing to `6,321,817` leaves only +2.6% (<4% floor) — **HOLD**."
-1798808006,2027-01-01 12:53 UTC,OFFER_UNDERCUT,Green Santa hat,F2P,"[F2P 1] Undercut at IB `229,000,000` (yours `229,500,000` | ⏱️ 29m). Chasing to `228,999,999` leaves only +2.0% (<4% floor) — **HOLD**."
