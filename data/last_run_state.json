@@ -1,20 +1,16 @@
 {
   "version": "5.3.19",
-  "last_run_utc": "2027-01-01 20:38 UTC",
+  "last_run_utc": "2027-01-01 20:44 UTC",
   "roster_count": 247,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588657730082836595",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588659229416489154",
   "live_board_message_ids": [
-    "1588657723292000459",
-    "1588657725787873514",
-    "1588657728182558891",
-    "1588657730082836595"
+    "1588659222956998789",
+    "1588659225028993155",
+    "1588659227080007752",
+    "1588659229416489154"
   ],
   "top_price_sigs": {
-    "Anima Core legs of Zaros": {
-      "sig": "7499999:8545242",
-      "since": 1798835909
-    },
     "Dragon pickaxe": {
       "sig": "10890880:12548489",
       "since": 1798828489
@@ -26,6 +22,10 @@
     "Heart of the Warrior": {
       "sig": "12060003:16361929",
       "since": 1798835909
+    },
+    "Nightblood ring": {
+      "sig": "46809792:74240442",
+      "since": 1798836268
     },
     "Legatus's emberstaff": {
       "sig": "36292974:41215034",

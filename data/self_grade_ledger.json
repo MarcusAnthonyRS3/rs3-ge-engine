@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798828711,
+  "last_snap_ts": 1798836268,
   "pending": [
     {
       "id": "50163",
@@ -432,6 +432,285 @@
       "ts": 1798828711,
       "min_low": 36079781,
       "max_high": 43200138
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 692008,
+      "sell": 752072,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 473,
+      "sell": 559,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 978,
+      "sell": 1050,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 372374,
+      "sell": 465374,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6737",
+      "name": "Berserker ring",
+      "buy": 5051419,
+      "sell": 5462777,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54852",
+      "name": "Acadia frame",
+      "buy": 49299,
+      "sell": 67700,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58450",
+      "name": "Time rune",
+      "buy": 390,
+      "sell": 511,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 372350,
+      "sell": 403593,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 692008,
+      "sell": 752072,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 372374,
+      "sell": 465374,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55339",
+      "name": "Flesh rune",
+      "buy": 473,
+      "sell": 559,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6737",
+      "name": "Berserker ring",
+      "buy": 5051419,
+      "sell": 5462777,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "54852",
+      "name": "Acadia frame",
+      "buy": 49299,
+      "sell": 67700,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "58450",
+      "name": "Time rune",
+      "buy": 390,
+      "sell": 511,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "566",
+      "name": "Soul rune",
+      "buy": 978,
+      "sell": 1050,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52802",
+      "name": "Powder of protection",
+      "buy": 372350,
+      "sell": 403593,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "15259",
+      "name": "Dragon pickaxe",
+      "buy": 10890880,
+      "sell": 12548489,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "35769",
+      "name": "Scrimshaw of sacrifice (inactive)",
+      "buy": 10842321,
+      "sell": 12189868,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51461",
+      "name": "Heart of the Warrior",
+      "buy": 12060003,
+      "sell": 16361929,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63876",
+      "name": "Nightblood ring",
+      "buy": 46809792,
+      "sell": 74240442,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59917",
+      "name": "Legatus's emberstaff",
+      "buy": 36292974,
+      "sell": 41215034,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 542676,
+      "sell": 662613,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55482",
+      "name": "Soulbound lantern",
+      "buy": 423027661,
+      "sell": 456828157,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "44838",
+      "name": "Orikalkum bar",
+      "buy": 6375,
+      "sell": 7024,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51812",
+      "name": "Scripture of Jas",
+      "buy": 2518652,
+      "sell": 4991644,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "55496",
+      "name": "Foot wraps of the First Necromancer",
+      "buy": 35923492,
+      "sell": 39014076,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57519",
+      "name": "Runic attuner",
+      "buy": 28129992,
+      "sell": 33829855,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20151",
+      "name": "Pernix body",
+      "buy": 64468399,
+      "sell": 75894978,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "18832",
+      "name": "Frost dragon bones",
+      "buy": 16421,
+      "sell": 18142,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20155",
+      "name": "Pernix chaps",
+      "buy": 37885451,
+      "sell": 45612440,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 185716,
+      "sell": 366606,
+      "ts": 1798836268,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
