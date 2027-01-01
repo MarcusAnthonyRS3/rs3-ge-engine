@@ -1,20 +1,16 @@
 {
   "version": "5.3.7",
-  "last_run_utc": "2027-01-01 01:45 UTC",
+  "last_run_utc": "2027-01-01 01:49 UTC",
   "roster_count": 239,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588372479334944910",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588373711226933412",
   "live_board_message_ids": [
-    "1588372471864893573",
-    "1588372474184073247",
-    "1588372476730023979",
-    "1588372479334944910"
+    "1588373704327307430",
+    "1588373706592231627",
+    "1588373708953616517",
+    "1588373711226933412"
   ],
   "top_price_sigs": {
-    "Torva armour set (Pack)": {
-      "sig": "122980783:145806509",
-      "since": 1798767517
-    },
     "Catalyst aura token": {
       "sig": "55155212:69009367",
       "since": 1798762109
@@ -30,6 +26,10 @@
     "Ancient elven ritual shard": {
       "sig": "5029763:5741113",
       "since": 1798767517
+    },
+    "Grasping rune pouch": {
+      "sig": "53097105:57412261",
+      "since": 1798768195
     }
   }
 }
