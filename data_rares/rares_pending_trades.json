@@ -397,21 +397,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 20626869,
-    "created_ts": 1798815042,
-    "created_utc": "2027-01-01 14:50 UTC",
-    "entry_block_2h": "08-10",
-    "fill_buy_price": 20626869,
-    "fill_buy_ts": 1798871086,
-    "item_id": 59795,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Ensouled pumpkin mask (red)",
-    "status": "HOLDING",
-    "target_sell": 24999999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 31500004,
     "created_ts": 1798829548,
     "created_utc": "2027-01-01 18:52 UTC",
