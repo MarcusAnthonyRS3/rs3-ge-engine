@@ -1,36 +1,37 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 15:13 UTC",
-  "roster_count": 231,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588938377699397788",
+  "last_run_utc": "2027-01-02 15:23 UTC",
+  "roster_count": 233,
+  "urgent_dips": 1,
+  "live_board_message_id": "1588940857539567798",
   "live_board_message_ids": [
-    "1588938364487467106",
-    "1588938367108645077",
-    "1588938370829000705",
-    "1588938373232595026",
-    "1588938375790858454",
-    "1588938377699397788"
+    "1588940841756524548",
+    "1588940844143087679",
+    "1588940847154462775",
+    "1588940849658732595",
+    "1588940852166918248",
+    "1588940854905802913",
+    "1588940857539567798"
   ],
   "top_price_sigs": {
     "Malevolent helm": {
       "sig": "11050391:13742739",
       "since": 1798901613
     },
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
+      "sig": "3645:9890",
+      "since": 1798903409
+    },
     "Brooch of the gods": {
-      "sig": "71925735:75239702",
-      "since": 1798902512
+      "sig": "71805735:75239010",
+      "since": 1798903409
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "38550:66619",
-      "since": 1798902819
+      "sig": "36750:66619",
+      "since": 1798903409
     },
     "Divine charge (Elder energy)": {
       "sig": "38500:66619",
-      "since": 1798902512
-    },
-    "Scripture of Elidinis": {
-      "sig": "161985899:181763212",
       "since": 1798902512
     }
   }
