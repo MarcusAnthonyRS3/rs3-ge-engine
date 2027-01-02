@@ -503,20 +503,5 @@
     "status": "PENDING_BUY",
     "target_sell": 85999310,
     "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 195555556,
-    "created_ts": 1798849310,
-    "created_utc": "2027-01-02 00:21 UTC",
-    "entry_block_2h": "18-20",
-    "fill_buy_price": 195555556,
-    "fill_buy_ts": 1798852533,
-    "item_id": 54138,
-    "lane": "DYE_MOMENTUM",
-    "max_hold_h": 96.0,
-    "name": "Aurora dye",
-    "status": "HOLDING",
-    "target_sell": 202963617,
-    "tier": "DYE"
   }
 ]
