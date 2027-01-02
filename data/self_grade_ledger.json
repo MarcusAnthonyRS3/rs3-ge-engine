@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798882709,
+  "last_snap_ts": 1798889910,
   "pending": [
     {
       "id": "37037",
@@ -153,6 +153,60 @@
       "ts": 1798882709,
       "min_low": 5728,
       "max_high": 7914
+    },
+    {
+      "id": "57524",
+      "name": "Scripture of Elidinis",
+      "buy": 161985899,
+      "sell": 181763212,
+      "ts": 1798889910,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "43164",
+      "name": "Ancient scale",
+      "buy": 542676,
+      "sell": 723013,
+      "ts": 1798889910,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40928",
+      "name": "Robes of subjugation set",
+      "buy": 10630669,
+      "sell": 16528050,
+      "ts": 1798889910,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20147",
+      "name": "Pernix cowl",
+      "buy": 25499303,
+      "sell": 29896361,
+      "ts": 1798889910,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48345",
+      "name": "Dragon Slayer ability codex",
+      "buy": 55466863,
+      "sell": 68062494,
+      "ts": 1798889910,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52045",
+      "name": "Dark ice sliver",
+      "buy": 20175899,
+      "sell": 24474084,
+      "ts": 1798889910,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {

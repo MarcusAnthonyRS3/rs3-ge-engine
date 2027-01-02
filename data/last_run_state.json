@@ -1,17 +1,21 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 11:23 UTC",
+  "last_run_utc": "2027-01-02 11:38 UTC",
   "roster_count": 237,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588880481213218921",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588884226621706281",
   "live_board_message_ids": [
-    "1588880471465525370",
-    "1588880474045157488",
-    "1588880476502884436",
-    "1588880478981726391",
-    "1588880481213218921"
+    "1588884217507614801",
+    "1588884219478671407",
+    "1588884221961965569",
+    "1588884224340004916",
+    "1588884226621706281"
   ],
   "top_price_sigs": {
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
+      "sig": "3798:9890",
+      "since": 1798889910
+    },
     "Divine charge (Incandescent energy)": {
       "sig": "40125:66984",
       "since": 1798888131
@@ -22,10 +26,6 @@
     },
     "Scripture of Elidinis": {
       "sig": "161985899:181763212",
-      "since": 1798888874
-    },
-    "Grasping rune pouch (green)": {
-      "sig": "52142599:58409505",
       "since": 1798888874
     },
     "Ancient scale": {
