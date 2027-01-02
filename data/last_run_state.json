@@ -1,36 +1,36 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 07:23 UTC",
-  "roster_count": 242,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588820064159924377",
+  "last_run_utc": "2027-01-02 07:38 UTC",
+  "roster_count": 238,
+  "urgent_dips": 1,
+  "live_board_message_id": "1588823831987097621",
   "live_board_message_ids": [
-    "1588820055456481362",
-    "1588820057469755547",
-    "1588820059613044768",
-    "1588820062096072775",
-    "1588820064159924377"
+    "1588823820939042917",
+    "1588823824864911395",
+    "1588823826958131223",
+    "1588823829634097223",
+    "1588823831987097621"
   ],
   "top_price_sigs": {
-    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
-      "sig": "3798:9890",
-      "since": 1798873724
-    },
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:65043",
-      "since": 1798873096
-    },
-    "Anima Core body of Zaros": {
-      "sig": "7438088:8342156",
-      "since": 1798874611
+      "sig": "39450:65108",
+      "since": 1798875511
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:65043",
-      "since": 1798873096
+      "sig": "39000:65108",
+      "since": 1798875511
+    },
+    "Anima Core body of Sliske": {
+      "sig": "8138180:9899996",
+      "since": 1798875511
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
       "since": 1798867419
+    },
+    "Robes of subjugation set": {
+      "sig": "10630669:16458258",
+      "since": 1798875511
     }
   }
 }
