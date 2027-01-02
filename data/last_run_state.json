@@ -1,24 +1,24 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 05:38 UTC",
-  "roster_count": 250,
+  "last_run_utc": "2027-01-02 05:44 UTC",
+  "roster_count": 249,
   "urgent_dips": 2,
-  "live_board_message_id": "1588793617202413704",
+  "live_board_message_id": "1588795055479722044",
   "live_board_message_ids": [
-    "1588793608134332508",
-    "1588793610504241226",
-    "1588793613037342864",
-    "1588793614891483230",
-    "1588793617202413704"
+    "1588795045761388549",
+    "1588795048244543609",
+    "1588795050492690553",
+    "1588795052795371755",
+    "1588795055479722044"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:67219",
-      "since": 1798867419
+      "sig": "39450:65108",
+      "since": 1798868648
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:67219",
-      "since": 1798867419
+      "sig": "39000:65108",
+      "since": 1798868648
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
