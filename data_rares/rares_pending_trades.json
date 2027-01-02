@@ -96,18 +96,6 @@
     "created_ts": 1798615238,
     "created_utc": "2026-12-30 07:20 UTC",
     "item_id": 24431,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Fish mask",
-    "status": "PENDING_BUY",
-    "target_sell": 15444443,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 14000001,
-    "created_ts": 1798615238,
-    "created_utc": "2026-12-30 07:20 UTC",
-    "item_id": 24431,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "Fish mask",
@@ -569,5 +557,18 @@
     "status": "PENDING_BUY",
     "target_sell": 26777000,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 43265266,
+    "created_ts": 1798874453,
+    "created_utc": "2027-01-02 07:20 UTC",
+    "entry_block_2h": "00-02",
+    "item_id": 33294,
+    "lane": "RARE_DIP_SWING",
+    "max_hold_h": 336.0,
+    "name": "Barrows dye",
+    "status": "PENDING_BUY",
+    "target_sell": 45689527,
+    "tier": "DYE"
   }
 ]
