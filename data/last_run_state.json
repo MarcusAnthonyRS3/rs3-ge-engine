@@ -1,26 +1,26 @@
 {
   "version": "5.3.25",
-  "last_run_utc": "2027-01-02 16:20 UTC",
-  "roster_count": 234,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588955253779206168",
+  "last_run_utc": "2027-01-02 16:23 UTC",
+  "roster_count": 235,
+  "urgent_dips": 2,
+  "live_board_message_id": "1588956031785111595",
   "live_board_message_ids": [
-    "1588955240563085598",
-    "1588955243037851822",
-    "1588955244988203061",
-    "1588955247416578049",
-    "1588955249622777919",
-    "1588955251740909632",
-    "1588955253779206168"
+    "1588956018841362433",
+    "1588956020535857469",
+    "1588956022859370627",
+    "1588956025535594648",
+    "1588956027758313594",
+    "1588956029759000628",
+    "1588956031785111595"
   ],
   "top_price_sigs": {
+    "Brooch of the gods": {
+      "sig": "70849280:75239009",
+      "since": 1798907030
+    },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "3645:9890",
       "since": 1798903409
-    },
-    "Brooch of the gods": {
-      "sig": "71704840:75239009",
-      "since": 1798906135
     },
     "Divine charge (Incandescent energy)": {
       "sig": "39000:66619",
