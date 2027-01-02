@@ -52,20 +52,6 @@
     "tier": "DYE"
   },
   {
-    "bid": 1303333334,
-    "created_ts": 1798600840,
-    "created_utc": "2026-12-30 03:20 UTC",
-    "fill_buy_price": 1303333334,
-    "fill_buy_ts": 1798604289,
-    "item_id": 59823,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Soul dyed hallowe'en mask",
-    "status": "HOLDING",
-    "target_sell": 1387999999,
-    "tier": "MID_RARE"
-  },
-  {
     "bid": 26250251,
     "created_ts": 1798606235,
     "created_utc": "2026-12-30 04:50 UTC",
@@ -78,20 +64,6 @@
     "status": "HOLDING",
     "target_sell": 28555554,
     "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 44975232,
-    "created_ts": 1798612539,
-    "created_utc": "2026-12-30 06:35 UTC",
-    "fill_buy_price": 44975232,
-    "fill_buy_ts": 1798733248,
-    "item_id": 33294,
-    "lane": "RARE_DIP_SWING",
-    "max_hold_h": 336.0,
-    "name": "Barrows dye",
-    "status": "HOLDING",
-    "target_sell": 48000000,
-    "tier": "DYE"
   },
   {
     "bid": 45000001,
@@ -502,6 +474,19 @@
     "name": "Purple hallowe'en mask",
     "status": "PENDING_BUY",
     "target_sell": 85999310,
+    "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 45888001,
+    "created_ts": 1798863641,
+    "created_utc": "2027-01-02 04:20 UTC",
+    "entry_block_2h": "22-24",
+    "item_id": 55968,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Orange hallowe'en mask",
+    "status": "PENDING_BUY",
+    "target_sell": 48389147,
     "tier": "SEASONAL_RARE"
   }
 ]
