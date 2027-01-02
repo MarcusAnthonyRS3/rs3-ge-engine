@@ -122,18 +122,6 @@
     "created_ts": 1798617036,
     "created_utc": "2026-12-30 07:50 UTC",
     "item_id": 60016,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Yellow Santa hat",
-    "status": "PENDING_BUY",
-    "target_sell": 24744517,
-    "tier": "SEASONAL_RARE"
-  },
-  {
-    "bid": 21000001,
-    "created_ts": 1798617036,
-    "created_utc": "2026-12-30 07:50 UTC",
-    "item_id": 60016,
     "lane": "RARE_DIP_SWING",
     "max_hold_h": 336.0,
     "name": "Yellow Santa hat",
