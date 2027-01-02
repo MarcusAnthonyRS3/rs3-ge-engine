@@ -1,19 +1,6 @@
 {
   "items": [
     {
-      "ts": 1798876408,
-      "time_utc": "2027-01-02 07:53 UTC",
-      "id": 31189,
-      "name": "Celestial handwraps",
-      "init_is": 111666,
-      "init_ib": 940000,
-      "ratio": 8.42,
-      "daily_vol": 66,
-      "check_4h": "",
-      "check_12h": "",
-      "check_24h": ""
-    },
-    {
       "ts": 1798877306,
       "time_utc": "2027-01-02 08:08 UTC",
       "id": 31414,
@@ -1946,6 +1933,19 @@
       "init_ib": 105000,
       "ratio": 2.57,
       "daily_vol": 27,
+      "check_4h": "",
+      "check_12h": "",
+      "check_24h": ""
+    },
+    {
+      "ts": 1798883614,
+      "time_utc": "2027-01-02 09:53 UTC",
+      "id": 10812,
+      "name": "Split log",
+      "init_is": 1199,
+      "init_ib": 9999,
+      "ratio": 8.34,
+      "daily_vol": 23,
       "check_4h": "",
       "check_12h": "",
       "check_24h": ""

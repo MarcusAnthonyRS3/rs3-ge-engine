@@ -1,37 +1,37 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 09:43 UTC",
-  "roster_count": 231,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588855302051074113",
+  "last_run_utc": "2027-01-02 09:53 UTC",
+  "roster_count": 230,
+  "urgent_dips": 1,
+  "live_board_message_id": "1588857836144955504",
   "live_board_message_ids": [
-    "1588855287807352884",
-    "1588855292056043602",
-    "1588855294530818092",
-    "1588855296967708713",
-    "1588855299538948129",
-    "1588855302051074113"
+    "1588857823138422828",
+    "1588857826145738883",
+    "1588857828687220817",
+    "1588857831233294358",
+    "1588857833758138371",
+    "1588857836144955504"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:65835",
-      "since": 1798882709
+      "sig": "39450:66330",
+      "since": 1798883614
     },
     "Sirenic hauberk": {
       "sig": "3034335:4356000",
       "since": 1798883011
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:65835",
-      "since": 1798882709
+      "sig": "39000:66330",
+      "since": 1798883614
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
       "since": 1798878382
     },
-    "Frost dragon bones": {
-      "sig": "13568:18142",
-      "since": 1798880864
+    "Robes of subjugation set": {
+      "sig": "10630669:16458258",
+      "since": 1798883614
     }
   }
 }
