@@ -8557,13 +8557,14 @@
       "floor_dist": "",
       "est_net_gp": 13587282,
       "roi_pct": 8.28,
-      "min_low": 16421,
+      "min_low": 13555,
       "max_high": 18900,
-      "buy_hit": false,
+      "buy_hit": true,
       "sell_hit": false,
       "chk_6h": true,
       "buy_6h": 0,
-      "sell_6h": 0
+      "sell_6h": 0,
+      "buy_hit_h": 12.39
     },
     {
       "ts": 1798836268,
