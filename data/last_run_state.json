@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 00:38 UTC",
-  "roster_count": 246,
+  "last_run_utc": "2027-01-02 00:53 UTC",
+  "roster_count": 242,
   "urgent_dips": 1,
-  "live_board_message_id": "1588718142555684895",
+  "live_board_message_id": "1588721909015519255",
   "live_board_message_ids": [
-    "1588718132581634088",
-    "1588718134968451263",
-    "1588718137610604759",
-    "1588718140110540992",
-    "1588718142555684895"
+    "1588721899138064606",
+    "1588721901621092375",
+    "1588721904359973218",
+    "1588721906834739322",
+    "1588721909015519255"
   ],
   "top_price_sigs": {
     "Anima Core body of Seren": {
@@ -17,20 +17,20 @@
       "since": 1798849410
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "39000:65002",
-      "since": 1798850309
+      "sig": "39000:64944",
+      "since": 1798851209
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "14759106:17523076",
+      "since": 1798851209
     },
     "Large crate (classic components)": {
       "sig": "29140111:31666467",
       "since": 1798846281
     },
-    "Sirenic hauberk": {
-      "sig": "3042900:4356000",
-      "since": 1798850309
-    },
-    "Divine charge (Elder energy)": {
-      "sig": "38500:65002",
-      "since": 1798849687
+    "Anima Core body of Zamorak": {
+      "sig": "5658473:6385764",
+      "since": 1798851209
     }
   }
 }
