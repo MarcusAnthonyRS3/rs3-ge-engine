@@ -142,20 +142,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 1560000007,
-    "created_ts": 1798642240,
-    "created_utc": "2026-12-30 14:50 UTC",
-    "fill_buy_price": 1560000007,
-    "fill_buy_ts": 1798642561,
-    "item_id": 33625,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Christmas scythe",
-    "status": "HOLDING",
-    "target_sell": 1696999999,
-    "tier": "MID_RARE"
-  },
-  {
     "bid": 1516000070,
     "created_ts": 1798656639,
     "created_utc": "2026-12-30 18:50 UTC",
