@@ -1,34 +1,33 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 15:53 UTC",
+  "last_run_utc": "2027-01-02 16:08 UTC",
   "roster_count": 236,
   "urgent_dips": 1,
-  "live_board_message_id": "1588948429009326152",
+  "live_board_message_id": "1588952291950469313",
   "live_board_message_ids": [
-    "1588948413691592704",
-    "1588948415742480429",
-    "1588948418347147477",
-    "1588948420381384760",
-    "1588948423548215490",
-    "1588948426098479208",
-    "1588948429009326152"
+    "1588952279430725787",
+    "1588952281812963513",
+    "1588952284396785717",
+    "1588952287097917582",
+    "1588952289672962240",
+    "1588952291950469313"
   ],
   "top_price_sigs": {
-    "Malevolent helm": {
-      "sig": "11050391:13742739",
-      "since": 1798901613
-    },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "3645:9890",
       "since": 1798903409
     },
     "Brooch of the gods": {
-      "sig": "71680735:75239010",
-      "since": 1798904550
+      "sig": "71704840:75239009",
+      "since": 1798906135
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "38550:66619",
-      "since": 1798905213
+      "sig": "39000:66619",
+      "since": 1798906135
+    },
+    "Anima Core body of Seren": {
+      "sig": "9838180:13859008",
+      "since": 1798906135
     },
     "Divine charge (Elder energy)": {
       "sig": "38500:66619",
