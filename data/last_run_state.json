@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 07:44 UTC",
-  "roster_count": 243,
+  "last_run_utc": "2027-01-02 07:53 UTC",
+  "roster_count": 237,
   "urgent_dips": 2,
-  "live_board_message_id": "1588825318737580075",
+  "live_board_message_id": "1588827595909234790",
   "live_board_message_ids": [
-    "1588825309141270571",
-    "1588825311544614964",
-    "1588825313935364140",
-    "1588825316393095169",
-    "1588825318737580075"
+    "1588827586773917791",
+    "1588827589009739797",
+    "1588827591308218479",
+    "1588827593833062483",
+    "1588827595909234790"
   ],
   "top_price_sigs": {
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -17,12 +17,12 @@
       "since": 1798875865
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:65108",
-      "since": 1798875511
+      "sig": "39450:65107",
+      "since": 1798876408
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:65108",
-      "since": 1798875511
+      "sig": "39000:65107",
+      "since": 1798876408
     },
     "Anima Core body of Sliske": {
       "sig": "8138180:9899996",
