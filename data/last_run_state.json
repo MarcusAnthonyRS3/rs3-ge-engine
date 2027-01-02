@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 11:38 UTC",
-  "roster_count": 237,
+  "last_run_utc": "2027-01-02 11:53 UTC",
+  "roster_count": 239,
   "urgent_dips": 1,
-  "live_board_message_id": "1588884226621706281",
+  "live_board_message_id": "1588887999436030045",
   "live_board_message_ids": [
-    "1588884217507614801",
-    "1588884219478671407",
-    "1588884221961965569",
-    "1588884224340004916",
-    "1588884226621706281"
+    "1588887990061502476",
+    "1588887992267706521",
+    "1588887994356469979",
+    "1588887997103738891",
+    "1588887999436030045"
   ],
   "top_price_sigs": {
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -17,12 +17,12 @@
       "since": 1798889910
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "40125:66984",
-      "since": 1798888131
+      "sig": "40125:65108",
+      "since": 1798890809
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:66984",
-      "since": 1798886308
+      "sig": "39000:65108",
+      "since": 1798890809
     },
     "Scripture of Elidinis": {
       "sig": "161985899:181763212",
