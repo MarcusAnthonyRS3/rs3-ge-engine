@@ -64,20 +64,6 @@
     "tier": "SEASONAL_RARE"
   },
   {
-    "bid": 29322358,
-    "created_ts": 1798615238,
-    "created_utc": "2026-12-30 07:20 UTC",
-    "fill_buy_price": 29322358,
-    "fill_buy_ts": 1798625830,
-    "item_id": 60020,
-    "lane": "RARE_SPREAD_SCALP",
-    "max_hold_h": 72.0,
-    "name": "Blue Santa hat",
-    "status": "HOLDING",
-    "target_sell": 31999999,
-    "tier": "SEASONAL_RARE"
-  },
-  {
     "bid": 14000001,
     "created_ts": 1798615238,
     "created_utc": "2026-12-30 07:20 UTC",
