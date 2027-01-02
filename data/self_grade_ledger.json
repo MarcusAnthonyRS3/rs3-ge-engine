@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798874611,
+  "last_snap_ts": 1798882709,
   "pending": [
     {
       "id": "6764",
@@ -198,6 +198,96 @@
       "ts": 1798874611,
       "min_low": 28693257,
       "max_high": 33696005
+    },
+    {
+      "id": "29857",
+      "name": "Sirenic hauberk",
+      "buy": 2995107,
+      "sell": 4356000,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53448",
+      "name": "Greater Sunshine ability codex",
+      "buy": 69617685,
+      "sell": 76663597,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "18832",
+      "name": "Frost dragon bones",
+      "buy": 13568,
+      "sell": 18142,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40928",
+      "name": "Robes of subjugation set",
+      "buy": 10630669,
+      "sell": 16458258,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52224",
+      "name": "Grasping rune pouch (green)",
+      "buy": 51831199,
+      "sell": 58409010,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59114",
+      "name": "Masterwork magic robe top",
+      "buy": 173626593,
+      "sell": 187894646,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20147",
+      "name": "Pernix cowl",
+      "buy": 25499303,
+      "sell": 29758468,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52115",
+      "name": "Scripture of Wen",
+      "buy": 9630391,
+      "sell": 11325530,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52045",
+      "name": "Dark ice sliver",
+      "buy": 20175899,
+      "sell": 24462029,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "49480",
+      "name": "Vulcanised rubber",
+      "buy": 4563,
+      "sell": 6891,
+      "ts": 1798882709,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
