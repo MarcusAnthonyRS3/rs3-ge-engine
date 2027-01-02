@@ -1,36 +1,36 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 01:31 UTC",
+  "last_run_utc": "2027-01-02 01:38 UTC",
   "roster_count": 248,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588731373261168864",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588733237163982882",
   "live_board_message_ids": [
-    "1588731362947629098",
-    "1588731365283598408",
-    "1588731367473160386",
-    "1588731370665017526",
-    "1588731373261168864"
+    "1588733227470688348",
+    "1588733229941133417",
+    "1588733232764162100",
+    "1588733234676764786",
+    "1588733237163982882"
   ],
   "top_price_sigs": {
+    "Anima Core legs of Zaros": {
+      "sig": "7549908:8545242",
+      "since": 1798853910
+    },
     "Anima Core body of Seren": {
       "sig": "9006888:11875050",
       "since": 1798849410
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "39225:64656",
-      "since": 1798853012
+      "sig": "39225:65002",
+      "since": 1798853910
+    },
+    "Large crate (classic components)": {
+      "sig": "29140111:31666467",
+      "since": 1798853910
     },
     "Robes of subjugation set (Pack)": {
       "sig": "15154279:17523076",
       "since": 1798853465
-    },
-    "Sirenic hauberk": {
-      "sig": "3057900:4051910",
-      "since": 1798851735
-    },
-    "Ring of stone": {
-      "sig": "1154798:1742697",
-      "since": 1798853012
     }
   }
 }
