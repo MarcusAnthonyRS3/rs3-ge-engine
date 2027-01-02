@@ -3,18 +3,18 @@
   "last_run_utc": "2027-01-02 05:23 UTC",
   "roster_count": 250,
   "urgent_dips": 3,
-  "live_board_message_id": "1588789780060311604",
+  "live_board_message_id": "1588789907478814833",
   "live_board_message_ids": [
-    "1588789770459553935",
-    "1588789772799975706",
-    "1588789775081414688",
-    "1588789777296134187",
-    "1588789780060311604"
+    "1588789897857339465",
+    "1588789900222660740",
+    "1588789902860882023",
+    "1588789905151238326",
+    "1588789907478814833"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
       "sig": "39450:67219",
-      "since": 1798867389
+      "since": 1798867419
     },
     "Anima Core body of Zaros": {
       "sig": "7531180:8504099",
@@ -22,15 +22,15 @@
     },
     "Divine charge (Elder energy)": {
       "sig": "39000:67219",
-      "since": 1798867389
+      "since": 1798867419
     },
     "Spirit weed potion (unfinished)": {
       "sig": "2202:3301",
-      "since": 1798867389
+      "since": 1798867419
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
-      "since": 1798867389
+      "since": 1798867419
     }
   }
 }

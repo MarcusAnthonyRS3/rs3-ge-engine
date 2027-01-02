@@ -1,13 +1,13 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
-1798867389,2027-01-02 05:23 UTC,HIGH_TICKET_DIP,Greater Sunshine ability codex,P2P,"Bid 69,617,685 -> Fast 76,663,597 / Greedy 81,312,500 | Qty 2 | Net +11.03M (7.9%) | Vol 21/d | Reb 67%"
-1798867389,2027-01-02 05:23 UTC,HIGH_TICKET_DIP,Armadylean yellow,P2P,"Bid 6,277 -> Fast 7,774 / Greedy 8,061 | Qty 4998 | Net +6.71M (21.4%) | Vol 86.9k/d | Reb 91%"
-1798867389,2027-01-02 05:23 UTC,HIGH_TICKET_DIP,Spirit weed potion (unfinished),P2P,"Bid 2,202 -> Fast 3,301 / Greedy 3,301 | Qty 7848 | Net +8.11M (46.9%) | Vol 105.2k/d | Reb 100%"
-1798867389,2027-01-02 05:23 UTC,OFFER_UNDERCUT,Vampyrism gloves,P2P,"[Main 1] Undercut at IB `11,416,168` (yours `13,649,000` | ⏱️ 23m). Edit Sell → `11,416,167` | New Net **1.43M** (+6.8%)"
-1798867389,2027-01-02 05:23 UTC,OFFER_UNDERCUT,Anima core body of Zamorak,P2P,"[Main 2] Undercut at IB `6,450,267` (yours `7,949,000` | ⏱️ 11m). Edit Sell → `6,450,266` | New Net **2.06M** (+12.2%)"
-1798867389,2027-01-02 05:23 UTC,OFFER_OUTBID,Scripture of Elidinis,P2P,"[Main 6] Outbid at IS `167,777,777` (yours `166,500,001` | ⏱️ 13m). Edit Buy → `167,777,778` | Est Net **64.89M** (+7.7% vs IB `184,444,000`)"
-1798867389,2027-01-02 05:23 UTC,OFFER_OUTBID,Incandescent energy,P2P,[Main 7] Outbid at IS `160` (yours `159` | ⏱️ 2m). ⚠️ Chasing to `161` leaves only -1.2% (<4% floor) — **HOLD / CANCEL**.
-1798867389,2027-01-02 05:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,256` (yours `2,799` | ⏱️ 1m). ⚠️ Chasing to `2,255` drops below break-even `2,813` (-19.8%) — **HOLD**."
-1798867389,2027-01-02 05:23 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-45.6% below your 2,756 cost | Live IS 1,500 / IB 2,256 | Vol 140.5k/d) — hold or cut losses?"
+1798867419,2027-01-02 05:23 UTC,HIGH_TICKET_DIP,Greater Sunshine ability codex,P2P,"Bid 69,617,685 -> Fast 76,663,597 / Greedy 81,312,500 | Qty 2 | Net +11.03M (7.9%) | Vol 21/d | Reb 67%"
+1798867419,2027-01-02 05:23 UTC,HIGH_TICKET_DIP,Armadylean yellow,P2P,"Bid 6,277 -> Fast 7,774 / Greedy 8,061 | Qty 4998 | Net +6.71M (21.4%) | Vol 86.9k/d | Reb 91%"
+1798867419,2027-01-02 05:23 UTC,HIGH_TICKET_DIP,Spirit weed potion (unfinished),P2P,"Bid 2,202 -> Fast 3,301 / Greedy 3,301 | Qty 7848 | Net +8.11M (46.9%) | Vol 105.2k/d | Reb 100%"
+1798867419,2027-01-02 05:23 UTC,OFFER_UNDERCUT,Vampyrism gloves,P2P,"[Main 1] Undercut at IB `11,416,168` (yours `13,649,000` | ⏱️ 23m). Edit Sell → `11,416,167` | New Net **1.43M** (+6.8%)"
+1798867419,2027-01-02 05:23 UTC,OFFER_UNDERCUT,Anima core body of Zamorak,P2P,"[Main 2] Undercut at IB `6,450,267` (yours `7,949,000` | ⏱️ 12m). Edit Sell → `6,450,266` | New Net **2.06M** (+12.2%)"
+1798867419,2027-01-02 05:23 UTC,OFFER_OUTBID,Scripture of Elidinis,P2P,"[Main 6] Outbid at IS `167,777,777` (yours `166,500,001` | ⏱️ 13m). Edit Buy → `167,777,778` | Est Net **64.89M** (+7.7% vs IB `184,444,000`)"
+1798867419,2027-01-02 05:23 UTC,OFFER_OUTBID,Incandescent energy,P2P,[Main 7] Outbid at IS `160` (yours `159` | ⏱️ 3m). ⚠️ Chasing to `161` leaves only -1.2% (<4% floor) — **HOLD / CANCEL**.
+1798867419,2027-01-02 05:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,256` (yours `2,799` | ⏱️ 2m). ⚠️ Chasing to `2,255` drops below break-even `2,813` (-19.8%) — **HOLD**."
+1798867419,2027-01-02 05:23 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-45.6% below your 2,756 cost | Live IS 1,500 / IB 2,256 | Vol 140.5k/d) — hold or cut losses?"
 1798866739,2027-01-02 05:12 UTC,FLASH_DUMP,Spirit weed potion (unfinished),P2P,"Dropped -47.6% vs 1h avg | Est Exit 4,610 (IB 5,000) | Low 2,200 (1h avg 4,200) | Est +4.63M (~1,999 fill of 9,998 lim) | Vol 105.2k/d"
 1798866734,2027-01-02 05:12 UTC,OFFER_UNDERCUT,Vampyrism gloves,P2P,"[Main 1] Undercut at IB `11,416,168` (yours `13,649,000` | ⏱️ 12m). Edit Sell → `11,416,167` | New Net **1.43M** (+6.8%)"
 1798866734,2027-01-02 05:12 UTC,OFFER_UNDERCUT,Anima core body of Zamorak,P2P,"[Main 2] Undercut at IB `6,450,267` (yours `7,949,000` | ⏱️ 1.2h). Edit Sell → `6,450,266` | New Net **2.06M** (+12.2%)"
