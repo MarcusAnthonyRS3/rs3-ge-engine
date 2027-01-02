@@ -1,36 +1,36 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 05:23 UTC",
+  "last_run_utc": "2027-01-02 05:38 UTC",
   "roster_count": 250,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588789907478814833",
+  "urgent_dips": 2,
+  "live_board_message_id": "1588793617202413704",
   "live_board_message_ids": [
-    "1588789897857339465",
-    "1588789900222660740",
-    "1588789902860882023",
-    "1588789905151238326",
-    "1588789907478814833"
+    "1588793608134332508",
+    "1588793610504241226",
+    "1588793613037342864",
+    "1588793614891483230",
+    "1588793617202413704"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
       "sig": "39450:67219",
       "since": 1798867419
     },
-    "Anima Core body of Zaros": {
-      "sig": "7531180:8504099",
-      "since": 1798866734
-    },
     "Divine charge (Elder energy)": {
       "sig": "39000:67219",
-      "since": 1798867419
-    },
-    "Spirit weed potion (unfinished)": {
-      "sig": "2202:3301",
       "since": 1798867419
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
       "since": 1798867419
+    },
+    "Armadylean yellow": {
+      "sig": "6276:7774",
+      "since": 1798868307
+    },
+    "Zamorak mjolnir": {
+      "sig": "187736:388545",
+      "since": 1798868307
     }
   }
 }
