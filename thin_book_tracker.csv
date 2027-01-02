@@ -1,4 +1,6 @@
 Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,Check_24h
+2027-01-02 06:08 UTC,Cracked smithing urn (no rune),750,19999,26.67x,77,,,
+2027-01-02 06:08 UTC,Phoenix quill,74078,1000000,13.50x,216,,,
 2027-01-02 06:03 UTC,Fallfaced ewe (unchecked),40843,104000,2.55x,20,,,
 2027-01-02 06:03 UTC,Orikalkum pickaxe,32673,99581,3.05x,50,,,
 2027-01-02 06:03 UTC,Bone blowpipe,850000,10000000,11.76x,21,,,
@@ -147,5 +149,3 @@ Detected_UTC,Item_Name,Init_IS,Init_IB,IB_IS_Ratio,Daily_Vol,Check_4h,Check_12h,
 2027-01-02 05:12 UTC,Prayer renewal flask (6),45670,105915,2.32x,1944,,,
 2027-01-02 05:12 UTC,Perfect juju woodcutting flask (6),25000,148366,5.93x,208,,,
 2027-01-02 05:12 UTC,Weapon poison flask (6),13980,205000,14.66x,64,,,
-2027-01-02 05:12 UTC,Stranger plant pouch,2400,50000,20.83x,5491,,,
-2027-01-02 05:12 UTC,Black spear,39901,666666,16.71x,66,,,
