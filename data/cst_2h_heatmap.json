@@ -11,9 +11,9 @@
       "avg_sim_gp_slot_hr": 10263433.0
     },
     "02-04": {
-      "samples": 12,
-      "avg_fresh_15m": 1182.9,
-      "avg_h1_vol": 20862866.0,
+      "samples": 13,
+      "avg_fresh_15m": 1186.1,
+      "avg_h1_vol": 21008630.0,
       "outcome_signals": 24,
       "buy_6h_pct": 62.5,
       "sell_24h_pct": 95.8,
@@ -94,11 +94,11 @@
       "samples": 22,
       "avg_fresh_15m": 1604.0,
       "avg_h1_vol": 29688695.0,
-      "outcome_signals": 9,
-      "buy_6h_pct": 77.8,
+      "outcome_signals": 10,
+      "buy_6h_pct": 80.0,
       "sell_24h_pct": 100.0,
       "sell_48h_pct": 100.0,
-      "avg_sim_gp_slot_hr": 8439899.0
+      "avg_sim_gp_slot_hr": 7778684.0
     },
     "20-22": {
       "samples": 15,
@@ -121,10 +121,10 @@
       "avg_sim_gp_slot_hr": 7982774.0
     }
   },
-  "updated_utc": "2027-01-02 07:53 UTC",
-  "current_block_2h_cst": "00-02",
-  "current_window_badge": "\u2696\ufe0f NORMAL WINDOW",
-  "current_activity_mult": 0.9,
+  "updated_utc": "2027-01-02 08:08 UTC",
+  "current_block_2h_cst": "02-04",
+  "current_window_badge": "\ud83c\udf19 SLOW WINDOW",
+  "current_activity_mult": 0.79,
   "peak_blocks_cst": [
     "16-18",
     "14-16",
