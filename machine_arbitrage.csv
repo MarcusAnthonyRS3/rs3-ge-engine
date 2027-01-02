@@ -1,14 +1,14 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),Third Age iron,Hist(9.0M)+Clas(29.1M)+Chg(18k),2301,635.4,3659904,25619328,92776320,ChgDrain ~100gp/ea | Very liquid Arch material triple-dip
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),Imperial steel,Hist(9.0M)+Clas(29.1M)+Chg(18k),2401,535.4,3083904,21587328,96808320,ChgDrain ~100gp/ea | Liquid Arch material triple-dip
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),White marble,Hist(9.0M)+Clas(29.1M)+Chg(18k),2734,521.6,3004416,21030912,110234880,ChgDrain ~100gp/ea | High Simple + Historic/Classic triple-dip
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),White oak,Hist(9.0M)+Clas(29.1M)+Chg(18k),2407,484.8,2792448,19547136,97050240,ChgDrain ~100gp/ea | Arch triple-dip + bonus Living comps
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),Ancient vis,Hist(9.0M)+Clas(29.1M)+Chg(18k),2462,429.8,2475648,17329536,99267840,ChgDrain ~100gp/ea | Arch triple-dip candidate
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),Soapstone,Hist(9.0M)+Clas(29.1M)+Chg(18k),2863,392.6,2261376,15829632,115436160,ChgDrain ~100gp/ea | Arch triple-dip (verify 0% junk in-game)
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),Samite silk,Hist(9.0M)+Clas(29.1M)+Chg(18k),2249,279.0,1607040,11249280,90679680,ChgDrain ~100gp/ea | Self-funds Padded parts for Large crates
-2027-01-02 00:28 UTC,4x Auto Disassembler mk. II (240/hr),Orthenglass,Hist(9.0M)+Clas(29.1M)+Chg(18k),2622,269.8,1554048,10878336,105719040,ChgDrain ~100gp/ea | Arch triple-dip candidate
-2027-01-02 00:28 UTC,Ref: 1x Alchemiser mk. II (25/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1073025,6474,3884400,27190800,4506705000,1 Lim (100) | 1h Vol 209
-2027-01-02 00:28 UTC,Ref: 1x Alchemiser mk. II (25/hr),Splitbark body,"High Alch (27,000, 0% tax)",20209,6290,3774000,26418000,84877800,1 Lim (100) | 1h Vol 400
-2027-01-02 00:28 UTC,Ref: 1x Alchemiser mk. II (25/hr),Dragon helm,"High Alch (60,000, 0% tax)",53510,5989,3593400,25153800,224742000,1 Lim (100) | 1h Vol 581
-2027-01-02 00:28 UTC,Ref: 1x Alchemiser mk. II (25/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118876,5623,3373800,23616600,499279200,"1 Lim (25,000) | 1h Vol 27"
-2027-01-02 00:28 UTC,Ref: 1x Alchemiser mk. II (25/hr),Undead dragonhide body,"High Alch (14,952, 0% tax)",9000,5451,3270600,22894200,37800000,1 Lim (100) | 1h Vol 193
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),Third Age iron,Hist(9.0M)+Clas(29.1M)+Chg(17k),2301,583.3,3359808,23518656,92776320,ChgDrain ~100gp/ea | Very liquid Arch material triple-dip
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),Imperial steel,Hist(9.0M)+Clas(29.1M)+Chg(17k),2401,483.3,2783808,19486656,96808320,ChgDrain ~100gp/ea | Liquid Arch material triple-dip
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),White marble,Hist(9.0M)+Clas(29.1M)+Chg(17k),2734,469.5,2704320,18930240,110234880,ChgDrain ~100gp/ea | High Simple + Historic/Classic triple-dip
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),White oak,Hist(9.0M)+Clas(29.1M)+Chg(17k),2407,435.6,2509056,17563392,97050240,ChgDrain ~100gp/ea | Arch triple-dip + bonus Living comps
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),Ancient vis,Hist(9.0M)+Clas(29.1M)+Chg(17k),2462,380.6,2192256,15345792,99267840,ChgDrain ~100gp/ea | Arch triple-dip candidate
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),Soapstone,Hist(9.0M)+Clas(29.1M)+Chg(17k),2863,340.5,1961280,13728960,115436160,ChgDrain ~100gp/ea | Arch triple-dip (verify 0% junk in-game)
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),Samite silk,Hist(9.0M)+Clas(29.1M)+Chg(17k),2249,232.7,1340352,9382464,90679680,ChgDrain ~100gp/ea | Self-funds Padded parts for Large crates
+2027-01-02 00:38 UTC,4x Auto Disassembler mk. II (240/hr),Orthenglass,Hist(9.0M)+Clas(29.1M)+Chg(17k),2622,220.6,1270656,8894592,105719040,ChgDrain ~100gp/ea | Arch triple-dip candidate
+2027-01-02 00:38 UTC,Ref: 1x Alchemiser mk. II (25/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1070000,9499,5699400,39895800,4494000000,1 Lim (100) | 1h Vol 209
+2027-01-02 00:38 UTC,Ref: 1x Alchemiser mk. II (25/hr),Splitbark body,"High Alch (27,000, 0% tax)",20209,6290,3774000,26418000,84877800,1 Lim (100) | 1h Vol 400
+2027-01-02 00:38 UTC,Ref: 1x Alchemiser mk. II (25/hr),Dragon helm,"High Alch (60,000, 0% tax)",53510,5989,3593400,25153800,224742000,1 Lim (100) | 1h Vol 581
+2027-01-02 00:38 UTC,Ref: 1x Alchemiser mk. II (25/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118876,5623,3373800,23616600,499279200,"1 Lim (25,000) | 1h Vol 27"
+2027-01-02 00:38 UTC,Ref: 1x Alchemiser mk. II (25/hr),Undead dragonhide body,"High Alch (14,952, 0% tax)",9000,5451,3270600,22894200,37800000,1 Lim (100) | 1h Vol 193

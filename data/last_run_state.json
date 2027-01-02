@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 00:28 UTC",
-  "roster_count": 240,
+  "last_run_utc": "2027-01-02 00:38 UTC",
+  "roster_count": 246,
   "urgent_dips": 1,
-  "live_board_message_id": "1588715517986734203",
+  "live_board_message_id": "1588718142555684895",
   "live_board_message_ids": [
-    "1588715509128372376",
-    "1588715511091437632",
-    "1588715513717063802",
-    "1588715515772145788",
-    "1588715517986734203"
+    "1588718132581634088",
+    "1588718134968451263",
+    "1588718137610604759",
+    "1588718140110540992",
+    "1588718142555684895"
   ],
   "top_price_sigs": {
     "Anima Core body of Seren": {
@@ -17,20 +17,20 @@
       "since": 1798849410
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "38775:65002",
-      "since": 1798849687
+      "sig": "39000:65002",
+      "since": 1798850309
     },
     "Large crate (classic components)": {
       "sig": "29140111:31666467",
       "since": 1798846281
     },
+    "Sirenic hauberk": {
+      "sig": "3042900:4356000",
+      "since": 1798850309
+    },
     "Divine charge (Elder energy)": {
       "sig": "38500:65002",
       "since": 1798849687
-    },
-    "Scrimshaw of sacrifice (inactive)": {
-      "sig": "10842321:12245430",
-      "since": 1798849410
     }
   }
 }
