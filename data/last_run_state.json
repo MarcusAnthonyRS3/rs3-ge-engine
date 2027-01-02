@@ -1,25 +1,27 @@
 {
   "version": "5.3.21",
-  "last_run_utc": "2027-01-02 00:08 UTC",
-  "roster_count": 234,
-  "urgent_dips": 3,
-  "live_board_message_id": "1588710594058395785",
+  "last_run_utc": "2027-01-02 00:23 UTC",
+  "roster_count": 241,
+  "urgent_dips": 2,
+  "live_board_message_id": "1588714363274010799",
   "live_board_message_ids": [
-    "1588710582209486969",
-    "1588710585111945348",
-    "1588710587213422693",
-    "1588710589398524026",
-    "1588710591629885541",
-    "1588710594058395785"
+    "1588714356445810722",
+    "1588714358588964909",
+    "1588714361067802675",
+    "1588714363274010799"
   ],
   "top_price_sigs": {
     "Anima Core body of Seren": {
-      "sig": "8956888:11875050",
-      "since": 1798848511
+      "sig": "9006888:11875050",
+      "since": 1798849410
     },
     "Large crate (classic components)": {
       "sig": "29140111:31666467",
       "since": 1798846281
+    },
+    "Scrimshaw of sacrifice (inactive)": {
+      "sig": "10842321:12245430",
+      "since": 1798849410
     },
     "Scripture of Elidinis": {
       "sig": "161925599:182124855",
@@ -28,10 +30,6 @@
     "Nightblood ring": {
       "sig": "46809792:74240442",
       "since": 1798847746
-    },
-    "Legatus's emberstaff": {
-      "sig": "36292974:41215034",
-      "since": 1798848511
     }
   }
 }

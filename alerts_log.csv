@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798849410,2027-01-02 00:23 UTC,HIGH_TICKET_DIP,Large crate (classic components),P2P,"Bid 29,140,111 -> Fast 31,666,467 / Greedy 32,224,323 | Qty 7 | Net +13.25M (6.5%) | Vol 49/d | Reb 100%"
+1798849410,2027-01-02 00:23 UTC,ARB_ALERT,Anima Core body of Seren (⚡ INSTANT ARB),P2P,"Comps IB 9,006,888 (1x Dormant Anima Core body@IB `250k` / IS `150k` *(save 100k slow)* (Vol `155/d` · Lim `10` · `15.5x lim/d` · ⏱️ 6m) + 1x Crest of Seren@IB `8.76M` / IS `8.19M` *(save 572k slow)* (Vol `93/d` · Lim `10` · `9.3x lim/d` · ⏱️ 7m)) -> Finished Spread IS 14,047,841 / IB 11,995,000 ⚠️inv | Qty 2 | Net +5.26M (29.2%) | Vol 21/d"
+1798849410,2027-01-02 00:23 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 3] Undercut at IB `8,599,989` (yours `8,631,557` | ⏱️ 5m). Edit Sell → `8,599,988` | New Net **9.28M** (+12.4%)"
+1798849410,2027-01-02 00:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,679` (yours `2,820` | ⏱️ 3m). ⚠️ Chasing to `2,678` drops below break-even `2,813` (-4.8%) — **HOLD**."
+1798849410,2027-01-02 00:23 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,679 | Vol 140.5k/d) — hold or cut losses?"
 1798848511,2027-01-02 00:08 UTC,HIGH_TICKET_DIP,Large crate (classic components),P2P,"Bid 29,140,111 -> Fast 31,666,467 / Greedy 32,224,323 | Qty 7 | Net +13.25M (6.5%) | Vol 49/d | Reb 100%"
 1798848511,2027-01-02 00:08 UTC,ARB_ALERT,Anima Core body of Seren (⚡ INSTANT ARB),P2P,"Comps IB 8,956,888 (1x Dormant Anima Core body@IB `200k` / IS `150k` *(save 50k slow)* (Vol `155/d` · Lim `10` · `15.5x lim/d` · ⏱️ 3m) + 1x Crest of Seren@IB `8.76M` / IS `8.19M` *(save 572k slow)* (Vol `93/d` · Lim `10` · `9.3x lim/d` · ⏱️ 22m)) -> Finished Spread IS 12,135,055 / IB 11,995,000 ⚠️inv | Qty 2 | Net +5.36M (29.9%) | Vol 21/d"
 1798848511,2027-01-02 00:08 UTC,ARB_ALERT,Anima Core body of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,449,999 (1x Dormant Anima Core body@IB `200k` / IS `150k` *(save 50k slow)* (Vol `155/d` · Lim `10` · `15.5x lim/d` · ⏱️ 3m) + 1x Crest of Zaros@IB `7.25M` / IS `7.21M` *(save 45k slow)* (Vol `228/d` · Lim `10` · `22.8x lim/d` · ⏱️ 4m)) -> Finished Spread IS 7,800,000 / IB 8,700,000 | Qty 10 | Net +9.91M (13.3%) | Vol 121/d"
@@ -94,8 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798837710,2027-01-01 21:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 2] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,999`"
 1798837710,2027-01-01 21:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 5] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,999`"
 1798837710,2027-01-01 21:08 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 7] Undercut at IB `141,000,000` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `140,999,999`"
-1798837710,2027-01-01 21:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 2m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
-1798837710,2027-01-01 21:08 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,821 | Vol 109.6k/d) — hold or cut losses?"
-1798836813,2027-01-01 20:53 UTC,FLASH_DUMP,Extra fine sand,P2P,"Dropped -84.9% vs 1h avg | Est Exit 1,991 (IB 1,999) | Low 300 (1h avg 1,986) | Est +3.30M (~1,999 fill of 9,998 lim) | Vol 410.3k/d"
-1798836813,2027-01-01 20:53 UTC,FLASH_DUMP,Primal bolts (unf),P2P,"Dropped -84.8% vs 1h avg | Est Exit 630 (IB 630) | Low 101 (1h avg 664) | Est +4.72M (~9,127 fill of 99,998 lim) | Vol 1,350/d"
-1798836809,2027-01-01 20:53 UTC,OFFER_UNDERCUT,Bond,F2P,"[Main 1] Undercut at IB `135,168,616` (yours `143,000,000` | ⏱️ 1m). Edit Sell → `135,168,615`"
