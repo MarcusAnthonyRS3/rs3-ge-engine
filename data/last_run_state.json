@@ -1,23 +1,18 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 12:53 UTC",
-  "roster_count": 230,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588903125983568064",
+  "last_run_utc": "2027-01-02 13:08 UTC",
+  "roster_count": 236,
+  "urgent_dips": 1,
+  "live_board_message_id": "1588906920301830165",
   "live_board_message_ids": [
-    "1588903111387250791",
-    "1588903113740394588",
-    "1588903116018028728",
-    "1588903118807240775",
-    "1588903121072160779",
-    "1588903123559260232",
-    "1588903125983568064"
+    "1588906907383632016",
+    "1588906909921058850",
+    "1588906912676716656",
+    "1588906914996293714",
+    "1588906917399371842",
+    "1588906920301830165"
   ],
   "top_price_sigs": {
-    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
-      "sig": "3798:9890",
-      "since": 1798889910
-    },
     "Starbloom robes set + 5 (Pack)": {
       "sig": "13911058:16785450",
       "since": 1798894412
@@ -29,6 +24,10 @@
     "Sirenic chaps": {
       "sig": "2022890:2970000",
       "since": 1798892700
+    },
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
+      "sig": "3798:9890",
+      "since": 1798889910
     },
     "Divine charge (Elder energy)": {
       "sig": "39000:66984",
