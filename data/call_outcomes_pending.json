@@ -11917,8 +11917,8 @@
       "floor_dist": "",
       "est_net_gp": 31860160,
       "roi_pct": 5.81,
-      "min_low": 274111000,
-      "max_high": 289867667,
+      "min_low": 271234653,
+      "max_high": 289999994,
       "buy_hit": true,
       "sell_hit": false,
       "buy_hit_h": 0.15

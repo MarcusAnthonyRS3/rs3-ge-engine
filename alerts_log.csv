@@ -1,4 +1,7 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798853012,2027-01-02 01:23 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 4] Undercut at IB `1,649,000` (yours `1,689,999` | ⏱️ 5m). Edit Sell → `1,648,999` | New Net **10.78M** (+54.1%)"
+1798853012,2027-01-02 01:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,679` (yours `2,820` | ⏱️ 4m). ⚠️ Chasing to `2,678` drops below break-even `2,813` (-4.8%) — **HOLD**."
+1798853012,2027-01-02 01:23 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,679 | Vol 140.5k/d) — hold or cut losses?"
 1798852115,2027-01-02 01:08 UTC,HIGH_TICKET_DIP,Large crate (classic components),P2P,"Bid 29,140,111 -> Fast 31,666,467 / Greedy 32,224,323 | Qty 7 | Net +13.25M (6.5%) | Vol 49/d | Reb 100%"
 1798852119,2027-01-02 01:08 UTC,FLASH_DUMP,Felt,P2P,"Dropped -57.0% vs 1h avg | Est Exit 8,913 (IB 9,450) | Low 2,557 (1h avg 5,942) | Est +6.17M (~999 fill of 4,998 lim) | Vol 43.6k/d"
 1798852115,2027-01-02 01:08 UTC,OFFER_UNDERCUT,Anima core legs of Zaros,P2P,"[Main 3] Undercut at IB `8,599,989` (yours `8,631,557` | ⏱️ 11m). Edit Sell → `8,599,988` | New Net **9.28M** (+12.4%)"
@@ -96,6 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798842210,2027-01-01 22:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 2m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
 1798841309,2027-01-01 22:08 UTC,HIGH_TICKET_DIP,Magic frame,P2P,"Bid 29,042 -> Fast 33,221 / Greedy 36,012 | Qty 4089 | Net +14.37M (12.1%) | Vol 27.3k/d | Reb 100%"
 1798841309,2027-01-01 22:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 5m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
-1798840609,2027-01-01 21:56 UTC,HIGH_TICKET_DIP,Dragon pickaxe,P2P,"Bid 11,375,788 -> Fast 12,548,489 / Greedy 13,636,616 | Qty 8 | Net +7.37M (8.1%) | Vol 95/d | Reb 100%"
-1798840609,2027-01-01 21:56 UTC,ARB_ALERT,Anima Core legs of Zamorak (⚡ INSTANT ARB),P2P,"Comps IB 5,450,002 (1x Dormant Anima Core legs@IB `250k` / IS `154k` *(save 96k slow)* (Vol `218/d` · Lim `10` · `21.8x lim/d` · ⏱️ 14m) + 1x Crest of Zamorak@IB `5.20M` / IS `5.20M` *(save 0 slow)* (Vol `84/d` · Lim `10` · `8.4x lim/d` · ⏱️ 1.2h)) -> Finished Spread IS 6,107,305 / IB 7,498,997 | Qty 3 | Net +5.48M (33.5%) | Vol 31/d"
-1798840609,2027-01-01 21:56 UTC,ARB_ALERT,Anima Core legs of Zaros (⚡ INSTANT ARB),P2P,"Comps IB 7,499,999 (1x Dormant Anima Core legs@IB `250k` / IS `154k` *(save 96k slow)* (Vol `218/d` · Lim `10` · `21.8x lim/d` · ⏱️ 14m) + 1x Crest of Zaros@IB `7.25M` / IS `7.14M` *(save 109k slow)* (Vol `182/d` · Lim `10` · `18.2x lim/d` · ⏱️ 3m)) -> Finished Spread IS 8,700,000 / IB 8,631,557 ⚠️inv | Qty 8 | Net +6.99M (11.7%) | Vol 149/d"

@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 01:08 UTC",
-  "roster_count": 249,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588725713706684621",
+  "last_run_utc": "2027-01-02 01:23 UTC",
+  "roster_count": 247,
+  "urgent_dips": 0,
+  "live_board_message_id": "1588729471903469699",
   "live_board_message_ids": [
-    "1588725703954661682",
-    "1588725706299543634",
-    "1588725708790829057",
-    "1588725711387099309",
-    "1588725713706684621"
+    "1588729462378205266",
+    "1588729464915890240",
+    "1588729467151585321",
+    "1588729469659516989",
+    "1588729471903469699"
   ],
   "top_price_sigs": {
     "Anima Core body of Seren": {
@@ -17,20 +17,20 @@
       "since": 1798849410
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "39000:65002",
-      "since": 1798851735
-    },
-    "Robes of subjugation set (Pack)": {
-      "sig": "15030328:17523076",
-      "since": 1798852115
-    },
-    "Large crate (classic components)": {
-      "sig": "29140111:31666467",
-      "since": 1798846281
+      "sig": "39225:64656",
+      "since": 1798853012
     },
     "Sirenic hauberk": {
       "sig": "3057900:4051910",
       "since": 1798851735
+    },
+    "Robes of subjugation set (Pack)": {
+      "sig": "15267276:17523076",
+      "since": 1798853012
+    },
+    "Ring of stone": {
+      "sig": "1154798:1742697",
+      "since": 1798853012
     }
   }
 }
