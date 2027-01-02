@@ -1,28 +1,24 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 06:38 UTC",
-  "roster_count": 248,
+  "last_run_utc": "2027-01-02 06:53 UTC",
+  "roster_count": 246,
   "urgent_dips": 1,
-  "live_board_message_id": "1588808732328853556",
+  "live_board_message_id": "1588812538995548304",
   "live_board_message_ids": [
-    "1588808723525017735",
-    "1588808725978681397",
-    "1588808728080023615",
-    "1588808730181501263",
-    "1588808732328853556"
+    "1588812529411301419",
+    "1588812531781341216",
+    "1588812534196998340",
+    "1588812536650792961",
+    "1588812538995548304"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:66528",
-      "since": 1798871909
-    },
-    "Armadyl godsword": {
-      "sig": "3639908:4639357",
-      "since": 1798871030
+      "sig": "39450:65096",
+      "since": 1798872810
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:66528",
-      "since": 1798871909
+      "sig": "39000:65096",
+      "since": 1798872810
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
@@ -31,6 +27,10 @@
     "Zamorak mjolnir": {
       "sig": "187736:388545",
       "since": 1798868307
+    },
+    "Dark Facet of Grace": {
+      "sig": "382000600:401934232",
+      "since": 1798872810
     }
   }
 }

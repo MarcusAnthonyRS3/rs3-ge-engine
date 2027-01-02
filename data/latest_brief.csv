@@ -1,38 +1,37 @@
 Updated_UTC,Section,Item_Name,Tags,Buy_Target,Sell_Target,Qty,Capital_GP,Est_Net_GP,Net_ROI,Details
-2027-01-02 06:38 UTC,SUMMARY,v5.3.22 | 06:38 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,4000000000,6826368,,Window: 🟡 SELECTIVE | High-Ticket Dips: 1 | Roster: 248 items
-2027-01-02 06:38 UTC,PROOF_GATE,Phase 1 Calibration (166/20 | WR 95%),RealLog=LINKED,,,166,,594160274,95.18%,Real Net GP: 594.16M
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Iron arrowheads,Main 1 | HOLD,18,18,483118,,,,Live IS 3 / IB 19 | Vol 1.14M/d | ⏱️ 22m | Offer Age 0.9h
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Anima core body of Zamorak,Main 2 | HOLD,6450266,6450266,3,,,,"Live IS 6,450,267 / IB 6,450,267 | Vol 35/d | ⏱️ 1.5h | Offer Age 0.8h"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Zamorak godsword,Main 3 | HOLD,1584999,1584999,29,,,,"Live IS 835,000 / IB 1,584,999 | Vol 203/d | ⏱️ 1.6h | Offer Age 3.2h"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Bandos armour set,Main 4 | HOLD,4676764,4676764,1,,,,"Live IS 3,175,128 / IB 4,676,765 | Vol 54/d | ⏱️ 25m | Offer Age 0.9h"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Torva armour set,Main 5 | HOLD,137999999,137999999,3,,,,"Live IS 130,000,997 / IB 138,000,000 | Vol 19/d | ⏱️ 8.3h | Offer Age 1.0h"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Robes of subjugation set,Main 6 | HOLD,17589999,17589999,1,,,,"Live IS 17,500,000 / IB 17,590,000 | Vol 50/d | ⏱️ 1.3h | Offer Age 0.9h"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Armadyl armour set,Main 7 | ⬇️ UNDERCUT,17849999,17849999,1,,,,"Undercut at IB `17,800,000` (yours `17,849,999` | ⏱️ 30m). Edit Sell → `17,799,999` | New Net **4.20M** (+31.8%)"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Anima core body of Seren,Main 8 | HOLD,13998998,13998998,3,,,,"Live IS 11,248,575 / IB 13,998,998 | Vol 21/d | ⏱️ 1.5h | Offer Age 1.6h"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Ensouled pumpkin mask,F2P 1 | HOLD,99000001,99000001,2,,,,"Live IS 99,000,000 / IB 109,970,000 | Vol 9/d | ⏱️ 6.1h | Offer Age 1.0h"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Elder wood spirit,F2P 2 | PRICE DROPPING,2799,1500,32047,,,,"Price dropping (-45.6% below your 2,756 cost | Live IS 1,500 / IB 2,499 | Vol 140.5k/d) — hold or cut losses?"
-2027-01-02 06:38 UTC,ACTIVE_OFFER,Bronze dart,F2P 3 | HOLD,349,349,24997,,,,Live IS 150 / IB 350 | Vol 148.2k/d | ⏱️ 33m | Offer Age 1.0h
-2027-01-02 06:38 UTC,FAST_1,Primal main course,⚡ ACTIVE | BUY NOW | 9x,359000,431000,60,21540000,3802800,17.65%,951k/slot-hr | Vol `661/d` | Lim `1k` | `0.7x lim/d` | ⏱️ 1.2h | Flow:4.67x | EstFill:4.0h
-2027-01-02 06:38 UTC,FAST_2,Zamorak mjolnir,⚡ ACTIVE | BUY NOW | 13x,367042,417383,72,26427024,3023568,11.44%,762k/slot-hr | Vol `10.4k/d` | Lim `100` | `104x lim/d` | ⏱️ 25m | Flow:3.21x | EstFill:4.0h
-2027-01-02 06:38 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,SWING_1,Zamorak mjolnir,🌙 OVERNIGHT | BUY NOW (Overnight) | 13x,367042,417383,181,66434602,7600914,11.44%,762k/slot-hr | Vol `10.4k/d` | Lim `100` | `104x lim/d` | ⏱️ 25m | Flow:3.21x | EstFill:10.0h
-2027-01-02 06:38 UTC,SWING_2,Primal main course,🌙 OVERNIGHT | BUY NOW (Overnight) | 9x,359000,431000,99,35541000,6274620,17.65%,951k/slot-hr | Vol `661/d` | Lim `1k` | `0.7x lim/d` | ⏱️ 1.2h | Flow:4.67x | EstFill:6.6h
-2027-01-02 06:38 UTC,SWING_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,SWING_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,SWING_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,SWING_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,SWING_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
-2027-01-02 06:38 UTC,HIGH_TICKET,Divine charge (Incandescent energy),⚡ INSTANT ARB,39450,66528,111,4378950,2775111,63.37%,"Vol:238.8k/d | Comps IB: 225x Incandescent energy@IB `162` / IS `160` *(save 450 slow)* (Vol `52.00M/d`) + 20 Simple (Tot 39k, Slow-Buy Tot 39k — save 450/set) | Finished Spread: IS 65,766 / IB 67,200 | QuickSell (Dump @ IS `66k`): **+25k/ea** (+63.37%) (Slow-Comps: **+25k/ea**, +65.3%) | SlowSell: @ IB `67k`: **+26k/ea** (+66.94%) (Slow-Comps: **+27k/ea**, +68.9%) | Play: 💡 IB all comps & insta-dump at IS for instant locked profit | Instabuy Net: 26k/ea (+65.3%) | Vol 238.8k/d"
-2027-01-02 06:38 UTC,HIGH_TICKET,Armadyl godsword,⚡ INSTANT ARB,3639908,4639357,5,18199540,1890460,10.39%,"Vol:80/d | Comps IB: 1x Godsword blade@IB `540k` / IS `520k` *(save 20k slow)* (Vol `189/d` · Lim `10` · `18.9x lim/d` · ⏱️ 25m) + 1x Armadyl hilt@IB `3.10M` / IS `3.00M` *(save 99k slow)* (Vol `59/d` · Lim `10` · `5.9x lim/d` · ⏱️ 1.2h) (Tot 3.64M, Slow-Buy Tot 3.52M — save 119k/set) | ⚠️ Test-buy first: Armadyl hilt (59/d) | Finished Spread: IS 4,100,000 / IB 4,686,220 | QuickSell (Dump @ IS `4.10M`): **+378k/ea** (+10.39%) (Slow-Comps: **+497k/ea**, +14.1%) | SlowSell: @ IB `4.69M`: **+953k/ea** (+26.17%) (Slow-Comps: **+1.07M/ea**, +30.4%) | Play: 💡 IB all comps & insta-dump at IS for instant locked profit | Instabuy Net: 907k/ea (+24.9%) | Vol 80/d"
-2027-01-02 06:38 UTC,HIGH_TICKET,Divine charge (Elder energy),⚡ INSTANT ARB,39000,66528,50,1950000,1272550,65.26%,"Vol:238.8k/d | Comps IB: 500x Elder energy@IB `72` / IS `71` *(save 500 slow)* (Vol `3.57M/d`) + 20 Simple (Tot 39k, Slow-Buy Tot 38k — save 500/set) | Finished Spread: IS 65,766 / IB 67,200 | QuickSell (Dump @ IS `66k`): **+25k/ea** (+65.26%) (Slow-Comps: **+26k/ea**, +67.4%) | SlowSell: @ IB `67k`: **+27k/ea** (+68.86%) (Slow-Comps: **+27k/ea**, +71.1%) | Play: 💡 IB all comps & insta-dump at IS for instant locked profit | Instabuy Net: 26k/ea (+67.2%) | Vol 238.8k/d"
-2027-01-02 06:38 UTC,HIGH_TICKET,Greater Sunshine ability codex,🔥 BUY DIP NOW [WKND],69617685,76663597,2,139235370,11025282,7.92%,Vol:21/d | 🌙 OVERNIGHT | 649k/slot-hr | Score 43 | Z -0.6σ | OFI +1.00 | Dep 10% | 30dPos 46% | ⏱️ 1.5h | Vol `21/d` | Lim `2` | `10.5x lim/d` | Live 69.55M/77.11M | p10 69.77M | Reb 67% (17h) | 30d -0.5%
-2027-01-02 06:38 UTC,HIGH_TICKET,Zamorak mjolnir,🎯 FISH BID [WKND],187736,388545,98,18398128,18917822,102.82%,Vol:10.4k/d | ⚡ ACTIVE | 4.73M/slot-hr | Score 61 | Z -0.1σ | OFI +0.53 | Dep 40% | 30dPos 29% | ⏱️ 25m | Vol `10.4k/d` | Lim `100` | `104x lim/d` | Live 361k/424k | p10 187k | Reb 0% (0h) | 30d +106.9%
-2027-01-02 06:38 UTC,HIGH_TICKET,Robes of subjugation set,🎯 FISH BID [WKND],10630669,16458258,2,21261338,10996848,51.72%,Vol:50/d | 🌙 OVERNIGHT | 262k/slot-hr | Score 44 | Z +0.1σ | OFI +1.00 | Dep 37% | 30dPos 43% | ⏱️ 1.3h | Vol `50/d` | Lim `2` | `25.0x lim/d` | Live 17.50M/17.59M | p10 10.58M | Reb 100% (42h) | 30d +0.8%
-2027-01-02 06:38 UTC,MACHINE_ARB,Ancient vis,3x Auto Disassembler mk. II (180/hr),2066,,,62475840,3438288,,Net/Item: 113.7 | Daily: +491k | Weekly: +3.44M
-2027-01-02 06:38 UTC,MACHINE_ARB,Uncut onyx,1x Alchemiser mk. II (15/hr),1068000,,,2691360000,28856520,,Net/Item: 11451 | Daily: +4.12M | Weekly: +28.86M
+2027-01-02 06:53 UTC,SUMMARY,v5.3.22 | 06:53 UTC,MondayGuard=OFF | WEEKEND_PVM=ACTIVE | SlotCap=NONE,,,,4000000000,6826368,,Window: 🟡 SELECTIVE | High-Ticket Dips: 1 | Roster: 246 items
+2027-01-02 06:53 UTC,PROOF_GATE,Phase 1 Calibration (166/20 | WR 95%),RealLog=LINKED,,,166,,594160274,95.18%,Real Net GP: 594.16M
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Iron arrowheads,Main 1 | HOLD,18,18,483118,,,,Live IS 3 / IB 19 | Vol 1.14M/d | ⏱️ 37m | Offer Age 1.1h
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Anima core body of Zamorak,Main 2 | HOLD,6450266,6450266,3,,,,"Live IS 6,450,267 / IB 6,450,267 | Vol 35/d | ⏱️ 1.7h | Offer Age 1.1h"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Zamorak godsword,Main 3 | HOLD,1584999,1584999,29,,,,"Live IS 835,000 / IB 1,584,999 | Vol 203/d | ⏱️ 1.8h | Offer Age 3.4h"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Bandos armour set,Main 4 | HOLD,4676764,4676764,1,,,,"Live IS 3,175,128 / IB 4,676,765 | Vol 54/d | ⏱️ 40m | Offer Age 1.1h"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Torva armour set,Main 5 | HOLD,137999999,137999999,3,,,,"Live IS 130,000,997 / IB 138,000,000 | Vol 19/d | ⏱️ 8.6h | Offer Age 1.2h"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Robes of subjugation set,Main 6 | ⬇️ UNDERCUT,17589999,17589999,1,,,,"Undercut at IB `17,330,000` (yours `17,589,999` | ⏱️ 4m). Edit Sell → `17,329,999` | New Net **5.34M** (+45.8%)"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Armadyl armour set,Main 7 | ⬇️ UNDERCUT,17849999,17849999,1,,,,"Undercut at IB `17,847,836` (yours `17,849,999` | ⏱️ 13m). Edit Sell → `17,847,835` | New Net **4.25M** (+32.1%)"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Anima core body of Seren,Main 8 | HOLD,13998998,13998998,3,,,,"Live IS 11,248,575 / IB 13,998,998 | Vol 21/d | ⏱️ 1.8h | Offer Age 1.8h"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Ensouled pumpkin mask,F2P 1 | HOLD,99000001,99000001,2,,,,"Live IS 99,000,000 / IB 109,970,000 | Vol 9/d | ⏱️ 6.4h | Offer Age 1.2h"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Elder wood spirit,F2P 2 | PRICE DROPPING,2799,1500,32047,,,,"Price dropping (-45.6% below your 2,756 cost | Live IS 1,500 / IB 2,499 | Vol 140.5k/d) — hold or cut losses?"
+2027-01-02 06:53 UTC,ACTIVE_OFFER,Bronze dart,F2P 3 | HOLD,349,349,24997,,,,Live IS 150 / IB 350 | Vol 148.2k/d | ⏱️ 48m | Offer Age 1.2h
+2027-01-02 06:53 UTC,FAST_1,Primal main course,⚡ ACTIVE | BUY NOW | 10x,359000,431000,60,21540000,3802800,17.65%,951k/slot-hr | Vol `661/d` | Lim `1k` | `0.7x lim/d` | ⏱️ 1.4h | Flow:4.67x | EstFill:4.0h
+2027-01-02 06:53 UTC,FAST_2,Zamorak mjolnir,⚡ ACTIVE | BUY NOW | 14x,367042,417383,72,26427024,3023568,11.44%,762k/slot-hr | Vol `10.4k/d` | Lim `100` | `104x lim/d` | ⏱️ 4m | Flow:3.21x | EstFill:4.0h
+2027-01-02 06:53 UTC,FAST_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,FAST_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,FAST_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,FAST_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,FAST_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,FAST_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,SWING_1,Zamorak mjolnir,🌙 OVERNIGHT | BUY NOW (Overnight) | 14x,367042,417383,181,66434602,7600914,11.44%,762k/slot-hr | Vol `10.4k/d` | Lim `100` | `104x lim/d` | ⏱️ 4m | Flow:3.21x | EstFill:10.0h
+2027-01-02 06:53 UTC,SWING_2,Primal main course,🌙 OVERNIGHT | BUY NOW (Overnight) | 10x,359000,431000,99,35541000,6274620,17.65%,951k/slot-hr | Vol `661/d` | Lim `1k` | `0.7x lim/d` | ⏱️ 1.4h | Flow:4.67x | EstFill:6.6h
+2027-01-02 06:53 UTC,SWING_3,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,SWING_4,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,SWING_5,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,SWING_6,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,SWING_7,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,SWING_8,NO QUALIFYING PLAY — HOLD SLOT,HOLD,,,,0,0,,Zero junk padding
+2027-01-02 06:53 UTC,HIGH_TICKET,Divine charge (Incandescent energy),⚡ INSTANT ARB,39450,65096,111,4378950,2773779,63.34%,"Vol:238.8k/d | Comps IB: 225x Incandescent energy@IB `162` / IS `161` *(save 225 slow)* (Vol `52.00M/d`) + 20 Simple (Tot 39k, Slow-Buy Tot 39k — save 225/set) | Finished Spread: IS 65,766 / IB 65,754 ⚠️inv | QuickSell (Inverted Floor `66k`): **+25k/ea** (+63.34%) (Slow-Comps: **+25k/ea**, +64.3%) | SlowSell: @ IB `66k`: **+25k/ea** (+63.34%) (Slow-Comps: **+25k/ea**, +64.3%) | Play: ⚠️ Inverted finished spread (IS > IB) — price-check set before packing | Instabuy Net: 24k/ea (+61.7%) | Vol 238.8k/d"
+2027-01-02 06:53 UTC,HIGH_TICKET,Divine charge (Elder energy),⚡ INSTANT ARB,39000,65096,50,1950000,1271950,65.23%,"Vol:238.8k/d | Comps IB: 500x Elder energy@IB `72` / IS `71` *(save 500 slow)* (Vol `3.57M/d`) + 20 Simple (Tot 39k, Slow-Buy Tot 38k — save 500/set) | Finished Spread: IS 65,766 / IB 65,754 ⚠️inv | QuickSell (Inverted Floor `66k`): **+25k/ea** (+65.23%) (Slow-Comps: **+26k/ea**, +67.4%) | SlowSell: @ IB `66k`: **+25k/ea** (+65.23%) (Slow-Comps: **+26k/ea**, +67.4%) | Play: ⚠️ Inverted finished spread (IS > IB) — price-check set before packing | Instabuy Net: 25k/ea (+63.6%) | Vol 238.8k/d"
+2027-01-02 06:53 UTC,HIGH_TICKET,Greater Sunshine ability codex,🔥 BUY DIP NOW [WKND],69617685,76663597,2,139235370,11025282,7.92%,Vol:21/d | 🌙 OVERNIGHT | 649k/slot-hr | Score 43 | Z -0.6σ | OFI +1.00 | Dep 10% | 30dPos 46% | ⏱️ 1.8h | Vol `21/d` | Lim `2` | `10.5x lim/d` | Live 69.55M/77.11M | p10 69.77M | Reb 67% (17h) | 30d -0.5%
+2027-01-02 06:53 UTC,HIGH_TICKET,Zamorak mjolnir,🎯 FISH BID [WKND],187736,388545,98,18398128,18917822,102.82%,Vol:10.4k/d | ⚡ ACTIVE | 4.73M/slot-hr | Score 61 | Z -0.1σ | OFI +0.53 | Dep 40% | 30dPos 29% | ⏱️ 4m | Vol `10.4k/d` | Lim `100` | `104x lim/d` | Live 361k/424k | p10 187k | Reb 0% (0h) | 30d +106.9%
+2027-01-02 06:53 UTC,HIGH_TICKET,Dark Facet of Grace,💎 HIGH-TICKET FLIP [LOW VOL],382000600,401934232,2,764001200,23789896,3.11%,Vol:26/d | 🌙 OVERNIGHT | 356k/slot-hr | Score 54 | Z +0.4σ | OFI +1.00 | Dep 33% | 30dPos 47% | ⏱️ 10m | Vol `26/d` | Lim `2` | `13.0x lim/d` | Live 430.10M/450.00M | p10 380.10M | Reb 100% (67h) | 30d +0.2%
+2027-01-02 06:53 UTC,MACHINE_ARB,Ancient vis,3x Auto Disassembler mk. II (180/hr),2066,,,62475840,3495744,,Net/Item: 115.6 | Daily: +499k | Weekly: +3.50M
+2027-01-02 06:53 UTC,MACHINE_ARB,Uncut onyx,1x Alchemiser mk. II (15/hr),1068000,,,2691360000,28866600,,Net/Item: 11455 | Daily: +4.12M | Weekly: +28.87M
