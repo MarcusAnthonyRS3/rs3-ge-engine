@@ -1,36 +1,36 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 01:38 UTC",
-  "roster_count": 248,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588733237163982882",
+  "last_run_utc": "2027-01-02 01:53 UTC",
+  "roster_count": 246,
+  "urgent_dips": 2,
+  "live_board_message_id": "1588737014935719999",
   "live_board_message_ids": [
-    "1588733227470688348",
-    "1588733229941133417",
-    "1588733232764162100",
-    "1588733234676764786",
-    "1588733237163982882"
+    "1588737005460922511",
+    "1588737007998345317",
+    "1588737010338893936",
+    "1588737012691902535",
+    "1588737014935719999"
   ],
   "top_price_sigs": {
     "Anima Core legs of Zaros": {
-      "sig": "7549908:8545242",
-      "since": 1798853910
+      "sig": "7505555:8545242",
+      "since": 1798854811
+    },
+    "Armadyl armour set (Pack)": {
+      "sig": "12730766:17764882",
+      "since": 1798854811
     },
     "Anima Core body of Seren": {
       "sig": "9006888:11875050",
       "since": 1798849410
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "39225:65002",
-      "since": 1798853910
-    },
-    "Large crate (classic components)": {
-      "sig": "29140111:31666467",
-      "since": 1798853910
+      "sig": "38775:66330",
+      "since": 1798854811
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "15154279:17523076",
-      "since": 1798853465
+      "sig": "14803326:17325000",
+      "since": 1798854811
     }
   }
 }
