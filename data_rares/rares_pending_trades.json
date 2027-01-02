@@ -549,5 +549,18 @@
     "status": "PENDING_BUY",
     "target_sell": 3199999999,
     "tier": "MID_RARE"
+  },
+  {
+    "bid": 23080001,
+    "created_ts": 1798906841,
+    "created_utc": "2027-01-02 16:20 UTC",
+    "entry_block_2h": "10-12",
+    "item_id": 60016,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Yellow Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 24999998,
+    "tier": "SEASONAL_RARE"
   }
 ]
