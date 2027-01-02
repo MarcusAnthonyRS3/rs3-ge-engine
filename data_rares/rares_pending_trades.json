@@ -576,5 +576,18 @@
     "status": "PENDING_BUY",
     "target_sell": 21999994,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 82000001,
+    "created_ts": 1798849236,
+    "created_utc": "2027-01-02 00:20 UTC",
+    "entry_block_2h": "18-20",
+    "item_id": 53982,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Purple hallowe'en mask",
+    "status": "PENDING_BUY",
+    "target_sell": 85999310,
+    "tier": "SEASONAL_RARE"
   }
 ]
