@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 11:55 UTC",
-  "roster_count": 238,
+  "last_run_utc": "2027-01-02 12:08 UTC",
+  "roster_count": 233,
   "urgent_dips": 1,
-  "live_board_message_id": "1588888394770026538",
+  "live_board_message_id": "1588891785114157158",
   "live_board_message_ids": [
-    "1588888385693679790",
-    "1588888387870527539",
-    "1588888390240305336",
-    "1588888392358305906",
-    "1588888394770026538"
+    "1588891772182986873",
+    "1588891774342930605",
+    "1588891777186791632",
+    "1588891780466745465",
+    "1588891785114157158"
   ],
   "top_price_sigs": {
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -17,16 +17,16 @@
       "since": 1798889910
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "40125:65108",
-      "since": 1798890809
+      "sig": "38550:66965",
+      "since": 1798891709
     },
     "Starbloom robes set + 5 (Pack)": {
-      "sig": "14483008:16785450",
-      "since": 1798890902
+      "sig": "14488471:16785450",
+      "since": 1798891709
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:65108",
-      "since": 1798890809
+      "sig": "39000:66965",
+      "since": 1798891709
     },
     "Scripture of Elidinis": {
       "sig": "161985899:181763212",
