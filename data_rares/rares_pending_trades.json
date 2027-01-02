@@ -529,5 +529,18 @@
     "status": "PENDING_BUY",
     "target_sell": 45689527,
     "tier": "DYE"
+  },
+  {
+    "bid": 26366667,
+    "created_ts": 1798884340,
+    "created_utc": "2027-01-02 10:05 UTC",
+    "entry_block_2h": "04-06",
+    "item_id": 57941,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Pink Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 27999968,
+    "tier": "SEASONAL_RARE"
   }
 ]
