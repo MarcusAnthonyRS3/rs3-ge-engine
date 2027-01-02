@@ -1,36 +1,36 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 02:38 UTC",
-  "roster_count": 249,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588748331985666091",
+  "last_run_utc": "2027-01-02 05:12 UTC",
+  "roster_count": 250,
+  "urgent_dips": 0,
+  "live_board_message_id": "1588787027363627202",
   "live_board_message_ids": [
-    "1588748322921910335",
-    "1588748324994031728",
-    "1588748327523188858",
-    "1588748329830064193",
-    "1588748331985666091"
+    "1588787018438025227",
+    "1588787020442902560",
+    "1588787022762348578",
+    "1588787025127936065",
+    "1588787027363627202"
   ],
   "top_price_sigs": {
-    "Binding contract (blood reaver) \u2192 20\u00d7 Blood Reaver scroll (Blood Siphon) [\ud83d\udcc9 CHEAP POUCH \u2192 STOCK FOR AMLODD]": {
-      "sig": "74138:84020",
-      "since": 1798855709
-    },
     "Divine charge (Incandescent energy)": {
-      "sig": "38775:65002",
-      "since": 1798857510
+      "sig": "39450:65108",
+      "since": 1798866734
     },
-    "Armadyl armour set (Pack)": {
-      "sig": "13241495:17764882",
-      "since": 1798857510
+    "Anima Core body of Seren": {
+      "sig": "9470358:13859008",
+      "since": 1798866734
     },
-    "Robes of subjugation set (Pack)": {
-      "sig": "15575340:17324010",
-      "since": 1798857510
+    "Anima Core body of Zaros": {
+      "sig": "7531180:8504099",
+      "since": 1798866734
     },
-    "Ring of stone": {
-      "sig": "1154783:1655562",
-      "since": 1798857510
+    "Divine charge (Elder energy)": {
+      "sig": "39000:65108",
+      "since": 1798866734
+    },
+    "Scripture of Elidinis": {
+      "sig": "161925599:182124855",
+      "since": 1798866734
     }
   }
 }

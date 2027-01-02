@@ -1,572 +1,14 @@
 {
-  "last_snap_ts": 1798851209,
+  "last_snap_ts": 1798866734,
   "pending": [
-    {
-      "id": "43164",
-      "name": "Ancient scale",
-      "buy": 692008,
-      "sell": 752072,
-      "ts": 1798836268,
-      "min_low": 684500,
-      "max_high": 759580
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 473,
-      "sell": 559,
-      "ts": 1798836268,
-      "min_low": 451,
-      "max_high": 569
-    },
-    {
-      "id": "566",
-      "name": "Soul rune",
-      "buy": 978,
-      "sell": 1050,
-      "ts": 1798836268,
-      "min_low": 951,
-      "max_high": 1059
-    },
-    {
-      "id": "6764",
-      "name": "Zamorak mjolnir",
-      "buy": 372374,
-      "sell": 465374,
-      "ts": 1798836268,
-      "min_low": 360750,
-      "max_high": 482374
-    },
-    {
-      "id": "6737",
-      "name": "Berserker ring",
-      "buy": 5051419,
-      "sell": 5462777,
-      "ts": 1798836268,
-      "min_low": 4597776,
-      "max_high": 5514196
-    },
-    {
-      "id": "54852",
-      "name": "Acadia frame",
-      "buy": 49299,
-      "sell": 67700,
-      "ts": 1798836268,
-      "min_low": 47000,
-      "max_high": 69999
-    },
-    {
-      "id": "58450",
-      "name": "Time rune",
-      "buy": 390,
-      "sell": 511,
-      "ts": 1798836268,
-      "min_low": 375,
-      "max_high": 527
-    },
-    {
-      "id": "52802",
-      "name": "Powder of protection",
-      "buy": 372350,
-      "sell": 403593,
-      "ts": 1798836268,
-      "min_low": 368445,
-      "max_high": 411184
-    },
-    {
-      "id": "43164",
-      "name": "Ancient scale",
-      "buy": 692008,
-      "sell": 752072,
-      "ts": 1798836268,
-      "min_low": 684500,
-      "max_high": 759580
-    },
-    {
-      "id": "6764",
-      "name": "Zamorak mjolnir",
-      "buy": 372374,
-      "sell": 465374,
-      "ts": 1798836268,
-      "min_low": 360750,
-      "max_high": 482374
-    },
-    {
-      "id": "55339",
-      "name": "Flesh rune",
-      "buy": 473,
-      "sell": 559,
-      "ts": 1798836268,
-      "min_low": 451,
-      "max_high": 569
-    },
-    {
-      "id": "6737",
-      "name": "Berserker ring",
-      "buy": 5051419,
-      "sell": 5462777,
-      "ts": 1798836268,
-      "min_low": 4597776,
-      "max_high": 5514196
-    },
-    {
-      "id": "54852",
-      "name": "Acadia frame",
-      "buy": 49299,
-      "sell": 67700,
-      "ts": 1798836268,
-      "min_low": 47000,
-      "max_high": 69999
-    },
-    {
-      "id": "58450",
-      "name": "Time rune",
-      "buy": 390,
-      "sell": 511,
-      "ts": 1798836268,
-      "min_low": 375,
-      "max_high": 527
-    },
-    {
-      "id": "566",
-      "name": "Soul rune",
-      "buy": 978,
-      "sell": 1050,
-      "ts": 1798836268,
-      "min_low": 951,
-      "max_high": 1059
-    },
-    {
-      "id": "52802",
-      "name": "Powder of protection",
-      "buy": 372350,
-      "sell": 403593,
-      "ts": 1798836268,
-      "min_low": 368445,
-      "max_high": 411184
-    },
-    {
-      "id": "15259",
-      "name": "Dragon pickaxe",
-      "buy": 10890880,
-      "sell": 12548489,
-      "ts": 1798836268,
-      "min_low": 10880000,
-      "max_high": 11993969
-    },
-    {
-      "id": "35769",
-      "name": "Scrimshaw of sacrifice (inactive)",
-      "buy": 10842321,
-      "sell": 12189868,
-      "ts": 1798836268,
-      "min_low": 12561000,
-      "max_high": 13540000
-    },
-    {
-      "id": "51461",
-      "name": "Heart of the Warrior",
-      "buy": 12060003,
-      "sell": 16361929,
-      "ts": 1798836268,
-      "min_low": 13200000,
-      "max_high": 33999999
-    },
-    {
-      "id": "63876",
-      "name": "Nightblood ring",
-      "buy": 46809792,
-      "sell": 74240442,
-      "ts": 1798836268,
-      "min_low": 70111222,
-      "max_high": 82799997
-    },
-    {
-      "id": "59917",
-      "name": "Legatus's emberstaff",
-      "buy": 36292974,
-      "sell": 41215034,
-      "ts": 1798836268,
-      "min_low": 43625216,
-      "max_high": 50000000
-    },
-    {
-      "id": "43164",
-      "name": "Ancient scale",
-      "buy": 542676,
-      "sell": 662613,
-      "ts": 1798836268,
-      "min_low": 684500,
-      "max_high": 759580
-    },
-    {
-      "id": "55482",
-      "name": "Soulbound lantern",
-      "buy": 423027661,
-      "sell": 456828157,
-      "ts": 1798836268,
-      "min_low": 485000000,
-      "max_high": 511395422
-    },
-    {
-      "id": "44838",
-      "name": "Orikalkum bar",
-      "buy": 6375,
-      "sell": 7024,
-      "ts": 1798836268,
-      "min_low": 6914,
-      "max_high": 7750
-    },
-    {
-      "id": "51812",
-      "name": "Scripture of Jas",
-      "buy": 2518652,
-      "sell": 4991644,
-      "ts": 1798836268,
-      "min_low": 5502230,
-      "max_high": 8000000
-    },
-    {
-      "id": "55496",
-      "name": "Foot wraps of the First Necromancer",
-      "buy": 35923492,
-      "sell": 39014076,
-      "ts": 1798836268,
-      "min_low": 53832003,
-      "max_high": 62000000
-    },
-    {
-      "id": "57519",
-      "name": "Runic attuner",
-      "buy": 28129992,
-      "sell": 33829855,
-      "ts": 1798836268,
-      "min_low": 37400000,
-      "max_high": 43000000
-    },
-    {
-      "id": "20151",
-      "name": "Pernix body",
-      "buy": 64468399,
-      "sell": 75894978,
-      "ts": 1798836268,
-      "min_low": 93249458,
-      "max_high": 104882212
-    },
-    {
-      "id": "18832",
-      "name": "Frost dragon bones",
-      "buy": 16421,
-      "sell": 18142,
-      "ts": 1798836268,
-      "min_low": 17500,
-      "max_high": 18900
-    },
-    {
-      "id": "20155",
-      "name": "Pernix chaps",
-      "buy": 37885451,
-      "sell": 45612440,
-      "ts": 1798836268,
-      "min_low": 57100000,
-      "max_high": 65000000
-    },
-    {
-      "id": "6764",
-      "name": "Zamorak mjolnir",
-      "buy": 185716,
-      "sell": 366606,
-      "ts": 1798836268,
-      "min_low": 360750,
-      "max_high": 482374
-    },
-    {
-      "id": "43357",
-      "name": "Torn grimoire page",
-      "buy": 2550099,
-      "sell": 2861123,
-      "ts": 1798844008,
-      "min_low": 2356864,
-      "max_high": 2974270
-    },
-    {
-      "id": "49979",
-      "name": "XP Capacitor 5000 (charged)",
-      "buy": 1805000,
-      "sell": 2245000,
-      "ts": 1798844008,
-      "min_low": 1719237,
-      "max_high": 2500000
-    },
-    {
-      "id": "21778",
-      "name": "Banite ore",
-      "buy": 4396,
-      "sell": 4884,
-      "ts": 1798844008,
-      "min_low": 4335,
-      "max_high": 5205
-    },
-    {
-      "id": "48951",
-      "name": "Vulnerability bomb",
-      "buy": 16961,
-      "sell": 19044,
-      "ts": 1798844008,
-      "min_low": 16701,
-      "max_high": 20000
-    },
-    {
-      "id": "269",
-      "name": "Clean torstol",
-      "buy": 1789,
-      "sell": 2422,
-      "ts": 1798844008,
-      "min_low": 1710,
-      "max_high": 2672
-    },
-    {
-      "id": "32843",
-      "name": "Crystal flask",
-      "buy": 6790,
-      "sell": 9111,
-      "ts": 1798844008,
-      "min_low": 6501,
-      "max_high": 9491
-    },
-    {
-      "id": "50169",
-      "name": "Large crate (vintage components)",
-      "buy": 3885470,
-      "sell": 4079542,
-      "ts": 1798844008,
-      "min_low": 3861212,
-      "max_high": 4177714
-    },
-    {
-      "id": "26295",
-      "name": "Scrimshaw of vampyrism",
-      "buy": 4037284,
-      "sell": 4335558,
-      "ts": 1798844008,
-      "min_low": 3850004,
-      "max_high": 4592677
-    },
-    {
-      "id": "21778",
-      "name": "Banite ore",
-      "buy": 4396,
-      "sell": 4884,
-      "ts": 1798844008,
-      "min_low": 4335,
-      "max_high": 5205
-    },
-    {
-      "id": "269",
-      "name": "Clean torstol",
-      "buy": 1789,
-      "sell": 2422,
-      "ts": 1798844008,
-      "min_low": 1710,
-      "max_high": 2672
-    },
-    {
-      "id": "43357",
-      "name": "Torn grimoire page",
-      "buy": 2550099,
-      "sell": 2861123,
-      "ts": 1798844008,
-      "min_low": 2356864,
-      "max_high": 2974270
-    },
-    {
-      "id": "49979",
-      "name": "XP Capacitor 5000 (charged)",
-      "buy": 1805000,
-      "sell": 2245000,
-      "ts": 1798844008,
-      "min_low": 1719237,
-      "max_high": 2500000
-    },
-    {
-      "id": "32843",
-      "name": "Crystal flask",
-      "buy": 6790,
-      "sell": 9111,
-      "ts": 1798844008,
-      "min_low": 6501,
-      "max_high": 9491
-    },
-    {
-      "id": "48951",
-      "name": "Vulnerability bomb",
-      "buy": 16961,
-      "sell": 19044,
-      "ts": 1798844008,
-      "min_low": 16701,
-      "max_high": 20000
-    },
-    {
-      "id": "26295",
-      "name": "Scrimshaw of vampyrism",
-      "buy": 4037284,
-      "sell": 4335558,
-      "ts": 1798844008,
-      "min_low": 3850004,
-      "max_high": 4592677
-    },
-    {
-      "id": "54460",
-      "name": "Stone wall segment",
-      "buy": 9710,
-      "sell": 11502,
-      "ts": 1798844008,
-      "min_low": 9486,
-      "max_high": 11720
-    },
-    {
-      "id": "35769",
-      "name": "Scrimshaw of sacrifice (inactive)",
-      "buy": 10842321,
-      "sell": 12189868,
-      "ts": 1798844008,
-      "min_low": 12600000,
-      "max_high": 13540000
-    },
-    {
-      "id": "51461",
-      "name": "Heart of the Warrior",
-      "buy": 12060003,
-      "sell": 16361929,
-      "ts": 1798844008,
-      "min_low": 17712201,
-      "max_high": 33999999
-    },
-    {
-      "id": "63876",
-      "name": "Nightblood ring",
-      "buy": 46809792,
-      "sell": 74240442,
-      "ts": 1798844008,
-      "min_low": 70111222,
-      "max_high": 82799997
-    },
-    {
-      "id": "51812",
-      "name": "Scripture of Jas",
-      "buy": 2518652,
-      "sell": 4991644,
-      "ts": 1798844008,
-      "min_low": 5502230,
-      "max_high": 8000000
-    },
-    {
-      "id": "55482",
-      "name": "Soulbound lantern",
-      "buy": 423027661,
-      "sell": 456828157,
-      "ts": 1798844008,
-      "min_low": 485000000,
-      "max_high": 511395422
-    },
-    {
-      "id": "64135",
-      "name": "Pink hallowe'en mask",
-      "buy": 28228465,
-      "sell": 30510982,
-      "ts": 1798844008,
-      "min_low": 30079235,
-      "max_high": 31999999
-    },
-    {
-      "id": "53921",
-      "name": "Dark Facet of Grace",
-      "buy": 382000600,
-      "sell": 401934232,
-      "ts": 1798844008,
-      "min_low": 422500000,
-      "max_high": 447665743
-    },
-    {
-      "id": "40928",
-      "name": "Robes of subjugation set",
-      "buy": 10630669,
-      "sell": 16458258,
-      "ts": 1798844008,
-      "min_low": 17500000,
-      "max_high": 17700077
-    },
-    {
-      "id": "60565",
-      "name": "Masterwork ranged cowl",
-      "buy": 142235639,
-      "sell": 154404914,
-      "ts": 1798844008,
-      "min_low": 153522000,
-      "max_high": 169000000
-    },
-    {
-      "id": "20151",
-      "name": "Pernix body",
-      "buy": 64468399,
-      "sell": 75894978,
-      "ts": 1798844008,
-      "min_low": 93249458,
-      "max_high": 104882212
-    },
-    {
-      "id": "55496",
-      "name": "Foot wraps of the First Necromancer",
-      "buy": 35923492,
-      "sell": 39014076,
-      "ts": 1798844008,
-      "min_low": 54057000,
-      "max_high": 62000000
-    },
-    {
-      "id": "20155",
-      "name": "Pernix chaps",
-      "buy": 37885451,
-      "sell": 45612440,
-      "ts": 1798844008,
-      "min_low": 57200000,
-      "max_high": 58950013
-    },
-    {
-      "id": "57519",
-      "name": "Runic attuner",
-      "buy": 28129992,
-      "sell": 33829855,
-      "ts": 1798844008,
-      "min_low": 37400000,
-      "max_high": 43000000
-    },
-    {
-      "id": "20147",
-      "name": "Pernix cowl",
-      "buy": 25499303,
-      "sell": 29569566,
-      "ts": 1798844008,
-      "min_low": 37220000,
-      "max_high": 39491811
-    },
-    {
-      "id": "52115",
-      "name": "Scripture of Wen",
-      "buy": 9630391,
-      "sell": 11232906,
-      "ts": 1798844008,
-      "min_low": 11500000,
-      "max_high": 13000000
-    },
     {
       "id": "37055",
       "name": "Anima Core body of Seren",
       "buy": 9006888,
       "sell": 11875050,
       "ts": 1798851209,
-      "min_low": 12438431,
-      "max_high": 11995000
+      "min_low": 11248575,
+      "max_high": 13998998
     },
     {
       "id": "50165",
@@ -583,7 +25,7 @@
       "buy": 5658473,
       "sell": 6385764,
       "ts": 1798851209,
-      "min_low": 6450267,
+      "min_low": 6044000,
       "max_high": 7955997
     },
     {
@@ -601,7 +43,7 @@
       "buy": 10842321,
       "sell": 12245430,
       "ts": 1798851209,
-      "min_low": 12605000,
+      "min_low": 12561000,
       "max_high": 13452554
     },
     {
@@ -628,7 +70,7 @@
       "buy": 36292974,
       "sell": 41215034,
       "ts": 1798851209,
-      "min_low": 43625216,
+      "min_low": 43511222,
       "max_high": 50000000
     },
     {
@@ -656,7 +98,7 @@
       "sell": 401934232,
       "ts": 1798851209,
       "min_low": 422500000,
-      "max_high": 447665743
+      "max_high": 447968215
     },
     {
       "id": "52224",
@@ -666,6 +108,141 @@
       "ts": 1798851209,
       "min_low": 58000000,
       "max_high": 64749000
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 367042,
+      "sell": 417383,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 367042,
+      "sell": 417383,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37055",
+      "name": "Anima Core body of Seren",
+      "buy": 9470358,
+      "sell": 13859008,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7531180,
+      "sell": 8504099,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57524",
+      "name": "Scripture of Elidinis",
+      "buy": 161925599,
+      "sell": 182124855,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "63876",
+      "name": "Nightblood ring",
+      "buy": 46809792,
+      "sell": 74240442,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59917",
+      "name": "Legatus's emberstaff",
+      "buy": 36292974,
+      "sell": 41215034,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "51812",
+      "name": "Scripture of Jas",
+      "buy": 2575909,
+      "sell": 5086344,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52224",
+      "name": "Grasping rune pouch (green)",
+      "buy": 51826732,
+      "sell": 58409010,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "60565",
+      "name": "Masterwork ranged cowl",
+      "buy": 142235639,
+      "sell": 154404914,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57519",
+      "name": "Runic attuner",
+      "buy": 28129992,
+      "sell": 33829855,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20151",
+      "name": "Pernix body",
+      "buy": 64468399,
+      "sell": 76057715,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52115",
+      "name": "Scripture of Wen",
+      "buy": 9630391,
+      "sell": 11268611,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "6764",
+      "name": "Zamorak mjolnir",
+      "buy": 187736,
+      "sell": 383369,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20147",
+      "name": "Pernix cowl",
+      "buy": 25499303,
+      "sell": 29687135,
+      "ts": 1798866734,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
@@ -706,9 +283,10 @@
     ],
     "52802": [
       1,
+      0,
+      0,
       1,
-      0,
-      0,
+      1,
       1,
       1,
       1,
@@ -833,7 +411,10 @@
       1,
       1,
       1,
-      1
+      1,
+      1,
+      1,
+      0
     ],
     "40324": [
       1,
@@ -865,7 +446,7 @@
     ],
     "55339": [
       1,
-      0,
+      1,
       1,
       1,
       1,
@@ -938,6 +519,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "823": [
@@ -966,8 +549,8 @@
       1,
       1,
       1,
-      1,
-      1,
+      0,
+      0,
       0
     ],
     "37040": [
@@ -1010,7 +593,8 @@
     ],
     "18832": [
       1,
-      1
+      1,
+      0
     ],
     "49476": [
       1,
@@ -1027,7 +611,8 @@
       1
     ],
     "44838": [
-      1
+      1,
+      0
     ],
     "42954": [
       1,
@@ -1059,6 +644,7 @@
       1
     ],
     "50169": [
+      1,
       1,
       1,
       1,
@@ -1537,6 +1123,8 @@
     ],
     "63876": [
       0,
+      0,
+      0,
       0
     ],
     "55480": [
@@ -1549,6 +1137,8 @@
     "35769": [
       0,
       1,
+      0,
+      0,
       0
     ],
     "48926": [
@@ -1889,7 +1479,7 @@
       1,
       1,
       1,
-      1
+      0
     ],
     "42267": [
       1,
@@ -2005,6 +1595,8 @@
       1
     ],
     "54852": [
+      1,
+      1,
       1,
       1
     ],
@@ -2344,6 +1936,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "49450": [
@@ -2384,6 +1978,7 @@
       0
     ],
     "60565": [
+      0,
       0,
       0
     ],
@@ -2560,6 +2155,8 @@
       1,
       1,
       1,
+      1,
+      1,
       1
     ],
     "1939": [
@@ -2631,7 +2228,8 @@
     ],
     "52115": [
       1,
-      1
+      1,
+      0
     ],
     "37973": [
       1,
@@ -2645,6 +2243,8 @@
       0
     ],
     "55482": [
+      0,
+      0,
       0,
       0,
       0
@@ -2670,6 +2270,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "59678": [
@@ -2681,6 +2282,7 @@
     "40928": [
       1,
       1,
+      0,
       0
     ],
     "60558": [
@@ -2918,21 +2520,56 @@
       1
     ],
     "59917": [
+      0,
       0
     ],
     "51812": [
+      0,
+      0,
       0
     ],
     "53921": [
+      0,
       0
     ],
     "20151": [
+      0,
+      0,
       0
     ],
     "55496": [
+      0,
+      0,
       0
     ],
     "57519": [
+      0,
+      0,
+      0
+    ],
+    "20155": [
+      0,
+      0
+    ],
+    "21778": [
+      1,
+      1
+    ],
+    "48951": [
+      1,
+      1
+    ],
+    "269": [
+      1,
+      1
+    ],
+    "54460": [
+      1
+    ],
+    "64135": [
+      0
+    ],
+    "20147": [
       0
     ]
   }
