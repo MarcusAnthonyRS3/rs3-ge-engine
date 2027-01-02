@@ -1,17 +1,21 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 07:38 UTC",
-  "roster_count": 238,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588823831987097621",
+  "last_run_utc": "2027-01-02 07:44 UTC",
+  "roster_count": 243,
+  "urgent_dips": 2,
+  "live_board_message_id": "1588825318737580075",
   "live_board_message_ids": [
-    "1588823820939042917",
-    "1588823824864911395",
-    "1588823826958131223",
-    "1588823829634097223",
-    "1588823831987097621"
+    "1588825309141270571",
+    "1588825311544614964",
+    "1588825313935364140",
+    "1588825316393095169",
+    "1588825318737580075"
   ],
   "top_price_sigs": {
+    "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
+      "sig": "3462:9890",
+      "since": 1798875865
+    },
     "Divine charge (Incandescent energy)": {
       "sig": "39450:65108",
       "since": 1798875511
@@ -27,10 +31,6 @@
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
       "since": 1798867419
-    },
-    "Robes of subjugation set": {
-      "sig": "10630669:16458258",
-      "since": 1798875511
     }
   }
 }
