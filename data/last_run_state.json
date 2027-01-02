@@ -1,24 +1,24 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 06:53 UTC",
-  "roster_count": 246,
+  "last_run_utc": "2027-01-02 06:58 UTC",
+  "roster_count": 247,
   "urgent_dips": 1,
-  "live_board_message_id": "1588812538995548304",
+  "live_board_message_id": "1588813712540573798",
   "live_board_message_ids": [
-    "1588812529411301419",
-    "1588812531781341216",
-    "1588812534196998340",
-    "1588812536650792961",
-    "1588812538995548304"
+    "1588813702662987950",
+    "1588813705288749109",
+    "1588813707721318442",
+    "1588813710108008611",
+    "1588813712540573798"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:65096",
-      "since": 1798872810
+      "sig": "39450:65043",
+      "since": 1798873096
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:65096",
-      "since": 1798872810
+      "sig": "39000:65043",
+      "since": 1798873096
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
@@ -28,9 +28,9 @@
       "sig": "187736:388545",
       "since": 1798868307
     },
-    "Dark Facet of Grace": {
-      "sig": "382000600:401934232",
-      "since": 1798872810
+    "Robes of subjugation set": {
+      "sig": "10630669:16458258",
+      "since": 1798873096
     }
   }
 }
