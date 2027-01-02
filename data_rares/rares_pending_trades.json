@@ -532,5 +532,18 @@
     "status": "PENDING_BUY",
     "target_sell": 30499999,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 3056008889,
+    "created_ts": 1798905059,
+    "created_utc": "2027-01-02 15:50 UTC",
+    "entry_block_2h": "08-10",
+    "item_id": 1959,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Pumpkin",
+    "status": "PENDING_BUY",
+    "target_sell": 3199999999,
+    "tier": "MID_RARE"
   }
 ]
