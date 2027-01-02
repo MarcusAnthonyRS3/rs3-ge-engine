@@ -1,4 +1,8 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798853465,2027-01-02 01:31 UTC,OFFER_CANCEL_BUY,Nightblood ring,P2P,"[Main 3] Market ran +37.1% above dip bid (IS `74,434,142` vs yours `46,809,792` | Vol 56/d) — cancel & redeploy"
+1798853465,2027-01-02 01:31 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 4] Undercut at IB `1,649,000` (yours `1,689,999` | ⏱️ 12m). Edit Sell → `1,648,999` | New Net **10.78M** (+54.1%)"
+1798853465,2027-01-02 01:31 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,679` (yours `2,820` | ⏱️ 12m). ⚠️ Chasing to `2,678` drops below break-even `2,813` (-4.8%) — **HOLD**."
+1798853465,2027-01-02 01:31 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,679 | Vol 140.5k/d) — hold or cut losses?"
 1798853012,2027-01-02 01:23 UTC,OFFER_UNDERCUT,Zamorak godsword,P2P,"[Main 4] Undercut at IB `1,649,000` (yours `1,689,999` | ⏱️ 5m). Edit Sell → `1,648,999` | New Net **10.78M** (+54.1%)"
 1798853012,2027-01-02 01:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,679` (yours `2,820` | ⏱️ 4m). ⚠️ Chasing to `2,678` drops below break-even `2,813` (-4.8%) — **HOLD**."
 1798853012,2027-01-02 01:23 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-4.7% below your 2,756 cost | Live IS 2,626 / IB 2,679 | Vol 140.5k/d) — hold or cut losses?"
@@ -95,7 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798843130,2027-01-01 22:38 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 1m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
 1798842340,2027-01-01 22:25 UTC,HIGH_TICKET_DIP,White berries,P2P,"Bid 1,463 -> Fast 2,650 / Greedy 3,202 | Qty 4224 | Net +4.79M (77.5%) | Vol 109.6k/d | Reb 100%"
 1798842340,2027-01-01 22:25 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 4m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
-1798842210,2027-01-01 22:23 UTC,HIGH_TICKET_DIP,White berries,P2P,"Bid 1,463 -> Fast 2,650 / Greedy 3,202 | Qty 4224 | Net +4.79M (77.5%) | Vol 109.6k/d | Reb 100%"
-1798842210,2027-01-01 22:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 2m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
-1798841309,2027-01-01 22:08 UTC,HIGH_TICKET_DIP,Magic frame,P2P,"Bid 29,042 -> Fast 33,221 / Greedy 36,012 | Qty 4089 | Net +14.37M (12.1%) | Vol 27.3k/d | Reb 100%"
-1798841309,2027-01-01 22:08 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,821` (yours `3,168` | ⏱️ 5m). Chasing to `2,820` leaves only +0.3% (<4% floor) — **HOLD**."
