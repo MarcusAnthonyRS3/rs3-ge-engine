@@ -1,32 +1,32 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 02:08 UTC",
-  "roster_count": 248,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588740780120342662",
+  "last_run_utc": "2027-01-02 02:17 UTC",
+  "roster_count": 249,
+  "urgent_dips": 2,
+  "live_board_message_id": "1588743156831101100",
   "live_board_message_ids": [
-    "1588740770939150427",
-    "1588740772990296280",
-    "1588740775779373238",
-    "1588740777742172204",
-    "1588740780120342662"
+    "1588743148039831664",
+    "1588743150594166937",
+    "1588743152653570110",
+    "1588743154763431957",
+    "1588743156831101100"
   ],
   "top_price_sigs": {
     "Binding contract (blood reaver) \u2192 20\u00d7 Blood Reaver scroll (Blood Siphon) [\ud83d\udcc9 CHEAP POUCH \u2192 STOCK FOR AMLODD]": {
       "sig": "74138:84020",
       "since": 1798855709
     },
+    "Armadyl godsword": {
+      "sig": "3803062:4851000",
+      "since": 1798856274
+    },
     "Divine charge (Incandescent energy)": {
       "sig": "38775:67011",
       "since": 1798855709
     },
-    "Anima Core body of Seren": {
-      "sig": "9006889:11875050",
-      "since": 1798855709
-    },
     "Armadyl armour set (Pack)": {
-      "sig": "13419525:17764882",
-      "since": 1798855709
+      "sig": "13422940:17764882",
+      "since": 1798856274
     },
     "Robes of subjugation set (Pack)": {
       "sig": "14914515:17324010",
