@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.21"
+VERSION = "5.3.22"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -3545,6 +3545,7 @@ def build_high_ticket_radar(
                     "roi_fast": cp["inst_roi"],
                     "reb_rate": 1.0,
                     "daily_vol": cp.get("daily_vol", 0),
+                    "one_at_a_time": bool(cp.get("one_at_a_time", False)),
                 })
             elif False and (not is_thin) and cp["slow_net_total"] >= 10_000_000 and cp["bucket"] in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK", "SHARD_COMBINE", "ALCH_CRAFT", "HYDRIX_CRAFT"):
                 urgent_dips.append({
@@ -3818,6 +3819,16 @@ def evaluate_all_conversions(
         if qty <= 0 and not filter_item_lower:
             return
         qty = max(1, qty)
+        # v5.3.22: 1-at-a-time rule for Anima Core pieces and thin-book (<50/d or inverted) assembled/packed ARBs
+        _f_lo_chk = finished_low_u if finished_low_u > 0 else 0
+        _f_hi_chk = finished_high_u if finished_high_u > 0 else sell_greedy_u
+        _is_inv_fin = (_f_lo_chk > 0 and _f_hi_chk > 0 and _f_lo_chk > _f_hi_chk)
+        _one_at_a_time = (
+            bucket in ("ASSEMBLY_ARB", "SET_PACK", "SET_UNPACK")
+            and (("anima core" in title.lower()) or out_dvol < 50 or _is_inv_fin)
+        )
+        if _one_at_a_time and (out_dvol < 35 or _is_inv_fin):
+            qty = 1
 
         slow_roi = slow_net_u / float(slow_cost_u)
         inst_roi = (inst_net_u / float(inst_cost_u)) if inst_cost_u > 0 else -1.0
@@ -3893,7 +3904,15 @@ def evaluate_all_conversions(
         # Auto-generate 1-line Play call (identify biggest slow-buy saving component)
         play_tip = ""
         if f_lo > 0 and f_hi > 0 and f_lo > f_hi:
-            play_tip = "Play: ⚠️ Inverted finished spread (IS > IB) — price-check set before packing"
+            if _one_at_a_time:
+                play_tip = "Play: ⚠️ 1 at a time (thin/inverted buy book) — build & sell 1 before crafting #2"
+            else:
+                play_tip = "Play: ⚠️ Inverted finished spread (IS > IB) — price-check set before packing"
+        elif _one_at_a_time:
+            if is_floor_safe:
+                play_tip = "Play: ⚠️ 1 at a time (thin buy book) — build & sell 1 before crafting #2; IB comps & insta-dump at IS"
+            else:
+                play_tip = "Play: ⚠️ 1 at a time (thin buy book) — build & sell 1 before crafting #2; slow-sell finished @ IB"
         elif is_floor_safe:
             play_tip = "Play: 💡 IB all comps & insta-dump at IS for instant locked profit"
         else:
@@ -3914,6 +3933,7 @@ def evaluate_all_conversions(
         plays.append({
             "daily_vol": out_dvol,
             "thin_spread": thin_spread,
+            "one_at_a_time": _one_at_a_time,
             "is_floor_safe": is_floor_safe,
             "is_quick_safe": is_quick_safe,
             "is_big_slow_sell": is_big_slow_sell,
@@ -7273,9 +7293,10 @@ def main() -> None:
         key = f"arb:{d['id']}"
         net_v_p = float(d.get("net_fast", 0))
         if can_send_push_alert(alert_state, now_ts, now_utc, key, metric_val=net_v_p, cooldown_sec=push_cd, daily_cap=push_cap):
+            _oat_badge = " · ⚠️ **1 at a time** (thin buy book)" if d.get("one_at_a_time") else ""
             fresh_arbs.append(
                 f"• **{d['name']}** (`IS-SAFE INSTANT ARB`): Comps IB `{d['bid']:,}` → Finished `{d.get('finished_spread', 'N/A')}` "
-                f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}`)\n"
+                f"(×{d['qty']} | **+{fmt_gp(d['net_fast'])}** / {d['roi_fast']*100:.1f}% | Vol `{fmt_daily_vol(d.get('daily_vol', 0))}`{_oat_badge})\n"
                 + format_components_multiline(d.get("comp_ib_desc", ""))
             )
             record_push_alert(alert_state, now_ts, now_utc, key, metric_val=net_v_p)
@@ -7292,11 +7313,12 @@ def main() -> None:
             "POTION_CRAFT", "SCROLL_CRAFT", "POUCH_CRAFT",
         }
         arb_buckets = set_asm_arb_buckets | recipe_craft_buckets
-        min_brief_gp = int(cfg.get("high_ticket_min_net_gp", 3_000_000))
+        min_brief_gp = int(cfg.get("high_ticket_min_net_gp", 5_000_000))
+        min_inst_arb_gp = int(cfg.get("instant_arb_min_net_gp", 1_000_000))
         all_qual = [
             r for r in radar_rows
             if r[1].startswith(("🔥", "⚡", "🎯", "🧩", "📦", "📂", "🔷", "⚗️", "💎", "✨", "🛡️", "⚠️", "🧪", "📜", "🐺", "🌿", "🔋"))
-            and int(parse_num(r[9], 0)) >= min_brief_gp
+            and int(parse_num(r[9], 0)) >= (min_inst_arb_gp if r[1].startswith("⚡") else min_brief_gp)
         ]
         def _parse_vol_num(vs: Any) -> float:
             s = str(vs or "").lower().replace("/d", "").replace("vol:", "").replace(",", "").strip()
