@@ -1,36 +1,36 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 02:24 UTC",
+  "last_run_utc": "2027-01-02 02:38 UTC",
   "roster_count": 249,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588744848444235789",
+  "urgent_dips": 1,
+  "live_board_message_id": "1588748331985666091",
   "live_board_message_ids": [
-    "1588744839548375072",
-    "1588744841569894521",
-    "1588744843696414875",
-    "1588744845906809076",
-    "1588744848444235789"
+    "1588748322921910335",
+    "1588748324994031728",
+    "1588748327523188858",
+    "1588748329830064193",
+    "1588748331985666091"
   ],
   "top_price_sigs": {
     "Binding contract (blood reaver) \u2192 20\u00d7 Blood Reaver scroll (Blood Siphon) [\ud83d\udcc9 CHEAP POUCH \u2192 STOCK FOR AMLODD]": {
       "sig": "74138:84020",
       "since": 1798855709
     },
-    "Armadyl godsword": {
-      "sig": "3803062:4851000",
-      "since": 1798856274
+    "Divine charge (Incandescent energy)": {
+      "sig": "38775:65002",
+      "since": 1798857510
     },
     "Armadyl armour set (Pack)": {
-      "sig": "12730258:17764882",
-      "since": 1798856611
-    },
-    "Divine charge (Incandescent energy)": {
-      "sig": "38775:65001",
-      "since": 1798856611
+      "sig": "13241495:17764882",
+      "since": 1798857510
     },
     "Robes of subjugation set (Pack)": {
-      "sig": "14914515:17324010",
-      "since": 1798855709
+      "sig": "15575340:17324010",
+      "since": 1798857510
+    },
+    "Ring of stone": {
+      "sig": "1154783:1655562",
+      "since": 1798857510
     }
   }
 }
