@@ -1,9 +1,9 @@
 {
   "blocks": {
     "00-02": {
-      "samples": 12,
-      "avg_fresh_15m": 1352.6,
-      "avg_h1_vol": 27144871.0,
+      "samples": 13,
+      "avg_fresh_15m": 1357.3,
+      "avg_h1_vol": 27659835.0,
       "outcome_signals": 23,
       "buy_6h_pct": 82.6,
       "sell_24h_pct": 91.3,
@@ -121,7 +121,7 @@
       "avg_sim_gp_slot_hr": 7982774.0
     }
   },
-  "updated_utc": "2027-01-02 06:08 UTC",
+  "updated_utc": "2027-01-02 06:23 UTC",
   "current_block_2h_cst": "00-02",
   "current_window_badge": "\u2696\ufe0f NORMAL WINDOW",
   "current_activity_mult": 0.9,

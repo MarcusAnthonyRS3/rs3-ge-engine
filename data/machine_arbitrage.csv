@@ -1,9 +1,9 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2027-01-02 06:08 UTC,3x Auto Disassembler mk. II (180/hr),Maple logs,EmptyChg(17k),276,248.0,1071360,7499520,8346240,ChgDrain ~84gp/ea | Budget Simple parts -> Empty/Full Divine Charges
-2027-01-02 06:08 UTC,3x Auto Disassembler mk. II (180/hr),Yew logs,EmptyChg(17k),416,166.3,718416,5028912,12579840,ChgDrain ~84gp/ea | Top Simple parts -> Empty/Full Divine Charges
-2027-01-02 06:08 UTC,3x Auto Disassembler mk. II (180/hr),Ancient vis,Hist(9.2M)+Clas(29.1M),2066,115.3,498096,3486672,62475840,ChgDrain ~84gp/ea | Arch Historic/Classic crate play
-2027-01-02 06:08 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1068000,11460,4125600,28879200,2691360000,1 Lim (100) | 1h Vol 185
-2027-01-02 06:08 UTC,1x Alchemiser mk. II (15/hr),Small spiky orikalkum salvage,"High Alch (50,000, 0% tax)",43551,5909,2127240,14890680,109748520,"1 Lim (25,000) | 1h Vol 1,257"
-2027-01-02 06:08 UTC,1x Alchemiser mk. II (15/hr),Medium blunt orikalkum salvage,"High Alch (75,000, 0% tax)",68619,5841,2102760,14719320,172919880,"1 Lim (25,000) | 1h Vol 1,981"
-2027-01-02 06:08 UTC,1x Alchemiser mk. II (15/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17743,5717,2058120,14406840,44712360,1 Lim (100) | 1h Vol 132
-2027-01-02 06:08 UTC,1x Alchemiser mk. II (15/hr),Dragon helm,"High Alch (60,000, 0% tax)",53817,5643,2031480,14220360,135618840,1 Lim (100) | 1h Vol 295
+2027-01-02 06:23 UTC,3x Auto Disassembler mk. II (180/hr),Maple logs,EmptyChg(17k),276,245.9,1062288,7436016,8346240,ChgDrain ~86gp/ea | Budget Simple parts -> Empty/Full Divine Charges
+2027-01-02 06:23 UTC,3x Auto Disassembler mk. II (180/hr),Yew logs,EmptyChg(17k),416,164.2,709344,4965408,12579840,ChgDrain ~86gp/ea | Top Simple parts -> Empty/Full Divine Charges
+2027-01-02 06:23 UTC,3x Auto Disassembler mk. II (180/hr),Ancient vis,Hist(9.2M)+Clas(29.1M),2066,113.2,489024,3423168,62475840,ChgDrain ~86gp/ea | Arch Historic/Classic crate play
+2027-01-02 06:23 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1068000,11456,4124160,28869120,2691360000,1 Lim (100) | 1h Vol 185
+2027-01-02 06:23 UTC,1x Alchemiser mk. II (15/hr),Splitbark legs,"High Alch (24,000, 0% tax)",17297,6159,2217240,15520680,43588440,1 Lim (100) | 1h Vol 132
+2027-01-02 06:23 UTC,1x Alchemiser mk. II (15/hr),Small spiky orikalkum salvage,"High Alch (50,000, 0% tax)",43551,5905,2125800,14880600,109748520,"1 Lim (25,000) | 1h Vol 1,257"
+2027-01-02 06:23 UTC,1x Alchemiser mk. II (15/hr),Medium blunt orikalkum salvage,"High Alch (75,000, 0% tax)",68619,5837,2101320,14709240,172919880,"1 Lim (25,000) | 1h Vol 1,981"
+2027-01-02 06:23 UTC,1x Alchemiser mk. II (15/hr),Dragon helm,"High Alch (60,000, 0% tax)",53817,5639,2030040,14210280,135618840,1 Lim (100) | 1h Vol 295

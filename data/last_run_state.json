@@ -1,24 +1,28 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 06:08 UTC",
-  "roster_count": 246,
+  "last_run_utc": "2027-01-02 06:23 UTC",
+  "roster_count": 245,
   "urgent_dips": 1,
-  "live_board_message_id": "1588801176860622859",
+  "live_board_message_id": "1588805039957352613",
   "live_board_message_ids": [
-    "1588801168102924289",
-    "1588801169852203030",
-    "1588801172511137994",
-    "1588801174646165655",
-    "1588801176860622859"
+    "1588805030083960926",
+    "1588805032520843375",
+    "1588805035113054229",
+    "1588805037667258492",
+    "1588805039957352613"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:65340",
-      "since": 1798870109
+      "sig": "39450:66984",
+      "since": 1798871030
+    },
+    "Armadyl godsword": {
+      "sig": "3639908:4639357",
+      "since": 1798871030
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:65340",
-      "since": 1798870109
+      "sig": "39000:66984",
+      "since": 1798871030
     },
     "Greater Sunshine ability codex": {
       "sig": "69617685:76663597",
@@ -27,10 +31,6 @@
     "Zamorak mjolnir": {
       "sig": "187736:388545",
       "since": 1798868307
-    },
-    "Robes of subjugation set": {
-      "sig": "10630669:16458258",
-      "since": 1798870109
     }
   }
 }
