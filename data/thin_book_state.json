@@ -3,19 +3,6 @@
     {
       "ts": 1798875511,
       "time_utc": "2027-01-02 07:38 UTC",
-      "id": 48489,
-      "name": "Arcane apoterrasaur (unchecked)",
-      "init_is": 33333,
-      "init_ib": 333716,
-      "ratio": 10.01,
-      "daily_vol": 165,
-      "check_4h": "",
-      "check_12h": "",
-      "check_24h": ""
-    },
-    {
-      "ts": 1798875511,
-      "time_utc": "2027-01-02 07:38 UTC",
       "id": 46507,
       "name": "Necronium armoured boots + 4",
       "init_is": 50005,
@@ -1946,6 +1933,19 @@
       "init_ib": 99581,
       "ratio": 3.94,
       "daily_vol": 50,
+      "check_4h": "",
+      "check_12h": "",
+      "check_24h": ""
+    },
+    {
+      "ts": 1798880919,
+      "time_utc": "2027-01-02 09:08 UTC",
+      "id": 33006,
+      "name": "Grand defence potion (6)",
+      "init_is": 25824,
+      "init_ib": 55000,
+      "ratio": 2.13,
+      "daily_vol": 46,
       "check_4h": "",
       "check_12h": "",
       "check_24h": ""
