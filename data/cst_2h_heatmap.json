@@ -52,7 +52,7 @@
     },
     "10-12": {
       "samples": 19,
-      "avg_fresh_15m": 1682.2,
+      "avg_fresh_15m": 1683.2,
       "avg_h1_vol": 30003213.0,
       "outcome_signals": 21,
       "buy_6h_pct": 71.4,
@@ -121,7 +121,7 @@
       "avg_sim_gp_slot_hr": 7982774.0
     }
   },
-  "updated_utc": "2027-01-02 16:23 UTC",
+  "updated_utc": "2027-01-02 16:24 UTC",
   "current_block_2h_cst": "10-12",
   "current_window_badge": "\u2696\ufe0f NORMAL WINDOW",
   "current_activity_mult": 1.12,
