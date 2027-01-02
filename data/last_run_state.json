@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 11:08 UTC",
-  "roster_count": 236,
-  "urgent_dips": 1,
-  "live_board_message_id": "1588876772739391492",
+  "last_run_utc": "2027-01-02 11:21 UTC",
+  "roster_count": 237,
+  "urgent_dips": 0,
+  "live_board_message_id": "1588879907625111555",
   "live_board_message_ids": [
-    "1588876763188961291",
-    "1588876765386772665",
-    "1588876768205475954",
-    "1588876770709479536",
-    "1588876772739391492"
+    "1588879897311322266",
+    "1588879900184678411",
+    "1588879902877286606",
+    "1588879905284816907",
+    "1588879907625111555"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
@@ -20,17 +20,17 @@
       "sig": "39000:66984",
       "since": 1798886308
     },
-    "Greater Sunshine ability codex": {
-      "sig": "69617685:76663597",
-      "since": 1798878382
-    },
-    "Robes of subjugation set": {
-      "sig": "10630669:16458258",
-      "since": 1798886308
+    "Scripture of Elidinis": {
+      "sig": "161985899:181763212",
+      "since": 1798888874
     },
     "Grasping rune pouch (green)": {
-      "sig": "51831199:58409010",
-      "since": 1798887209
+      "sig": "52142599:58409505",
+      "since": 1798888874
+    },
+    "Ancient scale": {
+      "sig": "542676:723013",
+      "since": 1798888874
     }
   }
 }
