@@ -1,69 +1,6 @@
 {
-  "last_snap_ts": 1798889910,
+  "last_snap_ts": 1798897128,
   "pending": [
-    {
-      "id": "37037",
-      "name": "Anima Core body of Zaros",
-      "buy": 7438088,
-      "sell": 8342156,
-      "ts": 1798874611,
-      "min_low": 8426421,
-      "max_high": 8529999
-    },
-    {
-      "id": "53448",
-      "name": "Greater Sunshine ability codex",
-      "buy": 69617685,
-      "sell": 76663597,
-      "ts": 1798874611,
-      "min_low": 69548137,
-      "max_high": 77999311
-    },
-    {
-      "id": "40928",
-      "name": "Robes of subjugation set",
-      "buy": 10630669,
-      "sell": 16458258,
-      "ts": 1798874611,
-      "min_low": 17500000,
-      "max_high": 17744439
-    },
-    {
-      "id": "52224",
-      "name": "Grasping rune pouch (green)",
-      "buy": 51831199,
-      "sell": 58409010,
-      "ts": 1798874611,
-      "min_low": 58000000,
-      "max_high": 62940691
-    },
-    {
-      "id": "52115",
-      "name": "Scripture of Wen",
-      "buy": 9630391,
-      "sell": 11325530,
-      "ts": 1798874611,
-      "min_low": 11511000,
-      "max_high": 13057513
-    },
-    {
-      "id": "20147",
-      "name": "Pernix cowl",
-      "buy": 25499303,
-      "sell": 29758468,
-      "ts": 1798874611,
-      "min_low": 37500004,
-      "max_high": 47899995
-    },
-    {
-      "id": "52045",
-      "name": "Dark ice sliver",
-      "buy": 20175899,
-      "sell": 24462029,
-      "ts": 1798874611,
-      "min_low": 27258595,
-      "max_high": 33696005
-    },
     {
       "id": "29857",
       "name": "Sirenic hauberk",
@@ -89,7 +26,7 @@
       "sell": 18142,
       "ts": 1798882709,
       "min_low": 13555,
-      "max_high": 18109
+      "max_high": 18400
     },
     {
       "id": "40928",
@@ -207,6 +144,87 @@
       "ts": 1798889910,
       "min_low": 27258595,
       "max_high": 33696005
+    },
+    {
+      "id": "29860",
+      "name": "Sirenic chaps",
+      "buy": 2022890,
+      "sell": 2970000,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "64191",
+      "name": "Malachi's tooth",
+      "buy": 810528899,
+      "sell": 990124206,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "57524",
+      "name": "Scripture of Elidinis",
+      "buy": 161985899,
+      "sell": 181763212,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40928",
+      "name": "Robes of subjugation set",
+      "buy": 10630669,
+      "sell": 16528050,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "33507",
+      "name": "Costume skipping ticket",
+      "buy": 144348,
+      "sell": 206383,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "59114",
+      "name": "Masterwork magic robe top",
+      "buy": 173626593,
+      "sell": 187894646,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "48345",
+      "name": "Dragon Slayer ability codex",
+      "buy": 55466863,
+      "sell": 68062494,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20147",
+      "name": "Pernix cowl",
+      "buy": 25499303,
+      "sell": 29896361,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52045",
+      "name": "Dark ice sliver",
+      "buy": 20175899,
+      "sell": 24474084,
+      "ts": 1798897128,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
@@ -1144,11 +1162,11 @@
       1
     ],
     "37037": [
-      1,
       0,
       1,
       1,
       1,
+      0,
       0,
       0,
       0,
@@ -1251,7 +1269,8 @@
       1
     ],
     "52045": [
-      1
+      1,
+      0
     ],
     "6685": [
       1,
@@ -2201,6 +2220,7 @@
       1,
       1,
       0,
+      0,
       0
     ],
     "37973": [
@@ -2255,6 +2275,7 @@
     "40928": [
       1,
       1,
+      0,
       0,
       0
     ],
@@ -2551,6 +2572,7 @@
     ],
     "20147": [
       0,
+      0,
       0
     ],
     "50165": [
@@ -2562,7 +2584,11 @@
     ],
     "52224": [
       0,
+      0,
       0
+    ],
+    "53448": [
+      1
     ]
   }
 }
