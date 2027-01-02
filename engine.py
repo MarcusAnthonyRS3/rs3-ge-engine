@@ -63,7 +63,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "5.3.22"
+VERSION = "5.3.25"
 USER_AGENT = "RS3-GE-Self-Learning-Engine/5.1.0 (GitHub: MarcusAnthonyRS3/rs3-ge-engine)"
 
 # Endpoints
@@ -94,6 +94,7 @@ THIN_BOOK_STATE_PATH = DATA_DIR / "thin_book_state.json"
 OUTCOMES_STATE_PATH = DATA_DIR / "call_outcomes_pending.json"
 NEWS_CACHE_PATH = DATA_DIR / "news_cache.json"
 CST_HEATMAP_PATH = DATA_DIR / "cst_2h_heatmap.json"
+PEAK_TIMING_CACHE_PATH = DATA_DIR / "peak_timing_cache.json"
 
 # Output CSVs (kept in repo root for Google Sheet Apps Script / IMPORTDATA)
 DASHBOARD_CSV = ROOT_DIR / "dashboard.csv"
@@ -425,6 +426,112 @@ GWD1_PATIENT_SETS = {
     "armadyl godsword",
     "saradomin godsword",
     "bandos godsword",
+}
+
+# v5.3.24: Verified CST Peak Sell-Window Profiles for Regular Flip Holdings (Sets, ZGS, Anima Core)
+# peak_hours: list of (start_hr, end_hr) in America/Chicago CST (24h, end exclusive)
+# best_days: set of weekday ints (0=Mon .. 6=Sun)
+# trough_days: set of weekday ints to avoid selling (e.g. Sat/Sun K'ril/GWD2 supply dumps)
+# trough_hours: list of (start_hr, end_hr) CST to avoid dumping
+PEAK_SELL_PROFILES: Dict[str, Dict[str, Any]] = {
+    "bandos armour set": {
+        "peak_hours": [(18, 24)],
+        "best_days": {2, 5, 6},
+        "trough_days": set(),
+        "trough_hours": [(6, 9)],
+        "label": "9PM–12AM CST (Wed/Sat/Sun)",
+    },
+    "armadyl armour set": {
+        "peak_hours": [(15, 21)],
+        "best_days": {4, 5, 6},
+        "trough_days": set(),
+        "trough_hours": [(6, 9)],
+        "label": "3PM–9PM CST (Sat–Sun)",
+    },
+    "robes of subjugation set": {
+        "peak_hours": [(21, 24), (0, 3)],
+        "best_days": {0, 1, 6},
+        "trough_days": set(),
+        "trough_hours": [(6, 9)],
+        "label": "9PM–3AM CST (Sun–Tue)",
+    },
+    "torva armour set": {
+        "peak_hours": [(12, 18)],
+        "best_days": {3, 4, 5},
+        "trough_days": set(),
+        "trough_hours": [(6, 9)],
+        "label": "3PM–6PM CST (Thu–Sat)",
+    },
+    "pernix armour set": {
+        "peak_hours": [(12, 18)],
+        "best_days": {4, 5},
+        "trough_days": set(),
+        "trough_hours": [(6, 9)],
+        "label": "3PM–6PM CST (Fri–Sat)",
+    },
+    "virtus armour set": {
+        "peak_hours": [(18, 24)],
+        "best_days": {4, 5},
+        "trough_days": set(),
+        "trough_hours": [(6, 9)],
+        "label": "9PM–12AM CST (Fri–Sat)",
+    },
+    "zamorak godsword": {
+        "peak_hours": [(9, 15), (21, 24), (0, 3)],
+        "best_days": {0, 1, 2, 3},
+        "trough_days": {5, 6},
+        "trough_hours": [(6, 9)],
+        "label": "9AM–3PM & 9PM–3AM CST (Mon–Thu; avoid Sat/Sun)",
+    },
+    "armadyl godsword": {
+        "peak_hours": [(9, 15), (21, 24), (0, 3)],
+        "best_days": {0, 1, 2, 3},
+        "trough_days": {5, 6},
+        "trough_hours": [(6, 9)],
+        "label": "9AM–3PM & 9PM–3AM CST (Mon–Thu)",
+    },
+    "saradomin godsword": {
+        "peak_hours": [(9, 15), (21, 24), (0, 3)],
+        "best_days": {0, 1, 2, 3},
+        "trough_days": {5, 6},
+        "trough_hours": [(6, 9)],
+        "label": "9AM–3PM & 9PM–3AM CST (Mon–Thu)",
+    },
+    "bandos godsword": {
+        "peak_hours": [(9, 15), (21, 24), (0, 3)],
+        "best_days": {0, 1, 2, 3},
+        "trough_days": {5, 6},
+        "trough_hours": [(6, 9)],
+        "label": "9AM–3PM & 9PM–3AM CST (Mon–Thu)",
+    },
+    "anima core body of zamorak": {
+        "peak_hours": [(12, 24)],
+        "best_days": {6, 4, 1},
+        "trough_days": {5},
+        "trough_hours": [(6, 12)],
+        "label": "12PM–12AM CST (Sun/Fri/Tue; avoid Sat)",
+    },
+    "anima core body of seren": {
+        "peak_hours": [(9, 15)],
+        "best_days": {1, 2, 3},
+        "trough_days": {4, 6},
+        "trough_hours": [(15, 21)],
+        "label": "9AM–3PM CST (Tue–Thu)",
+    },
+    "anima core body of zaros": {
+        "peak_hours": [(9, 15), (21, 24)],
+        "best_days": {0, 1, 4},
+        "trough_days": {5},
+        "trough_hours": [(6, 9)],
+        "label": "9AM–3PM & 9PM–12AM CST (Mon–Tue)",
+    },
+    "anima core body of sliske": {
+        "peak_hours": [(18, 24)],
+        "best_days": {0, 1, 3},
+        "trough_days": {5},
+        "trough_hours": [(9, 12)],
+        "label": "9PM–12AM CST (Tue/Thu)",
+    },
 }
 GWD1_SET_PIECES: Dict[str, List[Tuple[str, str]]] = {
     "Armadyl armour set": [
@@ -6635,6 +6742,7 @@ def build_bank_inventory_sell_lines(
     active_offer_rows: Optional[List[Dict[str, str]]] = None,
     volumes: Optional[Dict[str, int]] = None,
     h1: Optional[Dict[str, Any]] = None,
+    peak_timing_map: Optional[Dict[int, Dict[str, Any]]] = None,
 ) -> Tuple[List[str], List[str]]:
     """Scan Bank_Inventory AND active GE slots for optimal exit paths:
     - Regular items: sell as-is when above break-even.
@@ -6738,9 +6846,27 @@ def build_bank_inventory_sell_lines(
                 qualifies = sell_target >= be and ((net_tot >= 500_000 and roi >= 0.02) or (net_tot >= 200_000 and roi >= 0.06))
                 tag_str = "💰 **LIST NOW**"
             if qualifies:
+                peak_inline = ""
+                if _is_priority_peak_item(nm.lower()) and peak_timing_map and sid in peak_timing_map:
+                    pt = peak_timing_map[sid]
+                    d_lbl = pt.get("best_3h_lbl", "")
+                    d_px = pt.get("best_3h_px", 0)
+                    w_day = pt.get("best_day_name", "")
+                    w_px = pt.get("best_day_px", 0)
+                    p75_v = pt.get("p75_7d", 0)
+                    p85_v = pt.get("p85_7d", 0)
+                    parts_p = []
+                    if d_lbl and d_px > 0:
+                        parts_p.append(f"Daily: **{d_lbl}** (`~{fmt_gp(d_px)}`)")
+                    if w_day and w_px > 0:
+                        parts_p.append(f"Weekly: **{w_day}** (`~{fmt_gp(w_px)}`)")
+                    if p75_v > 0 and p85_v > 0:
+                        parts_p.append(f"7d p75–p85: `{fmt_gp(p75_v)}–{fmt_gp(p85_v)}`")
+                    if parts_p:
+                        peak_inline = " · ⏰ " + " | ".join(parts_p)
                 line = (
                     f"• {tag_str} ({tab}) `{qty:,}×` **{wiki_item_link(nm, sid)}** → Sell @ `{sell_target:,}` "
-                    f"(Cost `{avg_cost:,}` · BE `{be:,}` · **+{fmt_gp(net_tot)}** / {roi*100:+.1f}% · {age_s}){stale_warn}"
+                    f"(Cost `{avg_cost:,}` · BE `{be:,}` · **+{fmt_gp(net_tot)}** / {roi*100:+.1f}% · {age_s}){peak_inline}{stale_warn}"
                 )
                 profit_hits.append((net_tot, line))
 
@@ -6804,6 +6930,406 @@ def build_bank_inventory_sell_lines(
     if not combined:
         combined = ["✅ No bank/backpack bags or decant upgrades firing right now."]
     return combined, profit_lines
+
+
+def _is_priority_peak_item(nm_lower: str) -> bool:
+    """True for armour sets, Godswords, and Anima core items (annotated inline on Spike Sells too)."""
+    if nm_lower in PEAK_SELL_PROFILES:
+        return True
+    return ("armour set" in nm_lower) or ("robes of subjugation set" in nm_lower) or ("godsword" in nm_lower) or ("anima core" in nm_lower)
+
+
+def _hour_in_ranges(hr: int, ranges: List[Tuple[int, int]]) -> bool:
+    return any(s <= hr < e for s, e in ranges)
+
+
+def _fmt_peak_px(v: float) -> str:
+    if v < 100_000:
+        return f"{int(round(v)):,}"
+    return fmt_gp(v)
+
+
+def _fmt_3h_block_lbl(start_hr: int) -> str:
+    end_hr = (start_hr + 3) % 24
+    def _h(h: int) -> str:
+        if h == 0: return "12AM"
+        if h == 12: return "12PM"
+        return f"{h}AM" if h < 12 else f"{h - 12}PM"
+    return f"{_h(start_hr)}–{_h(end_hr)} CST"
+
+
+def _pct_linear(vals: List[float], p: float) -> float:
+    if not vals:
+        return 0.0
+    s = sorted(vals)
+    k = (len(s) - 1) * p
+    f = int(k)
+    c = min(f + 1, len(s) - 1)
+    return s[f] + (s[c] - s[f]) * (k - f)
+
+
+def _analyze_item_peak_timing(iid: int) -> Dict[str, Any]:
+    """Fetch 7d (1h) + 30d (6h) Wiki /timeseries and compute empirical CST daily & weekly peak sell times/prices."""
+    try:
+        cst_tz = ZoneInfo("America/Chicago")
+    except Exception:
+        cst_tz = dt.timezone(dt.timedelta(hours=-6))
+    day_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    out: Dict[str, Any] = {}
+
+    # 7d 1h candles -> Daily 3h CST block peak + 7d p75/p85
+    try:
+        resp7 = http_get_json(f"{WIKI_BASE}/timeseries?lookback=7d&id={iid}", timeout=8)
+        pts7 = resp7.get("data", []) if isinstance(resp7, dict) else []
+        ibs7 = [float(p["avgHighPrice"]) for p in pts7 if p.get("avgHighPrice")]
+        if ibs7:
+            med7 = float(statistics.median(ibs7))
+            out["med_7d"] = med7
+            out["p75_7d"] = _pct_linear(ibs7, 0.75)
+            out["p85_7d"] = _pct_linear(ibs7, 0.85)
+            out["max_7d"] = max(ibs7)
+            blocks: Dict[int, List[float]] = {h: [] for h in range(0, 24, 3)}
+            for p in pts7:
+                v = p.get("avgHighPrice")
+                if not v:
+                    continue
+                d_cst = dt.datetime.fromtimestamp(int(p["timestamp"]), tz=dt.timezone.utc).astimezone(cst_tz)
+                b_start = (d_cst.hour // 3) * 3
+                blocks[b_start].append(float(v))
+            scored_b = []
+            for b_start, vals in blocks.items():
+                if vals:
+                    bm = float(statistics.median(vals))
+                    scored_b.append(((bm / med7 - 1.0) * 100.0 if med7 > 0 else 0.0, b_start, bm, len(vals)))
+            if scored_b:
+                robust_b = [x for x in scored_b if x[3] >= 3] or scored_b
+                robust_b.sort(reverse=True)
+                scored_b.sort(reverse=True)
+                best_pct, best_s, best_px, _ = robust_b[0]
+                worst_pct, worst_s, _, _ = scored_b[-1]
+                out["best_3h_start"] = best_s
+                out["best_3h_end"] = best_s + 3
+                out["best_3h_lbl"] = _fmt_3h_block_lbl(best_s)
+                out["best_3h_px"] = best_px
+                out["best_3h_pct"] = best_pct
+                out["worst_3h_start"] = worst_s
+                out["worst_3h_lbl"] = _fmt_3h_block_lbl(worst_s)
+                out["worst_3h_pct"] = worst_pct
+    except Exception:
+        pass
+
+    # 30d 6h candles -> Weekly day-of-week peak + 30d med/p75/p85
+    try:
+        resp30 = http_get_json(f"{WIKI_BASE}/timeseries?lookback=30d&id={iid}", timeout=8)
+        pts30 = resp30.get("data", []) if isinstance(resp30, dict) else []
+        ibs30 = [float(p["avgHighPrice"]) for p in pts30 if p.get("avgHighPrice")]
+        if ibs30:
+            med30 = float(statistics.median(ibs30))
+            out["med_30d"] = med30
+            out["p75_30d"] = _pct_linear(ibs30, 0.75)
+            out["p85_30d"] = _pct_linear(ibs30, 0.85)
+            by_day: Dict[int, List[float]] = {d: [] for d in range(7)}
+            for p in pts30:
+                v = p.get("avgHighPrice")
+                if not v:
+                    continue
+                d_cst = dt.datetime.fromtimestamp(int(p["timestamp"]), tz=dt.timezone.utc).astimezone(cst_tz)
+                by_day[d_cst.weekday()].append(float(v))
+            scored_d = []
+            for d_idx, vals in by_day.items():
+                if vals:
+                    dm = float(statistics.median(vals))
+                    scored_d.append(((dm / med30 - 1.0) * 100.0 if med30 > 0 else 0.0, d_idx, dm))
+            if scored_d:
+                scored_d.sort(reverse=True)
+                bd_pct, bd_idx, bd_px = scored_d[0]
+                wd_pct, wd_idx, _ = scored_d[-1]
+                out["best_day_idx"] = bd_idx
+                out["best_day_name"] = day_names[bd_idx]
+                out["best_day_px"] = bd_px
+                out["best_day_pct"] = bd_pct
+                out["worst_day_idx"] = wd_idx
+                out["worst_day_name"] = day_names[wd_idx]
+                out["worst_day_pct"] = wd_pct
+    except Exception:
+        pass
+
+    return out
+
+
+def fetch_item_peak_timing_batch(
+    item_ids: List[int],
+    now_ts: int,
+    ttl_sec: int = 7200,
+) -> Dict[int, Dict[str, Any]]:
+    """v5.3.25: Cached (2h TTL) concurrent 7d+30d peak sell-time & price fetcher for held items."""
+    cache = load_json(PEAK_TIMING_CACHE_PATH, {}) or {}
+    if not isinstance(cache, dict):
+        cache = {}
+    items_cache = cache.get("items", {})
+    if not isinstance(items_cache, dict):
+        items_cache = {}
+
+    result: Dict[int, Dict[str, Any]] = {}
+    to_fetch: List[int] = []
+    seen = set()
+    for iid in item_ids:
+        if iid in seen or iid <= 0:
+            continue
+        seen.add(iid)
+        entry = items_cache.get(str(iid))
+        if isinstance(entry, dict) and (now_ts - int(entry.get("ts", 0))) < ttl_sec and entry.get("data"):
+            result[iid] = entry["data"]
+        else:
+            to_fetch.append(iid)
+
+    if to_fetch:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futs = {pool.submit(_analyze_item_peak_timing, iid): iid for iid in to_fetch}
+            for fut in as_completed(futs):
+                iid = futs[fut]
+                try:
+                    data = fut.result()
+                    if data:
+                        result[iid] = data
+                        items_cache[str(iid)] = {"ts": now_ts, "data": data}
+                except Exception:
+                    pass
+        try:
+            save_json(PEAK_TIMING_CACHE_PATH, {"updated_ts": now_ts, "items": items_cache})
+        except Exception:
+            pass
+    return result
+
+
+def collect_held_flip_items(
+    bank_inv_rows: List[Dict[str, str]],
+    mapping: Dict[int, Dict[str, Any]],
+    latest: Dict[str, Any],
+    active_offer_rows: Optional[List[Dict[str, Any]]] = None,
+    max_items: int = 30,
+    min_value_gp: int = 1_000_000,
+) -> List[Dict[str, Any]]:
+    """Collect active flipping holdings (Bank_Inventory Sell_Eligible=YES + active OPEN_SELL), top max_items."""
+    n2id: Dict[str, int] = {}
+    for iid, info in mapping.items():
+        nm_l = str(info.get("name", "")).strip().lower()
+        if nm_l:
+            n2id[nm_l] = int(iid)
+
+    tracked: Dict[str, Dict[str, Any]] = {}
+    for row in bank_inv_rows or []:
+        elig = str(row.get("Sell_Eligible", "")).strip().upper()
+        st = str(row.get("Status", "")).strip().upper()
+        if elig not in ("YES", "Y", "TRUE", "1") or st in ("SOLD", "HOLD", "LISTED"):
+            continue
+        nm = str(row.get("Item_Name", "")).strip()
+        nm_l = nm.lower()
+        sid = n2id.get(nm_l)
+        if not sid:
+            continue
+        qty = int(parse_num(row.get("Qty"), 0))
+        if qty <= 0:
+            continue
+        avg_cost = int(parse_num(row.get("Avg_Cost_GP"), 0))
+        lr = latest.get(str(sid), {})
+        l_ib = int(lr.get("high") or 0)
+        est_val = max(l_ib, avg_cost) * qty
+        # Keep priority items (sets/ZGS/Anima) always; otherwise require meaningful flip value (>= min_value_gp)
+        if not _is_priority_peak_item(nm_l) and est_val < min_value_gp:
+            continue
+        tab = str(row.get("Tab", "Bank")).strip() or "Bank"
+        if nm_l in tracked:
+            prev = tracked[nm_l]
+            tot_q = prev["qty"] + qty
+            if prev["avg_cost"] > 0 and avg_cost > 0:
+                prev["avg_cost"] = int((prev["avg_cost"] * prev["qty"] + avg_cost * qty) / tot_q)
+            elif avg_cost > 0:
+                prev["avg_cost"] = avg_cost
+            prev["qty"] = tot_q
+            prev["est_val"] = max(prev["l_ib"], prev["avg_cost"]) * tot_q
+        else:
+            tracked[nm_l] = {
+                "sid": sid, "name": nm, "nm_l": nm_l, "qty": qty,
+                "avg_cost": avg_cost, "l_ib": l_ib, "est_val": est_val, "loc": tab,
+                "is_priority": _is_priority_peak_item(nm_l),
+            }
+
+    for ao in active_offer_rows or []:
+        st = str(ao.get("Status", "")).strip().upper()
+        nm = str(ao.get("Item_Name", "")).strip()
+        nm_l = nm.lower()
+        if st != "OPEN_SELL" or not nm:
+            continue
+        sid = n2id.get(nm_l)
+        if not sid:
+            continue
+        qty = int(parse_num(ao.get("Qty"), 0))
+        if qty <= 0:
+            continue
+        bought_at = int(parse_num(ao.get("Bought_At"), 0))
+        lr = latest.get(str(sid), {})
+        l_ib = int(lr.get("high") or 0)
+        est_val = max(l_ib, bought_at) * qty
+        slot = str(ao.get("Slot", "GE")).strip()
+        if nm_l not in tracked and (est_val >= min_value_gp or _is_priority_peak_item(nm_l)):
+            tracked[nm_l] = {
+                "sid": sid, "name": nm, "nm_l": nm_l, "qty": qty,
+                "avg_cost": bought_at, "l_ib": l_ib, "est_val": est_val, "loc": slot,
+                "is_priority": _is_priority_peak_item(nm_l),
+            }
+
+    items = list(tracked.values())
+    items.sort(key=lambda x: (0 if x["is_priority"] else 1, -x["est_val"]))
+    return items[:max_items]
+
+
+def _compute_peak_window_status(
+    peak_hours: List[Tuple[int, int]],
+    best_days: set,
+    trough_days: set,
+    trough_hours: List[Tuple[int, int]],
+    now_cst_dt: dt.datetime,
+) -> Dict[str, Any]:
+    """Compute live CST peak sell-window state & exact countdown to next peak."""
+    wd = now_cst_dt.weekday()
+    hr = now_cst_dt.hour
+    in_peak_hr = _hour_in_ranges(hr, peak_hours)
+    is_trough_day = wd in trough_days
+    is_trough_hr = _hour_in_ranges(hr, trough_hours)
+    in_window_now = in_peak_hr and not is_trough_day
+    is_trough_now = is_trough_day or is_trough_hr
+
+    next_peak_dt = None
+    day_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    cur_floor = now_cst_dt.replace(minute=0, second=0, microsecond=0)
+    for step_h in range(1, 169):
+        cand = cur_floor + dt.timedelta(hours=step_h)
+        c_wd = cand.weekday()
+        c_hr = cand.hour
+        if c_wd in trough_days:
+            continue
+        if _hour_in_ranges(c_hr, peak_hours):
+            if trough_days and best_days and c_wd not in best_days:
+                continue
+            next_peak_dt = cand
+            break
+
+    hrs_to_next = 0.0
+    next_lbl = ""
+    if next_peak_dt is not None:
+        delta_sec = max(0.0, (next_peak_dt - now_cst_dt).total_seconds())
+        hrs_to_next = delta_sec / 3600.0
+        h_int = int(delta_sec // 3600)
+        m_int = int((delta_sec % 3600) // 60)
+        h12 = next_peak_dt.hour % 12 or 12
+        ampm = "AM" if next_peak_dt.hour < 12 else "PM"
+        day_s = "Today" if next_peak_dt.date() == now_cst_dt.date() else day_names[next_peak_dt.weekday()]
+        next_lbl = f"{day_s} {h12}{ampm} ({h_int}h {m_int:02d}m)"
+
+    return {
+        "in_window_now": in_window_now,
+        "is_trough_now": is_trough_now,
+        "is_trough_day": is_trough_day,
+        "hrs_to_next": hrs_to_next,
+        "next_lbl": next_lbl,
+    }
+
+
+def build_peak_window_check_lines(
+    held_items: List[Dict[str, Any]],
+    peak_timing_map: Dict[int, Dict[str, Any]],
+    now_ts: int,
+) -> List[str]:
+    """v5.3.25: Every-report Daily & Weekly Peak Sell Schedule for ALL held flipping items (up to 30)."""
+    if not held_items:
+        return []
+    now_utc = dt.datetime.fromtimestamp(now_ts, tz=dt.timezone.utc)
+    try:
+        now_cst_dt = now_utc.astimezone(ZoneInfo("America/Chicago"))
+    except Exception:
+        now_cst_dt = now_utc - dt.timedelta(hours=6)
+
+    scored_lines: List[Tuple[int, int, float, str]] = []
+    for info in held_items:
+        sid = info["sid"]
+        l_ib = info["l_ib"]
+        if l_ib <= 0:
+            continue
+        pt = peak_timing_map.get(sid, {})
+        if not pt:
+            continue
+        nm_l = info["nm_l"]
+        prof = PEAK_SELL_PROFILES.get(nm_l)
+
+        if prof:
+            peak_hours = prof["peak_hours"]
+            best_days = prof["best_days"]
+            trough_days = prof["trough_days"]
+            trough_hours = prof["trough_hours"]
+        else:
+            b_s = pt.get("best_3h_start")
+            peak_hours = [(b_s, b_s + 3)] if b_s is not None else []
+            bd_i = pt.get("best_day_idx")
+            best_days = {bd_i} if bd_i is not None else set()
+            wd_i = pt.get("worst_day_idx")
+            trough_days = {wd_i} if (wd_i is not None and pt.get("worst_day_pct", 0.0) <= -2.5) else set()
+            w_s = pt.get("worst_3h_start")
+            trough_hours = [(w_s, w_s + 3)] if (w_s is not None and pt.get("worst_3h_pct", 0.0) <= -2.0) else []
+
+        wstat = _compute_peak_window_status(peak_hours, best_days, trough_days, trough_hours, now_cst_dt)
+
+        p75_7d = pt.get("p75_7d", 0.0)
+        p85_7d = pt.get("p85_7d", 0.0)
+        d_lbl = pt.get("best_3h_lbl", "")
+        d_px = pt.get("best_3h_px", 0.0)
+        w_day = pt.get("best_day_name", "")
+        w_px = pt.get("best_day_px", 0.0)
+
+        at_p85 = p85_7d > 0 and l_ib >= p85_7d
+        at_p75 = p75_7d > 0 and l_ib >= p75_7d
+        near_peak = p75_7d > 0 and l_ib >= p75_7d * 0.97
+
+        if wstat["in_window_now"] and (at_p75 or near_peak):
+            rank = 0
+            w_badge = "🔥🟢 **SELL NOW**"
+        elif wstat["in_window_now"]:
+            rank = 1
+            w_badge = "🟢 **IN PEAK**"
+        elif wstat["hrs_to_next"] <= 3.0 and not wstat["is_trough_day"] and wstat["next_lbl"]:
+            rank = 2
+            w_badge = f"🟡 **SOON: {wstat['next_lbl']}**"
+        elif at_p85:
+            rank = 2
+            w_badge = "⚡ **AT 7d PEAK**"
+        elif wstat["is_trough_now"]:
+            rank = 4
+            w_badge = f"⚠️ **TROUGH** (Next: {wstat['next_lbl']})" if wstat["next_lbl"] else "⚠️ **TROUGH**"
+        else:
+            rank = 3
+            w_badge = f"⏳ **Next: {wstat['next_lbl']}**" if wstat["next_lbl"] else "⏳ **HOLD**"
+
+        daily_s = f"Daily: **{d_lbl}** (`~{_fmt_peak_px(d_px)}`)" if (d_lbl and d_px > 0) else ""
+        weekly_s = f"Weekly: **{w_day}** (`~{_fmt_peak_px(w_px)}`)" if (w_day and w_px > 0) else ""
+        p75_s = f"7d p75–85 `{_fmt_peak_px(p75_7d)}–{_fmt_peak_px(p85_7d)}`" if (p75_7d > 0 and p85_7d > 0) else ""
+        peak_bits = " · ".join(x for x in (daily_s, weekly_s, p75_s) if x)
+
+        net_s = ""
+        if info["avg_cost"] > 0:
+            sell_t = max(1, l_ib - 1)
+            tax_u = rs3_ge_tax(sell_t, sid)
+            net_tot = (sell_t - tax_u - info["avg_cost"]) * info["qty"]
+            roi = (sell_t - tax_u - info["avg_cost"]) / float(info["avg_cost"])
+            net_s = f" ({'+' if net_tot >= 0 else ''}{fmt_gp(net_tot)} / `{roi*100:+.0f}%`)"
+
+        line = (
+            f"• {w_badge} | `{info['qty']:,}×` **{wiki_item_link(info['name'], sid)}** ({info['loc']}) · "
+            f"IB `{_fmt_peak_px(l_ib)}`{net_s} · {peak_bits}"
+        )
+        scored_lines.append((rank, 0 if info["is_priority"] else 1, wstat["hrs_to_next"], line))
+
+    scored_lines.sort(key=lambda x: (x[0], x[1], x[2]))
+    return [ln for _, _, _, ln in scored_lines]
 
 
 def build_bond_liquidation_alert(
@@ -7652,10 +8178,21 @@ def main() -> None:
         # v5.0.0: Single Compact Mobile Action Desk (Replaces 4 Giant Boards — auto-deletes old boards 2-4!)
         bank_inv_rows = fetch_remote_csv_dicts(cfg.get("bank_inventory_csv_url", ""), header_marker="Item_Name")
         bag_stats = summarize_bank_bags(bank_inv_rows, mapping, latest)
+        held_flip_items = collect_held_flip_items(
+            bank_inv_rows, mapping, latest,
+            active_offer_rows=active_offer_rows, max_items=30, min_value_gp=1_000_000,
+        )
+        peak_timing_map = fetch_item_peak_timing_batch(
+            [it["sid"] for it in held_flip_items], now_ts, ttl_sec=7200,
+        )
         bank_sell_lines, bank_profit_lines = build_bank_inventory_sell_lines(
             bank_inv_rows, mapping, latest, now_ts,
             active_offer_names=active_offer_names, max_items=10,
             active_offer_rows=active_offer_rows, volumes=volumes, h1=h1,
+            peak_timing_map=peak_timing_map,
+        )
+        peak_window_lines = build_peak_window_check_lines(
+            held_flip_items, peak_timing_map, now_ts,
         )
         # Push alert for fresh Bag Exit Ready triggers (IB < 60m old, >= 1M net)
         if bank_profit_lines:
@@ -8147,6 +8684,12 @@ def main() -> None:
             "🎒 Sell / Exit Triggers",
             "✅ No bag exit triggers firing right now.",
         )
+        if peak_window_lines:
+            _bag_fields.extend(_chunk_lines_to_fields(
+                peak_window_lines,
+                "⏰ Daily & Weekly Peak Sell Schedule (Held Items)",
+                "No peak-tracked holdings in bank.",
+            ))
 
         # v5.3.20 Bottom-First Board Order (Top -> Bottom in Discord):
         # 1) High-Ticket Flip Menu  ->  2) Action Desk (Weather, Lanes, Timing)
