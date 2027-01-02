@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RS3 Whole-Game Timing Matrix Lab (v1.0.0)
+RS3 Whole-Game Timing Matrix Lab (v1.0.1)
 =========================================
 Hourly collector and detrended intraday/day-of-week timing analyzer covering
 ALL ~5,000 tradeable RuneScape 3 items via RS3 Wiki Prices API v2.
@@ -47,7 +47,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 WIKI_BASE = "https://prices.runescape.wiki/api/v2/rs"
 USER_AGENT = "RS3-GE-Timing-Lab/1.0.0 (MarcusAnthonyRS3; GitHubActions)"
 CST_TZ = ZoneInfo("America/Chicago")
@@ -437,6 +437,7 @@ def analyze_timing_matrix(
     mapping: Dict[int, Dict[str, Any]],
     latest: Dict[str, Any],
     now_ts: int,
+    live_1h: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Build detrended 24h CST, 4h-block CST, and 7-day-of-week timing profiles
@@ -510,7 +511,21 @@ def analyze_timing_matrix(
         if ref_price < 20:
             continue
 
-        # Trend Guard: compare recent 3 days vs earlier days
+        # Live latest prices (for realistic current GP sizing & inverted-book check)
+        lr = latest.get(str(iid), {}) if isinstance(latest, dict) else {}
+        live_hi = int(lr.get("high") or 0)
+        live_lo = int(lr.get("low") or 0)
+        if live_hi > 0 and live_lo > 0 and live_lo > live_hi:
+            # Inverted live order book (IS > IB) — skip to avoid phantom spreads
+            continue
+        base_hi = float(live_hi) if live_hi > 0 else float(statistics.median(day_med_high.values())) if day_med_high else ref_price
+        base_lo = float(live_lo) if live_lo > 0 else float(statistics.median(day_med_low.values())) if day_med_low else ref_price
+
+        is_staple = name.lower() in ARB_STAPLE_NAMES
+        is_high_ticket = max(base_hi, ref_price) >= HIGH_TICKET_THRESHOLD_GP
+
+        # v1.0.1 Trend Guard + Live 1h Order-Flow Guard:
+        # Compare recent 3 days vs earlier days (-5% bulk / -8% high-ticket) AND check live 1h dumping pressure
         sorted_days = sorted(day_med_high.keys() if len(day_med_high) >= 4 else day_med_low.keys())
         trend_pct = 0.0
         is_falling_knife = False
@@ -521,17 +536,16 @@ def analyze_timing_matrix(
             late_med = float(statistics.median([med_map[d] for d in sorted_days[split_idx:]]))
             if early_med > 0:
                 trend_pct = (late_med - early_med) / early_med
-                is_falling_knife = trend_pct < -0.08
+                fk_thresh = -0.08 if is_high_ticket else -0.05
+                is_falling_knife = trend_pct < fk_thresh
 
-        # Live latest prices (for realistic current GP sizing)
-        lr = latest.get(str(iid), {}) if isinstance(latest, dict) else {}
-        live_hi = int(lr.get("high") or 0)
-        live_lo = int(lr.get("low") or 0)
-        base_hi = float(live_hi) if live_hi > 0 else float(statistics.median(day_med_high.values())) if day_med_high else ref_price
-        base_lo = float(live_lo) if live_lo > 0 else float(statistics.median(day_med_low.values())) if day_med_low else ref_price
-
-        is_staple = name.lower() in ARB_STAPLE_NAMES
-        is_high_ticket = max(base_hi, ref_price) >= HIGH_TICKET_THRESHOLD_GP
+        # Live 1h dumping check (prevents recommending active sell-offs like Rune bar / salvage)
+        if isinstance(live_1h, dict):
+            h1_vals = live_1h.get(str(iid))
+            if isinstance(h1_vals, list) and len(h1_vals) >= 4:
+                cur_hv, cur_lv = int(h1_vals[1] or 0), int(h1_vals[3] or 0)
+                if (cur_lv >= 10 and cur_hv == 0) or (cur_lv >= 20 and (cur_hv / float(cur_lv)) < 0.75):
+                    is_falling_knife = True
 
         # Day-of-week relative profile (normalized against overall item median)
         dow_rel_low: Dict[int, List[float]] = {d: [] for d in range(7)}
@@ -633,9 +647,15 @@ def analyze_timing_matrix(
                 ib_buy_cands.sort(key=lambda x: (x[0], -x[2]))
                 staple_ib_disc_pct, staple_ib_buy_b, staple_ib_hit = ib_buy_cands[0]
 
-        # Compute realistic buy/sell price estimates and net GP per 4h limit
-        est_buy_px = max(1, int(round(base_lo * (1.0 + buy_dip_pct))))
-        est_sell_px = max(est_buy_px, int(round(base_hi * (1.0 + sell_peak_pct))))
+        # v1.0.1: Clamp detrended multipliers & anchor bulk est_sell_px near live IB
+        # Prevents stale/outlier historical highs (e.g. +30% above live IB on salvage)
+        eff_dip = max(-0.20, min(0.0, buy_dip_pct))
+        eff_peak = max(0.0, min(0.15 if is_high_ticket else 0.05, sell_peak_pct))
+        est_buy_px = max(1, int(round(base_lo * (1.0 + eff_dip))))
+        est_sell_px = max(est_buy_px, int(round(base_hi * (1.0 + eff_peak))))
+        if live_hi > 0 and not is_high_ticket:
+            # Never project bulk sell price more than +5% above live Instabuy
+            est_sell_px = min(est_sell_px, int(round(live_hi * 1.05)))
         tax_ea = rs3_ge_tax(est_sell_px, iid)
         net_ea = est_sell_px - tax_ea - est_buy_px
         roi_pct = net_ea / float(est_buy_px) if est_buy_px > 0 else 0.0
@@ -883,7 +903,7 @@ def main() -> None:
             bootstrap_via_timeseries(history, mapping, latest, max_items=220)
 
     save_history(history, now_ts)
-    matrix = analyze_timing_matrix(history, mapping, latest, now_ts)
+    matrix = analyze_timing_matrix(history, mapping, latest, now_ts, live_1h=compact_1h)
     export_outputs(matrix)
 
     print(
