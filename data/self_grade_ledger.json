@@ -1,5 +1,5 @@
 {
-  "last_snap_ts": 1798866734,
+  "last_snap_ts": 1798874611,
   "pending": [
     {
       "id": "6764",
@@ -106,7 +106,7 @@
       "buy": 64468399,
       "sell": 76057715,
       "ts": 1798866734,
-      "min_low": 95555000,
+      "min_low": 95300000,
       "max_high": 104882212
     },
     {
@@ -135,6 +135,69 @@
       "ts": 1798866734,
       "min_low": 37220000,
       "max_high": 47899995
+    },
+    {
+      "id": "37037",
+      "name": "Anima Core body of Zaros",
+      "buy": 7438088,
+      "sell": 8342156,
+      "ts": 1798874611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "53448",
+      "name": "Greater Sunshine ability codex",
+      "buy": 69617685,
+      "sell": 76663597,
+      "ts": 1798874611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "40928",
+      "name": "Robes of subjugation set",
+      "buy": 10630669,
+      "sell": 16458258,
+      "ts": 1798874611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52224",
+      "name": "Grasping rune pouch (green)",
+      "buy": 51831199,
+      "sell": 58409010,
+      "ts": 1798874611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52115",
+      "name": "Scripture of Wen",
+      "buy": 9630391,
+      "sell": 11325530,
+      "ts": 1798874611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "20147",
+      "name": "Pernix cowl",
+      "buy": 25499303,
+      "sell": 29758468,
+      "ts": 1798874611,
+      "min_low": 0,
+      "max_high": 0
+    },
+    {
+      "id": "52045",
+      "name": "Dark ice sliver",
+      "buy": 20175899,
+      "sell": 24462029,
+      "ts": 1798874611,
+      "min_low": 0,
+      "max_high": 0
     }
   ],
   "history": {
