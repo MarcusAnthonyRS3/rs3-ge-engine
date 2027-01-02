@@ -1,36 +1,36 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 05:12 UTC",
+  "last_run_utc": "2027-01-02 05:23 UTC",
   "roster_count": 250,
-  "urgent_dips": 0,
-  "live_board_message_id": "1588787027363627202",
+  "urgent_dips": 3,
+  "live_board_message_id": "1588789780060311604",
   "live_board_message_ids": [
-    "1588787018438025227",
-    "1588787020442902560",
-    "1588787022762348578",
-    "1588787025127936065",
-    "1588787027363627202"
+    "1588789770459553935",
+    "1588789772799975706",
+    "1588789775081414688",
+    "1588789777296134187",
+    "1588789780060311604"
   ],
   "top_price_sigs": {
     "Divine charge (Incandescent energy)": {
-      "sig": "39450:65108",
-      "since": 1798866734
-    },
-    "Anima Core body of Seren": {
-      "sig": "9470358:13859008",
-      "since": 1798866734
+      "sig": "39450:67219",
+      "since": 1798867389
     },
     "Anima Core body of Zaros": {
       "sig": "7531180:8504099",
       "since": 1798866734
     },
     "Divine charge (Elder energy)": {
-      "sig": "39000:65108",
-      "since": 1798866734
+      "sig": "39000:67219",
+      "since": 1798867389
     },
-    "Scripture of Elidinis": {
-      "sig": "161925599:182124855",
-      "since": 1798866734
+    "Spirit weed potion (unfinished)": {
+      "sig": "2202:3301",
+      "since": 1798867389
+    },
+    "Greater Sunshine ability codex": {
+      "sig": "69617685:76663597",
+      "since": 1798867389
     }
   }
 }
