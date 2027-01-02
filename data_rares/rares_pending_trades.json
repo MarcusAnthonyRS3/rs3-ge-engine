@@ -474,5 +474,18 @@
     "status": "PENDING_BUY",
     "target_sell": 48389147,
     "tier": "SEASONAL_RARE"
+  },
+  {
+    "bid": 220100065,
+    "created_ts": 1798866340,
+    "created_utc": "2027-01-02 05:05 UTC",
+    "entry_block_2h": "22-24",
+    "item_id": 52748,
+    "lane": "RARE_SPREAD_SCALP",
+    "max_hold_h": 72.0,
+    "name": "Green Santa hat",
+    "status": "PENDING_BUY",
+    "target_sell": 237009253,
+    "tier": "SEASONAL_RARE"
   }
 ]
