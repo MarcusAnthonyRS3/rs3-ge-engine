@@ -1,4 +1,9 @@
 TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
+1798885415,2027-01-02 10:23 UTC,HIGH_TICKET_DIP,Greater Sunshine ability codex,P2P,"Bid 69,617,685 -> Fast 76,663,597 / Greedy 81,312,500 | Qty 2 | Net +11.03M (7.9%) | Vol 21/d | Reb 67%"
+1798885415,2027-01-02 10:23 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 6] Undercut at IB `17,368,006` (yours `17,589,999` | ⏱️ 19m). Edit Sell → `17,368,005` | New Net **5.38M** (+46.2%)"
+1798885415,2027-01-02 10:23 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 7] Undercut at IB `17,847,836` (yours `17,849,999` | ⏱️ 3.7h). Edit Sell → `17,847,835` | New Net **4.25M** (+32.1%)"
+1798885415,2027-01-02 10:23 UTC,OFFER_UNDERCUT,Anima core body of Seren,P2P,"[Main 8] Undercut at IB `11,381,237` (yours `13,998,998` | ⏱️ 2.7h). Edit Sell → `11,381,236` | New Net **5.76M** (+20.8%)"
+1798885415,2027-01-02 10:23 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,678` (yours `2,799` | ⏱️ 3m). ⚠️ Chasing to `2,677` drops below break-even `2,813` (-4.8%) — **HOLD**."
 1798884927,2027-01-02 10:15 UTC,HIGH_TICKET_DIP,Greater Sunshine ability codex,P2P,"Bid 69,617,685 -> Fast 76,663,597 / Greedy 81,312,500 | Qty 2 | Net +11.03M (7.9%) | Vol 21/d | Reb 67%"
 1798884927,2027-01-02 10:15 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 6] Undercut at IB `17,368,006` (yours `17,589,999` | ⏱️ 11m). Edit Sell → `17,368,005` | New Net **5.38M** (+46.2%)"
 1798884927,2027-01-02 10:15 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 7] Undercut at IB `17,847,836` (yours `17,849,999` | ⏱️ 3.6h). Edit Sell → `17,847,835` | New Net **4.25M** (+32.1%)"
@@ -94,8 +99,3 @@ TS,Time_UTC,Alert_Type,Item_Name,F2P,Details
 1798875865,2027-01-02 07:44 UTC,OFFER_UNDERCUT,Robes of subjugation set,P2P,"[Main 6] Undercut at IB `17,500,000` (yours `17,589,999` | ⏱️ 50m). Edit Sell → `17,499,999` | New Net **5.50M** (+47.3%)"
 1798875865,2027-01-02 07:44 UTC,OFFER_UNDERCUT,Armadyl armour set,P2P,"[Main 7] Undercut at IB `17,847,836` (yours `17,849,999` | ⏱️ 1.1h). Edit Sell → `17,847,835` | New Net **4.25M** (+32.1%)"
 1798875865,2027-01-02 07:44 UTC,OFFER_UNDERCUT,Anima core body of Seren,P2P,"[Main 8] Undercut at IB `11,381,237` (yours `13,998,998` | ⏱️ 1m). Edit Sell → `11,381,236` | New Net **5.76M** (+20.8%)"
-1798875865,2027-01-02 07:44 UTC,OFFER_UNDERCUT,Elder wood spirit,F2P,"[F2P 2] Undercut at IB `2,499` (yours `2,799` | ⏱️ 12m). ⚠️ Chasing to `2,498` drops below break-even `2,813` (-11.1%) — **HOLD**."
-1798875865,2027-01-02 07:44 UTC,OFFER_PRICE_DROPPING,Elder wood spirit,F2P,"[F2P 2] Price dropping (-55.9% below your 2,756 cost | Live IS 1,216 / IB 2,499 | Vol 140.5k/d) — hold or cut losses?"
-1798875511,2027-01-02 07:38 UTC,HIGH_TICKET_DIP,Greater Sunshine ability codex,P2P,"Bid 69,617,685 -> Fast 76,663,597 / Greedy 81,312,500 | Qty 2 | Net +11.03M (7.9%) | Vol 21/d | Reb 67%"
-1798875512,2027-01-02 07:38 UTC,FLASH_DUMP,Felt,P2P,"Dropped -46.9% vs 1h avg | Est Exit 8,479 (IB 9,442) | Low 3,000 (1h avg 5,653) | Est +5.30M (~999 fill of 4,998 lim) | Vol 43.6k/d"
-1798875512,2027-01-02 07:38 UTC,FLASH_DUMP,Potion flask,P2P,"Dropped -92.2% vs 1h avg | Est Exit 13,385 (IB 13,797) | Low 1,000 (1h avg 12,769) | Est +6.05M (~499 fill of 2,498 lim) | Vol 102.4k/d"

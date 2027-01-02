@@ -11255,10 +11255,11 @@
       "floor_dist": "",
       "est_net_gp": 78556338,
       "roi_pct": 6.78,
-      "min_low": 579520276,
+      "min_low": 578876398,
       "max_high": 600000000,
-      "buy_hit": false,
-      "sell_hit": false
+      "buy_hit": true,
+      "sell_hit": false,
+      "buy_hit_h": 3.0
     },
     {
       "ts": 1798874611,
@@ -12081,10 +12082,11 @@
       "floor_dist": "",
       "est_net_gp": 78556338,
       "roi_pct": 6.78,
-      "min_low": 579520276,
+      "min_low": 578876398,
       "max_high": 590000000,
-      "buy_hit": false,
-      "sell_hit": false
+      "buy_hit": true,
+      "sell_hit": false,
+      "buy_hit_h": 0.75
     },
     {
       "ts": 1798882709,
