@@ -1,15 +1,15 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 08:08 UTC",
+  "last_run_utc": "2027-01-02 08:23 UTC",
   "roster_count": 220,
   "urgent_dips": 2,
-  "live_board_message_id": "1588831366114705513",
+  "live_board_message_id": "1588835150135828564",
   "live_board_message_ids": [
-    "1588831356396372111",
-    "1588831358694719604",
-    "1588831361094131755",
-    "1588831363560382597",
-    "1588831366114705513"
+    "1588835140933656589",
+    "1588835143349575794",
+    "1588835145878605889",
+    "1588835148160565309",
+    "1588835150135828564"
   ],
   "top_price_sigs": {
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
@@ -20,17 +20,17 @@
       "sig": "39225:65107",
       "since": 1798877306
     },
+    "Malevolent greaves": {
+      "sig": "24840000:28459652",
+      "since": 1798878209
+    },
+    "Malevolent cuirass": {
+      "sig": "37260000:41813840",
+      "since": 1798878209
+    },
     "Divine charge (Elder energy)": {
       "sig": "39000:65107",
       "since": 1798876408
-    },
-    "Greater Sunshine ability codex": {
-      "sig": "69617685:76663597",
-      "since": 1798867419
-    },
-    "Ancient scale": {
-      "sig": "542676:662613",
-      "since": 1798877306
     }
   }
 }
