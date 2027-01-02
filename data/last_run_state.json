@@ -1,22 +1,22 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 14:38 UTC",
-  "roster_count": 241,
+  "last_run_utc": "2027-01-02 14:40 UTC",
+  "roster_count": 239,
   "urgent_dips": 3,
-  "live_board_message_id": "1588929541156372533",
+  "live_board_message_id": "1588930154070147073",
   "live_board_message_ids": [
-    "1588929527550312673",
-    "1588929529861111850",
-    "1588929532101009600",
-    "1588929534420586658",
-    "1588929536471474228",
-    "1588929538635858082",
-    "1588929541156372533"
+    "1588930138442309693",
+    "1588930141130854524",
+    "1588930143857152022",
+    "1588930146260222076",
+    "1588930148898443406",
+    "1588930151327203330",
+    "1588930154070147073"
   ],
   "top_price_sigs": {
     "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
-      "sig": "95033:117400",
-      "since": 1798900711
+      "sig": "91000:117400",
+      "since": 1798900858
     },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "3798:9890",
