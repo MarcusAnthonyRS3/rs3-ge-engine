@@ -1,19 +1,23 @@
 {
   "version": "5.3.22",
-  "last_run_utc": "2027-01-02 14:23 UTC",
-  "roster_count": 238,
-  "urgent_dips": 2,
-  "live_board_message_id": "1588925758787813489",
+  "last_run_utc": "2027-01-02 14:38 UTC",
+  "roster_count": 241,
+  "urgent_dips": 3,
+  "live_board_message_id": "1588929541156372533",
   "live_board_message_ids": [
-    "1588925744719855783",
-    "1588925746901029005",
-    "1588925748830404673",
-    "1588925751544119419",
-    "1588925754270552156",
-    "1588925756543607018",
-    "1588925758787813489"
+    "1588929527550312673",
+    "1588929529861111850",
+    "1588929532101009600",
+    "1588929534420586658",
+    "1588929536471474228",
+    "1588929538635858082",
+    "1588929541156372533"
   ],
   "top_price_sigs": {
+    "Binding contract (kal'gerion demon) \u2192 20\u00d7 Kal'gerion demon scroll (Crit-i-Kal) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
+      "sig": "95033:117400",
+      "since": 1798900711
+    },
     "Steel titan pouch \u2192 10\u00d7 Steel Titan scroll (Steel of Legends) [\u2696\ufe0f STEADY SPREAD \u2192 WAIT FOR AMLODD]": {
       "sig": "3798:9890",
       "since": 1798889910
@@ -23,16 +27,12 @@
       "since": 1798894412
     },
     "Divine charge (Incandescent energy)": {
-      "sig": "39000:66330",
-      "since": 1798899810
-    },
-    "Sirenic chaps": {
-      "sig": "2022890:2809176",
-      "since": 1798899810
+      "sig": "40125:66984",
+      "since": 1798900711
     },
     "Divine charge (Elder energy)": {
-      "sig": "38500:66330",
-      "since": 1798899810
+      "sig": "38500:66984",
+      "since": 1798900711
     }
   }
 }

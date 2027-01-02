@@ -1,9 +1,8 @@
 Updated_UTC,Machine,Input_Item,Output_Path,Buy_Price,Net_Per_Item,Daily_Net_GP,Weekly_Net_GP,Stock_Cap_GP,Notes
-2027-01-02 14:23 UTC,3x Auto Disassembler mk. II (180/hr),Maple logs,EmptyChg(17k),276,246.9,1066608,7466256,8346240,ChgDrain ~86gp/ea | Budget Simple parts -> Empty/Full Divine Charges
-2027-01-02 14:23 UTC,3x Auto Disassembler mk. II (180/hr),Yew logs,EmptyChg(17k),438,143.3,619056,4333392,13245120,ChgDrain ~86gp/ea | Top Simple parts -> Empty/Full Divine Charges
-2027-01-02 14:23 UTC,3x Auto Disassembler mk. II (180/hr),Ancient vis,Hist(9.3M)+Clas(29.1M),2087,103.0,444960,3114720,63110880,ChgDrain ~86gp/ea | Arch Historic/Classic crate play
-2027-01-02 14:23 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1068000,11451,4122360,28856520,2691360000,1 Lim (100) | 1h Vol 267
-2027-01-02 14:23 UTC,1x Alchemiser mk. II (15/hr),Dragon helm,"High Alch (60,000, 0% tax)",51119,8332,2999520,20996640,128819880,1 Lim (100) | 1h Vol 235
-2027-01-02 14:23 UTC,1x Alchemiser mk. II (15/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118876,5575,2007000,14049000,299567520,"1 Lim (25,000) | 1h Vol 171"
-2027-01-02 14:23 UTC,1x Alchemiser mk. II (15/hr),Large plated orikalkum salvage,"High Alch (100,000, 0% tax)",94087,5364,1931040,13517280,237099240,"1 Lim (25,000) | 1h Vol 142"
-2027-01-02 14:23 UTC,1x Alchemiser mk. II (15/hr),Large spiky orikalkum salvage,"High Alch (100,000, 0% tax)",94096,5355,1927800,13494600,237121920,"1 Lim (25,000) | 1h Vol 659"
+2027-01-02 14:38 UTC,3x Auto Disassembler mk. II (180/hr),Maple logs,EmptyChg(17k),276,246.1,1063152,7442064,8346240,ChgDrain ~86gp/ea | Budget Simple parts -> Empty/Full Divine Charges
+2027-01-02 14:38 UTC,3x Auto Disassembler mk. II (180/hr),Yew logs,EmptyChg(17k),438,142.4,615168,4306176,13245120,ChgDrain ~86gp/ea | Top Simple parts -> Empty/Full Divine Charges
+2027-01-02 14:38 UTC,1x Alchemiser mk. II (15/hr),Uncut onyx,"High Alch (1,080,000, 0% tax)",1068000,11450,4122000,28854000,2691360000,1 Lim (100) | 1h Vol 267
+2027-01-02 14:38 UTC,1x Alchemiser mk. II (15/hr),Dragon helm,"High Alch (60,000, 0% tax)",53810,5640,2030400,14212800,135601200,1 Lim (100) | 1h Vol 235
+2027-01-02 14:38 UTC,1x Alchemiser mk. II (15/hr),Huge plated orikalkum salvage,"High Alch (125,000, 0% tax)",118876,5574,2006640,14046480,299567520,"1 Lim (25,000) | 1h Vol 171"
+2027-01-02 14:38 UTC,1x Alchemiser mk. II (15/hr),Large plated orikalkum salvage,"High Alch (100,000, 0% tax)",94087,5363,1930680,13514760,237099240,"1 Lim (25,000) | 1h Vol 142"
+2027-01-02 14:38 UTC,1x Alchemiser mk. II (15/hr),Large spiky orikalkum salvage,"High Alch (100,000, 0% tax)",94096,5354,1927440,13492080,237121920,"1 Lim (25,000) | 1h Vol 659"
